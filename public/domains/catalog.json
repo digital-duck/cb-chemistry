@@ -40,23 +40,8 @@
         "model": "sonnet"
       },
       {
-        "target": "intensive_property",
-        "file": "output/college.en/sonnet/html/book_intensive_property.html",
-        "model": "sonnet"
-      },
-      {
-        "target": "unit_conversion_factor",
-        "file": "output/college.en/sonnet/html/book_unit_conversion_factor.html",
-        "model": "sonnet"
-      },
-      {
         "target": "si_units",
         "file": "output/college.en/sonnet/html/book_si_units.html",
-        "model": "sonnet"
-      },
-      {
-        "target": "pure_substance",
-        "file": "output/college.en/sonnet/html/book_pure_substance.html",
         "model": "sonnet"
       },
       {
