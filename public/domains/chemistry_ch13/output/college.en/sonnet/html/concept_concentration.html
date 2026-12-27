@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,19 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="concentration">Concentration</h2>
-<p>Concentration measures how much of a substance (the solute) is present in a given amount of a mixture, usually a solution. It is a ratio, not an absolute quantity: a teaspoon of salt means little by itself, but "1 teaspoon of salt per cup of water" tells you exactly how salty the water tastes. Chemists most often express concentration as molarity, $M$, defined as</p>
-$$M = \frac{n}{V}$$
-<p>where $n$ is the number of moles of solute and $V$ is the volume of solution in liters. Molarity is intrinsically quantitative — you cannot describe "how much is dissolved" without a ratio — so the formula is unavoidable, but the reasoning around it stays practical: concentration is a conversion tool between the everyday quantity you can measure (volume) and the chemical quantity you actually care about (moles, which count particles).</p>
-<p><strong>Worked example.</strong> Suppose you dissolve 0.50 mol of sodium chloride in enough water to make 250 mL (0.250 L) of solution. The concentration is</p>
-$$M = \frac{0.50\ \text{mol}}{0.250\ \text{L}} = 2.0\ \text{mol/L}.$$
-<p>This means every liter of that solution contains 2.0 moles of NaCl — a fixed, reproducible property of the mixture, independent of how much of it you pour out.</p>
-<p><strong>Problem-solving application.</strong> Concentration becomes most useful when you need to prepare a solution of a specific strength from a more concentrated "stock" solution, a routine task in labs and in industry (from medicine dosing to manufacturing). This is called dilution, and it rests on a simple fact: adding solvent changes the volume of a solution but not the amount of solute in it. Since $n = MV$ stays constant, the molarity and volume before dilution ($M_1$, $V_1$) and after ($M_2$, $V_2$) must satisfy</p>
-$$M_1 V_1 = M_2 V_2.$$
-<p>For example, to prepare 500 mL of a 0.10 M solution from a 6.0 M stock, solve for $V_1$:</p>
-$$V_1 = \frac{M_2 V_2}{M_1} = \frac{(0.10)(500\ \text{mL})}{6.0} \approx 8.3\ \text{mL}.$$
-<p>You would measure out 8.3 mL of the stock solution and add water until the total volume reaches 500 mL. This single relationship underlies tasks as varied as diluting a cleaning concentrate, preparing an IV drip at the correct drug concentration, and calibrating a chemical reaction to proceed at a controlled rate — concentration is the bridge between chemical theory and practical measurement.</p>
+<p><strong>Concentration</strong> measures how much solute is present in a given amount of solution. A cup of coffee can be "strong" or "weak," but chemists need numbers. The standard laboratory measure is <strong>molarity</strong> ($M$):</p>
+$$M = \frac{\text{moles of solute}}{\text{liters of solution}}$$
+<p>The denominator is the volume of the whole <em>solution</em>, not of the solvent added. Because molarity is a ratio, a spoonful of a well-mixed solution has the same molarity as the whole flask.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>You dissolve $5.84\ \text{g}$ of NaCl (molar mass $58.44\ \text{g/mol}$) in water and add more water until the solution reaches $250.0\ \text{mL}$. What is its molarity?</p>
+<li>Convert mass to moles:</li>
+$$n = \frac{5.84\ \text{g}}{58.44\ \text{g/mol}} = 0.0999\ \text{mol}$$
+<li>Convert volume to liters: $250.0\ \text{mL} = 0.2500\ \text{L}$</li>
+<li>Divide:</li>
+$$M = \frac{0.0999\ \text{mol}}{0.2500\ \text{L}} = 0.400\ \text{M}$$
+<h3 id="problem-solving-application-preparing-and-using-solutions">Problem-Solving Application: Preparing and Using Solutions</h3>
+<p><strong>Problem 1:</strong> How would you prepare $500.0\ \text{mL}$ of $0.100\ \text{M}$ NaCl from solid NaCl?</p>
+<p>Work backward from the target. First find the moles needed by rearranging the definition:</p>
+$$n = M \times V = (0.100\ \text{M})(0.5000\ \text{L}) = 0.0500\ \text{mol}$$
+<p>Then convert to mass:</p>
+$$(0.0500\ \text{mol})(58.44\ \text{g/mol}) = 2.92\ \text{g}$$
+<p>Dissolve $2.92\ \text{g}$ of NaCl in some water in a $500\ \text{mL}$ volumetric flask, then fill to the mark and mix.</p>
+<p><strong>Problem 2:</strong> A reaction requires $0.0200\ \text{mol}$ of NaCl. What volume of the $0.400\ \text{M}$ solution from the worked example supplies it?</p>
+$$V = \frac{n}{M} = \frac{0.0200\ \text{mol}}{0.400\ \text{mol/L}} = 0.0500\ \text{L} = 50.0\ \text{mL}$$
+<p><strong>Check your reasoning:</strong> One liter of this solution holds $0.400\ \text{mol}$. You need one-twentieth of that amount, so you need one-twentieth of a liter, or $50\ \text{mL}$.</p>
+<p><strong>Avoid a common mistake:</strong> Do not prepare Problem 1 by adding $500.0\ \text{mL}$ of water to the solid. The final solution volume would not be exactly $500.0\ \text{mL}$, so the molarity would miss its target. Dissolve first, then fill to the mark.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch13: Fundamental Equilibrium Concepts (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

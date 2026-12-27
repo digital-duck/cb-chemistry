@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combined Gas Law | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="combined-gas-law">Combined Gas Law</h2>
+<p><strong>Definition.</strong> For a fixed amount of gas, pressure $P$, volume $V$, and absolute temperature $T$ can all change, but they stay linked by</p>
+$$\frac{P_1V_1}{T_1}=\frac{P_2V_2}{T_2}$$
+<p>Subscript 1 marks the initial state and 2 the final state. This follows from the ideal gas law, $PV=nRT$: if the number of moles $n$ does not change, then $PV/T=nR$ is constant.</p>
+<p>Holding one variable fixed recovers a familiar law:</p>
+<li>Constant $T$: $P_1V_1=P_2V_2$ (Boyle's law)</li>
+<li>Constant $P$: $V_1/T_1=V_2/T_2$ (Charles's law)</li>
+<li>Constant $V$: $P_1/T_1=P_2/T_2$ (Gay-Lussac's law)</li>
+<p>Temperature <strong>must</strong> be in kelvin, $T(\text{K})=T(^\circ\text{C})+273.15$. Pressure and volume may use any units, provided they match on both sides.</p>
+<pre class="mermaid">flowchart LR
+    A["State 1: P1, V1, T1"] -->|"same moles of gas"| B["State 2: P2, V2, T2"]
+    B --> C["P1V1/T1 = P2V2/T2"]</pre>
+<p><em>A trapped gas sample moves between two states while $PV/T$ stays constant.</em></p>
+<p><strong>Worked example.</strong> A weather balloon holds $2.00\ \text{L}$ of helium at $1.00\ \text{atm}$ and $25.0^\circ\text{C}$. It rises to where the pressure is $0.400\ \text{atm}$ and the temperature is $-20.0^\circ\text{C}$. What is its new volume?</p>
+<p>Convert temperatures: $T_1=298.15\ \text{K}$ and $T_2=253.15\ \text{K}$. Solve for $V_2$:</p>
+$$V_2=V_1\times\frac{P_1}{P_2}\times\frac{T_2}{T_1}=2.00\ \text{L}\times\frac{1.00}{0.400}\times\frac{253.15}{298.15}=4.25\ \text{L}$$
+<p><strong>Check by reasoning.</strong> The pressure drop expands the gas by a factor of $2.50$, while cooling shrinks it by a factor of $0.849$. The pressure effect wins, so the balloon grows.</p>
+<p><strong>Problem-solving application.</strong> A sealed syringe contains $50.0\ \text{mL}$ of air at $101\ \text{kPa}$ and $20.0^\circ\text{C}$. You compress it to $30.0\ \text{mL}$, and its pressure reads $185\ \text{kPa}$. What is the gas temperature?</p>
+<li><strong>List knowns:</strong> $P_1=101$, $V_1=50.0$, $T_1=293.15\ \text{K}$, $P_2=185$, $V_2=30.0$.</li>
+<li><strong>Isolate the unknown:</strong></li>
+$$T_2=T_1\times\frac{P_2V_2}{P_1V_1}$$
+<li><strong>Substitute:</strong></li>
+$$T_2=293.15\times\frac{(185)(30.0)}{(101)(50.0)}=322\ \text{K}\approx 49^\circ\text{C}$$
+<p>The gas warmed, which is expected when compression is quick and heat has little time to escape.</p>
+<p><strong>Before using the law, ask:</strong> Is the gas sealed? If gas leaks, is added, or is consumed in a reaction, $n$ changes and you need $PV=nRT$ for each state. At very high pressures or low temperatures, real gases also deviate from this ideal behavior.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

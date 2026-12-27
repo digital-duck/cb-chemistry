@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nonelectrolyte | Chemistry Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nonelectrolyte">Nonelectrolyte</h2>
+<p>A <strong>nonelectrolyte</strong> is a substance that dissolves in water without producing ions, so its solution does not conduct electricity appreciably. Current in a solution is carried by mobile charged particles. A nonelectrolyte disperses as intact, neutral molecules, which cannot carry that current.</p>
+<p>Sucrose shows this clearly:</p>
+$$\text{C}_{12}\text{H}_{22}\text{O}_{11}(s) \xrightarrow{\text{H}_2\text{O}} \text{C}_{12}\text{H}_{22}\text{O}_{11}(aq)$$
+<p>Water molecules surround each sucrose molecule and hydrogen-bond to it, but the covalent bonds within the molecule stay intact. Other common nonelectrolytes include glucose, ethanol, urea, and ethylene glycol.</p>
+<p>Dissolving and ionizing are different things: a substance can be very soluble and still be a nonelectrolyte. Also, not every molecular compound is one. Acids such as $\text{HCl}$ and bases such as $\text{NH}_3$ react with water to form ions.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Problem:</strong> You have 0.20 M solutions of sucrose and calcium chloride. Compare their conductivity and dissolved-particle concentrations.</p>
+<p><strong>Solution:</strong> Sucrose is molecular and neither acidic nor basic, so it is a nonelectrolyte. It gives $0.20\ \text{M}$ dissolved particles and essentially no conductivity.</p>
+<p>Calcium chloride is a soluble ionic compound that dissociates:</p>
+$$\text{CaCl}_2(aq) \rightarrow \text{Ca}^{2+}(aq) + 2\,\text{Cl}^-(aq)$$
+<p>Ideally, it gives $3 \times 0.20 = 0.60\ \text{M}$ particles and conducts well.</p>
+<h3 id="problem-solving-application-identifying-an-unknown">Problem-solving application: identifying an unknown</h3>
+<p>Freezing-point depression depends on the number of dissolved particles: $\Delta T_f = iK_f m$. Here $m$ is molality, $K_f = 1.86\ ^\circ\text{C·kg/mol}$ for water, and $i$ is the number of particles per formula unit. For a nonelectrolyte, $i = 1$.</p>
+<p><strong>Problem:</strong> A 9.00 g sample of a white solid dissolves in 100.0 g of water. The solution does not conduct and freezes at $-0.930\ ^\circ\text{C}$. Find the solid's molar mass.</p>
+<p><strong>Step 1.</strong> No conductivity indicates a nonelectrolyte, so $i = 1$.</p>
+<p><strong>Step 2.</strong> Find the molality:</p>
+$$m = \frac{\Delta T_f}{K_f} = \frac{0.930}{1.86} = 0.500\ \text{mol/kg}$$
+<p><strong>Step 3.</strong> Find the moles of solute:</p>
+$$(0.500\ \text{mol/kg})(0.1000\ \text{kg}) = 0.0500\ \text{mol}$$
+<p><strong>Step 4.</strong> Calculate the molar mass:</p>
+$$M = \frac{9.00\ \text{g}}{0.0500\ \text{mol}} = 180\ \text{g/mol}$$
+<p>This matches glucose, $\text{C}_6\text{H}_{12}\text{O}_6$, though fructose has the same formula, so another test would be needed to tell them apart. Notice the role of the conductivity test: if you had wrongly assumed two ions per formula unit ($i = 2$), your calculated molar mass would have been twice as large.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

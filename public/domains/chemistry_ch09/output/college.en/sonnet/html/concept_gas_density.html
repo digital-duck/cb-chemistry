@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gas Density | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gas-density">Gas Density</h2>
+<p><strong>Definition.</strong> Gas density is the mass per unit volume of a gas sample, usually given in g/L. Unlike the density of a liquid or solid, it depends strongly on pressure and temperature. Starting from the ideal gas law $PV = nRT$ and substituting $n = m/M$ (mass divided by molar mass) gives $PV = (m/M)RT$. Rearranging for $d = m/V$:</p>
+$$d = \frac{PM}{RT}$$
+<p>Here $P$ is pressure (atm), $M$ is molar mass (g/mol), $R = 0.08206\ \text{L·atm·mol}^{-1}\text{·K}^{-1}$, and $T$ is absolute temperature (K).</p>
+<p>The equation shows three trends:</p>
+<li>Density rises with pressure, because molecules are squeezed into less space.</li>
+<li>Density falls as temperature rises at constant pressure, because the gas expands.</li>
+<li>At the same $T$ and $P$, a gas with a larger molar mass is denser.</li>
+<p>The formula assumes ideal behavior, so it is least accurate at high pressures and low temperatures.</p>
+<p><strong>Worked example.</strong> Find the density of carbon dioxide ($M = 44.01$ g/mol) at 25 °C and 1.00 atm.</p>
+<p>First convert the temperature: $T = 25 + 273.15 = 298.15$ K. Then substitute:</p>
+$$d = \frac{(1.00)(44.01)}{(0.08206)(298.15)} = 1.80\ \text{g/L}$$
+<p>Air has an average molar mass of about 28.97 g/mol, so under the same conditions its density is about 1.18 g/L. Carbon dioxide is therefore denser than air and tends to collect in low, poorly ventilated spaces.</p>
+<p><strong>Problem-solving application: identifying an unknown gas.</strong> A gas has a density of 2.86 g/L at 0 °C and 1.00 atm. Which is it: O₂, SO₂, or Cl₂?</p>
+<p><em>Strategy:</em> solve the density equation for molar mass.</p>
+$$M = \frac{dRT}{P} = \frac{(2.86)(0.08206)(273.15)}{1.00} = 64.1\ \text{g/mol}$$
+<p>This matches SO₂ (64.07 g/mol), not O₂ (32.00) or Cl₂ (70.90).</p>
+<p><em>Check:</em> substitute the molar mass of SO₂ back into the density equation:</p>
+$$d = \frac{(1.00)(64.07)}{(0.08206)(273.15)} = 2.86\ \text{g/L}$$
+<p>This agrees with the measured value.</p>
+<p><strong>Try it.</strong> A hot-air balloon holds air at 100 °C and 1.00 atm, while the surrounding air is at 20 °C and the same pressure. Calculate both densities, and find how much less mass each liter of hot air has than a liter of the surrounding air. (You should get about 0.946 g/L inside and 1.20 g/L outside, a difference of roughly 0.26 g per liter.) Then predict what would happen to this difference if the air inside were heated further.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

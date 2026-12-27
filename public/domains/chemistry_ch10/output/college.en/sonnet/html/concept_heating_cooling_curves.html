@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heating Cooling Curves | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="heating-cooling-curves">Heating Cooling Curves</h2>
+<p>A <strong>heating curve</strong> is a graph of a substance's temperature against the heat added to it, usually at constant pressure. A <strong>cooling curve</strong> shows the reverse process, as heat is removed. Both alternate between two kinds of segments:</p>
+<li><strong>Sloped segments:</strong> A single phase warms or cools. The average kinetic energy of the particles changes, so the temperature changes. Use $q = mc\Delta T$, where $m$ is mass and $c$ is the specific heat of that phase.</li>
+<li><strong>Flat plateaus:</strong> Two phases coexist during a phase change. Added energy goes into overcoming intermolecular forces (IMFs) rather than raising the temperature. Use $q = m\Delta H$, where $\Delta H$ is the enthalpy of fusion (melting) or vaporization (boiling).</li>
+<p>On cooling, the same amounts of energy are <em>released</em> as the attractions re-form, so $q$ is negative. For water, the vaporization plateau is much longer than the melting plateau because boiling separates molecules almost completely, while melting only loosens their arrangement.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>How much heat converts 50.0 g of ice at −20.0 °C into steam at 120.0 °C at 1 atm?</p>
+<p>For water, $c_{\text{ice}} = 2.09$, $c_{\text{liquid}} = 4.18$, and $c_{\text{steam}} = 2.01\ \text{J/(g·°C)}$; $\Delta H_{\text{fus}} = 334\ \text{J/g}$ and $\Delta H_{\text{vap}} = 2260\ \text{J/g}$.</p>
+<p>| Segment | Calculation | Heat (kJ) | |---|---|---| | Warm ice, −20 to 0 °C | $(50.0)(2.09)(20.0)$ | 2.09 | | Melt ice at 0 °C | $(50.0)(334)$ | 16.7 | | Warm water, 0 to 100 °C | $(50.0)(4.18)(100.0)$ | 20.9 | | Boil water at 100 °C | $(50.0)(2260)$ | 113 | | Warm steam, 100 to 120 °C | $(50.0)(2.01)(20.0)$ | 2.01 |</p>
+<p>The total is about <strong>155 kJ</strong>. Boiling alone accounts for over 70% of it.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A harder question runs the calculation backward: if 30.0 kJ is added to the same ice sample, what is the final state?</p>
+<p>Spend the energy one segment at a time:</p>
+<li>Warming the ice uses 2.09 kJ, leaving 27.91 kJ.</li>
+<li>Melting all of it uses 16.7 kJ, leaving 11.21 kJ.</li>
+<li>Warming the liquid to 100 °C would need 20.9 kJ, which is more than remains, so the sample stays liquid.</li>
+$$\Delta T = \frac{11{,}210\ \text{J}}{(50.0\ \text{g})(4.18\ \text{J/(g·°C)})} = 53.6\ \text{°C}$$
+<p>The result is <strong>liquid water at 53.6 °C</strong>.</p>
+<p><strong>Check yourself:</strong> With only 10.0 kJ, the energy runs out partway through melting. After warming the ice, 7.91 kJ remains, which melts $7910/334 = 23.7$ g. The final state is 23.7 g of water and 26.3 g of ice, both at 0 °C.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

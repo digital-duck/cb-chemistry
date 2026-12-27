@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,19 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="atomic-mass">Atomic Mass</h2>
-<p><strong>Definition.</strong> The atomic mass of an element is the weighted average mass of all naturally occurring isotopes of that element, expressed in atomic mass units (u), where 1 u is defined as exactly $1/12$ the mass of a single carbon-12 atom. Every atom of an element has the same number of protons, but isotopes of that element differ in neutron count, and therefore in mass. Because natural samples of an element are mixtures of isotopes in fixed proportions, the atomic mass reported on the periodic table is not the mass of any single atom — it is a statistical average, weighted by how abundant each isotope actually is in nature.</p>
-<p><strong>Worked example.</strong> Chlorine occurs naturally as two isotopes: chlorine-35 (mass $\approx 34.969$ u, abundance $75.76\%$) and chlorine-37 (mass $\approx 36.966$ u, abundance $24.24\%$). The atomic mass is computed as:</p>
+<p><strong>Atomic mass</strong> is the average mass of the atoms of an element, expressed in <strong>atomic mass units (amu)</strong>. One amu is defined as exactly $\tfrac{1}{12}$ the mass of a carbon-12 atom.</p>
+<p>It is an average because most elements occur naturally as a mixture of <strong>isotopes</strong>: atoms with the same number of protons but different numbers of neutrons. The periodic table value weights each isotope by its natural abundance. Carbon's value is $12.01$ amu, slightly above $12$, because a small fraction of carbon atoms are the heavier carbon-13.</p>
+<p>In most problems, you simply look up atomic masses and use them as your starting data. Their main use is computing <strong>formula mass</strong>, the sum of the atomic masses of all atoms shown in a chemical formula.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the formula mass of calcium chloride, $\text{CaCl}_2$.</p>
+<li><strong>Count the atoms.</strong> The formula shows 1 Ca and 2 Cl.</li>
+<li><strong>Look up atomic masses.</strong> Ca is $40.08$ amu and Cl is $35.45$ amu.</li>
+<li><strong>Multiply and add.</strong></li>
 $$
-\bar{m} = (34.969)(0.7576) + (36.966)(0.2424) \approx 35.45 \text{ u}
+\text{Formula mass} = 1(40.08) + 2(35.45) = 110.98 \text{ amu}
 $$
-<p>This matches the value on the periodic table, $35.45$ u, even though no chlorine atom actually has that mass — every atom is either 35 or 37. The periodic table value is a population average, analogous to reporting an average family size of 2.3 children even though no family has a fractional child.</p>
-<p><strong>Problem-solving application.</strong> This weighted-average model lets you work backward from data. Suppose an unknown element has two isotopes with masses 68.93 u and 70.92 u, and its measured atomic mass is 69.72 u. Let $x$ be the fractional abundance of the lighter isotope; then $(1-x)$ is the abundance of the heavier one:</p>
+<p>Notice that no single chlorine atom has a mass of $35.45$ amu. Each one is about $35$ or $37$ amu, and $35.45$ is the average over a very large number of atoms.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>You can also work backward from a formula mass to identify an unknown element.</p>
+<p><strong>Problem:</strong> A metal oxide has the formula $\text{M}_2\text{O}_3$ and a formula mass of $159.70$ amu. What is metal M?</p>
+<p><strong>Strategy:</strong> Subtract the known contribution, then divide by the number of unknown atoms.</p>
+<li>Oxygen contributes $3(16.00) = 48.00$ amu.</li>
+<li>The two M atoms contribute $159.70 - 48.00 = 111.70$ amu.</li>
+<li>Each M atom therefore has an atomic mass of $111.70 / 2 = 55.85$ amu.</li>
+<p>The periodic table shows that $55.85$ amu corresponds to <strong>iron (Fe)</strong>, so the compound is $\text{Fe}_2\text{O}_3$, the main component of rust.</p>
+<p><strong>Check your work:</strong> Watch subscripts carefully, especially with parentheses. In $\text{Mg(OH)}_2$, the subscript $2$ applies to both O and H:</p>
 $$
-68.93x + 70.92(1-x) = 69.72
+24.31 + 2(16.00) + 2(1.008) = 58.33 \text{ amu}
 $$
-<p>Solving gives $x \approx 0.60$, so the isotope mixture is about 60% light isotope and 40% heavy isotope — consistent with gallium's actual isotopic composition. This technique is the standard approach in mass spectrometry: an instrument measures isotope masses and relative peak intensities directly, and the same weighted-sum calculation converts that raw data into the atomic mass value published in reference tables. Recognizing atomic mass as an abundance-weighted average, rather than a fixed atomic property, is what allows you to move fluidly between isotope data and bulk chemical calculations, such as determining moles from a measured mass of an element.</p>
+<p>Forgetting to distribute a subscript is one of the most common formula mass errors.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

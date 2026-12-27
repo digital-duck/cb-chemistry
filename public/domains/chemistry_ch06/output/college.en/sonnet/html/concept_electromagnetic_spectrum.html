@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,14 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="electromagnetic-spectrum">Electromagnetic Spectrum</h2>
-<p>The electromagnetic spectrum is the complete range of electromagnetic radiation, ordered by wavelength or, equivalently, by frequency and energy. All of this radiation—radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, and gamma rays—consists of the same physical phenomenon: oscillating electric and magnetic fields traveling through space at the speed of light, $c \approx 3.0 \times 10^8\ \text{m/s}$. What distinguishes one region of the spectrum from another is wavelength ($\lambda$) and frequency ($f$), related by</p>
+<p><strong>Definition.</strong> Light is one example of an electromagnetic (EM) wave: an oscillating electric and magnetic field that travels through empty space at the speed of light, $c = 3.00\times10^{8}\ \text{m/s}$. The <strong>electromagnetic spectrum</strong> is the full continuum of these waves, ordered by frequency $f$ or wavelength $\lambda$. All EM waves obey the same relation:</p>
 $$c = \lambda f$$
-<p>Higher frequency also means higher photon energy: $E = hf$, where $h = 6.626 \times 10^{-34}\ \text{J·s}$ is Planck's constant. This single relationship explains why gamma rays (extremely high frequency) can damage living tissue while radio waves (low frequency) pass through the body harmlessly.</p>
-<p><strong>Worked example</strong>: A microwave oven operates at a frequency of $2.45\ \text{GHz}$. What is the corresponding wavelength, and how much energy does one photon carry?</p>
-<p>Solving for wavelength: $\lambda = c/f = (3.0 \times 10^8)/(2.45 \times 10^9) \approx 0.122\ \text{m}$, or about 12.2 cm—consistent with the microwave region of the spectrum. The photon energy is $E = hf = (6.626 \times 10^{-34})(2.45 \times 10^9) \approx 1.62 \times 10^{-24}\ \text{J}$. This is far too small to ionize atoms; a microwave oven heats food by causing water molecules to rotate and generate friction, not by breaking chemical bonds.</p>
-<p><strong>Problem-solving application</strong>: Suppose a medical imaging device needs to penetrate soft tissue without ionizing DNA. Given the energy-frequency relationship above, you can reason directly about design constraints: ionization of biological molecules typically requires photon energies above roughly $1.6 \times 10^{-18}\ \text{J}$, corresponding to the ultraviolet range and beyond. Any technology using X-rays or gamma rays must therefore carefully limit dose, while infrared or radio-frequency imaging (as in MRI) is inherently non-ionizing. This is precisely the reasoning that justifies using X-rays sparingly in diagnostics but freely using radio waves in MRI: the spectrum's frequency-energy relationship, not intuition, determines biological risk. Engineers and physicians use this same calculation—rearranging $E = hf = hc/\lambda$—to select the right region of the spectrum for a given application, whether it's a communications satellite, a telescope, or a cancer treatment plan.</p>
+<p>A photon, the quantum of EM radiation, carries energy</p>
+$$E = hf = \frac{hc}{\lambda}, \qquad h = 6.63\times10^{-34}\ \text{J·s}.$$
+<p>Frequency and energy rise together, while wavelength falls. The categories below are conventional labels for ranges, not sharp physical boundaries.</p>
+<p>| Region | Typical wavelength | Typical frequency (Hz) | |---|---|---| | Radio | > 1 mm to km | < $3\times10^{11}$ | | Microwave | 1 mm – 1 m (overlaps radio) | $3\times10^{8}$ – $3\times10^{11}$ | | Infrared | 700 nm – 1 mm | $3\times10^{11}$ – $4\times10^{14}$ | | Visible | 400 – 700 nm | $4\times10^{14}$ – $7.5\times10^{14}$ | | Ultraviolet | 10 – 400 nm | $7.5\times10^{14}$ – $3\times10^{16}$ | | X-ray | 0.01 – 10 nm | $3\times10^{16}$ – $3\times10^{19}$ | | Gamma ray | < 0.01 nm | > $3\times10^{19}$ |</p>
+<p>The radio and microwave ranges overlap, and so do X-rays and gamma rays. Those bands are defined partly by how the radiation is produced, not only by wavelength.</p>
+<p><em>Diagram note:</em> the spectrum is a single axis. Wavelength decreases and frequency and photon energy increase as you move from radio toward gamma rays.</p>
+<p><strong>Worked example.</strong> A Wi-Fi router transmits at $f = 2.4\ \text{GHz}$. Find its wavelength and photon energy.</p>
+$$\lambda = \frac{c}{f} = \frac{3.00\times10^{8}}{2.4\times10^{9}} = 0.125\ \text{m}$$
+$$E = hf = (6.63\times10^{-34})(2.4\times10^{9}) \approx 1.6\times10^{-24}\ \text{J} \approx 10^{-5}\ \text{eV}$$
+<p>The wavelength is about 12 cm, which is why Wi-Fi antennas are only a few centimeters long. The photon energy is far too small to break chemical bonds, which typically need a few eV.</p>
+<p><strong>Problem-solving application.</strong> Why does sunscreen block ultraviolet light but not visible light, and why can UV damage DNA?</p>
+<p>Compare photon energies. For green light, $\lambda = 550\ \text{nm}$:</p>
+$$E = \frac{hc}{\lambda} = \frac{(6.63\times10^{-34})(3.00\times10^{8})}{5.5\times10^{-7}} \approx 3.6\times10^{-19}\ \text{J} \approx 2.3\ \text{eV}$$
+<p>For UV-C at $\lambda = 250\ \text{nm}$, the same calculation gives $E \approx 5.0\ \text{eV}$. Many covalent bonds in biological molecules have energies of roughly 3–5 eV, so a UV photon can break bonds directly, while a visible photon usually cannot. Intensity matters too, but the damage comes from the energy of each individual photon. This is why a dim UV lamp can harm tissue while a bright red lamp does not.</p>
+<p>The same reasoning gives a general rule for choosing a region of the spectrum for a task:</p>
+<li><strong>Penetration and long range</strong> (radio, microwave): low photon energy and long wavelength let the waves pass through walls and diffract around obstacles, as in broadcasting and cell networks.</li>
+<li><strong>Imaging fine detail</strong> (X-ray, UV): resolution is limited by wavelength, so short wavelengths see small structures. X-rays at $\lambda\sim0.1\ \text{nm}$ are comparable to atomic spacing, which is why they reveal crystal structure.</li>
+<li><strong>Thermal sensing</strong> (infrared): objects near room temperature emit most strongly around $10\ \mu\text{m}$, so thermal cameras work in the dark.</li>
+<p><strong>Check yourself.</strong> An FM station broadcasts at 100 MHz. Show that $\lambda = 3\ \text{m}$ and that $E\approx 4\times10^{-7}\ \text{eV}$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

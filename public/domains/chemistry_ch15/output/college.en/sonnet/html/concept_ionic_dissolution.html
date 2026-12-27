@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="ionic-dissolution">Ionic Dissolution</h2>
-<p>When an ionic solid dissolves in a solvent, its crystal lattice breaks apart and its constituent ions separate, each becoming surrounded by solvent molecules. Table salt, $\text{NaCl}$, is the standard example: in water, the solid lattice of alternating $\text{Na}^+$ and $\text{Cl}^-$ ions disintegrates, and the ions disperse individually throughout the liquid rather than staying paired.</p>
-<p>Dissolution happens because it is energetically favorable. A crystal lattice is held together by strong electrostatic attractions between oppositely charged ions — this is the lattice energy that must be overcome. Water, being a polar molecule, has a partially negative oxygen end and partially positive hydrogen ends. When $\text{NaCl}$ meets water, the oxygen atoms cluster around $\text{Na}^+$ and the hydrogens cluster around $\text{Cl}^-$. This process, called hydration, releases energy as new ion–dipole bonds form. Dissolution proceeds when the energy released by hydration is comparable to or exceeds the lattice energy holding the solid together, and the overall process increases the disorder (entropy) of the system by freeing ions to move independently. We write the result as a dissociation equation:</p>
-$$
-\text{NaCl}_{(s)} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+_{(aq)} + \text{Cl}^-_{(aq)}
-$$
-<p>The subscript $(aq)$ signals that each ion is now individually hydrated, not bound to its original partner.</p>
-<p>Not every ionic compound dissolves equally well, and this is where dissolution becomes a problem-solving tool rather than just a description. Solubility depends on the balance between lattice energy and hydration energy: compounds with small, highly charged ions (like $\text{CaCO}_3$) tend to have very strong lattice energies that hydration cannot overcome, making them poorly soluble, while compounds with larger, singly charged ions (like $\text{NaCl}$ or $\text{KI}$) dissolve readily. This principle lets you predict outcomes without memorizing every solubility value: given two candidate salts, compare ionic charge and size to estimate which one will dissolve more.</p>
-<p>A practical application is conductivity testing. Because dissolved ionic compounds produce freely moving charged particles, an aqueous solution of $\text{NaCl}$ conducts electricity, while a solution of a molecular compound like sugar does not (sugar dissolves but does not dissociate into ions). If you're given an unknown solution and told it conducts electricity, you can infer it likely contains dissociated ions — this reasoning is the basis for distinguishing electrolytes from nonelectrolytes in a lab setting.</p>
+<p><strong>Ionic dissolution</strong> is the process in which an ionic solid separates into its individual ions as it dissolves in a solvent, usually water. Water molecules are polar. Their partially negative oxygen atoms cluster around cations, and their partially positive hydrogen atoms point toward anions. These <strong>ion–dipole attractions</strong> pull ions from the crystal surface and surround them in a <em>hydration shell</em>.</p>
+<p>Energy must be supplied to separate the ions from the lattice, while energy is released when they become hydrated. The balance between these two determines whether dissolving warms or cools the solution. For NaCl they nearly cancel, so the temperature barely changes.</p>
+<p>A dissolution equation shows the ions released:</p>
+$$\text{CaCl}_2(s) \xrightarrow{\text{H}_2\text{O}} \text{Ca}^{2+}(aq) + 2\,\text{Cl}^-(aq)$$
+<p>Both atoms and charge must balance. Polyatomic ions such as $\text{SO}_4^{2-}$ stay intact. Because the dissolved ions can move, the solution conducts electricity, so the solute is called an <strong>electrolyte</strong>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Problem:</strong> You dissolve 17.1 g of $\text{Al}_2(\text{SO}_4)_3$ (342 g/mol) to make 250.0 mL of solution. Find the concentration of each ion, assuming complete dissociation.</p>
+<li>Write the equation: $\text{Al}_2(\text{SO}_4)_3(s) \rightarrow 2\,\text{Al}^{3+}(aq) + 3\,\text{SO}_4^{2-}(aq)$</li>
+<li>Find the salt's concentration: $\dfrac{17.1/342\ \text{mol}}{0.2500\ \text{L}} = 0.200\ M$</li>
+<li>Apply the mole ratios: $[\text{Al}^{3+}] = 2(0.200) = 0.400\ M$ and $[\text{SO}_4^{2-}] = 3(0.200) = 0.600\ M$</li>
+<p><strong>Check:</strong> Total positive charge, $3(0.400) = 1.20$, equals total negative charge, $2(0.600) = 1.20$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> You mix 100.0 mL of 0.200 M NaCl with 300.0 mL of 0.100 M $\text{CaCl}_2$. What is $[\text{Cl}^-]$ in the mixture?</p>
+<p><strong>Strategy:</strong> Count the moles of the shared ion from each source, add them, then divide by the total volume.</p>
+<li>From NaCl: $(0.1000)(0.200)(1) = 0.0200$ mol</li>
+<li>From $\text{CaCl}_2$: $(0.3000)(0.100)(2) = 0.0600$ mol</li>
+<p>Assuming the volumes are additive,</p>
+$$[\text{Cl}^-] = \frac{0.0800\ \text{mol}}{0.4000\ \text{L}} = 0.200\ M$$
+<p>A common mistake is to forget that each unit of $\text{CaCl}_2$ supplies <em>two</em> chloride ions. Also check solubility before assuming that all of a solid dissolves. A sparingly soluble salt such as AgCl releases very few ions, and most of it remains solid.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch15: Equilibria of Other Reaction Classes (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dissociation Constant | Chemistry Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dissociation-constant">Dissociation Constant</h2>
+<p><strong>Definition.</strong> A complex ion consists of a central metal ion bonded to surrounding molecules or ions called ligands. The <strong>dissociation constant</strong>, $K_d$ (also called the instability constant), is the equilibrium constant for the breakdown of the complex into its free metal ion and ligands. For the overall dissociation</p>
+$$\text{ML}_n \rightleftharpoons \text{M} + n\,\text{L}$$
+<p>(charges omitted), the expression is</p>
+$$K_d = \frac{[\text{M}][\text{L}]^n}{[\text{ML}_n]} = \frac{1}{K_f}$$
+<p>where $K_f$ is the formation constant. A small $K_d$ means the complex holds together well; a large $K_d$ means it releases its metal more readily. Compare $K_d$ values directly only for complexes with the same number of ligands, because the units and concentration dependence change with $n$.</p>
+<p><strong>Worked example.</strong> The formation constant of $[\text{Ag(NH}_3)_2]^+$ is $1.7 \times 10^7$. Find $K_d$, then find $[\text{Ag}^+]$ in a solution containing $0.010\ M$ complex and $1.0\ M$ free $\text{NH}_3$.</p>
+<p>First, invert $K_f$:</p>
+$$K_d = \frac{1}{1.7 \times 10^7} = 5.9 \times 10^{-8}$$
+<p>Then solve the equilibrium expression for the free metal ion:</p>
+$$[\text{Ag}^+] = \frac{K_d\,[\text{Ag(NH}_3)_2^+]}{[\text{NH}_3]^2} = \frac{(5.9 \times 10^{-8})(0.010)}{(1.0)^2} = 5.9 \times 10^{-10}\ M$$
+<p>Very little silver dissociates, so treating the complex concentration as still $0.010\ M$ is justified.</p>
+<p><strong>Problem-solving application.</strong> Will $\text{AgCl}$ ($K_{sp} = 1.8 \times 10^{-10}$) precipitate if the solution above also contains $0.10\ M\ \text{Cl}^-$?</p>
+<p>Compare the ion product $Q$ with $K_{sp}$:</p>
+$$Q = [\text{Ag}^+][\text{Cl}^-] = (5.9 \times 10^{-10})(0.10) = 5.9 \times 10^{-11}$$
+<p>Since $Q < K_{sp}$, no precipitate forms. Ammonia keeps the free silver concentration low enough for chloride to remain in solution with it.</p>
+<p>Now suppose the free ammonia is only $0.10\ M$. Because $[\text{NH}_3]$ is squared, a tenfold decrease raises $[\text{Ag}^+]$ a hundredfold, to $5.9 \times 10^{-8}\ M$. Then $Q = 5.9 \times 10^{-9} > K_{sp}$, so $\text{AgCl}$ precipitates.</p>
+<p>The general strategy is to use $K_d$ to find the free metal ion concentration, then use that value in any competing equilibrium, such as precipitation. Adding acid would have a similar effect to lowering the ammonia concentration: $\text{H}^+$ converts $\text{NH}_3$ to $\text{NH}_4^+$, pulling the dissociation forward.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch15: Equilibria of Other Reaction Classes (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

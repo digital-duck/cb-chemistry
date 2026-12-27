@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molecule | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="molecule">Molecule</h2>
+<p><strong>Definition.</strong> A <strong>molecule</strong> is a group of two or more atoms held together by covalent bonds (shared electron pairs) that moves and behaves as a single unit. The atoms may be the same element, as in oxygen ($\text{O}_2$) or ozone ($\text{O}_3$), or different elements, as in water ($\text{H}_2\text{O}$). A molecule containing two or more different elements is also a <strong>compound</strong>. Ionic substances such as $\text{NaCl}$ are <em>not</em> made of molecules: they form extended lattices of ions, and their formulas give only the simplest ratio.</p>
+<p>A <strong>molecular formula</strong> counts the atoms in one molecule. Its <strong>molar mass</strong> is the sum of the atomic masses, in g/mol. One mole contains $6.022 \times 10^{23}$ molecules.</p>
+<figure class="cb-figure">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Water_molecule_3D.svg" alt="Three-dimensional model of a water molecule with one oxygen atom bonded to two hydrogen atoms in a bent shape" class="cb-figure-img">
+  <figcaption>A water molecule: two hydrogen atoms covalently bonded to one oxygen atom in a bent arrangement. Source: <a href="https://commons.wikimedia.org/wiki/File:Water_molecule_3D.svg">Water molecule 3D</a>, Public domain.</figcaption>
+</figure>
+<p><strong>Worked example.</strong> How many molecules, and how many atoms, are in 9.0 g of water?</p>
+<li>Molar mass: $2(1.008) + 16.00 = 18.02$ g/mol.</li>
+<li>Moles: $9.0 \div 18.02 = 0.50$ mol.</li>
+<li>Molecules: $0.50 \times 6.022 \times 10^{23} = 3.0 \times 10^{23}$.</li>
+<li>Atoms: each molecule has 3 atoms, so there are $9.0 \times 10^{23}$ atoms.</li>
+<p><strong>Problem-solving application.</strong> A gas contains only carbon and oxygen. It is 27.3% carbon by mass and has a molar mass of about 44 g/mol. What is its molecular formula?</p>
+<p><em>Strategy:</em> Convert mass percentages to mole ratios, then compare with the molar mass.</p>
+<li>Assume a 100 g sample: 27.3 g C and 72.7 g O.</li>
+<li>Moles of C: $27.3 \div 12.01 = 2.27$.</li>
+<li>Moles of O: $72.7 \div 16.00 = 4.54$.</li>
+<li>Ratio C : O $= 1 : 2$, so the <strong>empirical formula</strong> is $\text{CO}_2$.</li>
+<li>The empirical formula mass is 44.01 g/mol, which matches the molar mass. The molecular formula is therefore $\text{CO}_2$.</li>
+<p><strong>Check your reasoning.</strong> Glucose has the empirical formula $\text{CH}_2\text{O}$ (30.03 g/mol) and a molar mass of 180.2 g/mol. Because $180.2 \div 30.03 = 6$, its molecular formula is $\text{C}_6\text{H}_{12}\text{O}_6$. Percent composition alone gives only a ratio; you need the molar mass to find the actual number of atoms in each molecule.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

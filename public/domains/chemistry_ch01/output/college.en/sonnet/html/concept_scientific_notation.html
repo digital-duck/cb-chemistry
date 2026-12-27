@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Notation | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="scientific-notation">Scientific Notation</h2>
+<p><strong>Scientific notation</strong> expresses a number as</p>
+$$a \times 10^{n}, \qquad 1 \le |a| < 10,$$
+<p>where the <strong>coefficient</strong> $a$ holds the significant digits and the integer <strong>exponent</strong> $n$ gives the size, or order of magnitude. A positive $n$ indicates a large number and a negative $n$ a small one. (Zero is simply written as $0$.)</p>
+<p>To convert a number, move the decimal point until exactly one nonzero digit is to its left. The number of places moved gives the size of $n$:</p>
+<li>Moving left makes $n$ positive: $93{,}000{,}000 = 9.3 \times 10^{7}$</li>
+<li>Moving right makes $n$ negative: $0.0000450 = 4.50 \times 10^{-5}$</li>
+<p>The trailing zero in $4.50$ shows that the value is known to three significant figures.</p>
+<h3 id="calculating-with-powers-of-ten">Calculating with Powers of Ten</h3>
+<p>To <strong>multiply</strong>, multiply the coefficients and add the exponents. To <strong>divide</strong>, divide the coefficients and subtract the exponents. To <strong>add or subtract</strong>, first rewrite both numbers with the same power of ten.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Add $3.2 \times 10^{5}$ and $4.1 \times 10^{4}$.</p>
+<li>Match the exponents: $4.1 \times 10^{4} = 0.41 \times 10^{5}$</li>
+<li>Add the coefficients: $(3.2 + 0.41) \times 10^{5} = 3.61 \times 10^{5}$</li>
+<li>Round to the least precise decimal place (tenths of $10^{5}$): $3.6 \times 10^{5}$</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>How many molecules are in a $0.050\ \text{g}$ drop of water?</strong> The molar mass of water is $18.02\ \text{g/mol}$, and one mole contains $6.022 \times 10^{23}$ molecules.</p>
+<p><strong>Step 1: Find the moles.</strong></p>
+$$\frac{5.0 \times 10^{-2}\ \text{g}}{1.802 \times 10^{1}\ \text{g/mol}} = 2.77 \times 10^{-3}\ \text{mol}$$
+<p><strong>Step 2: Convert to molecules.</strong></p>
+$$(2.77 \times 10^{-3})(6.022 \times 10^{23}) = 16.7 \times 10^{20}$$
+<p><strong>Step 3: Normalize and round.</strong> The coefficient $16.7$ is not below $10$, so shift the decimal and raise the exponent by one. The mass has two significant figures, so the answer is</p>
+$$\boxed{1.7 \times 10^{21}\ \text{molecules}}$$
+<p><strong>Check the magnitude:</strong> $10^{-2} \div 10^{1} \times 10^{23} = 10^{20}$, and the coefficients contribute roughly another factor of $10$, giving $10^{21}$. This quick estimate catches sign errors in exponents, which are among the most common mistakes.</p>
+<p><strong>Try it:</strong> A bacterium is $2.0 \times 10^{-6}\ \text{m}$ long. How many, laid end to end, would span $1.0\ \text{cm}$? <em>(Answer: $5.0 \times 10^{3}$.)</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

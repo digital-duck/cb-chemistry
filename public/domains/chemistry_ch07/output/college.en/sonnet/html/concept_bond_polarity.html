@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="bond-polarity">Bond Polarity</h2>
-<p>When two atoms share electrons in a covalent bond, they rarely share equally. Each atom pulls on the shared electron pair with a strength measured by <strong>electronegativity</strong>, a relative scale (roughly 0.7 to 4.0) that reflects how strongly an atom attracts bonding electrons. If two bonded atoms have different electronegativities, the electron pair sits closer to the more electronegative atom, creating a <strong>polar covalent bond</strong>: a bond with a partial negative charge ($\delta^-$) on one atom and a partial positive charge ($\delta^+$) on the other. If the electronegativity difference is essentially zero (as in $\text{H}_2$ or $\text{Cl}_2$), the bond is <strong>nonpolar covalent</strong>. If the difference is very large (typically greater than about 1.7 on the Pauling scale), electrons transfer almost completely, and the bond is better described as <strong>ionic</strong>.</p>
-<p><strong>Worked example.</strong> Consider hydrogen chloride, HCl. Chlorine's electronegativity (3.16) exceeds hydrogen's (2.20) by 0.96 — enough to pull the shared electrons noticeably toward chlorine but not enough to fully transfer them. The result is a polar bond: $\text{H}^{\delta+}-\text{Cl}^{\delta-}$. This unequal sharing gives HCl a permanent dipole, which is why HCl gas molecules orient themselves in an electric field and why HCl dissolves readily in water, a polar solvent.</p>
-<p><strong>Problem-solving application.</strong> Bond polarity is a tool for predicting molecular behavior, not just bond character. Suppose you are asked whether carbon dioxide, $\text{CO}_2$, is a polar molecule. Each C=O bond is polar (electronegativity difference of about 0.89), so naively you might expect a polar molecule. But $\text{CO}_2$ is linear, and the two bond dipoles point in exactly opposite directions, canceling out — the molecule as a whole is nonpolar. Compare this to water, $\text{H}_2\text{O}$: its O-H bonds are similarly polar, but the bent geometry means the dipoles do not cancel, leaving water with a net molecular dipole. This is the recurring problem-solving pattern: first identify bond polarity from electronegativity differences, then combine it with molecular geometry to determine overall polarity — a skill essential for predicting solubility, boiling points, and intermolecular forces.</p>
+<p><strong>Bond polarity</strong> describes how unequally two bonded atoms share their electrons. It depends on <strong>electronegativity</strong> (EN), an atom's ability to attract shared electrons toward itself. The larger the difference, $\Delta EN$, the more polar the bond.</p>
+<p>The more electronegative atom gains a partial negative charge ($\delta^-$), and its partner is left with a partial positive charge ($\delta^+$). These are fractions of an electron's charge, not the full charges found on ions.</p>
+<p>Common guidelines for classifying bonds are:</p>
+<p>| $\Delta EN$ (Pauling scale) | Bond type | Electron sharing | |---|---|---| | less than about 0.4 | nonpolar covalent | equal or nearly equal | | about 0.4 to 1.7 | polar covalent | unequal | | greater than about 1.7 | mostly ionic | largely transferred |</p>
+<p>These cutoffs are approximate and vary between textbooks. Bonding is a continuum, so the types of atoms involved also matter.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Classify the bond in hydrogen chloride, HCl, and assign partial charges.</strong></p>
+<li>Look up the values: H = 2.20 and Cl = 3.16.</li>
+<li>Subtract: $\Delta EN = 3.16 - 2.20 = 0.96$.</li>
+<li>Classify: the bond is <strong>polar covalent</strong>.</li>
+<li>Assign charges: Cl is more electronegative, giving $\overset{\delta^+}{\text{H}}-\overset{\delta^-}{\text{Cl}}$.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Rank the C–H, O–H, N–H, and H–F bonds from least to most polar</strong> (C = 2.55, N = 3.04, O = 3.44, F = 3.98).</p>
+<p>The differences from hydrogen (2.20) are:</p>
+$$\text{C–H } (0.35) < \text{N–H } (0.84) < \text{O–H } (1.24) < \text{H–F } (1.78)$$
+<p>Notice that H–F exceeds 1.7, yet HF is a molecular compound with a very polar <em>covalent</em> bond. Two nonmetals can cross the numerical cutoff without forming ions in the pure substance, so treat the table as a guide rather than a law.</p>
+<p><strong>Now extend the idea: does a polar bond guarantee a polar molecule?</strong> No. In carbon dioxide, O=C=O, each C=O bond is polar ($\Delta EN = 0.89$). The molecule is linear, however, so the two equal bond dipoles point in opposite directions and cancel. Water also has two polar bonds, but its bent shape prevents cancellation, making the molecule polar.</p>
+<p>When solving problems, work in two stages: use $\Delta EN$ to judge each <strong>bond</strong>, then use three-dimensional shape to judge the whole <strong>molecule</strong>. This distinction helps explain differences in boiling point and solubility.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

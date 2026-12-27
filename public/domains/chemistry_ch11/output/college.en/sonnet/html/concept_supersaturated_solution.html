@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supersaturated Solution | Chemistry Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="supersaturated-solution">Supersaturated Solution</h2>
+<p>A <strong>supersaturated solution</strong> contains more dissolved solute than its solubility allows at that temperature and pressure. It is not at equilibrium. It can persist because crystallization must begin with <strong>nucleation</strong>, the formation of a tiny, stable cluster of solute particles. Very small clusters tend to redissolve, so a clean, undisturbed solution may remain supersaturated for a long time. A seed crystal, dust, or a scratch on the glass can provide a site for crystal growth. The excess solute then crystallizes until the solution is just saturated.</p>
+<p>The usual preparation is to dissolve a solute in hot solvent, remove any undissolved solid, and cool the solution gently. This works when solubility decreases significantly on cooling.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>The solubility of $\text{KNO}_3$ is about 110 g per 100 g of water at 60 °C and 32 g per 100 g at 20 °C. A saturated solution is prepared at 60 °C using 50 g of water, then cooled to 20 °C without crystallizing. How much solid can form if a seed crystal is added?</p>
+<p><strong>Dissolved at 60 °C:</strong></p>
+$$50\ \text{g water} \times \frac{110\ \text{g KNO}_3}{100\ \text{g water}} = 55\ \text{g}$$
+<p><strong>Equilibrium capacity at 20 °C:</strong></p>
+$$50\ \text{g water} \times \frac{32\ \text{g KNO}_3}{100\ \text{g water}} = 16\ \text{g}$$
+<p><strong>Crystals formed:</strong> $55 - 16 = 39$ g. The remaining liquid is saturated, not pure water.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>For slightly soluble ionic compounds, compare the reaction quotient $Q$ with the solubility product $K_{sp}$. A value of $Q > K_{sp}$ means the solution is supersaturated.</p>
+<p><strong>Problem:</strong> Equal volumes of $2.0 \times 10^{-4}$ M $\text{AgNO}_3$ and $2.0 \times 10^{-4}$ M $\text{NaCl}$ are mixed at 25 °C. Is the mixture supersaturated in AgCl ($K_{sp} = 1.8 \times 10^{-10}$)?</p>
+<p><strong>Solution:</strong> Mixing equal volumes halves each concentration, so $[\text{Ag}^+] = [\text{Cl}^-] = 1.0 \times 10^{-4}$ M.</p>
+$$Q = [\text{Ag}^+][\text{Cl}^-] = 1.0 \times 10^{-8}$$
+<p>Since $Q > K_{sp}$, the mixture is initially supersaturated, and AgCl should precipitate. At equilibrium:</p>
+$$[\text{Ag}^+] = [\text{Cl}^-] = \sqrt{1.8 \times 10^{-10}} = 1.3 \times 10^{-5}\ \text{M}$$
+<p>Note that $Q$ predicts which direction the system will move, but not how quickly. To identify an unknown solution experimentally, add one seed crystal: in an unsaturated solution it dissolves, in a saturated solution there is no net change, and in a supersaturated solution it grows.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

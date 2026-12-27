@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Method Of Initial Rates | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="method-of-initial-rates">Method Of Initial Rates</h2>
+<p>The <strong>method of initial rates</strong> is an experimental technique for finding a reaction's <strong>rate law</strong>. For reactants A and B, the rate law usually takes the form</p>
+$$\text{rate} = k[\text{A}]^m[\text{B}]^n$$
+<p>where $k$ is the rate constant and $m$ and $n$ are the <strong>reaction orders</strong>. These orders must be measured; they cannot generally be read from the coefficients of the balanced equation.</p>
+<p>You run several trials at the same temperature, changing the starting concentrations, and measure the rate at the very beginning of each. Early on, concentrations are still close to their known starting values and little product is available to drive a reverse reaction. If two trials differ only in $[\text{A}]$, then</p>
+$$\frac{\text{rate}_2}{\text{rate}_1} = \left(\frac{[\text{A}]_2}{[\text{A}]_1}\right)^m$$
+<p>So when $[\text{A}]$ doubles, a rate that stays the same means $m=0$, a rate that doubles means $m=1$, and a rate that quadruples means $m=2$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>For $2\text{NO} + \text{O}_2 \rightarrow 2\text{NO}_2$:</p>
+<p>| Trial | [NO] (M) | [O₂] (M) | Initial rate (M/s) | |---|---|---|---| | 1 | 0.010 | 0.010 | $2.5\times10^{-5}$ | | 2 | 0.020 | 0.010 | $1.0\times10^{-4}$ | | 3 | 0.010 | 0.020 | $5.0\times10^{-5}$ |</p>
+<li><strong>Trials 1 and 2:</strong> [NO] doubles and the rate quadruples, so $2^m = 4$ and $m = 2$.</li>
+<li><strong>Trials 1 and 3:</strong> [O₂] doubles and the rate doubles, so $n = 1$.</li>
+<li><strong>Solve for $k$</strong> using trial 1:</li>
+$$k = \frac{2.5\times10^{-5}}{(0.010)^2(0.010)} = 25\ \text{M}^{-2}\text{s}^{-1}$$
+<p>The rate law is $\text{rate} = 25[\text{NO}]^2[\text{O}_2]$, third order overall.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Sometimes no pair of trials isolates one reactant. Consider $\text{X} + \text{Y} \rightarrow \text{products}$:</p>
+<p>| Trial | [X] (M) | [Y] (M) | Initial rate (M/s) | |---|---|---|---| | 1 | 0.10 | 0.10 | $2.0\times10^{-3}$ | | 2 | 0.30 | 0.10 | $1.8\times10^{-2}$ | | 3 | 0.20 | 0.30 | $2.4\times10^{-2}$ |</p>
+<p><strong>Goal:</strong> predict the initial rate when $[\text{X}] = 0.25$ M and $[\text{Y}] = 0.40$ M.</p>
+<li><strong>Find the easy order first.</strong> From trials 1 and 2, $3^m = 9$, so $m = 2$.</li>
+<li><strong>Account for both changes.</strong> From trials 1 and 3, the rate rises 12-fold: $12 = 2^2 \times 3^n$. Thus $3^n = 3$ and $n = 1$.</li>
+<li><strong>Find $k$.</strong> Trial 1 gives $k = 2.0\ \text{M}^{-2}\text{s}^{-1}$.</li>
+<li><strong>Predict.</strong></li>
+$$\text{rate} = (2.0)(0.25)^2(0.40) = 5.0\times10^{-2}\ \text{M/s}$$
+<p>When the ratios are not obvious powers, solve with logarithms. For two trials differing only in $[\text{A}]$:</p>
+$$m = \frac{\log(\text{rate}_2/\text{rate}_1)}{\log([\text{A}]_2/[\text{A}]_1)}$$
+<p>With real data, expect values such as $1.97$, which experimental scatter makes consistent with an order of 2.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

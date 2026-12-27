@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,14 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="amontons-law">Amontons Law</h2>
-<p>Amontons' Law describes friction between two solid surfaces in contact. It states that the maximum static friction force, $f_s$, and the kinetic friction force, $f_k$, are each proportional to the normal force $N$ pressing the surfaces together, and are essentially independent of the apparent contact area or the sliding speed. Formally:</p>
-$$f_s \le \mu_s N, \qquad f_k = \mu_k N$$
-<p>where $\mu_s$ and $\mu_k$ are the coefficients of static and kinetic friction, dimensionless constants that depend on the identity and roughness of the two materials in contact. Since $\mu_s$ is generally slightly larger than $\mu_k$, more force is needed to start an object moving than to keep it moving.</p>
-<p>The proportionality to $N$ rather than area is not obvious — a large box and a small box of the same weight resting on the same floor experience the same maximum friction, even though their footprints differ enormously. This is explained microscopically: real surfaces touch only at scattered microscopic high points (asperities), and the true contact area scales with the load rather than with the visible surface area, keeping friction proportional to $N$ regardless of the object's apparent size.</p>
-<p><strong>Worked example.</strong> A 20 kg crate rests on a warehouse floor with $\mu_s = 0.5$ and $\mu_k = 0.4$. The normal force equals the crate's weight, $N = mg = 20 \times 9.8 = 196\ \text{N}$. To determine whether a 90 N horizontal push starts the crate moving, compare it to the maximum static friction: $f_{s,\max} = \mu_s N = 0.5 \times 196 = 98\ \text{N}$. Since 90 N < 98 N, the crate remains stationary; static friction adjusts itself to exactly 90 N to balance the push. If the push increases to 110 N, it exceeds $f_{s,\max}$, the crate begins sliding, and kinetic friction takes over at $f_k = \mu_k N = 0.4 \times 196 = 78.4\ \text{N}$, giving a net force of $110 - 78.4 = 31.6\ \text{N}$ and an acceleration of $a = 31.6/20 = 1.58\ \text{m/s}^2$.</p>
-<p><strong>Application.</strong> Amontons' Law lets engineers predict friction without measuring contact area — useful for designing brakes, tires, and conveyor systems. To find the minimum force to overcome static friction on an incline, or to size a motor that must move a loaded pallet, you apply the same two-step process: compute $N$ from the geometry and forces involved, then multiply by the appropriate $\mu$ to find the friction threshold.</p>
+<p><strong>Amontons' law</strong> states that for a fixed amount of gas held at constant volume, the pressure $P$ is directly proportional to the absolute (Kelvin) temperature $T$:</p>
+$$\frac{P}{T} = \text{constant} \qquad \text{so} \qquad \frac{P_1}{T_1} = \frac{P_2}{T_2}$$
+<p>The explanation is molecular. Heating a gas makes its particles move faster, so they strike the container walls more often and with more force. Because the walls cannot move outward, the pressure rises. The law follows from the ideal gas law, $PV = nRT$: with $n$ and $V$ fixed, $P/T = nR/V$ does not change. It works best for gases at moderate pressures and at temperatures well above their condensation points.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A rigid steel tank holds gas at $2.00\ \text{atm}$ and $27\,^\circ\text{C}$. What is the pressure at $127\,^\circ\text{C}$?</p>
+<li><strong>Convert to Kelvin:</strong> $T_1 = 300\ \text{K}$ and $T_2 = 400\ \text{K}$.</li>
+<li><strong>Solve for the unknown:</strong> $P_2 = P_1 \times \dfrac{T_2}{T_1}$</li>
+<li><strong>Substitute:</strong> $P_2 = 2.00\ \text{atm} \times \dfrac{400\ \text{K}}{300\ \text{K}} = 2.67\ \text{atm}$</li>
+<p>The temperature rose by a factor of $4/3$, and so did the pressure. Using Celsius would wrongly predict a factor of $127/27 \approx 4.7$.</p>
+<h3 id="problem-solving-application-tires-on-a-cold-morning">Problem-Solving Application: Tires on a Cold Morning</h3>
+<p>A car tire gauge reads $32.0\ \text{psi}$ at $25\,^\circ\text{C}$. What will it read at $-10\,^\circ\text{C}$? Assume the tire's volume stays constant and no air leaks.</p>
+<p>The catch is that a tire gauge measures pressure <em>above</em> atmospheric pressure, but gas laws require <strong>absolute pressure</strong>. Take atmospheric pressure as $14.7\ \text{psi}$.</p>
+$$P_1 = 32.0 + 14.7 = 46.7\ \text{psi}$$
+$$P_2 = 46.7\ \text{psi} \times \frac{263\ \text{K}}{298\ \text{K}} = 41.2\ \text{psi}$$
+$$P_{\text{gauge}} = 41.2 - 14.7 = 26.5\ \text{psi}$$
+<p>The tire has lost $5.5\ \text{psi}$ of gauge pressure without losing any air, which may be enough to trigger a low-pressure warning light.</p>
+<p><strong>Strategy checklist:</strong></p>
+<li>Confirm that volume and amount of gas are constant.</li>
+<li>Use kelvins and absolute pressure.</li>
+<li>Check direction: cooling must lower pressure, and heating must raise it.</li>
+<p><strong>Try it:</strong> A sealed rigid container of gas is at $4.0\ \text{atm}$ and $22\,^\circ\text{C}$. It will rupture at $8.0\ \text{atm}$. At what temperature does it fail?</p>
+<p><em>Answer:</em> Doubling the pressure requires doubling the Kelvin temperature: $2 \times 295\ \text{K} = 590\ \text{K}$, or $317\,^\circ\text{C}$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

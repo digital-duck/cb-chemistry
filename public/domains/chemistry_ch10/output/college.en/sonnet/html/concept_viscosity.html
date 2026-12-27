@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viscosity | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="viscosity">Viscosity</h2>
+<p><strong>Viscosity</strong> is a liquid's resistance to flow. Honey pours slowly (high viscosity), while gasoline runs freely (low viscosity). For a liquid to flow, its molecules must slide past one another, so anything that holds neighboring molecules together or gets them in each other's way raises viscosity:</p>
+<li><strong>Intermolecular forces (IMFs):</strong> Stronger attractions are harder to overcome. Molecules that form several hydrogen bonds are often especially viscous.</li>
+<li><strong>Size:</strong> Larger molecules have more surface contact and more polarizable electron clouds, giving stronger London dispersion forces.</li>
+<li><strong>Shape:</strong> Long chains have more contact area than compact, branched molecules and can become entangled.</li>
+<li><strong>Temperature:</strong> Heating gives molecules more kinetic energy to escape their neighbors, so a liquid's viscosity decreases.</li>
+<p>Viscosity is often reported in millipascal-seconds (mPa·s). At 20 °C, water's value is about 1.0 mPa·s.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Problem:</strong> Diethyl ether, $\text{CH}_3\text{CH}_2\text{OCH}_2\text{CH}_3$, and butan-1-ol, $\text{CH}_3\text{CH}_2\text{CH}_2\text{CH}_2\text{OH}$, share the formula $\text{C}_4\text{H}_{10}\text{O}$. Which is more viscous?</p>
+<p><strong>Solution:</strong></p>
+<li><strong>Compare size.</strong> The molar masses are identical (74 g/mol), so size is unlikely to explain a large difference.</li>
+<li><strong>Identify IMFs.</strong> Butan-1-ol has an O–H group, so its molecules hydrogen-bond to one another. Diethyl ether has no H bonded to O, so it relies on dipole–dipole and dispersion forces.</li>
+<li><strong>Conclude.</strong> Butan-1-ol should be more viscous.</li>
+<p>Measurements agree: about 2.9 mPa·s for butan-1-ol versus 0.23 mPa·s for diethyl ether, more than a tenfold difference.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> Four unlabeled burettes contain pentane ($\text{C}_5\text{H}_{12}$), decane ($\text{C}_{10}\text{H}_{22}$), ethylene glycol (two –OH groups), and glycerol (three –OH groups). Equal volumes drain at 20 °C in these times: A, 25 minutes; B, 12 seconds; C, 30 seconds; D, much longer than A. Identify each liquid.</p>
+<p><strong>Strategy:</strong> Longer drain time indicates higher viscosity (liquid density also affects drainage, but these differences in time are far too large for density to explain).</p>
+<li>Separate the hydrogen-bonding liquids from the hydrocarbons. The two alcohols should be slower: A and D.</li>
+<li>More –OH groups allow more hydrogen bonding, so D is glycerol and A is ethylene glycol.</li>
+<li>Between the hydrocarbons, decane has the longer chain and stronger dispersion forces, so C is decane and B is pentane.</li>
+<p><strong>Extend it:</strong> To make glycerol drain faster without diluting it, warm it. Its molecules will move past one another more readily, although its chemical identity and types of IMFs remain unchanged.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

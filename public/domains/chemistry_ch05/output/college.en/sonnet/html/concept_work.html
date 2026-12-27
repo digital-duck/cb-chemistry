@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,27 +43,19 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="work">Work</h2>
-<p>In physics, work is done when a force causes displacement of an object. Formally, if a constant force $\vec{F}$ acts on an object as it moves through a displacement $\vec{d}$, the work done is</p>
+<p>Work is the transfer of energy to or from an object via a force acting through a displacement. Unlike everyday usage, "work" in physics requires actual motion in the direction of the force — pushing against a wall until you're exhausted does zero work if the wall doesn't move. Quantitatively,</p>
 $$
-W = \vec{F} \cdot \vec{d} = Fd\cos\theta
+W = Fd\cos\theta
 $$
-<p>where $\theta$ is the angle between the force vector and the displacement vector. Work is a scalar, measured in joules (J), where $1\,\text{J} = 1\,\text{N}\cdot\text{m}$. The dot product is essential here, not decorative: it captures the fact that only the component of force <em>along</em> the direction of motion contributes to work. A force perpendicular to motion — like gravity acting on a ball rolling horizontally — does zero work, no matter how strong it is.</p>
-<p><strong>Worked example.</strong> Suppose you push a crate with a force of 50 N directed at 30° above the horizontal, and the crate slides 4 m across the floor. The work done is</p>
+<p>where $F$ is the magnitude of the applied force, $d$ is the magnitude of the displacement, and $\theta$ is the angle between the force vector and the displacement vector. Work is a scalar (measured in joules, $1\ \text{J} = 1\ \text{N}\cdot\text{m}$), even though force and displacement are vectors — this is because $W$ is really the dot product $\vec{F}\cdot\vec{d}$, and the cosine term extracts only the component of force aligned with the motion. When $\theta = 0°$, work is maximal and positive; when $\theta = 90°$, the force is perpendicular to the motion and does no work at all (e.g., gravity on a satellite in circular orbit); when $\theta = 180°$, the force opposes the motion and work is negative (e.g., friction removing kinetic energy).</p>
+<p><strong>Worked example.</strong> A worker pulls a 20 kg crate across a warehouse floor using a rope held at $30°$ above horizontal, applying a tension of $150\ \text{N}$, over a distance of $8\ \text{m}$. The work done by the tension is:</p>
 $$
-W = (50\,\text{N})(4\,\text{m})\cos(30^\circ) \approx 173\,\text{J}.
+W = (150\ \text{N})(8\ \text{m})\cos(30°) = 1200 \times 0.866 \approx 1039\ \text{J}
 $$
-<p>Notice that if you instead lifted straight up and carried the crate horizontally, the lifting force (vertical) would do zero work on the horizontal displacement, even though you'd feel exhausted — a reminder that "work" in physics is a precise technical claim, not a measure of effort.</p>
-<p><strong>Problem-solving application.</strong> When force varies with position — as with a stretching spring — the constant-force formula fails, and work must be computed as the area under a force-versus-displacement graph, or equivalently as an integral:</p>
-$$
-W = \int_{x_1}^{x_2} F(x)\, dx.
-$$
-<p>For a spring obeying Hooke's law, $F(x) = kx$, so the work to stretch it from $0$ to $x$ is</p>
-$$
-W = \int_0^x kx'\,dx' = \tfrac{1}{2}kx^2.
-$$
-<p>This is the same reasoning used to compute the work needed to compress gas in a cylinder, lift a leaking bucket whose weight changes as it rises, or wind a cable of varying tension — any situation where force is not constant. The key problem-solving move is always the same: identify how force depends on position, then integrate (or find the graph's area) rather than plugging into the simple $Fd\cos\theta$ formula, which only applies when the force is constant.</p>
+<p>Note that only the horizontal component of the tension ($150\cos 30°\approx 130\ \text{N}$) actually contributes to moving the crate forward; the vertical component partially lifts the crate but does not add to <em>this</em> displacement's work.</p>
+<p><strong>Problem-solving application.</strong> Work becomes a powerful shortcut when a problem asks about speed or energy change rather than time — invoking the work-energy theorem, $W_{\text{net}} = \Delta KE$, avoids solving Newton's second law and kinematics equations separately. For instance, if you know the net work done on a car as it decelerates, you can directly solve for its final speed without ever computing acceleration or time elapsed. When multiple forces act (applied force, friction, gravity, normal force), compute each force's work independently using its own angle $\theta$ relative to displacement, then sum them algebraically — forces perpendicular to motion (like normal force) always contribute zero and can be eliminated immediately, simplifying the calculation.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

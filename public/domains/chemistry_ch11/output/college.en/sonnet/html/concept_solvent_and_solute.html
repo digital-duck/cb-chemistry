@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,19 +43,23 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="solvent-and-solute">Solvent And Solute</h2>
-<p>A solution forms when one substance dissolves uniformly into another. The <strong>solute</strong> is the substance being dissolved and present in the smaller amount; the <strong>solvent</strong> is the substance doing the dissolving and present in the larger amount. When you stir sugar into water, sugar is the solute and water is the solvent. This distinction matters because the solvent's chemical properties — polarity, temperature, and molecular structure — largely determine how much solute can dissolve and how the mixture behaves.</p>
-<p>Dissolving happens because solvent molecules surround and separate solute particles, overcoming the forces holding the solute together and replacing them with new solute–solvent interactions. Water, a polar molecule, dissolves other polar or ionic substances (like salt or sugar) but resists mixing with nonpolar substances (like oil). This "like dissolves like" principle explains why water and vegetable oil separate into layers instead of forming a solution: water molecules interact strongly with each other and with other polar molecules, but they cannot form comparable attractions with oil's nonpolar molecules.</p>
-<p><strong>Worked example</strong>: You dissolve 10 grams of salt into 200 grams of water. Which is the solute, and what is the solution's concentration by mass? Salt is the solute (smaller mass, being dissolved); water is the solvent. Total solution mass is $10 + 200 = 210$ g. Concentration by mass is:</p>
-$$
-\text{mass percent} = \frac{\text{mass of solute}}{\text{mass of solution}} \times 100\% = \frac{10}{210} \times 100\% \approx 4.76\%
-$$
-<p><strong>Problem-solving application</strong>: Suppose you need to prepare 500 g of a 5% saline solution for a lab experiment. How much salt (solute) and how much water (solvent) do you need? Set up the mass-percent equation with the unknown solute mass $x$:</p>
-$$
-0.05 = \frac{x}{500} \implies x = 25 \text{ g of salt}
-$$
-<p>The remaining mass is solvent: $500 - 25 = 475$ g of water. This kind of calculation — rearranging the concentration formula to solve for an unknown component — is the core skill used throughout chemistry, from mixing lab reagents to formulating medications, where getting the solute-to-solvent ratio precisely right is essential for safety and effectiveness.</p>
+<p>A <strong>solution</strong> is a homogeneous mixture, uniform in composition down to the molecular level. Its <strong>solvent</strong> is the component present in the greatest amount (usually counted in moles), and it typically determines the solution's physical state. Every other component is a <strong>solute</strong>, dissolved and dispersed within the solvent. Either can be a gas, liquid, or solid: air is a gaseous solution with N₂ as the solvent, and brass is a solid solution in which zinc is dissolved in copper. By convention, water is usually called the solvent in aqueous solutions, even very concentrated ones.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Rubbing alcohol is labeled "70% isopropyl alcohol by volume," with the rest water. In $100\ \text{mL}$ of solution there are about $70\ \text{mL}$ of isopropyl alcohol ($\text{C}_3\text{H}_8\text{O}$, density $0.785\ \text{g/mL}$, molar mass $60.1\ \text{g/mol}$) and roughly $30\ \text{mL}$ of water (density $1.00\ \text{g/mL}$, molar mass $18.0\ \text{g/mol}$). Volumes shrink slightly on mixing, so the actual water volume is a little more than this.</p>
+$$n_{\text{alcohol}} = \frac{70 \times 0.785}{60.1} \approx 0.91\ \text{mol}$$
+$$n_{\text{water}} = \frac{30 \times 1.00}{18.0} \approx 1.67\ \text{mol}$$
+<p>Although alcohol dominates by volume, water has more moles. On a mole basis, <strong>water is the solvent</strong> and isopropyl alcohol is the solute. The criterion you use matters, so state it.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> You dissolve $10.0\ \text{g}$ of glucose ($180\ \text{g/mol}$) in $90.0\ \text{g}$ of water. Identify the solvent and solute, then find the solute's mole fraction.</p>
+<p><strong>Step 1: Convert to moles.</strong></p>
+$$n_{\text{glucose}} = \frac{10.0}{180} = 0.0556\ \text{mol}, \qquad n_{\text{water}} = \frac{90.0}{18.0} = 5.00\ \text{mol}$$
+<p><strong>Step 2: Assign roles.</strong> Water has far more moles, so it is the solvent; glucose is the solute. The solution is liquid, like water, even though glucose started as a solid.</p>
+<p><strong>Step 3: Calculate the mole fraction.</strong></p>
+$$x_{\text{glucose}} = \frac{0.0556}{5.00 + 0.0556} \approx 0.011$$
+<p>Only about 1 molecule in 90 is glucose, although glucose makes up 10% of the mass. Mass percentages can make a heavy solute seem more numerous than it is. This matters because properties such as freezing-point depression depend on the <em>number</em> of dissolved particles, not their mass.</p>
+<p><strong>Try it:</strong> A "14-karat" gold alloy is about 58% gold by mass, with the remainder mostly copper and silver. Assuming the other 42% is all copper, which metal is the solvent by moles? (Molar masses: Au $197$, Cu $63.5\ \text{g/mol}$.) Compare your answer with what the mass percentages suggest.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="sublimation-and-deposition">Sublimation And Deposition</h2>
-<p>Matter usually changes phase in a predictable order — solid to liquid to gas — but two processes skip the liquid step entirely. <strong>Sublimation</strong> is the direct transition from solid to gas, and <strong>deposition</strong> is its reverse: gas directly to solid. Both occur when conditions of temperature and pressure fall below the substance's triple point, the specific combination at which solid, liquid, and gas can coexist. Below that pressure, the liquid phase simply isn't stable, so a warming solid jumps straight to vapor, and a cooling vapor condenses straight into solid.</p>
-<p>Dry ice (solid carbon dioxide) is the clearest everyday example. At normal atmospheric pressure, $\text{CO}_2$'s triple point (5.1 atm, $-56.6\,^\circ\text{C}$) lies far above 1 atm, so liquid $\text{CO}_2$ never appears at sea-level pressure — the solid sublimates directly into fog-like gas, which is why dry ice "smokes" without ever pooling into liquid. Water shows the same behavior at low pressure: frozen laundry left outside in freezing, dry, windy weather slowly dries as ice sublimates directly into water vapor, even though the air temperature never rises above $0\,^\circ\text{C}$. Deposition is the mirror image — frost forming on a cold windowpane on a clear night isn't frozen dew; it's water vapor in the air depositing directly as ice crystals, skipping the liquid stage.</p>
-<p>This principle drives a major industrial application: freeze-drying (lyophilization). To preserve food, vaccines, or biological samples, manufacturers first freeze the material, then place it in a vacuum chamber at a pressure below the water triple point. As heat is gently applied, the ice sublimates away without ever melting, leaving a porous solid that rehydrates easily and resists spoilage because no liquid water remains to support microbial growth. If you were designing a freeze-dryer, the applied problem is to choose an operating pressure and temperature that stays below water's triple-point pressure (0.006 atm) for the entire drying cycle — straying above it, even briefly, would let the ice melt, collapsing the sample's structure and ruining the process. This is precisely why freeze-drying requires a vacuum, not just a freezer: pressure, not just cold, is what suppresses the liquid phase.</p>
+<p><strong>Sublimation</strong> is the direct change of a solid into a gas. <strong>Deposition</strong> is the reverse, a gas turning directly into a solid. Neither passes through the liquid phase. Sublimation is endothermic, because molecules must break free of the attractions holding them in the solid, and deposition releases the same amount of energy. Since enthalpy is a state function, at a given temperature:</p>
+$$\Delta H_{\text{sub}} = \Delta H_{\text{fus}} + \Delta H_{\text{vap}} = -\Delta H_{\text{dep}}$$
+<p>Pressure determines whether a liquid can form. Below a substance's <strong>triple point</strong> pressure, heating the solid turns it directly into gas. For CO₂ the triple point is about 5.1 atm, so at 1 atm solid CO₂ ("dry ice") sublimes, at $-78.5\ ^\circ\text{C}$. For water it is only 611 Pa (0.006 atm).</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A cooler holds 500 g of dry ice ($\Delta H_{\text{sub}} = 25.2$ kJ/mol). How much heat is needed to sublime it all, and what volume of gas forms after warming to 25 °C at 1.00 atm?</p>
+<p><strong>Moles:</strong></p>
+$$n = \frac{500\ \text{g}}{44.01\ \text{g/mol}} = 11.4\ \text{mol}$$
+<p><strong>Heat absorbed:</strong></p>
+$$q = (11.4\ \text{mol})(25.2\ \text{kJ/mol}) \approx 286\ \text{kJ}$$
+<p><strong>Gas volume:</strong></p>
+$$V = \frac{nRT}{P} = \frac{(11.4)(0.08206)(298)}{1.00} \approx 278\ \text{L}$$
+<p>Half a kilogram of solid produces enough gas to fill a large refrigerator. This is why dry ice must never be sealed in an airtight container, and why it should be used only with ventilation.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>To predict which way a change will go, compare the <strong>partial pressure</strong> of the substance in the surrounding gas with the solid's <strong>equilibrium vapor pressure</strong> at the surface temperature:</p>
+<li>Partial pressure lower than equilibrium: net sublimation</li>
+<li>Partial pressure higher than equilibrium: net deposition</li>
+<li>The two equal: no net change</li>
+<p><strong>Problem:</strong> The vapor pressure of ice at $-10\ ^\circ\text{C}$ is about 260 Pa. What happens to ice at this temperature if the water vapor pressure in the air is (a) 130 Pa or (b) 400 Pa?</p>
+<p><strong>Solution:</strong> In (a), $130 < 260$, so the ice gradually sublimes. This is why old ice cubes shrink in a freezer. In (b), $400 > 260$, so vapor deposits on the surface as frost.</p>
+<p>The same reasoning explains <strong>freeze-drying</strong>. Food or medicine is frozen and placed under vacuum, with the water vapor pressure kept well below both 611 Pa and the ice's vapor pressure. Gentle heating supplies $\Delta H_{\text{sub}}$, and the ice leaves as vapor without melting, which helps preserve delicate structures.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

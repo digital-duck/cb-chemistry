@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,21 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="molarity">Molarity</h2>
-<p>Molarity is a way of expressing how concentrated a solution is — how much solute is dissolved in a given volume of solvent. Formally, molarity ($M$) is defined as the number of moles of solute divided by the volume of solution in liters:</p>
-$$M = \frac{n}{V}$$
-<p>where $n$ is the amount of solute in moles and $V$ is the total volume of solution in liters. The units of molarity are $\text{mol/L}$, often written simply as $M$ (for example, "a 2 M solution of NaCl" means 2 moles of NaCl per liter of solution). Because molarity relates an amount of substance (moles) to a measured volume, it requires this precise mathematical definition — there is no purely qualitative way to describe "how concentrated" a solution is that would let you calculate reaction quantities.</p>
-<p><strong>Worked example.</strong> Suppose you dissolve 58.5 g of table salt (NaCl, molar mass $58.5 \text{ g/mol}$) in enough water to make 2.0 L of solution. First, convert mass to moles:</p>
-$$n = \frac{58.5\text{ g}}{58.5\text{ g/mol}} = 1.0 \text{ mol}$$
-<p>Then apply the definition of molarity:</p>
-$$M = \frac{1.0 \text{ mol}}{2.0 \text{ L}} = 0.5 \text{ M}$$
-<p>So the solution has a concentration of 0.5 mol/L.</p>
-<p><strong>Problem-solving application.</strong> Molarity becomes especially useful when diluting a stock solution to a weaker one — a routine task in labs, from preparing buffers in biology to titrations in analytical chemistry. When you add water to a solution, the volume increases but the amount of solute (in moles) stays exactly the same. Since $n = MV$ from the definition above, this means the product $MV$ before dilution must equal the product $MV$ after dilution:</p>
-$$M_1 V_1 = M_2 V_2$$
-<p>For instance, if you have 100 mL of a 6 M stock solution of hydrochloric acid and need to prepare 500 mL of a diluted solution, you can solve for the required initial volume:</p>
-$$V_1 = \frac{M_2 V_2}{M_1} = \frac{(1\text{ M})(500\text{ mL})}{6\text{ M}} \approx 83.3 \text{ mL}$$
-<p>This means you would measure out about 83.3 mL of the 6 M stock and add water until the total volume reaches 500 mL. Mastering this calculation is essential for any quantitative lab work.</p>
+<p><strong>Molarity</strong> ($M$) is the concentration of a solution, expressed as the number of moles of solute per liter of <em>solution</em>:</p>
+$$M = \frac{n_{\text{solute}}}{V_{\text{solution}}}$$
+<p>Its unit, mol/L, is often written as M and read "molar." A $2.0\ \text{M}$ glucose solution contains 2.0 mol of glucose in every liter.</p>
+<p>The volume is that of the final solution, not of the solvent added. To make a solution, you dissolve the solute in some water and <em>then</em> add water up to the target volume, typically in a volumetric flask.</p>
+<p>Molarity is useful because it converts a measurable volume into a number of moles ($n = MV$), which you can use in stoichiometry. Because liquids expand when heated, molarity changes slightly with temperature.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>What is the molarity of a solution containing 5.84 g of NaCl in 250.0 mL of solution?</strong></p>
+<li>Convert mass to moles (molar mass of NaCl is 58.44 g/mol):</li>
+$$n = \frac{5.84\ \text{g}}{58.44\ \text{g/mol}} = 0.0999\ \text{mol}$$
+<li>Convert volume to liters: $250.0\ \text{mL} = 0.2500\ \text{L}$</li>
+<li>Divide:</li>
+$$M = \frac{0.0999\ \text{mol}}{0.2500\ \text{L}} = 0.400\ \text{M}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Step A: Preparing a solution from a concentrated one.</strong> You need 500.0 mL of 0.100 M HCl, starting from a 12.0 M stock. First, find the moles of HCl the final solution must contain:</p>
+$$n = MV = (0.100\ \text{mol/L})(0.5000\ \text{L}) = 0.0500\ \text{mol}$$
+<p>All of these moles come from the stock, so find the stock volume that holds them:</p>
+$$V = \frac{n}{M} = \frac{0.0500\ \text{mol}}{12.0\ \text{mol/L}} = 0.00417\ \text{L} = 4.17\ \text{mL}$$
+<p>Add 4.17 mL of stock to some water, then fill to 500.0 mL. (Always add acid to water, since mixing releases heat.)</p>
+<p><strong>Step B: Reaction.</strong> What volume of your 0.100 M HCl neutralizes 25.0 mL of 0.0800 M $\text{Ca(OH)}_2$?</p>
+$$2\,\text{HCl} + \text{Ca(OH)}_2 \rightarrow \text{CaCl}_2 + 2\,\text{H}_2\text{O}$$
+<p>Moles of base:</p>
+$$(0.0800\ \text{mol/L})(0.0250\ \text{L}) = 0.00200\ \text{mol}$$
+<p>The balanced equation requires 2 mol HCl per mole of base, or 0.00400 mol HCl. Therefore,</p>
+$$V = \frac{n}{M} = \frac{0.00400\ \text{mol}}{0.100\ \text{mol/L}} = 0.0400\ \text{L} = 40.0\ \text{mL}$$
+<p><strong>Strategy:</strong> Convert known quantities to moles, apply any mole ratio from the balanced equation, then convert to the unit requested.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

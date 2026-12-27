@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actual Yield | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="actual-yield">Actual Yield</h2>
+<p><strong>Actual yield</strong> is the amount of product you really obtain and measure from a chemical reaction. It is an experimental result, usually reported in grams or moles. It differs from the theoretical yield, the maximum you calculate by assuming that the limiting reactant is completely converted to the desired product and all of it is collected.</p>
+<p>Actual yield is usually smaller than theoretical yield for several reasons:</p>
+<li><strong>Incomplete reaction:</strong> some reactant remains, often because the reaction reaches equilibrium or is stopped too soon.</li>
+<li><strong>Side reactions:</strong> some reactant forms other products.</li>
+<li><strong>Collection losses:</strong> product stays on filter paper or glassware, remains dissolved, or evaporates.</li>
+<p>You cannot find actual yield from the balanced equation alone. It must be measured.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A student heats $25.0\ \text{g}$ of calcium carbonate and collects $12.4\ \text{g}$ of calcium oxide. Identify the actual yield and compare it with the theoretical yield.</p>
+$$\text{CaCO}_3 \rightarrow \text{CaO} + \text{CO}_2$$
+<p>The actual yield is the measured mass, $12.4\ \text{g CaO}$. The theoretical yield comes from stoichiometry:</p>
+$$25.0\ \text{g CaCO}_3 \times \frac{1\ \text{mol CaCO}_3}{100.09\ \text{g CaCO}_3} \times \frac{1\ \text{mol CaO}}{1\ \text{mol CaCO}_3} \times \frac{56.08\ \text{g CaO}}{1\ \text{mol CaO}} = 14.0\ \text{g CaO}$$
+<p>The student obtained $14.0 - 12.4 = 1.6\ \text{g}$ less than the maximum.</p>
+<h3 id="problem-solving-application-measuring-a-synthesis-product">Problem-Solving Application: Measuring a Synthesis Product</h3>
+<p>A student makes aspirin in a reaction with a theoretical yield of $20.0\ \text{g}$. The product is collected on filter paper with a mass of $0.85\ \text{g}$, then weighed repeatedly while drying:</p>
+<p>| Measurement | Mass of paper + product | |---|---| | Just filtered | $23.10\ \text{g}$ | | First drying | $16.45\ \text{g}$ | | Second drying | $15.85\ \text{g}$ | | Third drying | $15.85\ \text{g}$ |</p>
+<p>What is the actual yield?</p>
+<p><strong>Step 1:</strong> Choose the correct reading. The mass stopped changing at $15.85\ \text{g}$, so the sample has been dried to constant mass.</p>
+<p><strong>Step 2:</strong> Subtract the mass of the paper.</p>
+$$\text{actual yield} = 15.85\ \text{g} - 0.85\ \text{g} = 15.00\ \text{g aspirin}$$
+<p><strong>Step 3:</strong> Check the result. It is below the $20.0\ \text{g}$ maximum, so it is plausible.</p>
+<p>Notice what happens if you use the first reading: $23.10 - 0.85 = 22.25\ \text{g}$, which exceeds the theoretical yield. The extra mass is mainly leftover liquid, not additional aspirin. Whenever an actual yield appears too high, suspect a wet or impure product, a weighing mistake, or a calculation error.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="temperature-kelvin">Temperature Kelvin</h2>
-<p>The Kelvin scale is the absolute temperature scale used throughout science and engineering. Unlike Celsius or Fahrenheit, which are anchored to arbitrary reference points (the freezing and boiling points of water), Kelvin is anchored to a physical limit: absolute zero, the temperature at which molecular motion reaches its theoretical minimum. A Kelvin degree (called a "kelvin," symbol K, no degree sign) is the same size as a Celsius degree — only the zero point shifts. The conversion is:</p>
-$$T_K = T_C + 273.15$$
-<p>Because 0 K corresponds to no negative temperatures exist on this scale. This property makes Kelvin indispensable whenever a formula involves temperature as a multiplicative or divisive quantity — the ideal gas law, blackbody radiation, thermal noise, and reaction-rate equations all require an absolute scale, since dividing by a Celsius value near zero would produce nonsensical results.</p>
-<p><strong>Worked example.</strong> The ideal gas law, $PV = nRT$, requires $T$ in kelvin. Suppose a gas sample occupies 2.0 L at 27°C and 1.0 atm. First convert: $T_K = 27 + 273.15 = 300.15$ K. If the gas is heated at constant pressure until its volume doubles to 4.0 L, Gay-Lussac/Charles's law gives $V_1/T_1 = V_2/T_2$, so:</p>
-$$T_2 = T_1 \times \frac{V_2}{V_1} = 300.15 \times 2 = 600.3\ \text{K}$$
-<p>Converting back, $600.3 - 273.15 = 327.15°C$. Notice that doubling the volume did <em>not</em> double the Celsius temperature (27°C to 54°C would be wrong) — only Kelvin values scale proportionally, which is exactly why the law is stated in absolute units.</p>
-<p><strong>Problem-solving application.</strong> Whenever you see a formula with temperature in a ratio, exponent, or denominator — Arrhenius kinetics ($k = Ae^{-E_a/RT}$), Planck's radiation law, or thermal voltage in semiconductor equations ($V_T = kT/q$) — convert to Kelvin first, even if the problem states values in Celsius or Fahrenheit. A practical checklist: (1) identify whether the equation models a physical/statistical process tied to absolute molecular energy; if so, Kelvin is mandatory; (2) convert using $T_K = T_C + 273.15$ (or from Fahrenheit, $T_K = (T_F - 32) \times 5/9 + 273.15$); (3) carry out the calculation; (4) convert results back to whatever scale the answer requires. Skipping step (1) is the most common source of error in thermodynamics coursework — a temperature ratio computed in Celsius will silently produce an incorrect answer without triggering an obvious error.</p>
+<p><strong>Temperature</strong> is a measurable property of matter that reflects its thermal energy. The <strong>Kelvin scale</strong> measures it from <strong>absolute zero</strong> ($0\ \text{K} = -273.15\,^\circ\text{C}$), the lower limit at which particles have the minimum possible energy. To convert:</p>
+$$T(\text{K}) = T(^\circ\text{C}) + 273.15$$
+<p>A change of $1\ \text{K}$ is the same size as a change of $1\,^\circ\text{C}$; only the zero point differs. Kelvin values are written without a degree symbol.</p>
+<p>Because the scale starts at true zero, its ratios are physically meaningful. For an ideal gas, the average translational kinetic energy per particle is</p>
+$$\overline{KE} = \tfrac{3}{2}k_BT, \qquad k_B = 1.38\times10^{-23}\ \text{J/K}$$
+<p>Doubling the Kelvin temperature doubles this energy. Going from $10\,^\circ\text{C}$ to $20\,^\circ\text{C}$ does not: it is only a change from $283\ \text{K}$ to $293\ \text{K}$, about $3.5\%$. This is why <strong>all gas law calculations require kelvins</strong>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A balloon holds $2.00\ \text{L}$ of gas at $25.0\,^\circ\text{C}$. What is its volume at $50.0\,^\circ\text{C}$, at constant pressure?</p>
+<li><strong>Convert first:</strong> $T_1 = 298.15\ \text{K}$ and $T_2 = 323.15\ \text{K}$.</li>
+<li><strong>Apply Charles's law:</strong> $\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}$</li>
+<li><strong>Solve:</strong> $V_2 = 2.00\ \text{L}\times\dfrac{323.15}{298.15} = 2.17\ \text{L}$</li>
+<p>Using Celsius would predict $4.00\ \text{L}$, a doubling that does not happen.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A sealed aerosol can has an internal pressure of $3.00\ \text{atm}$ at $20.0\,^\circ\text{C}$ and will burst at $5.00\ \text{atm}$. At what temperature is it expected to fail?</p>
+<p><strong>Plan:</strong> The volume and amount of gas are fixed, so pressure is proportional to Kelvin temperature (assuming ideal behavior and only gas inside):</p>
+$$\frac{P_1}{T_1} = \frac{P_2}{T_2}$$
+<p><strong>Solve:</strong></p>
+$$T_2 = T_1\times\frac{P_2}{P_1} = 293.15\ \text{K}\times\frac{5.00}{3.00} = 489\ \text{K}$$
+<p>Converting back gives $489 - 273 = 216\,^\circ\text{C}$, or about $215\,^\circ\text{C}$ if you round only at the end. A fire easily exceeds this temperature. Real cans containing liquefied propellant can fail at much lower temperatures, because evaporating liquid adds more gas.</p>
+<p><strong>Strategy to remember:</strong> convert to kelvins, identify what is held constant, solve, then check that the direction of change makes sense.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

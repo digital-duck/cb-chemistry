@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Weak Acid Base | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="strong-weak-acid-base">Strong Weak Acid Base</h2>
+<p><strong>Definition.</strong> Acids and bases are classified by how completely they ionize in water. A <strong>strong</strong> acid or base ionizes essentially 100%, so its equation uses a single arrow:</p>
+$$\text{HCl} + \text{H}_2\text{O} \rightarrow \text{H}_3\text{O}^+ + \text{Cl}^-$$
+<p>A <strong>weak</strong> acid or base ionizes only partially, reaching equilibrium:</p>
+$$\text{HA} + \text{H}_2\text{O} \rightleftharpoons \text{H}_3\text{O}^+ + \text{A}^-, \qquad K_a = \frac{[\text{H}_3\text{O}^+][\text{A}^-]}{[\text{HA}]}$$
+<p>For a weak base B, the corresponding constant is $K_b = [\text{BH}^+][\text{OH}^-]/[\text{B}]$. A smaller $K$ means less ionization.</p>
+<p>Common strong acids include HCl, HBr, HI, HNO₃, HClO₄, and H₂SO₄ (first proton only). Common strong bases are the Group 1 hydroxides and Ca(OH)₂, Sr(OH)₂, and Ba(OH)₂. Most other acids and bases you will meet, such as acetic acid and ammonia, are weak.</p>
+<p><em>Strength</em> is not the same as <em>concentration</em>. Strength describes the fraction ionized; concentration describes how much solute is dissolved per liter.</p>
+<p><strong>Worked example.</strong> Compare the pH of 0.10 M HCl with that of 0.10 M acetic acid ($K_a = 1.8 \times 10^{-5}$) at 25 °C.</p>
+<p><em>HCl:</em> Ionization is complete, so $[\text{H}_3\text{O}^+] = 0.10$ M and pH $= 1.00$.</p>
+<p><em>Acetic acid:</em> Let $x = [\text{H}_3\text{O}^+]$ at equilibrium:</p>
+$$1.8 \times 10^{-5} = \frac{x^2}{0.10 - x} \approx \frac{x^2}{0.10}$$
+<p>This gives $x = 1.3 \times 10^{-3}$ M and pH $= 2.87$. Only 1.3% of the molecules ionized, which justifies the approximation (under 5%).</p>
+<pre class="mermaid">flowchart TD
+    A["Acid or base in water"] --> B{"On the strong list?"}
+    B -->|Yes| C["Complete ionization"]
+    B -->|No| D["Partial ionization"]
+    C --> E["Ion concentration from stoichiometry"]
+    D --> F["Solve equilibrium with Ka or Kb"]
+    E --> G["Calculate pH"]
+    F --> G</pre>
+<p><em>Deciding how to calculate pH based on acid or base strength.</em></p>
+<p><strong>Problem-solving application.</strong> A 0.050 M solution of an unknown monoprotic acid has pH 3.00. Is it strong or weak, and what is its $K_a$?</p>
+<li><strong>Test the strong case.</strong> A strong acid would give pH $= -\log(0.050) = 1.30$. The measured pH is higher, so the acid is weak.</li>
+<li><strong>Find the ion concentrations.</strong> $[\text{H}_3\text{O}^+] = [\text{A}^-] = 1.0 \times 10^{-3}$ M.</li>
+<li><strong>Find the un-ionized acid.</strong> $[\text{HA}] = 0.050 - 0.001 = 0.049$ M.</li>
+<li><strong>Calculate.</strong> $K_a = (1.0 \times 10^{-3})^2 / 0.049 = 2.0 \times 10^{-5}$.</li>
+<p><strong>Try it:</strong> Find the pH of 0.020 M Ba(OH)₂. Remember that each formula unit releases two hydroxide ions. (Answer: 12.60)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

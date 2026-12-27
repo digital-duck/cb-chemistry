@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="vsepr-theory">Vsepr Theory</h2>
-<p>Valence Shell Electron Pair Repulsion (VSEPR) theory predicts the three-dimensional shape of a molecule from a simple premise: electron pairs surrounding a central atom—whether bonding pairs or lone pairs—arrange themselves in space to be as far apart as possible, minimizing electrostatic repulsion. The resulting geometry determines bond angles, polarity, and reactivity, making VSEPR one of the most practically useful tools in chemistry for predicting molecular behavior without running a quantum mechanical calculation.</p>
-<p>To apply VSEPR, count the total number of electron domains (bonding groups plus lone pairs) around the central atom, then consult the geometry that arrangement produces. Two domains give a linear shape ($180°$); three give trigonal planar ($120°$); four give tetrahedral ($109.5°$); five give trigonal bipyramidal; six give octahedral. Lone pairs occupy space just like bonds but are not "seen" in the final molecular shape—so a central atom with four domains, one of which is a lone pair, is still described by a tetrahedral electron-domain geometry but a trigonal pyramidal molecular shape.</p>
-<p><strong>Worked example.</strong> Consider ammonia, $\text{NH}_3$. Nitrogen has five valence electrons: three form bonds to hydrogen, and two remain as a lone pair. That gives four electron domains total, so the electron-domain geometry is tetrahedral. But since one domain is a lone pair, the observed molecular shape—the arrangement of atoms only—is trigonal pyramidal. Lone pairs repel more strongly than bonding pairs (they are held closer to the central atom, with no second nucleus to spread the electron density), so the H–N–H bond angle compresses slightly from the ideal $109.5°$ to about $107°$.</p>
-<p><strong>Problem-solving application.</strong> Predict the shape of $\text{SF}_4$. Sulfur contributes six valence electrons, forming four S–F bonds and leaving one lone pair—five domains total, giving a trigonal bipyramidal electron-domain geometry. Because equatorial positions experience less lone-pair repulsion than axial ones, the lone pair occupies an equatorial site, producing a molecular shape called "seesaw." This step-by-step method—count electrons, assign domains, place lone pairs to minimize repulsion, then read off the atom-only shape—lets you predict polarity and reactivity for any main-group molecule, from greenhouse gases like $\text{CO}_2$ to industrial intermediates like $\text{ClF}_3$.</p>
+<p><strong>Valence Shell Electron Pair Repulsion (VSEPR)</strong> theory predicts the three-dimensional shape around a central atom. Its core idea is that regions of valence electrons, called <strong>electron domains</strong>, repel one another and arrange themselves as far apart as possible. A lone pair, single bond, double bond, or triple bond each counts as <em>one</em> domain.</p>
+<p>The number of domains on the central atom (the <strong>steric number</strong>) sets the <strong>electron geometry</strong>:</p>
+<p>| Domains | Electron geometry | Ideal angles | |---|---|---| | 2 | linear | $180^\circ$ | | 3 | trigonal planar | $120^\circ$ | | 4 | tetrahedral | $109.5^\circ$ | | 5 | trigonal bipyramidal | $90^\circ, 120^\circ$ | | 6 | octahedral | $90^\circ$ |</p>
+<p>The <strong>molecular geometry</strong> describes only where the <em>atoms</em> are. Lone pairs are invisible in the shape's name but still influence it. Because they spread out more than bonding pairs, repulsion generally decreases in this order:</p>
+$$\text{lone–lone} > \text{lone–bonding} > \text{bonding–bonding}$$
+<h3 id="worked-example-ammonia-mathrm-nh_3">Worked Example: Ammonia, $\mathrm{NH_3}$</h3>
+<li><strong>Count valence electrons:</strong> $5 + 3(1) = 8$.</li>
+<li><strong>Draw the Lewis structure:</strong> three N–H bonds use 6 electrons, leaving one lone pair on N.</li>
+<li><strong>Count domains:</strong> 3 bonds + 1 lone pair = 4, so the electron geometry is tetrahedral.</li>
+<li><strong>Name the molecular shape:</strong> with one corner occupied by a lone pair, the atoms form a <strong>trigonal pyramid</strong>.</li>
+<p>The lone pair pushes the bonds together, giving an H–N–H angle of about $107^\circ$, slightly less than $109.5^\circ$.</p>
+<h3 id="problem-solving-application-is-mathrm-xef_4-polar">Problem-Solving Application: Is $\mathrm{XeF_4}$ Polar?</h3>
+<p>Xenon tetrafluoride has polar Xe–F bonds, but molecular polarity also depends on shape.</p>
+<p>There are $8 + 4(7) = 36$ valence electrons. Four Xe–F bonds use 8, and completing the fluorine octets uses 24. The remaining 4 electrons form two lone pairs on Xe.</p>
+<p>Xenon therefore has $4 + 2 = 6$ domains, giving octahedral electron geometry. The two lone pairs sit on opposite sides, $180^\circ$ apart, to minimize their repulsion. The four F atoms lie in one plane, making the molecule <strong>square planar</strong>.</p>
+<p>Opposite bond dipoles are equal in size and point in opposite directions, so they cancel. $\mathrm{XeF_4}$ is <strong>nonpolar</strong>.</p>
+<p><strong>Strategy for any molecule:</strong> Lewis structure → count domains → electron geometry → molecular shape → predicted property. Do not skip the first step: a missed lone pair can change the entire answer.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

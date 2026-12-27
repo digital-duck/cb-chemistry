@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salt Hydrolysis | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="salt-hydrolysis">Salt Hydrolysis</h2>
+<p><strong>Salt hydrolysis</strong> is the reaction of a salt's ions with water to produce $\text{H}_3\text{O}^+$ or $\text{OH}^-$. A soluble salt first dissociates completely. Each ion then matters only if it is a significant conjugate acid or base:</p>
+<li><strong>Anions of weak acids</strong> (e.g., $\text{F}^-$, $\text{CH}_3\text{COO}^-$) act as bases: $\text{A}^- + \text{H}_2\text{O} \rightleftharpoons \text{HA} + \text{OH}^-$</li>
+<li><strong>Cations of weak bases</strong> (e.g., $\text{NH}_4^+$) act as acids: $\text{BH}^+ + \text{H}_2\text{O} \rightleftharpoons \text{B} + \text{H}_3\text{O}^+$</li>
+<li><strong>Ions from strong acids or strong bases</strong> (e.g., $\text{Cl}^-$, $\text{NO}_3^-$, $\text{Na}^+$, $\text{K}^+$) do not measurably react.</li>
+<p>Small, highly charged metal cations such as $\text{Al}^{3+}$ and $\text{Fe}^{3+}$ are also acidic, because they make their bound water molecules release $\text{H}^+$ more readily.</p>
+<p>For a conjugate pair at 25 °C, $K_a K_b = K_w = 1.0 \times 10^{-14}$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find the pH of 0.10 M sodium acetate</strong> ($K_a$ of acetic acid $= 1.8 \times 10^{-5}$).</p>
+<p>$\text{Na}^+$ is a spectator, while acetate is a weak base:</p>
+$$K_b = \frac{1.0 \times 10^{-14}}{1.8 \times 10^{-5}} = 5.6 \times 10^{-10}$$
+<p>Let $x = [\text{OH}^-]$. Because $K_b$ is very small, $0.10 - x \approx 0.10$:</p>
+$$5.6 \times 10^{-10} = \frac{x^2}{0.10} \quad\Rightarrow\quad x = 7.5 \times 10^{-6}\ \text{M}$$
+<p>Thus $\text{pOH} = 5.13$ and $\text{pH} = 8.87$. The solution is basic, as predicted.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>To predict a salt's behavior, split it into ions and ask which parent acid and base produced them.</p>
+<p>| Salt | Parent base / acid | Solution | |---|---|---| | $\text{KNO}_3$ | strong / strong | neutral | | $\text{NaF}$ | strong / weak | basic | | $\text{NH}_4\text{Cl}$ | weak / strong | acidic | | $\text{NH}_4\text{F}$ | weak / weak | compare $K_a$ and $K_b$ |</p>
+<p>For $\text{NH}_4\text{F}$, $K_a(\text{NH}_4^+) = 5.6 \times 10^{-10}$ exceeds $K_b(\text{F}^-) = 1.5 \times 10^{-11}$, so the solution is slightly acidic.</p>
+<p><strong>Try it:</strong> A lab needs the pH of 0.20 M $\text{NH}_4\text{Cl}$ ($K_b$ of $\text{NH}_3 = 1.8 \times 10^{-5}$). Since $\text{NH}_4^+$ is the reactive ion, use $K_a = 5.6 \times 10^{-10}$:</p>
+$$[\text{H}_3\text{O}^+] \approx \sqrt{(5.6 \times 10^{-10})(0.20)} = 1.1 \times 10^{-5}\ \text{M}$$
+<p>The pH is about <strong>4.98</strong>. A common error is to call every salt solution neutral. Always check both ions before calculating.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

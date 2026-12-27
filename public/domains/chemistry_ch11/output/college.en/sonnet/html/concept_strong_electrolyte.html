@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Electrolyte | Chemistry Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="strong-electrolyte">Strong Electrolyte</h2>
+<p>A <strong>strong electrolyte</strong> is a substance that dissociates or ionizes essentially completely when it dissolves, so that the dissolved material exists almost entirely as ions. These mobile ions carry charge, which is why such solutions conduct electricity well at appreciable concentrations.</p>
+<p>Three families cover most cases:</p>
+<li><strong>Strong acids:</strong> $\text{HCl}$, $\text{HBr}$, $\text{HI}$, $\text{HNO}_3$, $\text{HClO}_3$, $\text{HClO}_4$, and $\text{H}_2\text{SO}_4$ (first proton only)</li>
+<li><strong>Strong bases:</strong> Group 1 hydroxides, plus $\text{Ca(OH)}_2$, $\text{Sr(OH)}_2$, and $\text{Ba(OH)}_2$</li>
+<li><strong>Most ionic salts:</strong> for example, $\text{NaCl}$, $\text{KNO}_3$, and $\text{CaCl}_2$</li>
+<p>"Strong" describes the <em>extent of ionization</em>, not solubility or concentration. $\text{BaSO}_4$ barely dissolves, yet the small amount that does is present essentially as ions. Acetic acid mixes freely with water but ionizes only slightly, making it a weak electrolyte.</p>
+<p>Because dissociation is essentially complete, we write a single forward arrow and use stoichiometry to find ion concentrations.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>What are the ion concentrations in $0.150\ M\ \text{Al}_2(\text{SO}_4)_3$?</strong></p>
+<p>Write the dissociation equation:</p>
+$$\text{Al}_2(\text{SO}_4)_3(aq) \rightarrow 2\,\text{Al}^{3+}(aq) + 3\,\text{SO}_4^{2-}(aq)$$
+<p>Apply the mole ratios:</p>
+$$[\text{Al}^{3+}] = 2(0.150) = 0.300\ M$$
+$$[\text{SO}_4^{2-}] = 3(0.150) = 0.450\ M$$
+<p>The total ion concentration is $0.750\ M$, five times the concentration of the salt. This is the idealized textbook result; in real solutions, some oppositely charged ions temporarily pair up, especially when charges are high.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>You mix 50.0 mL of $0.200\ M\ \text{NaCl}$ with 150.0 mL of $0.100\ M\ \text{CaCl}_2$. What is $[\text{Cl}^-]$?</strong></p>
+<p><strong>Strategy:</strong> Count the moles of the shared ion from each source, add them, then divide by the total volume.</p>
+<p>From $\text{NaCl}$ (one $\text{Cl}^-$ per formula unit):</p>
+$$(0.0500\ \text{L})(0.200\ M)(1) = 0.0100\ \text{mol}$$
+<p>From $\text{CaCl}_2$ (two $\text{Cl}^-$ per formula unit):</p>
+$$(0.1500\ \text{L})(0.100\ M)(2) = 0.0300\ \text{mol}$$
+<p>Combine, assuming the volumes are additive:</p>
+$$[\text{Cl}^-] = \frac{0.0400\ \text{mol}}{0.2000\ \text{L}} = 0.200\ M$$
+<p><strong>Check:</strong> A solution must be electrically neutral. Here $[\text{Na}^+] = 0.0500\ M$ and $[\text{Ca}^{2+}] = 0.0750\ M$, giving a total positive charge concentration of $0.0500 + 2(0.0750) = 0.200\ M$. This matches the negative charge from chloride.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

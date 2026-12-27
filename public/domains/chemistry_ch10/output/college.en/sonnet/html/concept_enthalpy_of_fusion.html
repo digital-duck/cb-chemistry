@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enthalpy Of Fusion | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="enthalpy-of-fusion">Enthalpy Of Fusion</h2>
+<p>The <strong>enthalpy of fusion</strong>, $\Delta H_{\text{fus}}$, is the heat required to convert one mole of a solid into liquid at its melting point, at constant pressure. Melting is endothermic, so $\Delta H_{\text{fus}}$ is positive. Freezing releases the same amount of heat. For $n$ moles,</p>
+$$q = n\,\Delta H_{\text{fus}}$$
+<p>During melting, the temperature stays constant. The added energy loosens intermolecular forces (IMFs) instead of increasing the average kinetic energy of the molecules.</p>
+<p>A liquid's molecules are still close together and attracting one another, so melting overcomes IMFs only partially. Vaporization must separate the molecules almost completely. For water, $\Delta H_{\text{fus}} = 6.01$ kJ/mol, while $\Delta H_{\text{vap}} = 40.7$ kJ/mol.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>How much heat turns 36.0 g of ice at −10.0 °C into water at 25.0 °C?</strong> Use $c_{\text{ice}} = 2.09$ and $c_{\text{water}} = 4.18$ J/(g·°C).</p>
+<p>Split the process wherever the phase changes.</p>
+<li><strong>Warm the ice to 0 °C:</strong></li>
+<p>$q_1 = mc\Delta T = (36.0)(2.09)(10.0) = 752\ \text{J} = 0.752\ \text{kJ}$</p>
+<li><strong>Melt the ice:</strong></li>
+<p>$q_2 = \left(\dfrac{36.0\ \text{g}}{18.02\ \text{g/mol}}\right)(6.01\ \text{kJ/mol}) = 12.0\ \text{kJ}$</p>
+<li><strong>Warm the water to 25 °C:</strong></li>
+<p>$q_3 = (36.0)(4.18)(25.0) = 3760\ \text{J} = 3.76\ \text{kJ}$</p>
+<p>The total is $q = q_1 + q_2 + q_3 = 16.5$ kJ. Melting accounts for most of it.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>You add 50.0 g of ice at 0 °C to 250 g of water at 25.0 °C in an insulated cup. What is the final temperature?</strong></p>
+<p>First, check whether all the ice melts. Melting it requires</p>
+$$q_{\text{melt}} = \left(\frac{50.0}{18.02}\right)(6.01) = 16.7\ \text{kJ}$$
+<p>Cooling the warm water to 0 °C could release</p>
+$$q_{\text{available}} = (250)(4.18)(25.0) = 26.1\ \text{kJ}$$
+<p>Since $26.1 > 16.7$, all the ice melts. The leftover 9.4 kJ warms the combined 300 g of water from 0 °C:</p>
+$$T_f = \frac{9440\ \text{J}}{(300\ \text{g})(4.18\ \text{J/(g·°C)})} = 7.5\ ^\circ\text{C}$$
+<p><strong>Strategy check:</strong> If $q_{\text{melt}}$ had exceeded $q_{\text{available}}$, some ice would remain and the final temperature would be 0 °C. Always test this before solving for $T_f$. Also remember that melted ice still has to be warmed: leaving its mass out of the last step is a common error.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

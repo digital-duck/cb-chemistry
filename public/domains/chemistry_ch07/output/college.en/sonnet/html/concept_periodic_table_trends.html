@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="periodic-table-trends">Periodic Table Trends</h2>
-<p>The periodic table is organized so that elements in the same column (group) share similar valence electron configurations, while moving across a row (period) or down a column produces predictable, quantifiable changes in atomic properties. The single idea that explains nearly all of these changes is <strong>effective nuclear charge</strong> ($Z_{\text{eff}}$): the net positive pull a valence electron actually feels, once you subtract the shielding effect of inner electrons. Protons in the nucleus pull electrons inward; inner-shell electrons push back outward by blocking some of that pull. $Z_{\text{eff}}$ is what's left over. Moving left to right across a period, protons increase while the number of shielding (inner-shell) electrons stays fixed, so $Z_{\text{eff}}$ rises steadily — atomic radius shrinks and ionization energy (the energy needed to remove an electron) increases. Moving down a group, a new electron shell is added each row, so shielding grows faster than nuclear charge, $Z_{\text{eff}}$ effectively drops, atomic radius grows, and ionization energy decreases. Electron affinity and electronegativity follow this same $Z_{\text{eff}}$ logic and trend in the same directions, so once you can reason about radius and ionization energy, you can reason about them too.</p>
-<p><strong>Worked example.</strong> Compare the first ionization energies of sodium (Na, Z=11) and chlorine (Cl, Z=17), both in period 3. Na has electron configuration $[\text{Ne}]3s^1$; its single valence electron feels a low $Z_{\text{eff}}$, so removing it takes only about 496 kJ/mol. Cl has configuration $[\text{Ne}]3s^23p^5$; with six more protons and the same shielding shell, its valence electrons feel a much higher $Z_{\text{eff}}$, so ionization energy jumps to about 1251 kJ/mol. This matches the left-to-right trend exactly.</p>
-<p><strong>Problem-solving application.</strong> $Z_{\text{eff}}$ reasoning lets you predict unmeasured properties and rank reactivity without memorizing tables. Suppose you need to predict which of three elements — potassium (K), calcium (Ca), and rubidium (Rb) — has the largest atomic radius and lowest ionization energy. K and Ca are in the same period (Ca is one step right of K), so Ca has higher $Z_{\text{eff}}$ than K, giving it a smaller radius and higher ionization energy. Rb sits directly below K in the same group, adding a full electron shell, so Rb has lower $Z_{\text{eff}}$ than K, giving it a larger radius and lower ionization energy. Combining both comparisons: Rb > K > Ca in radius, and Ca > K > Rb in ionization energy. This two-step reasoning — locate the elements, decide whether the comparison runs across a period or down a group, then track how $Z_{\text{eff}}$ shifts — is the core skill for periodic-table problems, whether predicting reactivity, bond type, or relative acidity of oxides.</p>
+<p><strong>Periodic trends</strong> are systematic changes in atomic properties across a period (row) or down a group (column). This section builds on electron shells and configurations and adds one new idea to explain the trends.</p>
+<p><strong>The new idea: effective nuclear charge</strong> is the net pull felt by an outer electron, approximately $Z_{\text{eff}} \approx Z - S$, where $Z$ is the number of protons and $S$ accounts for shielding, mainly by inner electrons.</p>
+<p>Across a period, protons are added while electrons enter the same shell, so $Z_{\text{eff}}$ generally increases and outer electrons are held more tightly. Down a group, electrons occupy shells with higher $n$. The greater distance and added inner shells outweigh the larger nuclear charge, so outer electrons are easier to remove.</p>
+<p>The same reasoning applies to three familiar properties:</p>
+<p>| Property | Meaning | Across (→) | Down (↓) | |---|---|---|---| | Atomic radius | Size of the atom | Decreases | Increases | | First ionization energy | Energy to remove one electron from a gaseous atom | Increases | Decreases | | Electronegativity | Attraction for bonding electrons | Increases | Decreases |</p>
+<p>These are general patterns with exceptions. Noble gases are also often omitted from electronegativity comparisons.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Rank Na, Mg, and K from smallest to largest atomic radius.</strong></p>
+<li>Na and Mg are both in period 3. Mg has one more proton and a greater $Z_{\text{eff}}$, so Mg is smaller than Na.</li>
+<li>Na and K are both in group 1. K's outer electron is in $n=4$ rather than $n=3$, so K is larger than Na.</li>
+<p>Therefore, $\text{Mg} < \text{Na} < \text{K}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A period 3 element has these successive ionization energies, in kJ/mol. Identify it.</strong></p>
+$$IE_1 = 578,\quad IE_2 = 1817,\quad IE_3 = 2745,\quad IE_4 = 11{,}577$$
+<p><strong>Strategy:</strong> Each successive ionization takes more energy because the remaining ion holds its electrons more tightly. Look for an unusually large jump, which signals removal from an inner shell.</p>
+<p>The ratios of successive values are about $3.1$, $1.5$, and $4.2$. The key jump is from $IE_3$ to $IE_4$, an increase of $8832$ kJ/mol. The atom therefore has three valence electrons, so it is <strong>aluminum</strong>. It will typically form $\text{Al}^{3+}$, and its oxide is $\text{Al}_2\text{O}_3$.</p>
+<p><strong>Watch for exceptions:</strong> Al has a lower $IE_1$ than Mg (578 versus 738 kJ/mol), despite being farther right. Al's outermost electron occupies a $3p$ orbital, which is higher in energy and easier to remove than Mg's $3s$ electron. When data conflict with a simple trend, check the electron configurations.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

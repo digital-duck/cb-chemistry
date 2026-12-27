@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ice Table Method | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ice-table-method">Ice Table Method</h2>
+<p><strong>Definition.</strong> An <strong>ICE table</strong> organizes an equilibrium calculation into three rows: <strong>I</strong>nitial concentrations, the <strong>C</strong>hange as the system approaches equilibrium, and <strong>E</strong>quilibrium concentrations. The change row follows the stoichiometry of the balanced equation, usually in terms of one unknown, $x$. Substituting the equilibrium row into the equilibrium constant expression lets you solve for $x$. For weak acids the constant is $K_a$, and for weak bases it is $K_b$. Pure liquids, such as water, are left out.</p>
+<p><strong>Worked example.</strong> Find the pH of 0.100 M acetic acid ($K_a = 1.8\times10^{-5}$ at 25 °C).</p>
+<p>| | $\text{CH}_3\text{COOH}$ | $\rightleftharpoons$ | $\text{H}^+$ | $\text{CH}_3\text{COO}^-$ | |---|---|---|---|---| | I (M) | 0.100 | | ≈0 | 0 | | C (M) | $-x$ | | $+x$ | $+x$ | | E (M) | $0.100-x$ | | $x$ | $x$ |</p>
+$$K_a=\frac{[\text{H}^+][\text{CH}_3\text{COO}^-]}{[\text{CH}_3\text{COOH}]}=\frac{x^2}{0.100-x}=1.8\times10^{-5}$$
+<p>Because $K_a$ is small, assume $x \ll 0.100$. Then $x^2 \approx 1.8\times10^{-6}$, so $x = 1.34\times10^{-3}$ M.</p>
+<p>Check the assumption: $x/0.100 = 1.3\%$. This is below the usual 5% limit, so the approximation is acceptable. Therefore $\text{pH} = -\log(1.34\times10^{-3}) = 2.87$.</p>
+<p><strong>Problem-solving application.</strong> The same table also works backward, from a measured pH to an unknown constant.</p>
+<p><em>Problem:</em> A 0.200 M solution of a weak base B has a pH of 11.00 at 25 °C. Find $K_b$.</p>
+<li><strong>Write the reaction:</strong> $\text{B} + \text{H}_2\text{O} \rightleftharpoons \text{BH}^+ + \text{OH}^-$</li>
+<li><strong>Use the pH to find $x$:</strong> $\text{pOH} = 14.00 - 11.00 = 3.00$, so $x = [\text{OH}^-] = 1.0\times10^{-3}$ M.</li>
+<li><strong>Fill the E row:</strong> $[\text{B}] = 0.200 - 0.001 = 0.199$ M and $[\text{BH}^+] = [\text{OH}^-] = 0.0010$ M.</li>
+<li><strong>Solve:</strong></li>
+$$K_b=\frac{(1.0\times10^{-3})^2}{0.199}=5.0\times10^{-6}$$
+<p>No approximation is needed, because $x$ is known.</p>
+<p><strong>Strategy checklist.</strong></p>
+<li>Balance the equation before filling the C row, since coefficients become multipliers of $x$.</li>
+<li>Include any starting product, such as acetate from dissolved sodium acetate, in the I row.</li>
+<li>Test every small-$x$ assumption. If it exceeds 5%, solve the quadratic and keep the physically meaningful root (no negative concentrations).</li>
+<li>For very dilute or extremely weak acids, water's own $\text{H}^+$ may not be negligible, and the simple table needs correction.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

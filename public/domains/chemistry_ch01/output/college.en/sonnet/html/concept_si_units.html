@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -34,23 +42,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <body>
 <div class="page">
   <main>
-    <h2 id="si-units">Si Units</h2>
-<p><strong>Definition.</strong> The International System of Units (SI) is the coherent system of measurement built from seven base units, each defined by a fixed numerical value of a fundamental physical constant: the second ($s$, via the cesium hyperfine transition frequency $\Delta\nu_{Cs}$), the meter ($m$, via the speed of light $c$), the kilogram ($kg$, via the Planck constant $h$), the ampere ($A$, via the elementary charge $e$), the kelvin ($K$, via the Boltzmann constant $k_B$), the mole ($mol$, via the Avogadro constant $N_A$), and the candela ($cd$, via luminous efficacy $K_{cd}$). All other physical quantities are expressed as derived units, dimensionally coherent products of powers of these seven, with no numerical conversion factor required.</p>
-<p><strong>Worked example.</strong> Consider force, defined by Newton's second law $F = ma$. Dimensionally, $[F] = [m][a] = kg \cdot m \cdot s^{-2}$, which defines the derived unit newton: $1\,N = 1\,kg\,m\,s^{-2}$. To verify dimensional consistency in an equation such as kinetic energy $E_k = \tfrac{1}{2}mv^2$, substitute units: $[m][v]^2 = kg \cdot (m\,s^{-1})^2 = kg\,m^2\,s^{-2} = N\cdot m$, which is precisely a force acting over a distance, confirming that the expression is dimensionally sound without introducing any further named unit.</p>
-<p><strong>Key theorem (Dimensional Homogeneity).</strong> Any physically meaningful equation relating quantities must be dimensionally homogeneous: every additive term must reduce to the same combination of base-unit exponents. This principle underlies dimensional analysis throughout physics and engineering: if a proposed relation among quantities fails to balance in base-unit exponents on both sides, it cannot describe a physical law, regardless of how the numerical coefficients are chosen.</p>
-<p><strong>Lab cell (SymPy).</strong></p>
-<pre><code>import sympy as sp
-from sympy.physics.units import kg, m, s, N, convert_to
-
-mass, accel = 2*kg, 3*m/s**2
-force = mass * accel
-print(convert_to(force, N))       # 6*newton
-
-velocity = 4*m/s
-energy = sp.Rational(1,2) * mass * velocity**2
-print(convert_to(energy, N*m))    # 16*meter*newton</code></pre>
+    <h2 id="si-units">SI Units</h2>
+<p><strong>Definition.</strong> The International System of Units (SI) is the internationally agreed standard for scientific measurement. Its new idea is the <strong>base unit</strong>: an independently defined unit from which other units are built.</p>
+<p>| Quantity | SI base unit | Symbol | |---|---|---| | Time | second | $\text{s}$ | | Length | metre | $\text{m}$ | | Mass | kilogram | $\text{kg}$ | | Electric current | ampere | $\text{A}$ | | Thermodynamic temperature | kelvin | $\text{K}$ | | Amount of substance | mole | $\text{mol}$ | | Luminous intensity | candela | $\text{cd}$ |</p>
+<p>You do not need to learn all seven at once. The examples below mainly use mass and length. Combining base units gives units for other quantities: volume is measured in $\text{m}^3$ and density in $\text{kg/m}^3$. Familiar metric prefixes change the size of a unit, so $1\ \text{kg} = 1000\ \text{g}$ and $1\ \text{g} = 1000\ \text{mg}$.</p>
+<p><strong>Worked example.</strong> A liquid sample has a mass of $25.0\ \text{g}$ and a volume of $20.0\ \text{mL}$. Find its density in SI units.</p>
+<li>Convert the mass:</li>
+$$25.0\ \text{g} \times \frac{1\ \text{kg}}{1000\ \text{g}} = 0.0250\ \text{kg}$$
+<li>Convert the volume, using $1\ \text{mL} = 1\ \text{cm}^3$ and $100\ \text{cm} = 1\ \text{m}$:</li>
+$$20.0\ \text{cm}^3 \times \left(\frac{1\ \text{m}}{100\ \text{cm}}\right)^3 = 2.00 \times 10^{-5}\ \text{m}^3$$
+<li>Divide mass by volume:</li>
+$$\frac{0.0250\ \text{kg}}{2.00 \times 10^{-5}\ \text{m}^3} = 1.25 \times 10^{3}\ \text{kg/m}^3$$
+<p>Each conversion factor equals one, so it changes the units without changing the physical quantity.</p>
+<p><strong>Problem-solving application.</strong> A nurse must give $5.0\ \text{mg}$ of a drug per kilogram of body mass to a $60\ \text{kg}$ patient. Each millilitre of solution contains $25\ \text{mg}$ of the drug. What volume is needed?</p>
+<p><em>Plan:</em> Find the required mass of drug, then convert that mass to a volume of solution.</p>
+$$60\ \text{kg} \times \frac{5.0\ \text{mg}}{1\ \text{kg}} = 300\ \text{mg}$$
+$$300\ \text{mg} \times \frac{1\ \text{mL}}{25\ \text{mg}} = 12\ \text{mL}$$
+<p><em>Check:</em> The unwanted units cancel, leaving a volume. The millilitre is not an SI base unit, but the litre and its prefixed forms are accepted for use with SI.</p>
+<p><strong>Habit to build:</strong> Write units on every number and carry them through each step. If the final units are wrong, check the setup before trusting the number.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

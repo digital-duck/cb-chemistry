@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Order | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="reaction-order">Reaction Order</h2>
+<p><strong>Reaction order</strong> is the exponent on a reactant's concentration in the rate law. For a reaction between A and B,</p>
+$$\text{rate} = k[\text{A}]^m[\text{B}]^n$$
+<p>the reaction is order $m$ in A, order $n$ in B, and order $m+n$ overall. The constant $k$ is the rate constant.</p>
+<p>The order tells you how sensitive the rate is to a concentration. If you double $[\text{A}]$ and hold everything else constant, the rate is multiplied by $2^m$:</p>
+<p>| Order in A | Effect of doubling $[\text{A}]$ | |---|---| | 0 | no change | | 1 | rate doubles | | 2 | rate quadruples |</p>
+<p>Orders must be determined <strong>experimentally</strong>. They generally cannot be read from the coefficients of the balanced equation, because the rate depends on the reaction mechanism (the sequence of molecular steps). Orders are often 0, 1, or 2, but can be fractional or negative.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>For $2\text{NO} + \text{O}_2 \rightarrow 2\text{NO}_2$, initial rates are measured at constant temperature:</p>
+<p>| Trial | $[\text{NO}]$ (M) | $[\text{O}_2]$ (M) | Initial rate (M/s) | |---|---|---|---| | 1 | 0.010 | 0.010 | $2.5 \times 10^{-5}$ | | 2 | 0.020 | 0.010 | $1.0 \times 10^{-4}$ | | 3 | 0.010 | 0.020 | $5.0 \times 10^{-5}$ |</p>
+<p><strong>Order in NO:</strong> From trial 1 to 2, only $[\text{NO}]$ changes. It doubles and the rate quadruples, so $2^m = 4$ and $m = 2$.</p>
+<p><strong>Order in O₂:</strong> From trial 1 to 3, only $[\text{O}_2]$ doubles and the rate doubles, so $n = 1$.</p>
+<p>The rate law is $\text{rate} = k[\text{NO}]^2[\text{O}_2]$, third order overall. Substituting trial 1:</p>
+$$k = \frac{2.5 \times 10^{-5}}{(0.010)^2(0.010)} = 25\ \text{M}^{-2}\text{s}^{-1}$$
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Predicting a change.</strong> In the reaction above, what happens to the rate if $[\text{NO}]$ is halved and $[\text{O}_2]$ is tripled? You don't need $k$. Just multiply the concentration factors, each raised to its order:</p>
+$$\left(\tfrac{1}{2}\right)^2 (3)^1 = 0.75$$
+<p>The rate falls to 75% of its original value, even though one concentration tripled.</p>
+<p><strong>Finding a non-obvious order.</strong> In a different reaction, tripling a reactant's concentration multiplies the rate by 5.2. Here $3^m = 5.2$, so take logarithms:</p>
+$$m = \frac{\ln 5.2}{\ln 3} \approx 1.5$$
+<p><strong>Strategy:</strong> compare two trials in which only one concentration changes, set (concentration ratio)$^{\text{order}}$ equal to the rate ratio, and solve. Repeat for each reactant, then calculate $k$ with its units.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

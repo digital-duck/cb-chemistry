@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantitative Analysis | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quantitative-analysis">Quantitative Analysis</h2>
+<p><strong>Quantitative analysis</strong> is any method that determines <em>how much</em> of a substance (the <strong>analyte</strong>) is in a sample, expressed as a mass, amount in moles, concentration, or percentage. It differs from <em>qualitative</em> analysis, which asks only <em>what</em> is present.</p>
+<p>Many methods rely on a reaction with known stoichiometry: you measure something easy, such as a solution's volume or a solid's mass, and convert it to the amount of analyte. Two classic approaches are:</p>
+<li><strong>Titration (volumetric analysis):</strong> a solution of known concentration (the titrant) is added until the reaction is just complete, signaled by an indicator or instrument.</li>
+<li><strong>Gravimetric analysis:</strong> the analyte is converted to a pure solid, which is dried and weighed.</li>
+<p>Instrumental methods, such as spectrophotometry, instead compare a sample's signal with those of known standards.</p>
+<p>The general strategy is:</p>
+$$\text{measurement} \rightarrow \text{moles of known} \xrightarrow{\text{mole ratio}} \text{moles of analyte} \rightarrow \text{desired quantity}$$
+<h3 id="worked-example-titration">Worked Example: Titration</h3>
+<p>A 25.00 mL sample of sulfuric acid requires 32.40 mL of 0.1000 M NaOH to reach the endpoint. What is the acid's concentration?</p>
+$$\mathrm{H_2SO_4 + 2\,NaOH \rightarrow Na_2SO_4 + 2\,H_2O}$$
+<li>Moles of NaOH: $(0.03240\ \text{L})(0.1000\ \text{mol/L}) = 3.240\times10^{-3}\ \text{mol}$</li>
+<li>Apply the 1:2 ratio: $n_{\mathrm{H_2SO_4}} = 1.620\times10^{-3}\ \text{mol}$</li>
+<li>Divide by the sample volume: $c = \dfrac{1.620\times10^{-3}\ \text{mol}}{0.02500\ \text{L}} = 0.06480\ \text{M}$</li>
+<h3 id="problem-solving-application-gravimetric-analysis">Problem-Solving Application: Gravimetric Analysis</h3>
+<p>A 0.5000 g mixture contains NaCl and an inert solid. It is dissolved, and excess $\mathrm{AgNO_3}$ precipitates 0.7526 g of AgCl. What is the mass percentage of NaCl?</p>
+<p><strong>Plan:</strong> Each mole of AgCl contains one mole of $\mathrm{Cl^-}$, which came from one mole of NaCl.</p>
+$$n_{\mathrm{AgCl}} = \frac{0.7526\ \text{g}}{143.32\ \text{g/mol}} = 5.251\times10^{-3}\ \text{mol}$$
+$$m_{\mathrm{NaCl}} = (5.251\times10^{-3}\ \text{mol})(58.44\ \text{g/mol}) = 0.3069\ \text{g}$$
+$$\%\,\mathrm{NaCl} = \frac{0.3069}{0.5000}\times100\% = 61.38\%$$
+<p><strong>Check your assumptions.</strong> This result is valid only if all the chloride precipitated, NaCl was its only source, and the solid was pure and dry. If the AgCl were weighed while still damp, would your answer be too high or too low? The water adds mass, inflating the calculated moles of AgCl, so the percentage would be <strong>too high</strong>. Asking how each experimental error propagates through the calculation is a central skill in quantitative analysis.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

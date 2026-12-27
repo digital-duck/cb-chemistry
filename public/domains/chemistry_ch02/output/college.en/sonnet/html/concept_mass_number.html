@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mass Number | Chemistry Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mass-number">Mass Number</h2>
+<p>The <strong>mass number</strong> ($A$) of an atom is the total number of protons and neutrons in its nucleus. These two particles are collectively called <strong>nucleons</strong>. If $Z$ is the number of protons (the <strong>atomic number</strong>) and $N$ is the number of neutrons, then</p>
+$$A = Z + N$$
+<p>The atomic number identifies the element: every carbon atom has 6 protons. The number of neutrons, however, can vary. Atoms of the same element with different mass numbers are called <strong>isotopes</strong>.</p>
+<p>An isotope can be written by name, such as carbon-14, or in nuclear notation, ${}^{A}_{Z}\text{X}$, where X is the element symbol. For carbon-14, this is ${}^{14}_{6}\text{C}$.</p>
+<p>Mass number is a count, so it is always a whole number with no units. It is not the same as the <strong>atomic mass</strong> on the periodic table, which for an element is a weighted average over its naturally occurring isotopes. Chlorine's atomic mass is about 35.45, but no single chlorine atom has a mass number of 35.45. Electrons are not counted in the mass number, and their mass is very small compared with that of nucleons.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How many protons, neutrons, and electrons are in a neutral atom of ${}^{56}_{26}\text{Fe}$?</strong></p>
+<li><strong>Protons:</strong> The atomic number gives $Z = 26$.</li>
+<li><strong>Neutrons:</strong> Rearrange the equation: $N = A - Z = 56 - 26 = 30$.</li>
+<li><strong>Electrons:</strong> A neutral atom has equal numbers of electrons and protons, so it has 26 electrons.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>An ion has a charge of $2+$, contains 36 electrons, and has 50 neutrons. Identify it and write its nuclear notation.</strong></p>
+<p><em>Find the protons.</em> A $2+$ charge means the ion has two more protons than electrons:</p>
+$$Z = 36 + 2 = 38$$
+<p><em>Identify the element.</em> Atomic number 38 is strontium (Sr).</p>
+<p><em>Find the mass number.</em></p>
+$$A = Z + N = 38 + 50 = 88$$
+<p>The ion is strontium-88, written ${}^{88}_{38}\text{Sr}^{2+}$.</p>
+<p><strong>Strategy:</strong> Use protons to identify the element, protons plus neutrons to find the mass number, and protons compared with electrons to find the charge. Forming an ion changes only the electron count, so $A$ stays the same.</p>
+<p><strong>Check yourself:</strong> How do ${}^{35}_{17}\text{Cl}$ and ${}^{37}_{17}\text{Cl}$ differ? Both have 17 protons, but the first has 18 neutrons and the second has 20.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

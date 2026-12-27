@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,37 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="metallic-character">Metallic Character</h2>
-<p>Metallic character describes how readily an element's atoms lose electrons to form positive ions, along with the physical and chemical behaviors that follow: shiny luster, malleability, electrical conductivity, and a tendency to form basic oxides and ionic compounds with nonmetals. Across the periodic table, metallic character increases going down a group and decreases going left to right across a period. Both trends trace back to the same underlying cause — how tightly the nucleus holds its outermost electrons, which is governed by atomic radius and effective nuclear charge. Moving down a group, atomic radius increases because electrons occupy higher energy levels farther from the nucleus, and inner-shell electrons shield the outer electrons from the nucleus's pull. The outermost electrons are therefore easier to remove, so metallic character rises. Moving across a period, atomic radius shrinks and effective nuclear charge grows, so outer electrons are held more tightly, making the element less willing to lose electrons — metallic character falls, and nonmetallic character rises.</p>
-<p><strong>Worked example.</strong> Rank the following by increasing metallic character: chlorine (Cl), sodium (Na), aluminum (Al), potassium (K). Cl, Na, and Al are in Period 3; K is in Period 4, Group 1. Within Period 3, metallic character decreases left to right, so Na > Al > Cl. K sits below Na in Group 1, and metallic character increases down a group, so K > Na. Combining these: Cl < Al < Na < K.</p>
-<p><strong>Problem-solving application.</strong> Metallic character predicts real chemical behavior, not just table position. Consider two questions a chemist might ask: (1) Which oxide is more basic, MgO or SO$_3$? Since Mg is more metallic than S, MgO is basic (reacts with acids), while SO$_3$ is acidic (reacts with bases) — metal oxides trend basic, nonmetal oxides trend acidic. (2) Which reacts more vigorously with water, Li or Cs? Cs, being far down Group 1, has greater metallic character than Li and loses its valence electron more easily, producing a much more violent reaction. This reasoning lets you predict reactivity, oxide behavior, and bonding type (ionic vs. covalent) for unfamiliar elements just from their position on the periodic table, without needing to memorize each element's individual properties.</p>
+<p><strong>Metallic character</strong> is the tendency of an element to lose valence electrons and form cations:</p>
+$$\text{M} \rightarrow \text{M}^{n+} + n e^-$$
+<p>In bulk metals, loosely held valence electrons are delocalized across a lattice of cations. These mobile electrons account for high electrical and thermal conductivity. Because the bonding is nondirectional, layers of cations can slide without breaking it, which makes metals malleable.</p>
+<p>The easier an atom gives up electrons, the greater its metallic character. This generally tracks <strong>low ionization energy</strong> and <strong>large atomic radius</strong>:</p>
+<li><strong>Down a group,</strong> metallic character increases. Outer electrons occupy higher shells, farther from the nucleus and better shielded, so they are easier to remove.</li>
+<li><strong>Across a period</strong> (left to right), it decreases. Effective nuclear charge rises, holding electrons more tightly.</li>
+<p>The most metallic elements therefore sit toward the lower left of the periodic table (cesium, francium), and the least metallic toward the upper right. Metalloids such as silicon lie between the two regions.</p>
+<pre class="mermaid">flowchart TD
+    A["Down a group"] --> B["Larger radius, more shielding"]
+    C["Right to left in a period"] --> D["Lower effective nuclear charge"]
+    B --> E["Valence electrons held less tightly"]
+    D --> E
+    E --> F["Lower ionization energy"]
+    F --> G["Greater metallic character"]</pre>
+<p><em>How periodic position determines metallic character.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Rank Mg, K, and Ca from least to most metallic.</strong></p>
+<li>Locate them: Mg is in period 3, group 2; Ca is in period 4, group 2; K is in period 4, group 1.</li>
+<li>Compare Mg and Ca (same group): Ca is lower, so Ca is more metallic than Mg.</li>
+<li>Compare K and Ca (same period): K is farther left, so K is more metallic than Ca.</li>
+<p><strong>Answer:</strong> Mg < Ca < K. First ionization energies agree: Mg (738), Ca (590), and K (419 kJ/mol).</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>An unknown element X is a soft, conductive solid. It reacts vigorously with water, and 0.46 g of X produces 0.010 mol of $\text{H}_2$. X forms a +1 ion. Identify X and predict how the element directly below it would react.</strong></p>
+<p>The reaction is</p>
+$$2\text{X}(s) + 2\text{H}_2\text{O}(l) \rightarrow 2\text{XOH}(aq) + \text{H}_2(g)$$
+<p>The mole ratio of X to $\text{H}_2$ is 2:1, so the sample contains 0.020 mol of X. Its molar mass is</p>
+$$M = \frac{0.46\ \text{g}}{0.020\ \text{mol}} = 23\ \text{g/mol}$$
+<p>X is <strong>sodium</strong>. Potassium, directly below it, has a lower ionization energy and greater metallic character, so it should react <em>more</em> vigorously, often igniting the hydrogen released.</p>
+<p><strong>Strategy:</strong> Use chemical data to identify the element, then use its periodic position to predict behavior. Trends are most reliable for main-group elements; transition metals show irregularities that position alone may not predict.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

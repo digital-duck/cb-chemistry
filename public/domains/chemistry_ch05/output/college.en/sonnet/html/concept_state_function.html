@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="state-function">State Function</h2>
-<p>A state function is a property of a system whose value depends only on the system's current condition, not on the path taken to reach that condition. In thermodynamics, the classic examples are internal energy $U$, enthalpy $H$, entropy $S$, and temperature $T$. Contrast this with path functions like heat $q$ and work $w$, whose values depend entirely on <em>how</em> a process unfolds: if a system returns to its starting condition, any state function returns to its original value exactly, regardless of the route taken.</p>
-<p><strong>Worked example.</strong> Suppose a gas expands from state A ($T = 300\text{ K}$, $V = 1\text{ L}$) to state B ($T = 400\text{ K}$, $V = 2\text{ L}$) by two different routes: (1) heating first at constant volume, then expanding at constant temperature, or (2) expanding first at constant temperature, then heating at constant volume. The heat and work exchanged differ between routes 1 and 2 — path functions are route-dependent. But the internal energy change, $\Delta U = U_B - U_A$, is identical in both cases, because $U$ depends only on the endpoints. This is precisely why the first law, $\Delta U = q + w$, is useful: even though $q$ and $w$ individually vary with path, their sum is fixed, letting chemists calculate $\Delta U$ from any convenient path — often an idealized one — rather than the messy real one.</p>
-<p><strong>Problem-solving application.</strong> The state-function property is what makes Hess's Law work: to find the enthalpy change of a reaction that's hard to measure directly, you can add up enthalpies of intermediate reactions that connect the same reactants and products, choosing whatever sequence of steps is experimentally convenient. Because $H$ is a state function, the total $\Delta H$ only depends on the initial and final states, so any valid path — even a fictitious one broken into known steps — gives the correct answer. This is a general strategy: whenever a quantity is a state function, you're free to replace an inconvenient real process with a convenient hypothetical one for the purposes of calculation, since only the endpoints matter. Recognizing which quantities are state functions and which are not is therefore a prerequisite for correctly applying energy-balance and thermodynamic-cycle reasoning.</p>
+<p>A <strong>state function</strong> is a property whose value depends only on the current state of a system, not on how the system got there. The state is described by conditions you already know, such as temperature, pressure, volume, composition, and phase. Pressure and volume are state functions, as are the familiar internal energy ($U$) and enthalpy ($H$).</p>
+<p>For any state function $X$, the change depends only on the endpoints:</p>
+$$\Delta X = X_{\text{final}} - X_{\text{initial}}$$
+<p>It follows that if a system completes a cycle and returns to its starting state, $\Delta X = 0$.</p>
+<p>Heat ($q$) and work ($w$) are <strong>not</strong> state functions. They describe energy <em>being transferred</em> during a process, so their values depend on the path. A useful analogy is hiking: your change in altitude depends only on where you start and finish, but the distance you walk depends on the trail.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A gas goes from state A to state B. Along path 1, it absorbs $50\ \text{J}$ of heat and does $20\ \text{J}$ of work on its surroundings. Along path 2, it does $45\ \text{J}$ of work. How much heat does it absorb along path 2?</p>
+<p>Recall that $\Delta U = q + w$, where $w$ is work done <em>on</em> the system.</p>
+<p><strong>Path 1:</strong></p>
+$$\Delta U = (+50) + (-20) = +30\ \text{J}$$
+<p><strong>Path 2:</strong> Because $U$ is a state function and the endpoints are the same, $\Delta U$ is still $+30\ \text{J}$:</p>
+$$q = \Delta U - w = 30 - (-45) = +75\ \text{J}$$
+<p>The two paths have different values of $q$ and $w$, but the same sum.</p>
+<h3 id="problem-solving-application-combining-reactions">Problem-Solving Application: Combining Reactions</h3>
+<p>Since enthalpy is a state function, you can calculate $\Delta H$ for a reaction that is hard to measure by adding other reactions that connect the same reactants and products.</p>
+<p><strong>Find</strong> $\Delta H$ for $\text{C(s)} + \tfrac{1}{2}\text{O}_2\text{(g)} \rightarrow \text{CO(g)}$. Direct measurement is difficult because some $\text{CO}_2$ also forms.</p>
+<p><strong>Given</strong> (at $298\ \text{K}$ and $1\ \text{bar}$):</p>
+<li>$\text{C(s)} + \text{O}_2\text{(g)} \rightarrow \text{CO}_2\text{(g)}$, $\Delta H_1 = -393.5\ \text{kJ/mol}$</li>
+<li>$\text{CO(g)} + \tfrac{1}{2}\text{O}_2\text{(g)} \rightarrow \text{CO}_2\text{(g)}$, $\Delta H_2 = -283.0\ \text{kJ/mol}$</li>
+<p><strong>Solve:</strong> Keep reaction 1 and reverse reaction 2, which changes the sign of its $\Delta H$. Adding them cancels $\text{CO}_2$ and leaves the target reaction:</p>
+$$\Delta H = \Delta H_1 - \Delta H_2 = -393.5 + 283.0 = -110.5\ \text{kJ/mol}$$
+<p><strong>Strategy:</strong> When solving a problem, first ask whether the quantity is a state function. If it is, you may replace the actual process with any convenient path between the same two states. If it is not, you need details of the actual path.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

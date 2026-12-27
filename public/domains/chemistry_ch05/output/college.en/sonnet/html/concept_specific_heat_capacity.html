@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,24 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="specific-heat-capacity">Specific Heat Capacity</h2>
-<p><strong>Definition.</strong> Specific heat capacity, $c$, is the amount of heat energy required to raise the temperature of one unit of mass of a substance by one degree (Celsius or Kelvin). It is an intensive property — it depends on what the material is, not how much of it you have. Water has $c = 4.184 \text{ J/(g·°C)}$; iron has $c \approx 0.45 \text{ J/(g·°C)}$, meaning iron heats up (and cools down) roughly nine times faster than water for the same energy input. This is why a metal spoon left in hot soup burns your hand almost instantly while the soup itself stays warm for a long time.</p>
-<p>The relationship connecting heat, mass, specific heat, and temperature change is:</p>
-$$
-Q = mc\Delta T
-$$
-<p>where $Q$ is heat energy (joules), $m$ is mass, $c$ is specific heat capacity, and $\Delta T = T_{\text{final}} - T_{\text{initial}}$.</p>
-<p><strong>Worked example.</strong> Suppose you heat 250 g of water from 20°C to 80°C. How much energy is required?</p>
-$$
-Q = mc\Delta T = (250\text{ g})(4.184\text{ J/(g·°C)})(60\text{°C}) = 62{,}760\text{ J} \approx 62.8\text{ kJ}
-$$
-<p>Now compare: heating 250 g of iron through the same 60°C rise requires only $Q = (250)(0.45)(60) = 6{,}750\text{ J}$ — about one-ninth as much energy. Water's unusually high specific heat is why coastal climates are milder than inland ones: large bodies of water absorb and release enormous amounts of heat with only modest temperature swings.</p>
-<p><strong>Problem-solving application.</strong> A common and practically important use of this concept is finding an unknown final temperature when two substances at different temperatures reach thermal equilibrium — the basis of calorimetry. If a hot object transfers heat to a cooler one with no loss to the surroundings, energy conservation says that the heat lost by the hot object equals the heat gained by the cool one. Writing this out using the $Q = mc\Delta T$ formula for each substance:</p>
-$$
-m_1 c_1 (T_1 - T_f) = m_2 c_2 (T_f - T_2)
-$$
-<p>Here $T_1$ and $T_2$ are the starting temperatures of the two substances, and $T_f$ is their shared final temperature. Solving for $T_f$ lets you predict the equilibrium temperature of, say, a hot metal block dropped into cool water — a technique used to measure the specific heat of unknown materials experimentally: measure $m$, $\Delta T$, and $Q$ for a known reference substance (usually water), then solve the equation for the unknown $c$.</p>
+<p><strong>Specific heat capacity</strong> ($c$) is the quantity of heat required to raise the temperature of 1 gram of a substance by 1 °C. It is an <strong>intensive property</strong>: it does not depend on how much material you have. A drop of water and a lake have essentially the same value of $c$, although the lake needs far more total heat to warm up.</p>
+<p>Heat, mass, and temperature change are related by</p>
+$$q = mc\,\Delta T$$
+<p>where $q$ is heat in joules (J), $m$ is mass in grams, $c$ has units of J/(g·°C), and $\Delta T = T_{\text{final}} - T_{\text{initial}}$. A positive $q$ means the substance absorbs heat, and a negative $q$ means it releases heat. The equation applies only when no phase change occurs.</p>
+<p>| Substance | $c$ [J/(g·°C)] | |---|---| | Liquid water | 4.184 | | Aluminum | 0.897 | | Iron | 0.449 | | Copper | 0.385 |</p>
+<p>A high $c$ means a substance resists temperature change. This is why water is an effective coolant and why coastal climates are milder than inland ones.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>How much heat is needed to warm 250. g of water from 20.0 °C to 100.0 °C?</p>
+$$q = (250.\ \text{g})(4.184\ \text{J/(g·°C)})(80.0\ ^\circ\text{C}) = 8.37 \times 10^4\ \text{J} = 83.7\ \text{kJ}$$
+<p>The same mass of aluminum would need only about 17.9 kJ for the same temperature rise.</p>
+<h3 id="problem-solving-application-identifying-a-metal">Problem-Solving Application: Identifying a Metal</h3>
+<p>A 50.0 g piece of unknown metal at 100.0 °C is dropped into 100.0 g of water at 22.0 °C in an insulated cup. The final temperature is 25.5 °C. Which metal in the table is it?</p>
+<p><strong>Strategy:</strong> In an insulated system, heat lost by the metal equals heat gained by the water:</p>
+$$q_{\text{metal}} = -q_{\text{water}}$$
+<p><strong>Step 1:</strong> Find the heat gained by the water.</p>
+$$q_{\text{water}} = (100.0)(4.184)(25.5 - 22.0) = 1.46 \times 10^3\ \text{J}$$
+<p><strong>Step 2:</strong> Solve for the metal's specific heat. Its temperature change is $25.5 - 100.0 = -74.5$ °C.</p>
+$$c_{\text{metal}} = \frac{-1.46 \times 10^3\ \text{J}}{(50.0\ \text{g})(-74.5\ ^\circ\text{C})} \approx 0.39\ \text{J/(g·°C)}$$
+<p><strong>Step 3:</strong> Interpret. The value is closest to <strong>copper</strong>. In a real experiment, some heat escapes to the cup and air. The water then gains less heat than the metal lost, so the calculated $c$ tends to be too low. Keep this in mind when matching results to reference values.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

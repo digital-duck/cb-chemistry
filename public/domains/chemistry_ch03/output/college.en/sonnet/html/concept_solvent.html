@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,24 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="solvent">Solvent</h2>
-<p>A solvent is the substance in a solution present in the greatest amount — the medium that dissolves another substance, called the solute, to form a homogeneous mixture. Water is the most familiar solvent, often called the "universal solvent" because its polarity lets it dissolve an enormous range of ionic and polar substances, from table salt to sugar to many biological molecules. But countless other solvents exist: ethanol, acetone, and various hydrocarbons are common in laboratories, industry, and household products like nail polish remover or paint thinner.</p>
-<p>Whether a solvent can dissolve a given solute comes down to a single organizing principle: "like dissolves like." Polar solvents, whose molecules have an uneven distribution of electric charge, readily dissolve polar or ionic solutes because the partially charged regions of the solvent molecules attract and surround the charged or polar solute particles, pulling them apart and keeping them suspended. Nonpolar solvents, lacking this charge separation, dissolve nonpolar substances such as oils and fats through weaker, uniform intermolecular attractions. This is why water and oil do not mix — water's polar molecules cannot effectively interact with oil's nonpolar ones — while oil dissolves readily in a nonpolar solvent like hexane.</p>
-<p>This principle has direct problem-solving value. Suppose you need to remove a grease stain from fabric. Grease is nonpolar, so plain water — a polar solvent — will be ineffective no matter how vigorously you scrub. The fix follows directly from "like dissolves like": you need something that can bridge both worlds. Soap does exactly this — each soap molecule has a nonpolar tail that dissolves into the grease and a polar head that stays compatible with water, so the grease gets pulled off the fabric and rinsed away with the water.</p>
-<p>This same logic guides real decisions elsewhere. A chemist extracting a nonpolar natural product from plant material chooses a nonpolar solvent like hexane rather than water, for the same reason oil dissolves in hexane but not in water. In every such case, the first and most critical step in solving the problem is identifying whether the solute is polar or nonpolar and matching it to a solvent of the same character.</p>
+<p><strong>Definition.</strong> A <strong>solvent</strong> is the component of a solution present at the highest relative concentration, usually judged by number of moles. All other components are dispersed in it at the level of individual molecules or ions.</p>
+<p>The solvent need not be water or even a liquid. In air, the solvent is $\text{N}_2$ gas. In brass, a mixture of copper and zinc that is mostly copper, the solvent is solid copper. Identifying the solvent therefore means comparing <em>amounts</em>, not looking for whichever component is liquid or familiar.</p>
+<p><strong>Worked example.</strong> A solution contains $60.0\ \text{g}$ of ethanol ($\text{C}_2\text{H}_5\text{OH}$, $46.07\ \text{g/mol}$) and $40.0\ \text{g}$ of water ($18.02\ \text{g/mol}$). Which is the solvent?</p>
+<p>Convert each mass to moles:</p>
+$$n_{\text{ethanol}} = \frac{60.0\ \text{g}}{46.07\ \text{g/mol}} = 1.30\ \text{mol}$$
+$$n_{\text{water}} = \frac{40.0\ \text{g}}{18.02\ \text{g/mol}} = 2.22\ \text{mol}$$
+<p>Water is the solvent because it contributes more moles, even though ethanol has the greater mass. Water molecules are much lighter than ethanol molecules, so a smaller mass of water can contain more of them.</p>
+<p><strong>Problem-solving application.</strong> You can also work backward from the definition to plan a mixture.</p>
+<p><em>Problem:</em> You have $60.0\ \text{g}$ of ethanol. How much water must you add for water to be the solvent?</p>
+<li><strong>State the condition.</strong> In this two-component solution, water must have more moles than ethanol.</li>
+<li><strong>Find the moles of ethanol.</strong> From above, $n_{\text{ethanol}} = 1.30\ \text{mol}$.</li>
+<li><strong>Find the crossover mass.</strong> Equal moles of water would have a mass of</li>
+$$1.30\ \text{mol} \times 18.02\ \text{g/mol} = 23.4\ \text{g}$$
+<li><strong>Interpret the result.</strong> Adding more than about $23.5\ \text{g}$ of water makes water the solvent. With clearly less than that, ethanol is the solvent. Near the crossover, the two amounts are almost equal, and calling either one the solvent is largely a matter of convention.</li>
+<p>(Carrying unrounded moles gives a crossover mass of $23.5\ \text{g}$.)</p>
+<p><em>Check yourself:</em> In a mixture of $3\ \text{mol}$ acetone and $1\ \text{mol}$ water, which is the solvent? Acetone is, because water is not automatically the solvent just because it is present.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

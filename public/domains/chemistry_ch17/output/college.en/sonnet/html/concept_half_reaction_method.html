@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Half Reaction Method | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="half-reaction-method">Half Reaction Method</h2>
+<p><strong>Definition.</strong> The half-reaction method balances a redox equation by splitting it into an <strong>oxidation half-reaction</strong> (electrons are lost) and a <strong>reduction half-reaction</strong> (electrons are gained). Each half is balanced separately, then the two are combined so that electrons lost equal electrons gained. Both atoms and charge must balance.</p>
+<p>For aqueous reactions in acid, follow these steps:</p>
+<li>Write the two half-reactions, using oxidation numbers to identify them.</li>
+<li>Balance all elements except O and H.</li>
+<li>Balance O by adding $\text{H}_2\text{O}$.</li>
+<li>Balance H by adding $\text{H}^+$.</li>
+<li>Balance charge by adding $e^-$.</li>
+<li>Multiply each half so the electron counts match, then add and cancel.</li>
+<p>In basic solution, do the same, then add one $\text{OH}^-$ to <strong>both</strong> sides for every $\text{H}^+$, combine $\text{H}^+ + \text{OH}^-$ into water, and cancel any extra water.</p>
+<pre class="mermaid">flowchart TD
+    A[Unbalanced redox equation] --> B[Split into two half-reactions]
+    B --> C[Balance atoms, then O, then H]
+    C --> D[Balance charge with electrons]
+    D --> E[Equalize electrons and add]
+    E --> F{Basic solution?}
+    F -- Yes --> G[Neutralize H+ with OH-]
+    F -- No --> H[Check atoms and charge]
+    G --> H</pre>
+<p><em>Workflow for balancing a redox equation by half-reactions.</em></p>
+<p><strong>Worked example.</strong> Balance, in acid: $\text{MnO}_4^- + \text{Fe}^{2+} \rightarrow \text{Mn}^{2+} + \text{Fe}^{3+}$</p>
+<p>Oxidation: $\text{Fe}^{2+} \rightarrow \text{Fe}^{3+} + e^-$</p>
+<p>Reduction: $\text{MnO}_4^- + 8\text{H}^+ + 5e^- \rightarrow \text{Mn}^{2+} + 4\text{H}_2\text{O}$</p>
+<p>Multiply the oxidation half by 5 and add:</p>
+$$\text{MnO}_4^- + 8\text{H}^+ + 5\text{Fe}^{2+} \rightarrow \text{Mn}^{2+} + 5\text{Fe}^{3+} + 4\text{H}_2\text{O}$$
+<p>Check the charge: left is $-1+8+10=+17$, and right is $+2+15=+17$. ✓</p>
+<p><strong>Problem-solving application.</strong> A 25.00 mL sample of $\text{Fe}^{2+}$ solution requires 18.40 mL of 0.0200 M $\text{KMnO}_4$ to reach the titration endpoint. What is $[\text{Fe}^{2+}]$?</p>
+<p>The balanced equation supplies the key ratio, 5 mol $\text{Fe}^{2+}$ per 1 mol $\text{MnO}_4^-$:</p>
+$$n_{\text{MnO}_4^-} = (0.01840\ \text{L})(0.0200\ \text{M}) = 3.68\times10^{-4}\ \text{mol}$$
+$$n_{\text{Fe}^{2+}} = 5 \times 3.68\times10^{-4} = 1.84\times10^{-3}\ \text{mol}$$
+$$[\text{Fe}^{2+}] = \frac{1.84\times10^{-3}\ \text{mol}}{0.02500\ \text{L}} = 0.0736\ \text{M}$$
+<p>A common mistake is assuming a 1:1 ratio, which would make the answer five times too small. Always balance before doing stoichiometry, and verify <strong>both</strong> atoms and charge.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

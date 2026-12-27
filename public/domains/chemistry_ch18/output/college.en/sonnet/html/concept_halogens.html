@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="halogens">Halogens</h2>
-<p>The halogens occupy Group 17 of the periodic table: fluorine (F), chlorine (Cl), bromine (Br), iodine (I), and astatine (At), a radioactive rarity. Each has seven valence electrons, one short of a stable octet, which makes halogens the most reactive nonmetals. They readily gain one electron to form a $-1$ anion (a halide) or share one electron in a covalent bond, so they almost never exist as free atoms in nature — instead they occur as diatomic molecules ($\text{F}_2$, $\text{Cl}_2$, $\text{Br}_2$, $\text{I}_2$) or bound up in salts like $\text{NaCl}$.</p>
-<p>Reactivity decreases down the group: fluorine is the most aggressive oxidizer of all elements, while iodine reacts more sluggishly. This trend traces to atomic size — as atoms get larger, the nucleus holds the incoming electron less tightly, so the drive to gain an electron weakens. This same trend explains <strong>displacement reactions</strong>: a more reactive halogen will displace a less reactive one from its salt. For example,</p>
-$$
-\text{Cl}_2 + 2\text{NaBr} \rightarrow 2\text{NaCl} + \text{Br}_2
-$$
-<p>Chlorine, being more reactive, steals bromine's place in the sodium salt, freeing elemental bromine (visible as the solution turns orange-brown).</p>
-<p><strong>Worked example.</strong> Suppose you're given three unlabeled solutions: sodium chloride, sodium bromide, and sodium iodide. You add a few drops of chlorine water to each. Predict what happens.</p>
-<p>Since $\text{Cl}_2$ is more reactive than both $\text{Br}_2$ and $\text{I}_2$, it will displace bromide and iodide but not chloride (chlorine cannot displace itself). The NaCl solution shows no change. The NaBr solution turns orange as $\text{Br}_2$ forms. The NaI solution turns dark brown/black as $\text{I}_2$ forms. This is exactly the diagnostic test chemists use to identify halide ions in solution.</p>
-<p><strong>Problem-solving application.</strong> This reactivity trend isn't just a memorization exercise — it lets you predict outcomes of unfamiliar reactions. Given any two halogens and a halide salt, ask: which halogen sits higher in Group 17? That one will displace the other. This single rule — reactivity decreases down the group — lets you forecast dozens of reactions without memorizing each one individually, a hallmark of periodic-table reasoning: predicting chemistry from position rather than rote recall.</p>
+<p>The <strong>halogens</strong> are the Group 17 elements: fluorine, chlorine, bromine, iodine, and the radioactive astatine and tennessine. The familiar ones exist as diatomic molecules ($\text{F}_2$, $\text{Cl}_2$, $\text{Br}_2$, $\text{I}_2$). Each atom has seven valence electrons, so gaining one completes an octet and forms a <strong>halide ion</strong> ($\text{X}^-$) with an oxidation state of $-1$. Chlorine, bromine, and iodine can also have positive oxidation states when bonded to more electronegative atoms, as in $\text{ClO}^-$, where chlorine is $+1$.</p>
+<p>Because halogens readily take electrons, they are <strong>oxidizing agents</strong>. Their strength decreases down the group, as the standard reduction potentials show:</p>
+<p>| Half-reaction | $E^\circ$ (V) | |---|---| | $\text{F}_2 + 2e^- \rightarrow 2\text{F}^-$ | $+2.87$ | | $\text{Cl}_2 + 2e^- \rightarrow 2\text{Cl}^-$ | $+1.36$ | | $\text{Br}_2 + 2e^- \rightarrow 2\text{Br}^-$ | $+1.07$ | | $\text{I}_2 + 2e^- \rightarrow 2\text{I}^-$ | $+0.54$ |</p>
+<p>The practical rule is that <strong>a halogen can oxidize the halide of any element below it in the group</strong>, but not of one above it.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Will a reaction occur when chlorine water is added to aqueous KBr? What about bromine water added to aqueous KCl?</strong></p>
+<p>Chlorine is above bromine, so it takes electrons from bromide:</p>
+$$\text{Cl}_2(aq) + 2\text{Br}^-(aq) \rightarrow 2\text{Cl}^-(aq) + \text{Br}_2(aq)$$
+<p>Here $E^\circ_\text{cell} = 1.36 - 1.07 = +0.29\ \text{V}$. The positive value confirms the reaction is favorable under standard conditions, and the solution turns yellow-orange. $\text{K}^+$ is a spectator ion.</p>
+<p>Bromine with chloride is the reverse process, with $E^\circ_\text{cell} = -0.29\ \text{V}$, so no appreciable reaction occurs.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>A technician must convert all the bromide in 250.0 mL of 0.200 M NaBr into bromine. What mass of $\text{Cl}_2$ is required, and what mass of $\text{Br}_2$ can form?</strong></p>
+<li>Find the moles of bromide: $(0.2500\ \text{L})(0.200\ \text{mol/L}) = 0.0500\ \text{mol Br}^-$.</li>
+<li>Apply the $1:2$ ratio of $\text{Cl}_2$ to $\text{Br}^-$: $0.0500/2 = 0.0250\ \text{mol Cl}_2$.</li>
+<li>Convert chlorine to mass: $(0.0250)(70.90\ \text{g/mol}) = 1.77\ \text{g Cl}_2$.</li>
+<li>Since $1\ \text{mol Cl}_2$ yields $1\ \text{mol Br}_2$: $(0.0250)(159.8\ \text{g/mol}) = 4.00\ \text{g Br}_2$.</li>
+<p><strong>Try the reasoning:</strong> An unlabeled solution contains NaCl, NaBr, or NaI. You add chlorine water and shake it with cyclohexane. A violet upper layer indicates $\text{I}_2$, so the salt was NaI. An orange layer indicates $\text{Br}_2$ (NaBr). If no new halogen color appears beyond chlorine's faint tint, the salt was NaCl.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

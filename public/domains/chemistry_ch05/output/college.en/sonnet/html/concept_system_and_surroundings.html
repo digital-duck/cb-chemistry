@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="system-and-surroundings">System And Surroundings</h2>
-<p>In thermodynamics, every analysis begins with a deliberate choice: you draw an imaginary boundary around the portion of the universe you want to study. Everything inside that boundary is the <strong>system</strong>; everything outside it is the <strong>surroundings</strong>. The boundary itself can be real (the walls of a container) or purely conceptual (an imaginary surface around a parcel of gas). This division matters because energy and matter can cross the boundary, and tracking what crosses — and what doesn't — is the entire basis for applying conservation laws correctly. Later sections will classify systems by exactly what they allow to cross (matter, energy, both, or neither); for now, the key skill is simply learning to draw the boundary itself.</p>
-<p>Consider a cup of hot coffee sitting on a table in a room. If you define the system as just the coffee, the surroundings are the cup, the air, and the table. Heat flows from the coffee (system) to the air (surroundings) until thermal equilibrium is reached — the coffee cools, the room warms imperceptibly. If instead you redefine the system to include the cup and the coffee together, the same physical process now shows heat crossing a different boundary, but the surroundings shrink to just the air and table. Nothing about the physical world changed; only your chosen boundary did.</p>
-<p>This is the practical payoff: choosing the boundary well often turns a hard problem into an easy one. If you want to find the final temperature of coffee left to cool overnight, you could try to track heat flowing out through the cup, into the air, and eventually through the walls of the room — a tangle of unknowns. Instead, draw the boundary around the whole room (coffee, cup, air, and furniture together), and treat heat loss through the room's walls as negligible over the timescale you care about. With that single choice, the heat lost by the coffee must equal the heat gained by everything else inside your boundary, letting you solve directly for the final temperature without ever needing to know what's happening outside the room. The lesson generalizes: before writing any energy balance, ask what boundary makes the bookkeeping simplest — the physics doesn't care where you draw it, but your algebra will.</p>
+<p><strong>Definition.</strong> In thermodynamics, the <strong>system</strong> is the specific matter you choose to study, such as the reacting chemicals in a flask. Everything else is the <strong>surroundings</strong>: the flask, the air, your hand, and any water not counted in the system. You make this choice before doing any calculation, and it determines what the sign of each heat value means.</p>
+<pre class="mermaid">flowchart LR
+    S[System: matter you study]
+    R[Surroundings: everything else]
+    S -->|heat released| R
+    R -->|heat absorbed| S</pre>
+<p><em>Heat can move either way between system and surroundings, depending on the process.</em></p>
+<p>Heat that leaves the system must arrive in the surroundings, and vice versa. So if the surroundings warm up, the system has released heat. If the surroundings cool down, the system has absorbed heat. This matters because a thermometer usually sits in the surroundings, so you infer what the system did from what happened around it.</p>
+<p><strong>Worked example.</strong> Solid NaOH dissolves in water in a foam cup, and the water temperature rises from 22.0 °C to 27.0 °C. What did the system do?</p>
+<li><strong>Name the system.</strong> It is the dissolving NaOH.</li>
+<li><strong>Name the surroundings.</strong> These include the water, the cup, and the thermometer.</li>
+<li><strong>Read the surroundings.</strong> The water warmed, so it gained heat.</li>
+<li><strong>Infer the system's behavior.</strong> That heat came from the dissolving NaOH, so the system released heat.</li>
+<p>Notice that the warmer water is not the system, even though it is where you measured the change.</p>
+<p><strong>Problem-solving application.</strong> A cold pack contains ammonium nitrate and water in separate compartments. When you squeeze it, the salt dissolves and the pack feels cold on your ankle. Which way does heat move?</p>
+<li><strong>Choose the system.</strong> Take the dissolving salt. The water, the pouch, and your ankle are surroundings.</li>
+<li><strong>Track the surroundings.</strong> The water, pouch, and ankle cool, so they lose heat.</li>
+<li><strong>Conclude.</strong> The heat they lose goes into the system, so the dissolving salt absorbs heat.</li>
+<p>A common mistake is to reason "it feels cold, so it gives off cold." Cold is not transferred. Your ankle feels cold because heat flows <em>out of it</em> into the system.</p>
+<p>For any problem of this kind, write down what counts as the system first. Then list what is in the surroundings, note whether they warmed or cooled, and reverse that direction to describe the system.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

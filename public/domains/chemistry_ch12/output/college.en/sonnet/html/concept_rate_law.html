@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,48 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="rate-law">Rate Law</h2>
-<p>A rate law is an equation that expresses how the rate of a chemical reaction depends on the concentrations of its reactants. For a general reaction $aA + bB \rightarrow products$, the rate law takes the form</p>
-$$\text{rate} = k[A]^m[B]^n$$
-<p>where $k$ is the rate constant, and $m$ and $n$ are the reaction orders with respect to $A$ and $B$. A critical point students must internalize: $m$ and $n$ are <strong>not</strong> the stoichiometric coefficients $a$ and $b$. They must be determined experimentally, because they reflect the actual molecular mechanism of the reaction, not just its overall balanced equation. The sum $m+n$ gives the overall reaction order.</p>
-<p><strong>Worked example.</strong> Consider the reaction $2\text{NO}(g) + \text{O}_2(g) \rightarrow 2\text{NO}_2(g)$. Experiments give the following data:</p>
-<table style="border-collapse: collapse; border: 1px solid #333;">
-  <thead>
-    <tr>
-      <th style="border: 1px solid #333; padding: 6px 12px;">Trial</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$[\text{NO}]$ (M)</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$[\text{O}_2]$ (M)</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">Initial rate (M/s)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.010</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.010</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$2.5\times10^{-5}$</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.020</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.010</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$1.0\times10^{-4}$</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.010</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.020</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$5.0\times10^{-5}$</td>
-    </tr>
-  </tbody>
-</table>
-<p>Comparing Trials 1 and 2, $[\text{NO}]$ doubles while $[\text{O}_2]$ is held constant, and the rate quadruples ($2^2=4$), so $m=2$. Comparing Trials 1 and 3, $[\text{O}_2]$ doubles while $[\text{NO}]$ is held constant, and the rate doubles ($2^1=2$), so $n=1$. The rate law is therefore</p>
+<p>A <strong>rate law</strong> is an equation that shows how the speed of a reaction depends on reactant concentrations. For reactants A and B it commonly takes the form</p>
+$$\text{rate} = k[\text{A}]^m[\text{B}]^n$$
+<p>Here $k$ is the <strong>rate constant</strong>, which is fixed for a given reaction at a given temperature and catalyst. The exponents $m$ and $n$ are the <strong>reaction orders</strong>, and their sum is the overall order.</p>
+<p>The exponents must be found experimentally. They do not necessarily match the coefficients in the balanced equation, because the rate depends on the step-by-step pathway (the mechanism), which the overall equation does not show.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>For $2\,\text{NO} + \text{O}_2 \rightarrow 2\,\text{NO}_2$, three experiments at the same temperature measure the initial rate:</p>
+<p>| Experiment | $[\text{NO}]$ (M) | $[\text{O}_2]$ (M) | Initial rate (M/s) | |---|---|---|---| | 1 | 0.010 | 0.010 | $7.0 \times 10^{-3}$ | | 2 | 0.020 | 0.010 | $2.8 \times 10^{-2}$ | | 3 | 0.010 | 0.020 | $1.4 \times 10^{-2}$ |</p>
+<p><strong>Find the order in NO.</strong> From experiment 1 to 2, $[\text{NO}]$ doubles while $[\text{O}_2]$ is constant. The rate increases fourfold. Since $2^m = 4$, $m = 2$.</p>
+<p><strong>Find the order in O₂.</strong> From experiment 1 to 3, only $[\text{O}_2]$ doubles, and the rate doubles. Since $2^n = 2$, $n = 1$.</p>
 $$\text{rate} = k[\text{NO}]^2[\text{O}_2]$$
-<p>with overall order 3. Substituting any trial's values back in solves for $k$: using Trial 1, $2.5\times10^{-5} = k(0.010)^2(0.010)$, giving $k = 25\ \text{M}^{-2}\text{s}^{-1}$.</p>
-<p><strong>Problem-solving application.</strong> Once the rate law is known, it becomes a predictive tool. Suppose $[\text{NO}]$ is tripled and $[\text{O}_2]$ is halved from the original conditions in Trial 1. The new rate is</p>
-$$\text{rate}_{\text{new}} = k(3[\text{NO}])^2(0.5[\text{O}_2]) = 9 \times 0.5 \times \text{rate}_{\text{original}} = 4.5 \times \text{rate}_{\text{original}}$$
-<p>This "method of initial rates" — isolating one concentration's effect at a time — is the standard technique for determining unknown rate laws from experimental data, and mastering it is essential for interpreting reaction mechanisms in later coursework.</p>
+<p>The reaction is third order overall.</p>
+<p><strong>Find $k$</strong> using experiment 1:</p>
+$$k = \frac{7.0 \times 10^{-3}\ \text{M/s}}{(0.010\ \text{M})^2(0.010\ \text{M})} = 7.0 \times 10^{3}\ \text{M}^{-2}\text{s}^{-1}$$
+<p>The units of $k$ depend on the overall order, so checking them is a quick way to catch errors.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Once you know the rate law and $k$, you can predict rates under untested conditions.</p>
+<p><strong>Problem:</strong> A container holds $0.030$ M NO and $0.020$ M O₂. What is the initial rate? What happens if the container's volume is suddenly halved at constant temperature?</p>
+<p><strong>Solution:</strong></p>
+$$\text{rate} = (7.0 \times 10^{3})(0.030)^2(0.020) = 0.13\ \text{M/s}$$
+<p>Halving the volume doubles <em>both</em> concentrations. You do not need to recalculate from scratch: the rate is multiplied by $2^2 \times 2^1 = 8$, giving about $1.0$ M/s.</p>
+<p><strong>Strategy:</strong> To determine a rate law, compare trials in which only one concentration changes. To use one, work with ratios whenever the question asks how much faster or slower a reaction becomes.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

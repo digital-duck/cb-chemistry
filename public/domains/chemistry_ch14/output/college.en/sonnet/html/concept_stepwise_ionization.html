@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stepwise Ionization | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="stepwise-ionization">Stepwise Ionization</h2>
+<p><strong>Stepwise ionization</strong> is the loss of protons from a polyprotic acid, or the gain of protons by a polyprotic base, one at a time, with each step having its own equilibrium constant. For phosphoric acid at 25 °C:</p>
+<p>| Step | Equilibrium | $K_a$ | |---|---|---| | 1 | $\mathrm{H_3PO_4 \rightleftharpoons H^+ + H_2PO_4^-}$ | $7.5\times10^{-3}$ | | 2 | $\mathrm{H_2PO_4^- \rightleftharpoons H^+ + HPO_4^{2-}}$ | $6.2\times10^{-8}$ | | 3 | $\mathrm{HPO_4^{2-} \rightleftharpoons H^+ + PO_4^{3-}}$ | $4.8\times10^{-13}$ |</p>
+<p>Each constant is much smaller than the one before because it is harder to pull a positive proton away from an increasingly negative ion. When successive constants differ by a factor of about $10^3$ or more, you can solve the steps in order: the first sets the pH, and later steps barely change it.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Find the pH and $[\mathrm{HPO_4^{2-}}]$ in 0.100 M $\mathrm{H_3PO_4}$.</p>
+<p><strong>Step 1.</strong> Let $x = [\mathrm{H^+}] = [\mathrm{H_2PO_4^-}]$:</p>
+$$7.5\times10^{-3}=\frac{x^2}{0.100-x}$$
+<p>Because $K_{a1}$ is fairly large, $x$ cannot be neglected in the denominator. The quadratic formula gives $x = 0.0239$ M, so <strong>pH = 1.62</strong>.</p>
+<p><strong>Step 2.</strong> Start from the step 1 concentrations and let $y = [\mathrm{HPO_4^{2-}}]$:</p>
+$$6.2\times10^{-8}=\frac{(0.0239+y)(y)}{0.0239-y}$$
+<p>Since $y$ is tiny, the $0.0239$ terms cancel, giving $y \approx K_{a2} = $ <strong>$6.2\times10^{-8}$ M</strong>. This also confirms that step 2 adds a negligible amount of $\mathrm{H^+}$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Find the pH of 0.10 M $\mathrm{Na_2CO_3}$.</strong> For carbonic acid, $K_{a1}=4.3\times10^{-7}$ and $K_{a2}=4.7\times10^{-11}$.</p>
+<p>Carbonate is a base that gains protons stepwise. Its <em>first</em> step is the reverse partner of the acid's <em>last</em> ionization:</p>
+$$\mathrm{CO_3^{2-} + H_2O \rightleftharpoons HCO_3^- + OH^-}\qquad K_{b1}=\frac{K_w}{K_{a2}}=2.1\times10^{-4}$$
+<p>Solving $x^2/(0.10-x)=2.1\times10^{-4}$ gives $[\mathrm{OH^-}]=4.5\times10^{-3}$ M, so pOH = 2.35 and <strong>pH = 11.65</strong>.</p>
+<p>The second step, with $K_{b2}=K_w/K_{a1}=2.3\times10^{-8}$, contributes negligible $\mathrm{OH^-}$.</p>
+<p><strong>Strategy check:</strong> Before treating the steps separately, compare the constants. Also consider each step's strength. In $\mathrm{H_2SO_4}$, the first ionization is essentially complete, but $K_{a2}\approx1.2\times10^{-2}$ is large enough that the second step must be included in the pH calculation.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

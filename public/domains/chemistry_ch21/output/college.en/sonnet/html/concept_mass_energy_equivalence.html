@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,36 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="mass-energy-equivalence">Mass Energy Equivalence</h2>
-<p>Albert Einstein's 1905 result states that mass and energy are two expressions of the same physical quantity, related by</p>
-$$E = mc^2$$
-<p>where $E$ is the energy contained in an object at rest, $m$ is its rest mass, and $c \approx 3.00 \times 10^8\ \text{m/s}$ is the speed of light in vacuum. This is not a metaphor — it is a quantitative law derived from special relativity's requirement that physical laws hold identically for all inertial observers. Because $c^2$ is an enormous number ($9 \times 10^{16}\ \text{m}^2/\text{s}^2$), even a tiny mass corresponds to a staggering amount of energy. The equation also implies mass is not separately conserved from energy: in any process, total mass-energy is conserved, but mass can convert into other energy forms (kinetic energy, radiation) and vice versa.</p>
-<p><strong>Worked example.</strong> Suppose a nuclear reaction converts $1.0$ gram of mass entirely into energy. Converting to SI units, $m = 1.0 \times 10^{-3}\ \text{kg}$. Then</p>
-$$E = (1.0 \times 10^{-3}\ \text{kg})(3.00 \times 10^8\ \text{m/s})^2 = 9.0 \times 10^{13}\ \text{J}.$$
-<p>For comparison, this is roughly the energy released by 21 kilotons of TNT — comparable to a small nuclear weapon — from a mass smaller than a paperclip. This illustrates why nuclear reactions (fission, fusion) release far more energy per kilogram of fuel than chemical reactions: chemical bonds involve energy changes many orders of magnitude smaller, converting a negligible fraction of mass, while nuclear reactions convert a measurable fraction of nuclear mass directly into energy.</p>
-<p><strong>Problem-solving application.</strong> Mass-energy equivalence lets you calculate the energy yield of any process where a measurable "mass defect" occurs. In nuclear fission, the combined mass of the fission products is slightly less than the mass of the original nucleus; that missing mass, $\Delta m$, converts to released energy via $E = \Delta m \, c^2$. This is exactly how physicists calculate the energy output of a nuclear reactor or a star: measure (or predict from nuclear binding energies) the mass deficit between reactants and products, multiply by $c^2$, and the result is the usable energy. The same logic applies in reverse in particle accelerators, where kinetic energy is converted into new particles' rest mass. Whenever a problem gives you a "missing mass" in a nuclear or particle process, $E = \Delta m\, c^2$ is the tool that converts that mass difference into a physical, measurable energy quantity.</p>
+<p><strong>Definition.</strong> Mass and energy are two measures of the same underlying quantity. A system at rest with mass $m$ has an intrinsic <strong>rest energy</strong></p>
+$$E_0 = mc^2,$$
+<p>where $c = 2.998\times10^{8}\ \text{m/s}$ is the speed of light. The factor $c^2$ is a unit-conversion constant. It is enormous, so a tiny amount of mass corresponds to a huge amount of energy.</p>
+<p>The practical consequence is that when a system releases energy $\Delta E$ (as heat, light, or kinetic energy of products), its rest mass decreases by</p>
+$$\Delta m = \frac{\Delta E}{c^2}.$$
+<p>Mass and energy are not separately conserved in reactions. Only the combination is conserved.</p>
+<p><strong>Worked example: the energy in one gram.</strong> Convert $m = 1.00\ \text{g} = 1.00\times10^{-3}\ \text{kg}$ entirely to energy:</p>
+$$E = (1.00\times10^{-3})(2.998\times10^{8})^2 \approx 9.0\times10^{13}\ \text{J}.$$
+<p>One kilogram of TNT releases about $4.2\times10^{6}$ J, so this is the energy of roughly $2\times10^{7}$ kg of TNT, or 21,000 tons.</p>
+<p><strong>Problem-solving application: nuclear binding energy.</strong> A helium-4 nucleus has mass $4.001506$ u. Its constituents, 2 protons ($1.007276$ u each) and 2 neutrons ($1.008665$ u each), have total mass</p>
+$$2(1.007276) + 2(1.008665) = 4.031882\ \text{u}.$$
+<p>The mass defect is</p>
+$$\Delta m = 4.031882 - 4.001506 = 0.030376\ \text{u}.$$
+<p>Using $1\ \text{u}\cdot c^2 = 931.5\ \text{MeV}$,</p>
+$$E_B = (0.030376)(931.5) \approx 28.3\ \text{MeV}.$$
+<p>This is the energy released when the nucleus forms, or the energy you must supply to split it apart. Per nucleon it is about $7.1$ MeV.</p>
+<p><em>Strategy for these problems:</em></p>
+<li>Identify the masses before and after the reaction.</li>
+<li>Compute $\Delta m$ (initial minus final).</li>
+<li>Convert with $c^2$, using kg and J, or u and MeV via $931.5\ \text{MeV/u}$.</li>
+<li>Check the sign. If $\Delta m>0$, energy is released.</li>
+<p><strong>Check yourself.</strong> In the Sun, about $4.3\times10^{9}$ kg of mass is converted to energy each second. Then</p>
+$$P = \frac{\Delta m\,c^2}{\Delta t} \approx (4.3\times10^{9})(9.0\times10^{16}) \approx 3.9\times10^{26}\ \text{W},$$
+<p>which matches the Sun's measured luminosity. The Sun gets its power from this tiny, steady loss of mass.</p>
+<pre class="mermaid">flowchart LR
+    A["Separate nucleons<br/>4.031882 u"] -->|"Fuse"| B["Helium-4 nucleus<br/>4.001506 u"]
+    A -->|"Mass defect<br/>0.030376 u"| C["Released energy<br/>28.3 MeV"]</pre>
+<p><em>Forming helium-4 from its nucleons loses 0.030376 u of mass, which appears as 28.3 MeV of released energy.</em></p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

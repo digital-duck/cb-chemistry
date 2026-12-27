@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypothesis | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hypothesis">Hypothesis</h2>
+<p>A <strong>hypothesis</strong> is a tentative, testable explanation for an observation. It guides an investigation by telling you what information to gather and what results would count against your idea. A useful hypothesis has three features:</p>
+<li><strong>It explains:</strong> it proposes a cause or mechanism, not just a restatement of what you saw.</li>
+<li><strong>It predicts:</strong> it leads to a specific "if–then" expectation.</li>
+<li><strong>It can be falsified:</strong> some possible observation would show it to be wrong.</li>
+<p>A hypothesis differs from a <strong>prediction</strong>, which is the expected result of a particular test, and from a <strong>theory</strong>, which is a broad explanation supported by extensive, varied evidence.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Observation:</strong> Bean plants near a classroom window are taller than those across the room.</p>
+<p><strong>Hypothesis:</strong> Greater light exposure increases bean plant growth because it allows more photosynthesis.</p>
+<p><strong>Prediction:</strong> If light is the cause, then plants given $12$ hours of light daily will gain more dry mass than plants given $4$ hours, with other conditions held equal.</p>
+<p><strong>Test:</strong> Grow $20$ seedlings in each group. Light duration is the <em>independent variable</em>, and dry mass is the <em>dependent variable</em>. Keep temperature, water, soil, and pot size constant.</p>
+<p><strong>Result:</strong> Suppose the mean dry mass is $2.4$ g in the 12-hour group and $1.5$ g in the 4-hour group. The relative difference is</p>
+$$\frac{2.4 - 1.5}{1.5} \times 100\% = 60\%$$
+<p>This <em>supports</em> the hypothesis but does not <em>prove</em> it. You would still check the variation within each group and whether the result repeats. Dry mass is used instead of height because plants in dim light often grow tall and spindly. The original observation could therefore have had another cause, such as warmth near the window.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A student notices that bread molds faster in a kitchen than in a refrigerator and proposes, "Bread molds because of the environment." Improve this hypothesis and design a test.</p>
+<li><strong>Find the weakness.</strong> "The environment" is too vague to rule anything out.</li>
+<li><strong>Choose one cause.</strong> "Higher temperature increases the rate of mold growth on bread."</li>
+<li><strong>State a prediction.</strong> If so, slices at $22^\circ\text{C}$ will develop more mold-covered area after five days than slices at $4^\circ\text{C}$.</li>
+<li><strong>Control other variables.</strong> Use slices from one loaf in identical sealed bags, with equal moisture and darkness. Use several slices per temperature, and do not open the bags.</li>
+<li><strong>Define failure.</strong> If the warm slices show equal or less mold in repeated trials, the hypothesis is not supported and should be revised or rejected.</li>
+<p>When solving similar problems, ask: <em>What single factor am I testing, what will I measure, and what result would prove my expectation wrong?</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

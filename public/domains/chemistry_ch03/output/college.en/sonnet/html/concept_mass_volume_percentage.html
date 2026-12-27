@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mass Volume Percentage | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mass-volume-percentage">Mass Volume Percentage</h2>
+<p><strong>Definition.</strong> Mass volume percentage, written % (w/v) or % (m/v), is the number of grams of solute in every 100 mL of <strong>solution</strong>:</p>
+$$\%\,(m/v) = \frac{\text{mass of solute (g)}}{\text{volume of solution (mL)}} \times 100\%$$
+<p>A 5% (w/v) glucose solution therefore contains 5 g of glucose per 100 mL of finished solution. The denominator is the total volume of the solution, not the volume of solvent added.</p>
+<p>Strictly, this is not a unitless percentage, because it divides a mass by a volume. You should therefore always read "%(w/v)" as "grams per 100 mL" and use grams and milliliters in calculations. The measure is popular in medicine and biochemistry because solids are easy to weigh and liquids are easy to measure by volume.</p>
+<p><strong>Worked example.</strong> How would you prepare 250 mL of 0.90% (w/v) sodium chloride (normal saline)?</p>
+<li>Convert the percentage to a ratio: $0.90\% = \dfrac{0.90\ \text{g NaCl}}{100\ \text{mL solution}}$</li>
+<li>Scale to the required volume: $250\ \text{mL} \times \dfrac{0.90\ \text{g}}{100\ \text{mL}} = 2.25\ \text{g}$</li>
+<li>Prepare it: dissolve 2.25 g of NaCl in about 200 mL of water, then add water until the total volume reaches exactly 250 mL.</li>
+<p>Adding 250 mL of water directly to the salt would be incorrect, because the final volume would not be exactly 250 mL.</p>
+<p><strong>Problem-solving application.</strong> A patient is to receive 5.0% (w/v) glucose intravenously.</p>
+<p><em>(a) What mass of glucose is in a 1.5 L infusion?</em> First convert 1.5 L to 1500 mL, then multiply by the ratio:</p>
+$$1500\ \text{mL} \times \frac{5.0\ \text{g}}{100\ \text{mL}} = 75\ \text{g}$$
+<p><em>(b) What volume delivers 30 g of glucose?</em> Now the mass is known, so flip the ratio so that grams cancel:</p>
+$$30\ \text{g} \times \frac{100\ \text{mL}}{5.0\ \text{g}} = 600\ \text{mL}$$
+<p><strong>Strategy.</strong> Treat the percentage as a conversion factor between grams of solute and milliliters of solution. To find mass, multiply volume by g/100 mL. To find volume, multiply mass by 100 mL/g. Check units before calculating, converting liters to milliliters and milligrams to grams.</p>
+<p><strong>Check yourself.</strong> A 20 mL sample contains 300 mg of protein. What is its concentration in % (w/v)? Convert 300 mg to 0.30 g, then calculate $(0.30\ \text{g}/20\ \text{mL}) \times 100\% = 1.5\%$ (w/v).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

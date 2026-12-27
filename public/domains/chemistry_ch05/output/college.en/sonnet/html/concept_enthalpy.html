@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="enthalpy">Enthalpy</h2>
-<p>Enthalpy, denoted $H$, is a thermodynamic quantity defined as</p>
-$$H = U + pV$$
-<p>where $U$ is the internal energy of a system, $p$ is pressure, and $V$ is volume. This definition is not arbitrary — it is constructed so that, for a process occurring at constant pressure (the condition under which most laboratory and industrial chemistry happens, since reactions are usually open to the atmosphere), the change in enthalpy exactly equals the heat exchanged with the surroundings:</p>
-$$\Delta H = q_p$$
-<p>This equivalence follows directly from the first law of thermodynamics, $\Delta U = q + w$, combined with the fact that at constant pressure the work done by expansion is $w = -p\Delta V$. Substituting and rearranging gives $q_p = \Delta U + p\Delta V = \Delta H$. The formal derivation matters here because it explains <em>why</em> chemists track enthalpy instead of internal energy directly: enthalpy isolates the heat term in the overwhelmingly common case of constant-pressure processes, sparing us from separately accounting for pressure–volume work every time.</p>
-<p><strong>Worked example.</strong> Consider the combustion of methane, $\text{CH}_4(g) + 2\text{O}_2(g) \rightarrow \text{CO}_2(g) + 2\text{H}_2\text{O}(l)$, with $\Delta H = -890.4\ \text{kJ/mol}$. The negative sign indicates an exothermic reaction: at constant pressure, the system releases 890.4 kJ of heat per mole of methane burned. Because enthalpy is a state function, this value is independent of the reaction pathway — a principle formalized as Hess's Law, which lets us add or reverse known reaction enthalpies to compute the enthalpy of a reaction that hasn't been measured directly.</p>
-<p><strong>Problem-solving application.</strong> Suppose you want the enthalpy of forming methane from its elements, $\text{C}(s) + 2\text{H}_2(g) \rightarrow \text{CH}_4(g)$, but only combustion enthalpies are tabulated. Using Hess's Law, combine the combustion enthalpies of carbon ($-393.5\ \text{kJ/mol}$), hydrogen ($-285.8\ \text{kJ/mol}$, doubled), and methane ($-890.4\ \text{kJ/mol}$, reversed) by summing them algebraically: $-393.5 + 2(-285.8) - (-890.4) = -74.7\ \text{kJ/mol}$. This additive strategy — treating enthalpies like signed quantities in a bookkeeping equation — is the practical skill underlying most real-world thermochemistry calculations, from engine efficiency to industrial reactor design.</p>
+<p><strong>Enthalpy</strong> ($H$) is defined as</p>
+$$H = U + PV$$
+<p>where $U$ is a system's internal energy, $P$ its pressure, and $V$ its volume. Because $U$, $P$, and $V$ are all state functions, $H$ is too: $\Delta H$ depends only on the initial and final states, not on the path between them.</p>
+<p>Enthalpy is useful because many reactions occur in open containers at constant atmospheric pressure. The first law gives $\Delta U = q + w$. If the only work is expansion work, $w = -P\Delta V$. At constant pressure, $\Delta H = \Delta U + P\Delta V$, so</p>
+$$\Delta H = q_P$$
+<p>The heat you measure at constant pressure <em>is</em> the enthalpy change. A negative $\Delta H$ means the system releases heat to its surroundings. A positive $\Delta H$ means it absorbs heat from them.</p>
+<h3 id="worked-example-finding-δh-from-a-temperature-change">Worked example: finding ΔH from a temperature change</h3>
+<p>In an open, insulated cup, you mix 50.0 mL of 1.00 M HCl with 50.0 mL of 1.00 M NaOH. The temperature rises from 21.0 °C to 27.7 °C. Assume the solution has a mass of 100 g and a specific heat of $4.18\ \text{J g}^{-1}\,\text{K}^{-1}$, and that the cup absorbs no heat.</p>
+<li>Heat gained by the solution: $q = mc\Delta T = (100)(4.18)(6.7) = 2.8 \times 10^3\ \text{J}$</li>
+<li>Heat of reaction: $q_{\text{rxn}} = -2.8\ \text{kJ}$</li>
+<li>Moles of water formed: $(0.0500\ \text{L})(1.00\ \text{mol/L}) = 0.0500\ \text{mol}$</li>
+<li>Enthalpy per mole of water: $\Delta H = -2.8/0.0500 = -56\ \text{kJ/mol}$</li>
+<h3 id="problem-solving-application-predicting-heat-from-δh">Problem-solving application: predicting heat from ΔH</h3>
+<p>For the formation of carbon monoxide,</p>
+$$\text{C(s)} + \tfrac{1}{2}\text{O}_2\text{(g)} \rightarrow \text{CO(g)} \qquad \Delta H = -110.5\ \text{kJ}$$
+<p><strong>(a)</strong> How much heat is released when 56.0 g of CO forms at constant pressure?</p>
+$$56.0\ \text{g} \times \frac{1\ \text{mol}}{28.01\ \text{g}} \times \frac{-110.5\ \text{kJ}}{1\ \text{mol}} = -221\ \text{kJ}$$
+<p>The process releases 221 kJ.</p>
+<p><strong>(b)</strong> What is $\Delta H$ for decomposing 1 mol of CO back into graphite and oxygen?</p>
+<p>The initial and final states are swapped. Because $H$ is a state function, the sign reverses: $\Delta H = +110.5\ \text{kJ}$. The system must absorb this heat.</p>
+<p><strong>Strategy:</strong> write the balanced equation, match the direction of $\Delta H$ to the direction of the process, then scale by the number of moles. Doubling the amount of reaction doubles the heat.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

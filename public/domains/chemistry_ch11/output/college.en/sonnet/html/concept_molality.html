@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,21 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="molality">Molality</h2>
-<p>Molality ($m$) measures the concentration of a solution as moles of solute per kilogram of solvent:</p>
-$$m = \frac{n_{\text{solute}}}{m_{\text{solvent}} \, (\text{kg})}$$
-<p>Molality differs from molarity in a way that matters for real applications: molarity depends on the total volume of solution, which changes with temperature as liquids expand or contract. Molality depends only on mass, which is temperature-independent. This makes molality the preferred unit whenever a calculation must hold across a range of temperatures — most importantly, in colligative property calculations like freezing-point depression and boiling-point elevation.</p>
-<p><strong>Worked example.</strong> Suppose you dissolve 34.2 g of sucrose ($\text{C}_{12}\text{H}_{22}\text{O}_{11}$, molar mass 342.3 g/mol) in 500 g of water. First find moles of solute:</p>
-$$n = \frac{34.2\ \text{g}}{342.3\ \text{g/mol}} = 0.100\ \text{mol}$$
-<p>Convert solvent mass to kilograms: $500\ \text{g} = 0.500\ \text{kg}$. Then:</p>
-$$m = \frac{0.100\ \text{mol}}{0.500\ \text{kg}} = 0.200\ \text{mol/kg} = 0.200\ m$$
-<p><strong>Problem-solving application.</strong> Molality's real payoff is in predicting how a solute shifts a solvent's phase-change temperature. The freezing-point depression law states:</p>
-$$\Delta T_f = i \, K_f \, m$$
-<p>where $K_f$ is the solvent's freezing-point depression constant (for water, $1.86\ °\text{C·kg/mol}$) and $i$ is the van't Hoff factor — the number of particles the solute dissociates into (1 for sucrose, 2 for NaCl, 3 for CaCl$_2$).</p>
-<p>Suppose you want to prevent a car's coolant (water-based) from freezing above $-10.0\ °\text{C}$ using ethylene glycol (non-dissociating, $i = 1$). Solve for the required molality:</p>
-$$m = \frac{\Delta T_f}{K_f} = \frac{10.0\ °\text{C}}{1.86\ °\text{C·kg/mol}} = 5.38\ \text{mol/kg}$$
-<p>This tells an engineer exactly how many moles of glycol must be added per kilogram of water — independent of how the mixture's volume changes as it cools. This is precisely why antifreeze formulations, road de-icing salts, and cryopreservation protocols are all specified in molality rather than molarity: the calculation must remain valid as temperature — and therefore volume — changes.</p>
+<p><strong>Molality</strong> ($m$) is the number of moles of solute dissolved in each kilogram of <em>solvent</em>:</p>
+$$m = \frac{\text{moles of solute}}{\text{kilograms of solvent}}$$
+<p>Its units are mol/kg, often read as "molal." The denominator is the main difference from <strong>molarity</strong> ($M$), which is moles of solute per liter of <em>solution</em>. A liquid's volume changes as it warms or cools, so molarity changes with temperature. Mass does not, so a solution's molality stays fixed as long as no material is gained or lost. This makes molality useful for studying freezing and boiling, where temperature changes are the point.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>What is the molality of a solution made by dissolving 11.7 g of NaCl (58.44 g/mol) in 250. g of water?</p>
+<li>Convert solute mass to moles: $11.7\ \text{g} \div 58.44\ \text{g/mol} = 0.200\ \text{mol}$</li>
+<li>Convert solvent mass to kilograms: $250.\ \text{g} = 0.250\ \text{kg}$</li>
+<li>Divide: $m = 0.200\ \text{mol} \div 0.250\ \text{kg} = 0.801\ \text{mol/kg}$</li>
+<p>The calculator value is carried through step 3 and rounded at the end. Notice that the salt's mass is <em>not</em> added to the denominator.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Converting from molarity.</strong> A 3.00 M NaCl solution has a density of 1.12 g/mL. Find its molality.</p>
+<p>Choose a convenient basis of exactly 1 L of solution:</p>
+<li>Total mass: $1000\ \text{mL} \times 1.12\ \text{g/mL} = 1120\ \text{g}$</li>
+<li>Solute mass: $3.00\ \text{mol} \times 58.44\ \text{g/mol} = 175\ \text{g}$</li>
+<li>Solvent mass: $1120\ \text{g} - 175\ \text{g} = 945\ \text{g} = 0.945\ \text{kg}$</li>
+$$m = \frac{3.00\ \text{mol}}{0.945\ \text{kg}} = 3.17\ \text{mol/kg}$$
+<p><strong>Designing an antifreeze.</strong> How much ethylene glycol (62.07 g/mol) must be added to 4.00 kg of water to lower its freezing point to $-15.0\,^\circ\text{C}$?</p>
+<p>For a nonelectrolyte, freezing-point depression is $\Delta T_f = K_f m$, where $K_f = 1.86\,^\circ\text{C·kg/mol}$ for water.</p>
+$$m = \frac{15.0\,^\circ\text{C}}{1.86\,^\circ\text{C·kg/mol}} = 8.06\ \text{mol/kg}$$
+$$\text{mass} = (8.06\ \text{mol/kg})(4.00\ \text{kg})(62.07\ \text{g/mol}) = 2.00 \times 10^3\ \text{g}$$
+<p>About 2.00 kg is needed. This is an estimate, because the equation is most accurate for dilute solutions.</p>
+<p><strong>Strategy:</strong> Write down what is solute and what is solvent before calculating. If you are given the mass or volume of a whole solution, isolate the solvent's mass first.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

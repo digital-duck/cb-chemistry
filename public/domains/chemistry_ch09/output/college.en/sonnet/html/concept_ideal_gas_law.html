@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,31 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="ideal-gas-law">Ideal Gas Law</h2>
-<p>The ideal gas law relates the four measurable properties of a gas — pressure, volume, temperature, and quantity — into a single equation:</p>
+<p><strong>Definition.</strong> The ideal gas law relates the four variables that describe the state of a gas:</p>
 $$PV = nRT$$
-<p>Here $P$ is pressure (in pascals or atmospheres), $V$ is volume (in liters or cubic meters), $n$ is the amount of gas (in moles), $T$ is absolute temperature (in kelvin), and $R$ is the universal gas constant, $R = 8.314\ \text{J/(mol·K)}$, or equivalently $0.0821\ \text{L·atm/(mol·K)}$ depending on the units chosen. The law is called "ideal" because it assumes gas particles have negligible volume and no intermolecular forces — an approximation that works well for most gases at ordinary temperatures and pressures, though it breaks down at very high pressure or very low temperature, where real gases condense or deviate noticeably.</p>
-<p><strong>Worked example.</strong> Suppose a sealed 2.0 L container holds 0.50 mol of nitrogen gas at 300 K. What pressure does the gas exert? Rearranging the law to solve for pressure:</p>
-$$P = \frac{nRT}{V} = \frac{(0.50\ \text{mol})(0.0821\ \text{L·atm/(mol·K)})(300\ \text{K})}{2.0\ \text{L}} \approx 6.16\ \text{atm}$$
-<p>The units cancel cleanly because $R$ was chosen to match liters and atmospheres — a reminder that selecting the right form of $R$ is often the main source of arithmetic errors in these problems.</p>
-<p><strong>Problem-solving application.</strong> The real power of the ideal gas law is predicting how a gas responds when one variable changes while others are held fixed. Consider a scuba tank: at the surface, 12 L of air at 1 atm and 293 K is compressed into a 3.0 L cylinder, with temperature held constant. Since $n$ and $T$ don't change, $PV$ must stay constant, so $P_1V_1 = P_2V_2$, giving $P_2 = (1\ \text{atm})(12\ \text{L})/(3.0\ \text{L}) = 4\ \text{atm}$.</p>
-<p>This same idea extends naturally to cases where temperature also changes. Because $PV = nRT$ holds at every state of a fixed amount of gas, the ratio $PV/T$ must be the same before and after any change, letting you solve for whichever variable — pressure, volume, or temperature — is unknown, without needing to know $n$ or $R$ explicitly, since they cancel out. For example, if that same 12 L of surface air at 293 K were instead compressed to 3.0 L <em>and</em> warmed to 310 K, the same equality of ratios would let a diver find the resulting pressure directly from the known before-and-after values.</p>
+<p>Here $P$ is absolute pressure, $V$ is volume, $n$ is the amount in moles, $T$ is temperature in <strong>kelvin</strong>, and $R$ is the universal gas constant: $0.08206\ \text{L·atm·mol}^{-1}\text{K}^{-1}$, or equivalently $8.314\ \text{J·mol}^{-1}\text{K}^{-1}$.</p>
+<p>The law combines four simpler relationships: Boyle's ($V \propto 1/P$), Charles's ($V \propto T$), Amontons's ($P \propto T$), and Avogadro's ($V \propto n$). It assumes gas particles have negligible volume and do not attract one another. Real gases come closest to this behavior at low pressure and high temperature.</p>
+<pre class="mermaid">flowchart TD
+    B["Boyle: V ∝ 1/P"] --> I["PV = nRT"]
+    C["Charles: V ∝ T"] --> I
+    A["Amontons: P ∝ T"] --> I
+    V["Avogadro: V ∝ n"] --> I</pre>
+<p><em>Four empirical gas laws combine into the ideal gas law.</em></p>
+<p><strong>Worked example.</strong> What volume does 0.500 mol of $\text{O}_2$ occupy at 25 °C and 1.20 atm?</p>
+<li>Convert temperature: $T = 25 + 273.15 = 298\ \text{K}$.</li>
+<li>Solve for the unknown: $V = nRT/P$.</li>
+<li>Substitute:</li>
+$$V = \frac{(0.500)(0.08206)(298)}{1.20} = 10.2\ \text{L}$$
+<p>The units of mol, K, and atm cancel, leaving liters. As a check, one mole near room conditions occupies about 24 L, so half a mole at slightly elevated pressure should occupy a bit less than 12 L.</p>
+<p><strong>Problem-solving application.</strong> A sealed 2.00 L flask contains 0.180 g of an unknown gas at 100 °C and 0.983 atm. Identify whether it is more likely $\text{N}_2$, $\text{Ar}$, or $\text{CO}_2$.</p>
+<p><em>Strategy:</em> Find the moles from $PVT$ data, then compute molar mass, $M = m/n$.</p>
+$$n = \frac{PV}{RT} = \frac{(0.983)(2.00)}{(0.08206)(373)} = 0.0642\ \text{mol}$$
+$$M = \frac{0.180\ \text{g}}{0.0642\ \text{mol}} = 2.80\ \text{g/mol}$$
+<p>None of the candidates is close: their molar masses are 28, 40, and 44 g/mol. A result exactly ten times smaller than that of $\text{N}_2$ suggests a recording error in the mass. If the mass was actually 1.80 g, then $M = 28.0\ \text{g/mol}$, consistent with $\text{N}_2$. The original data should be checked before drawing that conclusion.</p>
+<p><strong>Habits for solving problems:</strong> always use kelvin, match the units of $R$ to your pressure and volume units, and sanity-check the answer. When $n$ is constant and conditions change, skip $R$ and use</p>
+$$\frac{P_1V_1}{T_1} = \frac{P_2V_2}{T_2}$$
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

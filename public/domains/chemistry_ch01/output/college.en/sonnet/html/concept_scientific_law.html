@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Law | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="scientific-law">Scientific Law</h2>
+<p>A <strong>scientific law</strong> is a concise statement that summarizes a large number of observations and describes or predicts how some part of nature behaves under stated conditions. It is often written mathematically. A law tells you <em>what</em> happens. A <strong>theory</strong> explains <em>why</em> it happens. Laws do not "graduate" from theories, and both rest on extensive evidence.</p>
+<p>Every law has a <strong>domain of validity</strong>. New evidence can narrow that domain or refine the law.</p>
+<pre class="mermaid">flowchart LR
+    A[Repeated observations] --> B[Pattern]
+    B --> C[Scientific law: what happens]
+    C --> D[Prediction]
+    D --> E[Test by experiment]
+    E -->|disagrees| F[Refine law or limits]
+    A --> G[Theory: why it happens]
+    G -.explains.-> C</pre>
+<p><em>How a law arises from observations, is tested through predictions, and is explained by a theory.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Boyle's law</strong> states that for a fixed amount of gas at constant temperature, pressure is inversely proportional to volume:</p>
+$$P_1V_1 = P_2V_2$$
+<p>A syringe holds $60.0\ \text{mL}$ of air at $1.00\ \text{atm}$. You slowly push the plunger to $20.0\ \text{mL}$. What is the new pressure?</p>
+<li><strong>Check the conditions.</strong> The syringe is sealed (fixed amount), and slow compression lets the temperature stay constant.</li>
+<li><strong>Solve for the unknown.</strong> $P_2 = \dfrac{P_1V_1}{V_2}$</li>
+<li><strong>Substitute.</strong> $P_2 = \dfrac{(1.00\ \text{atm})(60.0\ \text{mL})}{20.0\ \text{mL}} = 3.00\ \text{atm}$</li>
+<li><strong>Sanity check.</strong> The volume fell to one third, so the pressure should triple. It does.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A student compresses a gas quickly and records:</p>
+<p>| Trial | $V$ (mL) | $P$ (atm) | $PV$ (atm·mL) | |---|---|---|---| | Start | 60.0 | 1.00 | 60.0 | | Fast push | 20.0 | 3.60 | 72.0 |</p>
+<p>Does this disprove Boyle's law?</p>
+<p><strong>Reasoning:</strong> The product $PV$ should be constant, but it rose by 20%. Before rejecting the law, check its conditions. Rapid compression heats a gas, so temperature was <em>not</em> constant. The law was applied outside its domain. To test this explanation, wait for the syringe to return to room temperature. If there are no leaks, the pressure should settle near $3.00\ \text{atm}$.</p>
+<p><strong>Strategy for any law-based problem:</strong></p>
+<li>Identify the law that links your known and unknown quantities.</li>
+<li>Verify that its conditions hold.</li>
+<li>Calculate with consistent units.</li>
+<li>Check that the result makes physical sense.</li>
+<li>If data disagree, examine assumptions and measurements before questioning the law. Persistent, reproducible disagreement means the law needs revision.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

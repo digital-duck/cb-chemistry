@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avogadros Number | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="avogadro-s-number">Avogadro's Number</h2>
+<p><strong>Avogadro's number</strong> is the number of particles in exactly one mole of a substance:</p>
+$$N_A = 6.02214076 \times 10^{23}\ \text{mol}^{-1}$$
+<p>This is an exact, defined value. For most calculations, $6.022 \times 10^{23}\ \text{mol}^{-1}$ is sufficient.</p>
+<p>A <strong>mole</strong> is a counting unit, like a dozen, but vastly larger. The "particles" can be atoms, molecules, or ions, so always state which you are counting. Converting between moles $n$ and number of particles $N$ takes one step:</p>
+$$N = n \times N_A \qquad\qquad n = \frac{N}{N_A}$$
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>A beaker holds 0.250 mol of water. How many molecules, and how many atoms, does it contain?</strong></p>
+<li>Convert moles to molecules:</li>
+$$N = (0.250\ \text{mol})(6.022 \times 10^{23}\ \text{mol}^{-1}) = 1.51 \times 10^{23}\ \text{molecules}$$
+<li>Each $\text{H}_2\text{O}$ molecule contains 3 atoms (2 hydrogen, 1 oxygen):</li>
+$$3 \times (1.506 \times 10^{23}) = 4.52 \times 10^{23}\ \text{atoms}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A sample of ibuprofen, $\text{C}_{13}\text{H}_{18}\text{O}_2$, contains $9.70 \times 10^{-4}$ mol of the compound. How many carbon atoms does it contain?</strong></p>
+<p><em>Plan:</em> moles of ibuprofen → molecules → carbon atoms.</p>
+$$9.70 \times 10^{-4}\ \text{mol} \times \frac{6.022 \times 10^{23}\ \text{molecules}}{1\ \text{mol}} \times \frac{13\ \text{C atoms}}{1\ \text{molecule}} = 7.59 \times 10^{21}\ \text{C atoms}$$
+<p><em>Check:</em> The sample is about one-thousandth of a mole, so there should be roughly $6 \times 10^{20}$ molecules and 13 times as many carbon atoms. The answer is reasonable.</p>
+<p><strong>Common pitfalls</strong></p>
+<li>Stopping at molecules when the question asks for atoms.</li>
+<li>Multiplying by $N_A$ when you should divide. A count of particles should be huge, while a number of moles in a lab sample is usually modest.</li>
+<li>Leaving the type of particle unstated. One mole of $\text{O}_2$ contains $N_A$ molecules but $2N_A$ oxygen atoms.</li>
+<p><strong>Try it:</strong> A balloon contains $2.50 \times 10^{22}$ helium atoms. How many moles of helium is this? You should get 0.0415 mol.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van Der Waals Equation | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="van-der-waals-equation">Van Der Waals Equation</h2>
+<p>The <strong>van der Waals equation</strong> corrects the ideal gas law, $PV = nRT$, for two things that law ignores: molecules attract one another, and they take up space.</p>
+$$\left(P + a\frac{n^2}{V^2}\right)(V - nb) = nRT$$
+<li><strong>Attraction term, $a n^2/V^2$:</strong> Neighboring molecules pull inward on a molecule about to hit the wall, so the measured pressure $P$ is lower than it would be without attractions. Adding this term compensates. Stronger intermolecular forces mean a larger $a$.</li>
+<li><strong>Volume term, $nb$:</strong> The space available for molecules to move in is less than the container volume $V$. Larger molecules generally have a larger $b$.</li>
+<p>Both corrections shrink as $V/n$ grows, so real gases behave almost ideally at low pressure and high temperature.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the pressure of 1.00 mol of $\text{CO}_2$ in a 0.500 L vessel at 300 K. Use $a = 3.64\ \text{L}^2\,\text{atm/mol}^2$, $b = 0.0427\ \text{L/mol}$, and $R = 0.08206\ \text{L atm/(mol K)}$.</p>
+<p>Solve for $P$:</p>
+$$P = \frac{nRT}{V - nb} - \frac{an^2}{V^2}$$
+$$P = \frac{(1.00)(0.08206)(300)}{0.500 - (1.00)(0.0427)} - \frac{(3.64)(1.00)^2}{(0.500)^2} = 53.8 - 14.6 = 39.3\ \text{atm}$$
+<p>The ideal gas law predicts 49.2 atm. The volume correction alone raises the pressure to 53.8 atm, but attraction lowers it by 14.6 atm. Attraction therefore dominates under these conditions.</p>
+<h3 id="problem-solving-application-finding-temperature">Problem-Solving Application: Finding Temperature</h3>
+<p>An experiment requires 1.00 mol of $\text{CO}_2$ in the same 0.500 L vessel to reach 50.0 atm. To what temperature must it be heated?</p>
+<p><strong>1. Rearrange for the unknown.</strong></p>
+$$T = \frac{\left(P + an^2/V^2\right)(V - nb)}{nR}$$
+<p><strong>2. Evaluate each correction.</strong></p>
+<li>Corrected pressure: $50.0 + 14.56 = 64.56$ atm</li>
+<li>Available volume: $0.500 - 0.0427 = 0.4573$ L</li>
+<p><strong>3. Solve.</strong></p>
+$$T = \frac{(64.56)(0.4573)}{(1.00)(0.08206)} = 360\ \text{K}$$
+<p><strong>4. Interpret the result.</strong> The ideal gas law gives $T = PV/nR = 305$ K, about 55 K too low. A heater set using the ideal value would fail to reach the target pressure, because intermolecular attractions reduce the pressure the gas exerts on the walls. The gas must be hotter to make up the difference.</p>
+<p><strong>Strategy:</strong> Identify the unknown, compare your answer with the ideal gas estimate, check that units match those of $a$ and $b$, and interpret the direction of the deviation. Remember that van der Waals is still an approximation, and it becomes less accurate at very high densities and near the critical point.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

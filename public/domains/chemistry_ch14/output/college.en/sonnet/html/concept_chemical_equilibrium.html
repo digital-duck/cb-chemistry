@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,14 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="chemical-equilibrium">Chemical Equilibrium</h2>
-<p>Chemical equilibrium describes the state a reversible reaction reaches when the forward and reverse reactions occur at equal rates, so the measurable concentrations of reactants and products stop changing. This is a <em>dynamic</em> balance, not a stationary one: molecules keep converting in both directions, but the net composition holds steady. For a general reaction $aA + bB \rightleftharpoons cC + dD$, the equilibrium condition is captured by the equilibrium constant expression:</p>
+<p><strong>Definition.</strong> A reversible reaction reaches <strong>chemical equilibrium</strong> when the forward and reverse reactions proceed at equal rates in a closed system. Concentrations then stop changing, but the state is <em>dynamic</em>: molecules keep reacting in both directions.</p>
+<p>For $aA + bB \rightleftharpoons cC + dD$ at a fixed temperature, the <strong>equilibrium constant</strong> is</p>
 $$K_c = \frac{[C]^c[D]^d}{[A]^a[B]^b}$$
-<p>where bracketed terms are equilibrium molar concentrations. $K_c$ is fixed at a given temperature; its value tells you whether products or reactants are favored at equilibrium (large $K_c$ means mostly products; small $K_c$ means mostly reactants). This law of mass action is genuinely a mathematical result — it follows from equating forward and reverse reaction rates — so the notation is necessary here, not decorative.</p>
-<p><strong>Worked example.</strong> Consider the reaction $\text{N}_2(g) + 3\text{H}_2(g) \rightleftharpoons 2\text{NH}_3(g)$ with $K_c = 0.50$ at some temperature. Suppose at equilibrium $[\text{N}_2] = 1.0\ \text{M}$, $[\text{H}_2] = 2.0\ \text{M}$. Solve for $[\text{NH}_3]$:</p>
-$$0.50 = \frac{[\text{NH}_3]^2}{(1.0)(2.0)^3} \implies [\text{NH}_3]^2 = 0.50 \times 8.0 = 4.0 \implies [\text{NH}_3] = 2.0\ \text{M}$$
-<p><strong>Problem-solving application.</strong> A common exam-style task is predicting how a system responds to disturbance, using Le Chatelier's principle alongside the equilibrium expression. Suppose you compress the container above, doubling all concentrations at equilibrium. Compute the reaction quotient $Q_c$ using the new concentrations and compare it to $K_c$: if $Q_c < K_c$, the reaction shifts forward (toward products) to restore equilibrium; if $Q_c > K_c$, it shifts backward. This $Q$-versus-$K$ comparison is the standard problem-solving tool chemists and engineers use — in industrial ammonia synthesis, wastewater treatment, and blood pH buffering alike — to predict shifts before doing detailed calculations, then confirm the direction quantitatively by resolving for new equilibrium concentrations using an ICE (Initial–Change–Equilibrium) table.</p>
+<p>using equilibrium molar concentrations. Pure solids and pure liquids are omitted. A large $K_c$ favors products; a small $K_c$ favors reactants. Only a temperature change alters $K_c$ for a given reaction.</p>
+<p>The <strong>reaction quotient</strong> $Q$ has the same form but uses concentrations at any moment. If $Q < K_c$, the net reaction runs forward; if $Q > K_c$, it runs in reverse; if $Q = K_c$, the system is at equilibrium.</p>
+<p><strong>Worked example.</strong> For $\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)$, $K_c = 49.0$ at a certain temperature. A flask initially contains $1.00\ \text{M}$ H$_2$ and $1.00\ \text{M}$ I$_2$. Find the equilibrium concentrations.</p>
+<p>Let $x$ be the amount of H$_2$ that reacts, in mol/L.</p>
+<p>| | H$_2$ | I$_2$ | HI | |---|---|---|---| | Initial | 1.00 | 1.00 | 0 | | Change | $-x$ | $-x$ | $+2x$ | | Equilibrium | $1.00-x$ | $1.00-x$ | $2x$ |</p>
+$$49.0 = \frac{(2x)^2}{(1.00-x)^2} \;\Rightarrow\; 7.00 = \frac{2x}{1.00-x} \;\Rightarrow\; x = 0.778$$
+<p>So $[\text{H}_2] = [\text{I}_2] = 0.22\ \text{M}$ and $[\text{HI}] = 1.56\ \text{M}$. Only the positive square root gives physically possible concentrations.</p>
+<p><strong>Problem-solving application.</strong> Suppose extra H$_2$ is added to this equilibrium mixture, raising $[\text{H}_2]$ to $1.00\ \text{M}$. Which way will the reaction shift?</p>
+$$Q = \frac{(1.56)^2}{(1.00)(0.22)} \approx 11$$
+<p>Since $Q < 49.0$, the net reaction runs forward, consuming some of the added H$_2$ and forming more HI. This agrees with <strong>Le Châtelier's principle</strong>: a disturbed equilibrium shifts in the direction that partially offsets the disturbance.</p>
+<p>A general strategy for equilibrium problems:</p>
+<li>Write the balanced equation and the $K$ expression.</li>
+<li>Calculate $Q$ if the direction of change is unclear.</li>
+<li>Build an initial–change–equilibrium table.</li>
+<li>Solve for $x$ and reject impossible roots.</li>
+<li>Check by substituting your answers back into $K$.</li>
+<p>A catalyst speeds both directions equally, so it helps a system reach equilibrium sooner without changing the equilibrium composition.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

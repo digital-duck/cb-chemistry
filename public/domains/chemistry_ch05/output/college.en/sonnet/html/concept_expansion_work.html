@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,20 +43,36 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="expansion-work">Expansion Work</h2>
-<p>When a gas expands or is compressed, it can transfer energy to or from its surroundings by pushing against an external pressure. This transfer is called expansion work (or pressure–volume work), and it is one of the two main channels — alongside heat — by which energy moves in and out of a thermodynamic system.</p>
-<p>Consider a gas confined in a cylinder by a movable piston, with external pressure $P_{ext}$ pushing on the piston. If the gas expands by a small volume $dV$, it pushes the piston outward against $P_{ext}$, doing work on the surroundings. The work done <em>by</em> the gas is:</p>
-$$dw = -P_{ext}\, dV$$
-<p>The negative sign follows the convention that work done by the system (expansion, $dV > 0$) removes energy from the system, while work done on the system (compression, $dV < 0$) adds energy to it. Integrating over a finite change in volume:</p>
-$$w = -\int_{V_1}^{V_2} P_{ext}\, dV$$
-<p>For expansion against a <em>constant</em> external pressure, this simplifies to $w = -P_{ext}(V_2 - V_1)$.</p>
-<p><strong>Worked example.</strong> A gas expands from $V_1 = 2.0\ \text{L}$ to $V_2 = 5.0\ \text{L}$ against a constant external pressure of $1.0\ \text{atm}$. The work done is:</p>
-$$w = -(1.0\ \text{atm})(5.0 - 2.0\ \text{L}) = -3.0\ \text{L·atm} \approx -304\ \text{J}$$
-<p>The negative sign confirms the gas loses energy to the surroundings as it expands.</p>
-<p>Now compare this to a <em>reversible</em> expansion, where $P_{ext}$ is adjusted at every instant to nearly match the internal pressure $P$ of the gas (using the ideal gas law, $P = nRT/V$). For an isothermal reversible expansion:</p>
-$$w = -nRT \ln\left(\frac{V_2}{V_1}\right)$$
-<p>This reversible path always extracts <em>more</em> work from the gas than any single-step irreversible expansion between the same two volumes — a result you can verify by comparing the area under the $P$–$V$ curve in each case. This distinction matters in practical problem-solving: engineers designing engines or turbines care about how close a real (irreversible) process comes to the theoretical reversible maximum, since that gap represents lost potential work. Recognizing which type of process a problem describes — constant external pressure versus reversible, quasi-static change — is the key first step in correctly calculating $w$.</p>
+<p><strong>Expansion work</strong> is the energy a system transfers when its volume changes against an external pressure. A gas that expands must push back its surroundings, such as a piston or the atmosphere, and this costs the gas energy. For a constant external pressure $P_{ext}$,</p>
+$$w = -P_{ext}\,\Delta V = -P_{ext}(V_{final} - V_{initial})$$
+<p>The minus sign follows the chemistry convention that $w$ is work done <em>on</em> the system:</p>
+<li><strong>Expansion</strong> ($\Delta V > 0$): $w < 0$, so the system does work and loses energy.</li>
+<li><strong>Compression</strong> ($\Delta V < 0$): $w > 0$, so the surroundings do work on the system.</li>
+<li><strong>No volume change</strong>, or expansion into a vacuum ($P_{ext} = 0$): $w = 0$.</li>
+<p>The pressure that matters is the <em>external</em> one, the resistance being pushed against. Pressure in atm times volume in liters gives L·atm, where $1\ \text{L·atm} = 101.325\ \text{J}$.</p>
+<pre class="mermaid">flowchart LR
+    A["Gas system"] --> B{"Volume change?"}
+    B -->|Expands| C["w < 0: gas does work"]
+    B -->|Compressed| D["w > 0: work done on gas"]
+    B -->|Constant| E["w = 0"]</pre>
+<p><em>The direction of the volume change sets the sign of expansion work.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A gas in a cylinder expands from 2.00 L to 7.00 L against a constant pressure of 1.50 atm. Find $w$ in joules.</p>
+$$\Delta V = 7.00 - 2.00 = 5.00\ \text{L}$$
+$$w = -(1.50\ \text{atm})(5.00\ \text{L}) = -7.50\ \text{L·atm}$$
+$$w = -7.50 \times 101.325 = -760\ \text{J}$$
+<p>The negative sign confirms that the gas did 760 J of work on its surroundings.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Reactions that produce or consume gas can do expansion work. Consider decomposing 50.0 g of calcium carbonate in an open container at 1.00 atm and 1100 K:</p>
+$$\text{CaCO}_3(s) \rightarrow \text{CaO}(s) + \text{CO}_2(g)$$
+<p><strong>Strategy:</strong> The volumes of solids are negligible, so $\Delta V$ comes from the gas. Applying the ideal gas law at constant pressure and temperature gives $P\Delta V = \Delta n_{gas}RT$, where $\Delta n_{gas}$ is the change in moles of gas. Therefore,</p>
+$$w = -\Delta n_{gas}RT$$
+<p><strong>Solve:</strong> The moles of $\text{CaCO}_3$ are $50.0 / 100.09 = 0.500$ mol, so $\Delta n_{gas} = +0.500$ mol.</p>
+$$w = -(0.500\ \text{mol})(8.314\ \text{J mol}^{-1}\text{K}^{-1})(1100\ \text{K}) = -4.57\ \text{kJ}$$
+<p>The $\text{CO}_2$ does 4.57 kJ of work pushing back the atmosphere. If the container were instead sealed and rigid, its volume could not change, so no expansion work would be done.</p>
+<p><strong>Check yourself:</strong> What is the sign of $w$ for $\text{N}_2(g) + 3\text{H}_2(g) \rightarrow 2\text{NH}_3(g)$ at constant $T$ and $P$? Since $\Delta n_{gas} = -2$, $w$ is positive: the surroundings compress the system.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

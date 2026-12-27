@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amphiprotic Species | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="amphiprotic-species">Amphiprotic Species</h2>
+<p>An <strong>amphiprotic species</strong> is a substance that can either donate or accept a proton ($\mathrm{H^+}$). It acts as a Brønsted-Lowry acid when it meets a stronger base and as a Brønsted-Lowry base when it meets a stronger acid. To qualify, it needs both a removable hydrogen and a lone pair that can bond to an incoming proton. Water, $\mathrm{HCO_3^-}$, $\mathrm{HSO_3^-}$, $\mathrm{H_2PO_4^-}$, and amino acids are common examples. A related term, <em>amphoteric</em>, is broader: it covers anything that reacts as both an acid and a base, including substances such as $\mathrm{Al_2O_3}$ that have no proton to donate.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Show that hydrogen carbonate, $\mathrm{HCO_3^-}$, is amphiprotic.</strong></p>
+<p>With a strong base, it donates a proton:</p>
+$$\mathrm{HCO_3^- + OH^- \rightleftharpoons CO_3^{2-} + H_2O}$$
+<p>With a strong acid, it accepts one:</p>
+$$\mathrm{HCO_3^- + H_3O^+ \rightleftharpoons H_2CO_3 + H_2O}$$
+<p>Each product differs from $\mathrm{HCO_3^-}$ by exactly one $\mathrm{H^+}$. $\mathrm{CO_3^{2-}}$ is its conjugate base, and $\mathrm{H_2CO_3}$ is its conjugate acid.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Is an aqueous solution of $\mathrm{NaHCO_3}$ acidic or basic?</strong> At 25 °C, carbonic acid has $K_{a1} = 4.3\times10^{-7}$ and $K_{a2} = 4.7\times10^{-11}$.</p>
+<p><strong>Step 1: Identify the species.</strong> $\mathrm{Na^+}$ is a spectator ion. $\mathrm{HCO_3^-}$ is amphiprotic, so two reactions with water compete.</p>
+<p><strong>Step 2: Find the constant for each role.</strong></p>
+<p>As an acid, $\mathrm{HCO_3^-}$ forms $\mathrm{CO_3^{2-}}$, so $K_a = K_{a2} = 4.7\times10^{-11}$.</p>
+<p>As a base, it forms $\mathrm{H_2CO_3}$, so</p>
+$$K_b = \frac{K_w}{K_{a1}} = \frac{1.0\times10^{-14}}{4.3\times10^{-7}} = 2.3\times10^{-8}$$
+<p><strong>Step 3: Compare.</strong> $K_b$ is about 500 times larger than $K_a$, so proton acceptance dominates and the solution is <strong>basic</strong>.</p>
+<p><strong>Step 4: Estimate the pH.</strong> For a reasonably concentrated solution of an amphiprotic ion:</p>
+$$\mathrm{pH} \approx \tfrac{1}{2}(\mathrm{p}K_{a1} + \mathrm{p}K_{a2}) = \tfrac{1}{2}(6.37 + 10.33) = 8.35$$
+<p>This agrees with Step 3. Notice that the estimate does not depend on concentration, although it breaks down for very dilute solutions.</p>
+<p><strong>Try it:</strong> For $\mathrm{H_2PO_4^-}$, use $K_{a1} = 7.5\times10^{-3}$ and $K_{a2} = 6.2\times10^{-8}$. You should predict an acidic solution with a pH near 4.7.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

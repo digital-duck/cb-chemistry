@@ -86,14 +86,124 @@
         "file": "output/college.zh/sonnet/html/book_density_calculation_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "chemistry",
+        "file": "output/college.en/sonnet/html/book_chemistry.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "weight",
+        "file": "output/college.en/sonnet/html/book_weight.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "physical_change",
+        "file": "output/college.en/sonnet/html/book_physical_change.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "chemical_change",
+        "file": "output/college.en/sonnet/html/book_chemical_change.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "extensive_property",
+        "file": "output/college.en/sonnet/html/book_extensive_property.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "exact_number",
+        "file": "output/college.en/sonnet/html/book_exact_number.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "accuracy",
+        "file": "output/college.en/sonnet/html/book_accuracy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "symbolic_domain",
+        "file": "output/college.en/sonnet/html/book_symbolic_domain.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "heterogeneous_mixture",
+        "file": "output/college.en/sonnet/html/book_heterogeneous_mixture.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "homogeneous_mixture",
+        "file": "output/college.en/sonnet/html/book_homogeneous_mixture.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "law_of_conservation_of_matter",
+        "file": "output/college.en/sonnet/html/book_law_of_conservation_of_matter.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "si_prefixes",
+        "file": "output/college.en/sonnet/html/book_si_prefixes.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "scientific_method",
+        "file": "output/college.en/sonnet/html/book_scientific_method.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "rounding",
+        "file": "output/college.en/sonnet/html/book_rounding.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "unit_conversion_factor",
+        "file": "output/college.en/sonnet/html/book_unit_conversion_factor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "energy",
+        "file": "output/college.zh/sonnet/html/book_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "weight",
+        "file": "output/college.zh/sonnet/html/book_weight_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
       {
+        "name": "accuracy",
+        "label": "Accuracy",
+        "file": "output/college.en/sonnet/html/concept_accuracy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "atom",
         "label": "Atom",
         "file": "output/college.en/sonnet/html/concept_atom.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "atom_zh",
@@ -103,10 +213,18 @@
         "language": "zh"
       },
       {
+        "name": "chemical_change",
+        "label": "Chemical Change",
+        "file": "output/college.en/sonnet/html/concept_chemical_change.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "chemical_property",
         "label": "Chemical Property",
         "file": "output/college.en/sonnet/html/concept_chemical_property.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "chemical_property_zh",
@@ -116,10 +234,18 @@
         "language": "zh"
       },
       {
+        "name": "chemistry",
+        "label": "Chemistry",
+        "file": "output/college.en/sonnet/html/concept_chemistry.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "compound",
         "label": "Compound",
         "file": "output/college.en/sonnet/html/concept_compound.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "compound_zh",
@@ -132,13 +258,15 @@
         "name": "density",
         "label": "Density",
         "file": "output/college.en/sonnet/html/concept_density.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "density_calculation",
         "label": "Density Calculation",
         "file": "output/college.en/sonnet/html/concept_density_calculation.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "density_calculation_zh",
@@ -158,7 +286,8 @@
         "name": "dimensional_analysis",
         "label": "Dimensional Analysis",
         "file": "output/college.en/sonnet/html/concept_dimensional_analysis.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "dimensional_analysis_zh",
@@ -171,7 +300,8 @@
         "name": "element",
         "label": "Element",
         "file": "output/college.en/sonnet/html/concept_element.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "element_zh",
@@ -184,13 +314,57 @@
         "name": "energy",
         "label": "Energy",
         "file": "output/college.en/sonnet/html/concept_energy.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "energy_zh",
+        "label": "Energy Zh",
+        "file": "output/college.zh/sonnet/html/concept_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "exact_number",
+        "label": "Exact Number",
+        "file": "output/college.en/sonnet/html/concept_exact_number.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "extensive_property",
+        "label": "Extensive Property",
+        "file": "output/college.en/sonnet/html/concept_extensive_property.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "heterogeneous_mixture",
+        "label": "Heterogeneous Mixture",
+        "file": "output/college.en/sonnet/html/concept_heterogeneous_mixture.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "homogeneous_mixture",
+        "label": "Homogeneous Mixture",
+        "file": "output/college.en/sonnet/html/concept_homogeneous_mixture.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "hypothesis",
+        "label": "Hypothesis",
+        "file": "output/college.en/sonnet/html/concept_hypothesis.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "intensive_property",
         "label": "Intensive Property",
         "file": "output/college.en/sonnet/html/concept_intensive_property.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "intensive_property_zh",
@@ -200,10 +374,25 @@
         "language": "zh"
       },
       {
+        "name": "law_of_conservation_of_matter",
+        "label": "Law Of Conservation Of Matter",
+        "file": "output/college.en/sonnet/html/concept_law_of_conservation_of_matter.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "macroscopic_domain",
+        "label": "Macroscopic Domain",
+        "file": "output/college.en/sonnet/html/concept_macroscopic_domain.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "mass",
         "label": "Mass",
         "file": "output/college.en/sonnet/html/concept_mass.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "mass_zh",
@@ -216,7 +405,8 @@
         "name": "matter",
         "label": "Matter",
         "file": "output/college.en/sonnet/html/concept_matter.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "matter_zh",
@@ -229,13 +419,15 @@
         "name": "measurement",
         "label": "Measurement",
         "file": "output/college.en/sonnet/html/concept_measurement.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "measurement_uncertainty",
         "label": "Measurement Uncertainty",
         "file": "output/college.en/sonnet/html/concept_measurement_uncertainty.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "measurement_uncertainty_zh",
@@ -252,10 +444,32 @@
         "language": "zh"
       },
       {
+        "name": "microscopic_domain",
+        "label": "Microscopic Domain",
+        "file": "output/college.en/sonnet/html/concept_microscopic_domain.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "mixture",
+        "label": "Mixture",
+        "file": "output/college.en/sonnet/html/concept_mixture.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "molecule",
+        "label": "Molecule",
+        "file": "output/college.en/sonnet/html/concept_molecule.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "periodic_table",
         "label": "Periodic Table",
         "file": "output/college.en/sonnet/html/concept_periodic_table.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "periodic_table_zh",
@@ -265,10 +479,18 @@
         "language": "zh"
       },
       {
+        "name": "physical_change",
+        "label": "Physical Change",
+        "file": "output/college.en/sonnet/html/concept_physical_change.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "physical_property",
         "label": "Physical Property",
         "file": "output/college.en/sonnet/html/concept_physical_property.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "physical_property_zh",
@@ -281,13 +503,15 @@
         "name": "plasma",
         "label": "Plasma",
         "file": "output/college.en/sonnet/html/concept_plasma.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "precision",
         "label": "Precision",
         "file": "output/college.en/sonnet/html/concept_precision.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "precision_zh",
@@ -300,7 +524,8 @@
         "name": "pure_substance",
         "label": "Pure Substance",
         "file": "output/college.en/sonnet/html/concept_pure_substance.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "pure_substance_zh",
@@ -310,10 +535,53 @@
         "language": "zh"
       },
       {
+        "name": "rounding",
+        "label": "Rounding",
+        "file": "output/college.en/sonnet/html/concept_rounding.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "scientific_law",
+        "label": "Scientific Law",
+        "file": "output/college.en/sonnet/html/concept_scientific_law.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "scientific_method",
+        "label": "Scientific Method",
+        "file": "output/college.en/sonnet/html/concept_scientific_method.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "scientific_notation",
+        "label": "Scientific Notation",
+        "file": "output/college.en/sonnet/html/concept_scientific_notation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "scientific_theory",
+        "label": "Scientific Theory",
+        "file": "output/college.en/sonnet/html/concept_scientific_theory.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "si_prefixes",
+        "label": "Si Prefixes",
+        "file": "output/college.en/sonnet/html/concept_si_prefixes.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "si_units",
         "label": "Si Units",
         "file": "output/college.en/sonnet/html/concept_si_units.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "si_units_zh",
@@ -326,7 +594,8 @@
         "name": "significant_figures",
         "label": "Significant Figures",
         "file": "output/college.en/sonnet/html/concept_significant_figures.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "significant_figures_zh",
@@ -339,19 +608,29 @@
         "name": "states_of_matter",
         "label": "States Of Matter",
         "file": "output/college.en/sonnet/html/concept_states_of_matter.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "symbolic_domain",
+        "label": "Symbolic Domain",
+        "file": "output/college.en/sonnet/html/concept_symbolic_domain.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "temperature",
         "label": "Temperature",
         "file": "output/college.en/sonnet/html/concept_temperature.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "temperature_scale_conversion",
         "label": "Temperature Scale Conversion",
         "file": "output/college.en/sonnet/html/concept_temperature_scale_conversion.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "temperature_scale_conversion_zh",
@@ -368,15 +647,37 @@
         "language": "zh"
       },
       {
+        "name": "unit_conversion_factor",
+        "label": "Unit Conversion Factor",
+        "file": "output/college.en/sonnet/html/concept_unit_conversion_factor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "volume",
         "label": "Volume",
         "file": "output/college.en/sonnet/html/concept_volume.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "volume_zh",
         "label": "Volume Zh",
         "file": "output/college.zh/sonnet/html/concept_volume_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "weight",
+        "label": "Weight",
+        "file": "output/college.en/sonnet/html/concept_weight.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "weight_zh",
+        "label": "Weight Zh",
+        "file": "output/college.zh/sonnet/html/concept_weight_zh.html",
         "model": "sonnet",
         "language": "zh"
       }
@@ -464,6 +765,60 @@
       {
         "target": "predicting_ion_formation",
         "file": "output/college.zh/sonnet/html/book_predicting_ion_formation_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "law_of_definite_proportions",
+        "file": "output/college.en/sonnet/html/book_law_of_definite_proportions.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "law_of_multiple_proportions",
+        "file": "output/college.en/sonnet/html/book_law_of_multiple_proportions.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "law_of_conservation_of_matter",
+        "file": "output/college.en/sonnet/html/book_law_of_conservation_of_matter.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "mass_number",
+        "file": "output/college.en/sonnet/html/book_mass_number.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "empirical_formula",
+        "file": "output/college.en/sonnet/html/book_empirical_formula.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "isomers",
+        "file": "output/college.en/sonnet/html/book_isomers.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "element_classification",
+        "file": "output/college.en/sonnet/html/book_element_classification.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "law_of_conservation_of_matter",
+        "file": "output/college.zh/sonnet/html/book_law_of_conservation_of_matter_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "mass_number",
+        "file": "output/college.zh/sonnet/html/book_mass_number_zh.html",
         "model": "sonnet",
         "language": "zh"
       }
@@ -652,6 +1007,13 @@
         "language": "en"
       },
       {
+        "name": "element_classification",
+        "label": "Element Classification",
+        "file": "output/college.en/sonnet/html/concept_element_classification.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "element_families",
         "label": "Element Families",
         "file": "output/college.en/sonnet/html/concept_element_families.html",
@@ -671,6 +1033,13 @@
         "file": "output/college.zh/sonnet/html/concept_element_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "empirical_formula",
+        "label": "Empirical Formula",
+        "file": "output/college.en/sonnet/html/concept_empirical_formula.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "ion",
@@ -715,6 +1084,13 @@
         "language": "zh"
       },
       {
+        "name": "isomers",
+        "label": "Isomers",
+        "file": "output/college.en/sonnet/html/concept_isomers.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "isotope",
         "label": "Isotope",
         "file": "output/college.en/sonnet/html/concept_isotope.html",
@@ -729,11 +1105,53 @@
         "language": "zh"
       },
       {
+        "name": "law_of_conservation_of_matter",
+        "label": "Law Of Conservation Of Matter",
+        "file": "output/college.en/sonnet/html/concept_law_of_conservation_of_matter.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "law_of_conservation_of_matter_zh",
+        "label": "Law Of Conservation Of Matter Zh",
+        "file": "output/college.zh/sonnet/html/concept_law_of_conservation_of_matter_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "law_of_definite_proportions",
+        "label": "Law Of Definite Proportions",
+        "file": "output/college.en/sonnet/html/concept_law_of_definite_proportions.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "law_of_multiple_proportions",
+        "label": "Law Of Multiple Proportions",
+        "file": "output/college.en/sonnet/html/concept_law_of_multiple_proportions.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "mass",
         "label": "Mass",
         "file": "output/college.en/sonnet/html/concept_mass.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "name": "mass_number",
+        "label": "Mass Number",
+        "file": "output/college.en/sonnet/html/concept_mass_number.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "mass_number_zh",
+        "label": "Mass Number Zh",
+        "file": "output/college.zh/sonnet/html/concept_mass_number_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       },
       {
         "name": "mass_spectrometry",
@@ -895,6 +1313,13 @@
         "file": "output/college.zh/sonnet/html/concept_proton_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "structural_formula",
+        "label": "Structural Formula",
+        "file": "output/college.en/sonnet/html/concept_structural_formula.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "pdfs": [
@@ -961,9 +1386,76 @@
         "file": "output/college.zh/sonnet/html/book_dilution_equation_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "avogadros_number",
+        "file": "output/college.en/sonnet/html/book_avogadros_number.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "aqueous_solution",
+        "file": "output/college.en/sonnet/html/book_aqueous_solution.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "molecular_mass",
+        "file": "output/college.en/sonnet/html/book_molecular_mass.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "percent_composition",
+        "file": "output/college.en/sonnet/html/book_percent_composition.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "mass_percentage",
+        "file": "output/college.en/sonnet/html/book_mass_percentage.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "volume_percentage",
+        "file": "output/college.en/sonnet/html/book_volume_percentage.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "mass_volume_percentage",
+        "file": "output/college.en/sonnet/html/book_mass_volume_percentage.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "parts_per_million",
+        "file": "output/college.en/sonnet/html/book_parts_per_million.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "parts_per_billion",
+        "file": "output/college.en/sonnet/html/book_parts_per_billion.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "molecular_formula",
+        "file": "output/college.en/sonnet/html/book_molecular_formula.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
+      {
+        "name": "aqueous_solution",
+        "label": "Aqueous Solution",
+        "file": "output/college.en/sonnet/html/concept_aqueous_solution.html",
+        "model": "sonnet",
+        "language": "en"
+      },
       {
         "name": "atomic_mass",
         "label": "Atomic Mass",
@@ -977,6 +1469,13 @@
         "file": "output/college.zh/sonnet/html/concept_atomic_mass_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "avogadros_number",
+        "label": "Avogadros Number",
+        "file": "output/college.en/sonnet/html/concept_avogadros_number.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "concentration",
@@ -1021,6 +1520,20 @@
         "language": "zh"
       },
       {
+        "name": "empirical_formula",
+        "label": "Empirical Formula",
+        "file": "output/college.en/sonnet/html/concept_empirical_formula.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "empirical_formula_mass",
+        "label": "Empirical Formula Mass",
+        "file": "output/college.en/sonnet/html/concept_empirical_formula_mass.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "formula_mass",
         "label": "Formula Mass",
         "file": "output/college.en/sonnet/html/concept_formula_mass.html",
@@ -1047,6 +1560,20 @@
         "file": "output/college.zh/sonnet/html/concept_mass_mole_conversion_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "mass_percentage",
+        "label": "Mass Percentage",
+        "file": "output/college.en/sonnet/html/concept_mass_percentage.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "mass_volume_percentage",
+        "label": "Mass Volume Percentage",
+        "file": "output/college.en/sonnet/html/concept_mass_volume_percentage.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "molar_mass",
@@ -1091,6 +1618,41 @@
         "language": "zh"
       },
       {
+        "name": "molecular_formula",
+        "label": "Molecular Formula",
+        "file": "output/college.en/sonnet/html/concept_molecular_formula.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "molecular_mass",
+        "label": "Molecular Mass",
+        "file": "output/college.en/sonnet/html/concept_molecular_mass.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "parts_per_billion",
+        "label": "Parts Per Billion",
+        "file": "output/college.en/sonnet/html/concept_parts_per_billion.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "parts_per_million",
+        "label": "Parts Per Million",
+        "file": "output/college.en/sonnet/html/concept_parts_per_million.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "percent_composition",
+        "label": "Percent Composition",
+        "file": "output/college.en/sonnet/html/concept_percent_composition.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "solute",
         "label": "Solute",
         "file": "output/college.en/sonnet/html/concept_solute.html",
@@ -1131,6 +1693,13 @@
         "file": "output/college.zh/sonnet/html/concept_solvent_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "volume_percentage",
+        "label": "Volume Percentage",
+        "file": "output/college.en/sonnet/html/concept_volume_percentage.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ]
   },
@@ -1210,9 +1779,126 @@
         "file": "output/college.zh/sonnet/html/book_combustion_analysis_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "avogadros_number",
+        "file": "output/college.en/sonnet/html/book_avogadros_number.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "strong_acid",
+        "file": "output/college.en/sonnet/html/book_strong_acid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "weak_acid",
+        "file": "output/college.en/sonnet/html/book_weak_acid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "strong_base",
+        "file": "output/college.en/sonnet/html/book_strong_base.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "weak_base",
+        "file": "output/college.en/sonnet/html/book_weak_base.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "neutralization_reaction",
+        "file": "output/college.en/sonnet/html/book_neutralization_reaction.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "solubility_rules",
+        "file": "output/college.en/sonnet/html/book_solubility_rules.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "stoichiometric_factor",
+        "file": "output/college.en/sonnet/html/book_stoichiometric_factor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "quantitative_analysis",
+        "file": "output/college.en/sonnet/html/book_quantitative_analysis.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "net_ionic_equation",
+        "file": "output/college.en/sonnet/html/book_net_ionic_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "oxidizing_agent",
+        "file": "output/college.en/sonnet/html/book_oxidizing_agent.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "reducing_agent",
+        "file": "output/college.en/sonnet/html/book_reducing_agent.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "half_reaction_method",
+        "file": "output/college.en/sonnet/html/book_half_reaction_method.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "single_displacement_reaction",
+        "file": "output/college.en/sonnet/html/book_single_displacement_reaction.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "excess_reactant",
+        "file": "output/college.en/sonnet/html/book_excess_reactant.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "percent_yield",
+        "file": "output/college.en/sonnet/html/book_percent_yield.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
+      {
+        "name": "acid",
+        "label": "Acid",
+        "file": "output/college.en/sonnet/html/concept_acid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "acid_base_reaction",
+        "label": "Acid Base Reaction",
+        "file": "output/college.en/sonnet/html/concept_acid_base_reaction.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "actual_yield",
+        "label": "Actual Yield",
+        "file": "output/college.en/sonnet/html/concept_actual_yield.html",
+        "model": "sonnet",
+        "language": "en"
+      },
       {
         "name": "atom_economy",
         "label": "Atom Economy",
@@ -1228,6 +1914,13 @@
         "language": "zh"
       },
       {
+        "name": "avogadros_number",
+        "label": "Avogadros Number",
+        "file": "output/college.en/sonnet/html/concept_avogadros_number.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "balanced_equation",
         "label": "Balanced Equation",
         "file": "output/college.en/sonnet/html/concept_balanced_equation.html",
@@ -1240,6 +1933,13 @@
         "file": "output/college.zh/sonnet/html/concept_balanced_equation_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "base",
+        "label": "Base",
+        "file": "output/college.en/sonnet/html/concept_base.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "chemical_equation",
@@ -1298,6 +1998,13 @@
         "language": "zh"
       },
       {
+        "name": "complete_ionic_equation",
+        "label": "Complete Ionic Equation",
+        "file": "output/college.en/sonnet/html/concept_complete_ionic_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "equivalence_point",
         "label": "Equivalence Point",
         "file": "output/college.en/sonnet/html/concept_equivalence_point.html",
@@ -1312,6 +2019,13 @@
         "language": "zh"
       },
       {
+        "name": "excess_reactant",
+        "label": "Excess Reactant",
+        "file": "output/college.en/sonnet/html/concept_excess_reactant.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "gravimetric_analysis",
         "label": "Gravimetric Analysis",
         "file": "output/college.en/sonnet/html/concept_gravimetric_analysis.html",
@@ -1324,6 +2038,13 @@
         "file": "output/college.zh/sonnet/html/concept_gravimetric_analysis_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "half_reaction_method",
+        "label": "Half Reaction Method",
+        "file": "output/college.en/sonnet/html/concept_half_reaction_method.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "law_of_conservation_of_matter",
@@ -1396,6 +2117,27 @@
         "language": "zh"
       },
       {
+        "name": "molecular_equation",
+        "label": "Molecular Equation",
+        "file": "output/college.en/sonnet/html/concept_molecular_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "net_ionic_equation",
+        "label": "Net Ionic Equation",
+        "file": "output/college.en/sonnet/html/concept_net_ionic_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "neutralization_reaction",
+        "label": "Neutralization Reaction",
+        "file": "output/college.en/sonnet/html/concept_neutralization_reaction.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "oxidation",
         "label": "Oxidation",
         "file": "output/college.en/sonnet/html/concept_oxidation.html",
@@ -1424,6 +2166,48 @@
         "language": "zh"
       },
       {
+        "name": "oxidizing_agent",
+        "label": "Oxidizing Agent",
+        "file": "output/college.en/sonnet/html/concept_oxidizing_agent.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "percent_yield",
+        "label": "Percent Yield",
+        "file": "output/college.en/sonnet/html/concept_percent_yield.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "precipitation_reaction",
+        "label": "Precipitation Reaction",
+        "file": "output/college.en/sonnet/html/concept_precipitation_reaction.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "product",
+        "label": "Product",
+        "file": "output/college.en/sonnet/html/concept_product.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "quantitative_analysis",
+        "label": "Quantitative Analysis",
+        "file": "output/college.en/sonnet/html/concept_quantitative_analysis.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "reactant",
+        "label": "Reactant",
+        "file": "output/college.en/sonnet/html/concept_reactant.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "redox_reaction",
         "label": "Redox Reaction",
         "file": "output/college.en/sonnet/html/concept_redox_reaction.html",
@@ -1436,6 +2220,13 @@
         "file": "output/college.zh/sonnet/html/concept_redox_reaction_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "reducing_agent",
+        "label": "Reducing Agent",
+        "file": "output/college.en/sonnet/html/concept_reducing_agent.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "reduction",
@@ -1452,6 +2243,41 @@
         "language": "zh"
       },
       {
+        "name": "single_displacement_reaction",
+        "label": "Single Displacement Reaction",
+        "file": "output/college.en/sonnet/html/concept_single_displacement_reaction.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "solubility",
+        "label": "Solubility",
+        "file": "output/college.en/sonnet/html/concept_solubility.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "solubility_rules",
+        "label": "Solubility Rules",
+        "file": "output/college.en/sonnet/html/concept_solubility_rules.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "spectator_ion",
+        "label": "Spectator Ion",
+        "file": "output/college.en/sonnet/html/concept_spectator_ion.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "stoichiometric_factor",
+        "label": "Stoichiometric Factor",
+        "file": "output/college.en/sonnet/html/concept_stoichiometric_factor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "stoichiometry",
         "label": "Stoichiometry",
         "file": "output/college.en/sonnet/html/concept_stoichiometry.html",
@@ -1464,6 +2290,20 @@
         "file": "output/college.zh/sonnet/html/concept_stoichiometry_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "strong_acid",
+        "label": "Strong Acid",
+        "file": "output/college.en/sonnet/html/concept_strong_acid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "strong_base",
+        "label": "Strong Base",
+        "file": "output/college.en/sonnet/html/concept_strong_base.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "theoretical_yield",
@@ -1492,6 +2332,20 @@
         "file": "output/college.zh/sonnet/html/concept_titration_analysis_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "weak_acid",
+        "label": "Weak Acid",
+        "file": "output/college.en/sonnet/html/concept_weak_acid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "weak_base",
+        "label": "Weak Base",
+        "file": "output/college.en/sonnet/html/concept_weak_base.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ]
   },
@@ -1559,6 +2413,60 @@
         "file": "output/college.zh/sonnet/html/book_reaction_enthalpy_from_formation_data_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "potential_energy",
+        "file": "output/college.en/sonnet/html/book_potential_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "exothermic_process",
+        "file": "output/college.en/sonnet/html/book_exothermic_process.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "endothermic_process",
+        "file": "output/college.en/sonnet/html/book_endothermic_process.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "first_law_of_thermodynamics",
+        "file": "output/college.en/sonnet/html/book_first_law_of_thermodynamics.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "heat_transfer_equation",
+        "file": "output/college.en/sonnet/html/book_heat_transfer_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "coffee_cup_calorimeter",
+        "file": "output/college.en/sonnet/html/book_coffee_cup_calorimeter.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "standard_enthalpy_of_combustion",
+        "file": "output/college.en/sonnet/html/book_standard_enthalpy_of_combustion.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "potential_energy",
+        "file": "output/college.zh/sonnet/html/book_potential_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "first_law_of_thermodynamics",
+        "file": "output/college.zh/sonnet/html/book_first_law_of_thermodynamics_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -1589,6 +2497,20 @@
         "file": "output/college.zh/sonnet/html/concept_calorimetry_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "coffee_cup_calorimeter",
+        "label": "Coffee Cup Calorimeter",
+        "file": "output/college.en/sonnet/html/concept_coffee_cup_calorimeter.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "endothermic_process",
+        "label": "Endothermic Process",
+        "file": "output/college.en/sonnet/html/concept_endothermic_process.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "energy",
@@ -1633,6 +2555,13 @@
         "language": "zh"
       },
       {
+        "name": "exothermic_process",
+        "label": "Exothermic Process",
+        "file": "output/college.en/sonnet/html/concept_exothermic_process.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "expansion_work",
         "label": "Expansion Work",
         "file": "output/college.en/sonnet/html/concept_expansion_work.html",
@@ -1643,6 +2572,20 @@
         "name": "expansion_work_zh",
         "label": "Expansion Work Zh",
         "file": "output/college.zh/sonnet/html/concept_expansion_work_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "first_law_of_thermodynamics",
+        "label": "First Law Of Thermodynamics",
+        "file": "output/college.en/sonnet/html/concept_first_law_of_thermodynamics.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "first_law_of_thermodynamics_zh",
+        "label": "First Law Of Thermodynamics Zh",
+        "file": "output/college.zh/sonnet/html/concept_first_law_of_thermodynamics_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -1666,6 +2609,13 @@
         "file": "output/college.zh/sonnet/html/concept_heat_capacity_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "heat_transfer_equation",
+        "label": "Heat Transfer Equation",
+        "file": "output/college.en/sonnet/html/concept_heat_transfer_equation.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "heat_zh",
@@ -1717,6 +2667,20 @@
         "language": "zh"
       },
       {
+        "name": "law_of_conservation_of_energy",
+        "label": "Law Of Conservation Of Energy",
+        "file": "output/college.en/sonnet/html/concept_law_of_conservation_of_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "law_of_conservation_of_energy_zh",
+        "label": "Law Of Conservation Of Energy Zh",
+        "file": "output/college.zh/sonnet/html/concept_law_of_conservation_of_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "metal_identification_by_specific_heat",
         "label": "Metal Identification By Specific Heat",
         "file": "output/college.en/sonnet/html/concept_metal_identification_by_specific_heat.html",
@@ -1741,6 +2705,20 @@
         "name": "nutritional_calorie_zh",
         "label": "Nutritional Calorie Zh",
         "file": "output/college.zh/sonnet/html/concept_nutritional_calorie_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "potential_energy",
+        "label": "Potential Energy",
+        "file": "output/college.en/sonnet/html/concept_potential_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "potential_energy_zh",
+        "label": "Potential Energy Zh",
+        "file": "output/college.zh/sonnet/html/concept_potential_energy_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -1785,6 +2763,13 @@
         "file": "output/college.zh/sonnet/html/concept_specific_heat_capacity_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "standard_enthalpy_of_combustion",
+        "label": "Standard Enthalpy Of Combustion",
+        "file": "output/college.en/sonnet/html/concept_standard_enthalpy_of_combustion.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "standard_enthalpy_of_formation",
@@ -1978,6 +2963,30 @@
         "file": "output/college.zh/sonnet/html/book_periodic_trends_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "blackbody_radiation",
+        "file": "output/college.en/sonnet/html/book_blackbody_radiation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "electronic_transition",
+        "file": "output/college.en/sonnet/html/book_electronic_transition.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "orbital_shapes",
+        "file": "output/college.en/sonnet/html/book_orbital_shapes.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "radial_nodes",
+        "file": "output/college.en/sonnet/html/book_radial_nodes.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
@@ -2038,6 +3047,13 @@
         "language": "zh"
       },
       {
+        "name": "blackbody_radiation",
+        "label": "Blackbody Radiation",
+        "file": "output/college.en/sonnet/html/concept_blackbody_radiation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "bohr_model",
         "label": "Bohr Model",
         "file": "output/college.en/sonnet/html/concept_bohr_model.html",
@@ -2050,6 +3066,13 @@
         "file": "output/college.zh/sonnet/html/concept_bohr_model_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "continuous_spectrum",
+        "label": "Continuous Spectrum",
+        "file": "output/college.en/sonnet/html/concept_continuous_spectrum.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "core_electrons",
@@ -2192,6 +3215,13 @@
         "language": "zh"
       },
       {
+        "name": "electronic_transition",
+        "label": "Electronic Transition",
+        "file": "output/college.en/sonnet/html/concept_electronic_transition.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "energy_level",
         "label": "Energy Level",
         "file": "output/college.en/sonnet/html/concept_energy_level.html",
@@ -2206,6 +3236,13 @@
         "language": "zh"
       },
       {
+        "name": "excited_state",
+        "label": "Excited State",
+        "file": "output/college.en/sonnet/html/concept_excited_state.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "frequency",
         "label": "Frequency",
         "file": "output/college.en/sonnet/html/concept_frequency.html",
@@ -2218,6 +3255,13 @@
         "file": "output/college.zh/sonnet/html/concept_frequency_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "ground_state",
+        "label": "Ground State",
+        "file": "output/college.en/sonnet/html/concept_ground_state.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "heisenberg_uncertainty_principle",
@@ -2346,6 +3390,13 @@
         "language": "zh"
       },
       {
+        "name": "orbital_shapes",
+        "label": "Orbital Shapes",
+        "file": "output/college.en/sonnet/html/concept_orbital_shapes.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "pauli_exclusion_principle",
         "label": "Pauli Exclusion Principle",
         "file": "output/college.en/sonnet/html/concept_pauli_exclusion_principle.html",
@@ -2470,6 +3521,13 @@
         "file": "output/college.zh/sonnet/html/concept_quantization_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "radial_nodes",
+        "label": "Radial Nodes",
+        "file": "output/college.en/sonnet/html/concept_radial_nodes.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "rydberg_formula",
@@ -2665,9 +3723,58 @@
         "file": "output/college.zh/sonnet/html/book_polar_molecule_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "single_bond",
+        "file": "output/college.en/sonnet/html/book_single_bond.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "double_bond",
+        "file": "output/college.en/sonnet/html/book_double_bond.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "triple_bond",
+        "file": "output/college.en/sonnet/html/book_triple_bond.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "pure_covalent_bond",
+        "file": "output/college.en/sonnet/html/book_pure_covalent_bond.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "octet_rule_exceptions",
+        "file": "output/college.en/sonnet/html/book_octet_rule_exceptions.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "resonance_hybrid",
+        "file": "output/college.en/sonnet/html/book_resonance_hybrid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "bond_angle",
+        "file": "output/college.en/sonnet/html/book_bond_angle.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
+      {
+        "name": "bond_angle",
+        "label": "Bond Angle",
+        "file": "output/college.en/sonnet/html/concept_bond_angle.html",
+        "model": "sonnet",
+        "language": "en"
+      },
       {
         "name": "bond_dipole_moment",
         "label": "Bond Dipole Moment",
@@ -2753,6 +3860,13 @@
         "language": "zh"
       },
       {
+        "name": "double_bond",
+        "label": "Double Bond",
+        "file": "output/college.en/sonnet/html/concept_double_bond.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "electron_affinity",
         "label": "Electron Affinity",
         "file": "output/college.en/sonnet/html/concept_electron_affinity.html",
@@ -2835,6 +3949,13 @@
         "file": "output/college.zh/sonnet/html/concept_enthalpy_estimation_bond_energies_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "formal_charge",
+        "label": "Formal Charge",
+        "file": "output/college.en/sonnet/html/concept_formal_charge.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "ion",
@@ -2977,6 +4098,27 @@
         "language": "zh"
       },
       {
+        "name": "noble_gas_configuration",
+        "label": "Noble Gas Configuration",
+        "file": "output/college.en/sonnet/html/concept_noble_gas_configuration.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "octet_rule",
+        "label": "Octet Rule",
+        "file": "output/college.en/sonnet/html/concept_octet_rule.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "octet_rule_exceptions",
+        "label": "Octet Rule Exceptions",
+        "file": "output/college.en/sonnet/html/concept_octet_rule_exceptions.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "periodic_table_trends",
         "label": "Periodic Table Trends",
         "file": "output/college.en/sonnet/html/concept_periodic_table_trends.html",
@@ -3017,6 +4159,41 @@
         "file": "output/college.zh/sonnet/html/concept_polar_molecule_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "pure_covalent_bond",
+        "label": "Pure Covalent Bond",
+        "file": "output/college.en/sonnet/html/concept_pure_covalent_bond.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "resonance",
+        "label": "Resonance",
+        "file": "output/college.en/sonnet/html/concept_resonance.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "resonance_hybrid",
+        "label": "Resonance Hybrid",
+        "file": "output/college.en/sonnet/html/concept_resonance_hybrid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "single_bond",
+        "label": "Single Bond",
+        "file": "output/college.en/sonnet/html/concept_single_bond.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "triple_bond",
+        "label": "Triple Bond",
+        "file": "output/college.en/sonnet/html/concept_triple_bond.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "valence_electrons",
@@ -3100,6 +4277,72 @@
         "file": "output/college.zh/sonnet/html/book_computational_chemistry_drug_design_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "vsepr_theory",
+        "file": "output/college.en/sonnet/html/book_vsepr_theory.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "bond_distance",
+        "file": "output/college.en/sonnet/html/book_bond_distance.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "bond_energy",
+        "file": "output/college.en/sonnet/html/book_bond_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "sp_hybridization",
+        "file": "output/college.en/sonnet/html/book_sp_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "sp2_hybridization",
+        "file": "output/college.en/sonnet/html/book_sp2_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "sp3_hybridization",
+        "file": "output/college.en/sonnet/html/book_sp3_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "sp3d_hybridization",
+        "file": "output/college.en/sonnet/html/book_sp3d_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "sp3d2_hybridization",
+        "file": "output/college.en/sonnet/html/book_sp3d2_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "restricted_rotation",
+        "file": "output/college.en/sonnet/html/book_restricted_rotation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "electron_delocalization",
+        "file": "output/college.en/sonnet/html/book_electron_delocalization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "vsepr_theory",
+        "file": "output/college.zh/sonnet/html/book_vsepr_theory_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -3146,6 +4389,20 @@
         "language": "zh"
       },
       {
+        "name": "bond_distance",
+        "label": "Bond Distance",
+        "file": "output/college.en/sonnet/html/concept_bond_distance.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "bond_energy",
+        "label": "Bond Energy",
+        "file": "output/college.en/sonnet/html/concept_bond_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "bond_order",
         "label": "Bond Order",
         "file": "output/college.en/sonnet/html/concept_bond_order.html",
@@ -3188,6 +4445,13 @@
         "language": "zh"
       },
       {
+        "name": "covalent_bond",
+        "label": "Covalent Bond",
+        "file": "output/college.en/sonnet/html/concept_covalent_bond.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "diamagnetism",
         "label": "Diamagnetism",
         "file": "output/college.en/sonnet/html/concept_diamagnetism.html",
@@ -3216,6 +4480,13 @@
         "language": "zh"
       },
       {
+        "name": "electron_delocalization",
+        "label": "Electron Delocalization",
+        "file": "output/college.en/sonnet/html/concept_electron_delocalization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "homonuclear_diatomic_mo_configurations",
         "label": "Homonuclear Diatomic Mo Configurations",
         "file": "output/college.en/sonnet/html/concept_homonuclear_diatomic_mo_configurations.html",
@@ -3230,6 +4501,13 @@
         "language": "zh"
       },
       {
+        "name": "hybridization",
+        "label": "Hybridization",
+        "file": "output/college.en/sonnet/html/concept_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "lcao",
         "label": "Lcao",
         "file": "output/college.en/sonnet/html/concept_lcao.html",
@@ -3242,6 +4520,13 @@
         "file": "output/college.zh/sonnet/html/concept_lcao_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "lewis_structure",
+        "label": "Lewis Structure",
+        "file": "output/college.en/sonnet/html/concept_lewis_structure.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "molecular_orbital",
@@ -3272,6 +4557,20 @@
         "language": "zh"
       },
       {
+        "name": "multiple_bonds",
+        "label": "Multiple Bonds",
+        "file": "output/college.en/sonnet/html/concept_multiple_bonds.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "orbital_overlap",
+        "label": "Orbital Overlap",
+        "file": "output/college.en/sonnet/html/concept_orbital_overlap.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "paramagnetism",
         "label": "Paramagnetism",
         "file": "output/college.en/sonnet/html/concept_paramagnetism.html",
@@ -3286,6 +4585,41 @@
         "language": "zh"
       },
       {
+        "name": "pi_bond",
+        "label": "Pi Bond",
+        "file": "output/college.en/sonnet/html/concept_pi_bond.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "resonance",
+        "label": "Resonance",
+        "file": "output/college.en/sonnet/html/concept_resonance.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "restricted_rotation",
+        "label": "Restricted Rotation",
+        "file": "output/college.en/sonnet/html/concept_restricted_rotation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "sigma_bond",
+        "label": "Sigma Bond",
+        "file": "output/college.en/sonnet/html/concept_sigma_bond.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "sp_hybridization",
+        "label": "Sp Hybridization",
+        "file": "output/college.en/sonnet/html/concept_sp_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "sp_mixing",
         "label": "Sp Mixing",
         "file": "output/college.en/sonnet/html/concept_sp_mixing.html",
@@ -3296,6 +4630,55 @@
         "name": "sp_mixing_zh",
         "label": "Sp Mixing Zh",
         "file": "output/college.zh/sonnet/html/concept_sp_mixing_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "sp2_hybridization",
+        "label": "Sp2 Hybridization",
+        "file": "output/college.en/sonnet/html/concept_sp2_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "sp3_hybridization",
+        "label": "Sp3 Hybridization",
+        "file": "output/college.en/sonnet/html/concept_sp3_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "sp3d_hybridization",
+        "label": "Sp3D Hybridization",
+        "file": "output/college.en/sonnet/html/concept_sp3d_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "sp3d2_hybridization",
+        "label": "Sp3D2 Hybridization",
+        "file": "output/college.en/sonnet/html/concept_sp3d2_hybridization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "valence_bond_theory",
+        "label": "Valence Bond Theory",
+        "file": "output/college.en/sonnet/html/concept_valence_bond_theory.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vsepr_theory",
+        "label": "Vsepr Theory",
+        "file": "output/college.en/sonnet/html/concept_vsepr_theory.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vsepr_theory_zh",
+        "label": "Vsepr Theory Zh",
+        "file": "output/college.zh/sonnet/html/concept_vsepr_theory_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -3403,6 +4786,72 @@
         "file": "output/college.zh/sonnet/html/book_gas_collection_over_water_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "pressure_units",
+        "file": "output/college.en/sonnet/html/book_pressure_units.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "diffusion",
+        "file": "output/college.en/sonnet/html/book_diffusion.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "mean_free_path",
+        "file": "output/college.en/sonnet/html/book_mean_free_path.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "combined_gas_law",
+        "file": "output/college.en/sonnet/html/book_combined_gas_law.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "standard_molar_volume",
+        "file": "output/college.en/sonnet/html/book_standard_molar_volume.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "gas_density",
+        "file": "output/college.en/sonnet/html/book_gas_density.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "compressibility_factor",
+        "file": "output/college.en/sonnet/html/book_compressibility_factor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "maxwell_boltzmann_distribution",
+        "file": "output/college.en/sonnet/html/book_maxwell_boltzmann_distribution.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "diffusion",
+        "file": "output/college.zh/sonnet/html/book_diffusion_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "van_der_waals_equation",
+        "file": "output/college.en/sonnet/html/book_van_der_waals_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "root_mean_square_speed",
+        "file": "output/college.en/sonnet/html/book_root_mean_square_speed.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
@@ -3463,6 +4912,13 @@
         "language": "zh"
       },
       {
+        "name": "average_kinetic_energy",
+        "label": "Average Kinetic Energy",
+        "file": "output/college.en/sonnet/html/concept_average_kinetic_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "avogadros_law",
         "label": "Avogadros Law",
         "file": "output/college.en/sonnet/html/concept_avogadros_law.html",
@@ -3519,6 +4975,20 @@
         "language": "zh"
       },
       {
+        "name": "combined_gas_law",
+        "label": "Combined Gas Law",
+        "file": "output/college.en/sonnet/html/concept_combined_gas_law.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "compressibility_factor",
+        "label": "Compressibility Factor",
+        "file": "output/college.en/sonnet/html/concept_compressibility_factor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "daltons_law",
         "label": "Daltons Law",
         "file": "output/college.en/sonnet/html/concept_daltons_law.html",
@@ -3543,6 +5013,20 @@
         "name": "density_zh",
         "label": "Density Zh",
         "file": "output/college.zh/sonnet/html/concept_density_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "diffusion",
+        "label": "Diffusion",
+        "file": "output/college.en/sonnet/html/concept_diffusion.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "diffusion_zh",
+        "label": "Diffusion Zh",
+        "file": "output/college.zh/sonnet/html/concept_diffusion_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -3587,6 +5071,13 @@
         "file": "output/college.zh/sonnet/html/concept_gas_collection_over_water_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "gas_density",
+        "label": "Gas Density",
+        "file": "output/college.en/sonnet/html/concept_gas_density.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "gas_stoichiometry",
@@ -3659,6 +5150,20 @@
         "language": "zh"
       },
       {
+        "name": "intermolecular_forces",
+        "label": "Intermolecular Forces",
+        "file": "output/college.en/sonnet/html/concept_intermolecular_forces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "kinetic_molecular_theory",
+        "label": "Kinetic Molecular Theory",
+        "file": "output/college.en/sonnet/html/concept_kinetic_molecular_theory.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "manometer",
         "label": "Manometer",
         "file": "output/college.en/sonnet/html/concept_manometer.html",
@@ -3671,6 +5176,20 @@
         "file": "output/college.zh/sonnet/html/concept_manometer_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "maxwell_boltzmann_distribution",
+        "label": "Maxwell Boltzmann Distribution",
+        "file": "output/college.en/sonnet/html/concept_maxwell_boltzmann_distribution.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "mean_free_path",
+        "label": "Mean Free Path",
+        "file": "output/college.en/sonnet/html/concept_mean_free_path.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "molar_mass",
@@ -3715,6 +5234,20 @@
         "language": "zh"
       },
       {
+        "name": "molecular_volume",
+        "label": "Molecular Volume",
+        "file": "output/college.en/sonnet/html/concept_molecular_volume.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "non_ideal_gas_behavior",
+        "label": "Non Ideal Gas Behavior",
+        "file": "output/college.en/sonnet/html/concept_non_ideal_gas_behavior.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "partial_pressure",
         "label": "Partial Pressure",
         "file": "output/college.en/sonnet/html/concept_partial_pressure.html",
@@ -3736,11 +5269,39 @@
         "language": "en"
       },
       {
+        "name": "pressure_units",
+        "label": "Pressure Units",
+        "file": "output/college.en/sonnet/html/concept_pressure_units.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "pressure_zh",
         "label": "Pressure Zh",
         "file": "output/college.zh/sonnet/html/concept_pressure_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "root_mean_square_speed",
+        "label": "Root Mean Square Speed",
+        "file": "output/college.en/sonnet/html/concept_root_mean_square_speed.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "standard_conditions_stp",
+        "label": "Standard Conditions Stp",
+        "file": "output/college.en/sonnet/html/concept_standard_conditions_stp.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "standard_molar_volume",
+        "label": "Standard Molar Volume",
+        "file": "output/college.en/sonnet/html/concept_standard_molar_volume.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "temperature_kelvin",
@@ -3769,6 +5330,13 @@
         "file": "output/college.zh/sonnet/html/concept_uranium_enrichment_by_diffusion_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "van_der_waals_equation",
+        "label": "Van Der Waals Equation",
+        "file": "output/college.en/sonnet/html/concept_van_der_waals_equation.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "vapor_pressure_of_water",
@@ -3876,6 +5444,102 @@
         "file": "output/college.zh/sonnet/html/book_supercritical_co2_extraction_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "viscosity",
+        "file": "output/college.zh/sonnet/html/book_viscosity_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "dispersion_force",
+        "file": "output/college.en/sonnet/html/book_dispersion_force.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "viscosity",
+        "file": "output/college.en/sonnet/html/book_viscosity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "amorphous_solid",
+        "file": "output/college.en/sonnet/html/book_amorphous_solid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "metallic_solid",
+        "file": "output/college.en/sonnet/html/book_metallic_solid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "covalent_network_solid",
+        "file": "output/college.en/sonnet/html/book_covalent_network_solid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "molecular_solid",
+        "file": "output/college.en/sonnet/html/book_molecular_solid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "clausius_clapeyron_equation",
+        "file": "output/college.en/sonnet/html/book_clausius_clapeyron_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "heating_cooling_curves",
+        "file": "output/college.en/sonnet/html/book_heating_cooling_curves.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "phase_diagram",
+        "file": "output/college.en/sonnet/html/book_phase_diagram.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "enthalpy_of_sublimation",
+        "file": "output/college.en/sonnet/html/book_enthalpy_of_sublimation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "simple_cubic_structure",
+        "file": "output/college.en/sonnet/html/book_simple_cubic_structure.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "body_centered_cubic",
+        "file": "output/college.en/sonnet/html/book_body_centered_cubic.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "hexagonal_closest_packing",
+        "file": "output/college.en/sonnet/html/book_hexagonal_closest_packing.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "bragg_equation",
+        "file": "output/college.en/sonnet/html/book_bragg_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "ionic_crystal_structure",
+        "file": "output/college.en/sonnet/html/book_ionic_crystal_structure.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
@@ -3892,6 +5556,34 @@
         "file": "output/college.zh/sonnet/html/concept_adhesive_forces_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "amorphous_solid",
+        "label": "Amorphous Solid",
+        "file": "output/college.en/sonnet/html/concept_amorphous_solid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "body_centered_cubic",
+        "label": "Body Centered Cubic",
+        "file": "output/college.en/sonnet/html/concept_body_centered_cubic.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "boiling_point",
+        "label": "Boiling Point",
+        "file": "output/college.en/sonnet/html/concept_boiling_point.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "bragg_equation",
+        "label": "Bragg Equation",
+        "file": "output/college.en/sonnet/html/concept_bragg_equation.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "capillary_action",
@@ -3922,6 +5614,13 @@
         "language": "zh"
       },
       {
+        "name": "clausius_clapeyron_equation",
+        "label": "Clausius Clapeyron Equation",
+        "file": "output/college.en/sonnet/html/concept_clausius_clapeyron_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "cohesive_forces",
         "label": "Cohesive Forces",
         "file": "output/college.en/sonnet/html/concept_cohesive_forces.html",
@@ -3934,6 +5633,20 @@
         "file": "output/college.zh/sonnet/html/concept_cohesive_forces_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "coordination_number",
+        "label": "Coordination Number",
+        "file": "output/college.en/sonnet/html/concept_coordination_number.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "covalent_network_solid",
+        "label": "Covalent Network Solid",
+        "file": "output/college.en/sonnet/html/concept_covalent_network_solid.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "critical_point",
@@ -3992,6 +5705,13 @@
         "language": "zh"
       },
       {
+        "name": "dispersion_force",
+        "label": "Dispersion Force",
+        "file": "output/college.en/sonnet/html/concept_dispersion_force.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "dna_hydrogen_bonding",
         "label": "Dna Hydrogen Bonding",
         "file": "output/college.en/sonnet/html/concept_dna_hydrogen_bonding.html",
@@ -4048,6 +5768,34 @@
         "language": "zh"
       },
       {
+        "name": "enthalpy_of_fusion",
+        "label": "Enthalpy Of Fusion",
+        "file": "output/college.en/sonnet/html/concept_enthalpy_of_fusion.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "enthalpy_of_sublimation",
+        "label": "Enthalpy Of Sublimation",
+        "file": "output/college.en/sonnet/html/concept_enthalpy_of_sublimation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "enthalpy_of_vaporization",
+        "label": "Enthalpy Of Vaporization",
+        "file": "output/college.en/sonnet/html/concept_enthalpy_of_vaporization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "face_centered_cubic",
+        "label": "Face Centered Cubic",
+        "file": "output/college.en/sonnet/html/concept_face_centered_cubic.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "freeze_drying",
         "label": "Freeze Drying",
         "file": "output/college.en/sonnet/html/concept_freeze_drying.html",
@@ -4060,6 +5808,20 @@
         "file": "output/college.zh/sonnet/html/concept_freeze_drying_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "heating_cooling_curves",
+        "label": "Heating Cooling Curves",
+        "file": "output/college.en/sonnet/html/concept_heating_cooling_curves.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "hexagonal_closest_packing",
+        "label": "Hexagonal Closest Packing",
+        "file": "output/college.en/sonnet/html/concept_hexagonal_closest_packing.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "hydrogen_bonding",
@@ -4090,6 +5852,20 @@
         "language": "zh"
       },
       {
+        "name": "ionic_crystal_structure",
+        "label": "Ionic Crystal Structure",
+        "file": "output/college.en/sonnet/html/concept_ionic_crystal_structure.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "ionic_solid",
+        "label": "Ionic Solid",
+        "file": "output/college.en/sonnet/html/concept_ionic_solid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "kinetic_molecular_theory",
         "label": "Kinetic Molecular Theory",
         "file": "output/college.en/sonnet/html/concept_kinetic_molecular_theory.html",
@@ -4118,6 +5894,27 @@
         "language": "zh"
       },
       {
+        "name": "metallic_solid",
+        "label": "Metallic Solid",
+        "file": "output/college.en/sonnet/html/concept_metallic_solid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "molecular_solid",
+        "label": "Molecular Solid",
+        "file": "output/college.en/sonnet/html/concept_molecular_solid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "phase_diagram",
+        "label": "Phase Diagram",
+        "file": "output/college.en/sonnet/html/concept_phase_diagram.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "polarity_and_dipole_moment",
         "label": "Polarity And Dipole Moment",
         "file": "output/college.en/sonnet/html/concept_polarity_and_dipole_moment.html",
@@ -4132,6 +5929,13 @@
         "language": "zh"
       },
       {
+        "name": "polarizability",
+        "label": "Polarizability",
+        "file": "output/college.en/sonnet/html/concept_polarizability.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "semiconductor_doping",
         "label": "Semiconductor Doping",
         "file": "output/college.en/sonnet/html/concept_semiconductor_doping.html",
@@ -4144,6 +5948,20 @@
         "file": "output/college.zh/sonnet/html/concept_semiconductor_doping_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "simple_cubic_structure",
+        "label": "Simple Cubic Structure",
+        "file": "output/college.en/sonnet/html/concept_simple_cubic_structure.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "specific_heat",
+        "label": "Specific Heat",
+        "file": "output/college.en/sonnet/html/concept_specific_heat.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "sublimation_and_deposition",
@@ -4216,6 +6034,13 @@
         "language": "zh"
       },
       {
+        "name": "unit_cell",
+        "label": "Unit Cell",
+        "file": "output/college.en/sonnet/html/concept_unit_cell.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "vapor_pressure",
         "label": "Vapor Pressure",
         "file": "output/college.en/sonnet/html/concept_vapor_pressure.html",
@@ -4228,6 +6053,27 @@
         "file": "output/college.zh/sonnet/html/concept_vapor_pressure_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "viscosity",
+        "label": "Viscosity",
+        "file": "output/college.en/sonnet/html/concept_viscosity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "viscosity_zh",
+        "label": "Viscosity Zh",
+        "file": "output/college.zh/sonnet/html/concept_viscosity_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "x_ray_crystallography",
+        "label": "X Ray Crystallography",
+        "file": "output/college.en/sonnet/html/concept_x_ray_crystallography.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ]
   },
@@ -4319,6 +6165,48 @@
         "file": "output/college.zh/sonnet/html/book_soap_detergent_action_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "tyndall_effect",
+        "file": "output/college.en/sonnet/html/book_tyndall_effect.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "strong_electrolyte",
+        "file": "output/college.en/sonnet/html/book_strong_electrolyte.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "weak_electrolyte",
+        "file": "output/college.en/sonnet/html/book_weak_electrolyte.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "nonelectrolyte",
+        "file": "output/college.en/sonnet/html/book_nonelectrolyte.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "temperature_effect_on_solubility",
+        "file": "output/college.en/sonnet/html/book_temperature_effect_on_solubility.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "vant_hoff_factor",
+        "file": "output/college.en/sonnet/html/book_vant_hoff_factor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "supersaturated_solution",
+        "file": "output/college.en/sonnet/html/book_supersaturated_solution.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
@@ -4645,6 +6533,13 @@
         "language": "zh"
       },
       {
+        "name": "nonelectrolyte",
+        "label": "Nonelectrolyte",
+        "file": "output/college.en/sonnet/html/concept_nonelectrolyte.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "osmosis",
         "label": "Osmosis",
         "file": "output/college.en/sonnet/html/concept_osmosis.html",
@@ -4729,6 +6624,13 @@
         "language": "zh"
       },
       {
+        "name": "saturated_solution",
+        "label": "Saturated Solution",
+        "file": "output/college.en/sonnet/html/concept_saturated_solution.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "soap_detergent_action",
         "label": "Soap Detergent Action",
         "file": "output/college.en/sonnet/html/concept_soap_detergent_action.html",
@@ -4799,6 +6701,41 @@
         "language": "zh"
       },
       {
+        "name": "strong_electrolyte",
+        "label": "Strong Electrolyte",
+        "file": "output/college.en/sonnet/html/concept_strong_electrolyte.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "supersaturated_solution",
+        "label": "Supersaturated Solution",
+        "file": "output/college.en/sonnet/html/concept_supersaturated_solution.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "temperature_effect_on_solubility",
+        "label": "Temperature Effect On Solubility",
+        "file": "output/college.en/sonnet/html/concept_temperature_effect_on_solubility.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "tyndall_effect",
+        "label": "Tyndall Effect",
+        "file": "output/college.en/sonnet/html/concept_tyndall_effect.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vant_hoff_factor",
+        "label": "Vant Hoff Factor",
+        "file": "output/college.en/sonnet/html/concept_vant_hoff_factor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "vapor_pressure",
         "label": "Vapor Pressure",
         "file": "output/college.en/sonnet/html/concept_vapor_pressure.html",
@@ -4825,6 +6762,13 @@
         "file": "output/college.zh/sonnet/html/concept_vapor_pressure_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "weak_electrolyte",
+        "label": "Weak Electrolyte",
+        "file": "output/college.en/sonnet/html/concept_weak_electrolyte.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ]
   },
@@ -4868,9 +6812,88 @@
         "file": "output/college.zh/sonnet/html/book_radioactive_decay_kinetics_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "average_rate",
+        "file": "output/college.en/sonnet/html/book_average_rate.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "stoichiometric_rate_relations",
+        "file": "output/college.en/sonnet/html/book_stoichiometric_rate_relations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "factors_affecting_rates",
+        "file": "output/college.en/sonnet/html/book_factors_affecting_rates.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "overall_reaction_order",
+        "file": "output/college.en/sonnet/html/book_overall_reaction_order.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "method_of_initial_rates",
+        "file": "output/college.en/sonnet/html/book_method_of_initial_rates.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "activated_complex",
+        "file": "output/college.en/sonnet/html/book_activated_complex.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "molecularity",
+        "file": "output/college.en/sonnet/html/book_molecularity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "frequency_factor",
+        "file": "output/college.en/sonnet/html/book_frequency_factor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "reaction_intermediate",
+        "file": "output/college.en/sonnet/html/book_reaction_intermediate.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "rate_determining_step",
+        "file": "output/college.en/sonnet/html/book_rate_determining_step.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "homogeneous_catalyst",
+        "file": "output/college.en/sonnet/html/book_homogeneous_catalyst.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "heterogeneous_catalyst",
+        "file": "output/college.en/sonnet/html/book_heterogeneous_catalyst.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
+      {
+        "name": "activated_complex",
+        "label": "Activated Complex",
+        "file": "output/college.en/sonnet/html/concept_activated_complex.html",
+        "model": "sonnet",
+        "language": "en"
+      },
       {
         "name": "activation_energy",
         "label": "Activation Energy",
@@ -4884,6 +6907,20 @@
         "file": "output/college.zh/sonnet/html/concept_activation_energy_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "arrhenius_equation",
+        "label": "Arrhenius Equation",
+        "file": "output/college.en/sonnet/html/concept_arrhenius_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "average_rate",
+        "label": "Average Rate",
+        "file": "output/college.en/sonnet/html/concept_average_rate.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "catalyst",
@@ -4942,6 +6979,13 @@
         "language": "zh"
       },
       {
+        "name": "factors_affecting_rates",
+        "label": "Factors Affecting Rates",
+        "file": "output/college.en/sonnet/html/concept_factors_affecting_rates.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "first_order_kinetics",
         "label": "First Order Kinetics",
         "file": "output/college.en/sonnet/html/concept_first_order_kinetics.html",
@@ -4954,6 +6998,13 @@
         "file": "output/college.zh/sonnet/html/concept_first_order_kinetics_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "frequency_factor",
+        "label": "Frequency Factor",
+        "file": "output/college.en/sonnet/html/concept_frequency_factor.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "half_life",
@@ -4970,6 +7021,34 @@
         "language": "zh"
       },
       {
+        "name": "heterogeneous_catalyst",
+        "label": "Heterogeneous Catalyst",
+        "file": "output/college.en/sonnet/html/concept_heterogeneous_catalyst.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "homogeneous_catalyst",
+        "label": "Homogeneous Catalyst",
+        "file": "output/college.en/sonnet/html/concept_homogeneous_catalyst.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "initial_rate",
+        "label": "Initial Rate",
+        "file": "output/college.en/sonnet/html/concept_initial_rate.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "instantaneous_rate",
+        "label": "Instantaneous Rate",
+        "file": "output/college.en/sonnet/html/concept_instantaneous_rate.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "integrated_rate_law",
         "label": "Integrated Rate Law",
         "file": "output/college.en/sonnet/html/concept_integrated_rate_law.html",
@@ -4982,6 +7061,13 @@
         "file": "output/college.zh/sonnet/html/concept_integrated_rate_law_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "method_of_initial_rates",
+        "label": "Method Of Initial Rates",
+        "file": "output/college.en/sonnet/html/concept_method_of_initial_rates.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "molar_concentration",
@@ -4998,6 +7084,20 @@
         "language": "zh"
       },
       {
+        "name": "molecularity",
+        "label": "Molecularity",
+        "file": "output/college.en/sonnet/html/concept_molecularity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "overall_reaction_order",
+        "label": "Overall Reaction Order",
+        "file": "output/college.en/sonnet/html/concept_overall_reaction_order.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "radioactive_decay_kinetics",
         "label": "Radioactive Decay Kinetics",
         "file": "output/college.en/sonnet/html/concept_radioactive_decay_kinetics.html",
@@ -5010,6 +7110,20 @@
         "file": "output/college.zh/sonnet/html/concept_radioactive_decay_kinetics_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "rate_constant",
+        "label": "Rate Constant",
+        "file": "output/college.en/sonnet/html/concept_rate_constant.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "rate_determining_step",
+        "label": "Rate Determining Step",
+        "file": "output/college.en/sonnet/html/concept_rate_determining_step.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "rate_law",
@@ -5026,6 +7140,13 @@
         "language": "zh"
       },
       {
+        "name": "reaction_intermediate",
+        "label": "Reaction Intermediate",
+        "file": "output/college.en/sonnet/html/concept_reaction_intermediate.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "reaction_mechanism",
         "label": "Reaction Mechanism",
         "file": "output/college.en/sonnet/html/concept_reaction_mechanism.html",
@@ -5038,6 +7159,13 @@
         "file": "output/college.zh/sonnet/html/concept_reaction_mechanism_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "reaction_order",
+        "label": "Reaction Order",
+        "file": "output/college.en/sonnet/html/concept_reaction_order.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "reaction_rate",
@@ -5066,6 +7194,13 @@
         "file": "output/college.zh/sonnet/html/concept_second_order_kinetics_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "stoichiometric_rate_relations",
+        "label": "Stoichiometric Rate Relations",
+        "file": "output/college.en/sonnet/html/concept_stoichiometric_rate_relations.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "stoichiometry",
@@ -5163,6 +7298,18 @@
         "file": "output/college.zh/sonnet/html/book_pharmaceutical_equilibrium_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "kc_kp_relationship",
+        "file": "output/college.en/sonnet/html/book_kc_kp_relationship.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "heterogeneous_equilibrium",
+        "file": "output/college.en/sonnet/html/book_heterogeneous_equilibrium.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
@@ -5307,6 +7454,20 @@
         "language": "zh"
       },
       {
+        "name": "heterogeneous_equilibrium",
+        "label": "Heterogeneous Equilibrium",
+        "file": "output/college.en/sonnet/html/concept_heterogeneous_equilibrium.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "homogeneous_equilibrium",
+        "label": "Homogeneous Equilibrium",
+        "file": "output/college.en/sonnet/html/concept_homogeneous_equilibrium.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "ice_table_method",
         "label": "Ice Table Method",
         "file": "output/college.en/sonnet/html/concept_ice_table_method.html",
@@ -5319,6 +7480,13 @@
         "file": "output/college.zh/sonnet/html/concept_ice_table_method_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "kc_kp_relationship",
+        "label": "Kc Kp Relationship",
+        "file": "output/college.en/sonnet/html/concept_kc_kp_relationship.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "law_of_mass_action",
@@ -5461,6 +7629,13 @@
         "language": "zh"
       },
       {
+        "name": "temperature",
+        "label": "Temperature",
+        "file": "output/college.en/sonnet/html/concept_temperature.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "temperature_stress",
         "label": "Temperature Stress",
         "file": "output/college.en/sonnet/html/concept_temperature_stress.html",
@@ -5528,9 +7703,88 @@
         "file": "output/college.zh/sonnet/html/book_blood_buffer_system_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "amphiprotic_species",
+        "file": "output/college.en/sonnet/html/book_amphiprotic_species.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "poh_scale",
+        "file": "output/college.en/sonnet/html/book_poh_scale.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "percent_ionization",
+        "file": "output/college.en/sonnet/html/book_percent_ionization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "conjugate_pair_strength_relation",
+        "file": "output/college.en/sonnet/html/book_conjugate_pair_strength_relation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "structure_acidity_relationship",
+        "file": "output/college.en/sonnet/html/book_structure_acidity_relationship.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "ice_table_method",
+        "file": "output/college.en/sonnet/html/book_ice_table_method.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "hydrated_metal_ion_acidity",
+        "file": "output/college.en/sonnet/html/book_hydrated_metal_ion_acidity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "leveling_effect",
+        "file": "output/college.en/sonnet/html/book_leveling_effect.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "salt_hydrolysis",
+        "file": "output/college.en/sonnet/html/book_salt_hydrolysis.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "stepwise_ionization",
+        "file": "output/college.en/sonnet/html/book_stepwise_ionization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "buffer_capacity",
+        "file": "output/college.en/sonnet/html/book_buffer_capacity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "titration_curve",
+        "file": "output/college.en/sonnet/html/book_titration_curve.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
+      {
+        "name": "acid_base_indicator",
+        "label": "Acid Base Indicator",
+        "file": "output/college.en/sonnet/html/concept_acid_base_indicator.html",
+        "model": "sonnet",
+        "language": "en"
+      },
       {
         "name": "acid_ionization",
         "label": "Acid Ionization",
@@ -5588,6 +7842,27 @@
         "language": "zh"
       },
       {
+        "name": "amphiprotic_species",
+        "label": "Amphiprotic Species",
+        "file": "output/college.en/sonnet/html/concept_amphiprotic_species.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "base_ionization",
+        "label": "Base Ionization",
+        "file": "output/college.en/sonnet/html/concept_base_ionization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "base_ionization_constant_kb",
+        "label": "Base Ionization Constant Kb",
+        "file": "output/college.en/sonnet/html/concept_base_ionization_constant_kb.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "blood_buffer_system",
         "label": "Blood Buffer System",
         "file": "output/college.en/sonnet/html/concept_blood_buffer_system.html",
@@ -5628,6 +7903,13 @@
         "file": "output/college.zh/sonnet/html/concept_bronsted_lowry_base_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "buffer_capacity",
+        "label": "Buffer Capacity",
+        "file": "output/college.en/sonnet/html/concept_buffer_capacity.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "buffer_solution",
@@ -5672,6 +7954,20 @@
         "language": "zh"
       },
       {
+        "name": "conjugate_pair_strength_relation",
+        "label": "Conjugate Pair Strength Relation",
+        "file": "output/college.en/sonnet/html/concept_conjugate_pair_strength_relation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "equivalence_point",
+        "label": "Equivalence Point",
+        "file": "output/college.en/sonnet/html/concept_equivalence_point.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "henderson_hasselbalch_equation",
         "label": "Henderson Hasselbalch Equation",
         "file": "output/college.en/sonnet/html/concept_henderson_hasselbalch_equation.html",
@@ -5684,6 +7980,13 @@
         "file": "output/college.zh/sonnet/html/concept_henderson_hasselbalch_equation_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "hydrated_metal_ion_acidity",
+        "label": "Hydrated Metal Ion Acidity",
+        "file": "output/college.en/sonnet/html/concept_hydrated_metal_ion_acidity.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "hydronium_ion",
@@ -5714,6 +8017,13 @@
         "language": "zh"
       },
       {
+        "name": "ice_table_method",
+        "label": "Ice Table Method",
+        "file": "output/college.en/sonnet/html/concept_ice_table_method.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "ion_product_constant_kw",
         "label": "Ion Product Constant Kw",
         "file": "output/college.en/sonnet/html/concept_ion_product_constant_kw.html",
@@ -5740,6 +8050,20 @@
         "file": "output/college.zh/sonnet/html/concept_le_chateliers_principle_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "leveling_effect",
+        "label": "Leveling Effect",
+        "file": "output/college.en/sonnet/html/concept_leveling_effect.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "percent_ionization",
+        "label": "Percent Ionization",
+        "file": "output/college.en/sonnet/html/concept_percent_ionization.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "ph_measurement_tools",
@@ -5770,6 +8094,20 @@
         "language": "zh"
       },
       {
+        "name": "poh_scale",
+        "label": "Poh Scale",
+        "file": "output/college.en/sonnet/html/concept_poh_scale.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "polyprotic_acid",
+        "label": "Polyprotic Acid",
+        "file": "output/college.en/sonnet/html/concept_polyprotic_acid.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "proton_transfer",
         "label": "Proton Transfer",
         "file": "output/college.en/sonnet/html/concept_proton_transfer.html",
@@ -5782,6 +8120,41 @@
         "file": "output/college.zh/sonnet/html/concept_proton_transfer_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "salt_hydrolysis",
+        "label": "Salt Hydrolysis",
+        "file": "output/college.en/sonnet/html/concept_salt_hydrolysis.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "stepwise_ionization",
+        "label": "Stepwise Ionization",
+        "file": "output/college.en/sonnet/html/concept_stepwise_ionization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "strong_weak_acid_base",
+        "label": "Strong Weak Acid Base",
+        "file": "output/college.en/sonnet/html/concept_strong_weak_acid_base.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "structure_acidity_relationship",
+        "label": "Structure Acidity Relationship",
+        "file": "output/college.en/sonnet/html/concept_structure_acidity_relationship.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "titration_curve",
+        "label": "Titration Curve",
+        "file": "output/college.en/sonnet/html/concept_titration_curve.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "water_autoionization",
@@ -5851,6 +8224,24 @@
         "file": "output/college.zh/sonnet/html/book_complex_ion_enhanced_dissolution_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "common_ion_effect",
+        "file": "output/college.en/sonnet/html/book_common_ion_effect.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "molar_solubility",
+        "file": "output/college.en/sonnet/html/book_molar_solubility.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "dissociation_constant",
+        "file": "output/college.en/sonnet/html/book_dissociation_constant.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
@@ -5881,6 +8272,13 @@
         "file": "output/college.zh/sonnet/html/concept_chemical_equilibrium_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "common_ion_effect",
+        "label": "Common Ion Effect",
+        "file": "output/college.en/sonnet/html/concept_common_ion_effect.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "complex_ion",
@@ -5937,6 +8335,20 @@
         "file": "output/college.zh/sonnet/html/concept_coupled_equilibria_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "dissociation_constant",
+        "label": "Dissociation Constant",
+        "file": "output/college.en/sonnet/html/concept_dissociation_constant.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "formation_constant",
+        "label": "Formation Constant",
+        "file": "output/college.en/sonnet/html/concept_formation_constant.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "ion_concentration",
@@ -6035,6 +8447,13 @@
         "file": "output/college.zh/sonnet/html/concept_ligand_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "molar_solubility",
+        "label": "Molar Solubility",
+        "file": "output/college.en/sonnet/html/concept_molar_solubility.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "precipitation_prediction",
@@ -6184,6 +8603,48 @@
         "file": "output/college.zh/sonnet/html/book_equilibrium_constant_from_free_energy_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "reversible_process",
+        "file": "output/college.zh/sonnet/html/book_reversible_process_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "second_law_of_thermodynamics",
+        "file": "output/college.zh/sonnet/html/book_second_law_of_thermodynamics_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "matter_and_energy_dispersal",
+        "file": "output/college.en/sonnet/html/book_matter_and_energy_dispersal.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "reversible_process",
+        "file": "output/college.en/sonnet/html/book_reversible_process.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "second_law_of_thermodynamics",
+        "file": "output/college.en/sonnet/html/book_second_law_of_thermodynamics.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "temperature_dependence_of_spontaneity",
+        "file": "output/college.en/sonnet/html/book_temperature_dependence_of_spontaneity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "standard_free_energy_of_formation",
+        "file": "output/college.en/sonnet/html/book_standard_free_energy_of_formation.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
@@ -6356,6 +8817,13 @@
         "language": "zh"
       },
       {
+        "name": "matter_and_energy_dispersal",
+        "label": "Matter And Energy Dispersal",
+        "file": "output/college.en/sonnet/html/concept_matter_and_energy_dispersal.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "microstate",
         "label": "Microstate",
         "file": "output/college.en/sonnet/html/concept_microstate.html",
@@ -6408,6 +8876,34 @@
         "name": "reaction_quotient_zh",
         "label": "Reaction Quotient Zh",
         "file": "output/college.zh/sonnet/html/concept_reaction_quotient_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "reversible_process",
+        "label": "Reversible Process",
+        "file": "output/college.en/sonnet/html/concept_reversible_process.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "reversible_process_zh",
+        "label": "Reversible Process Zh",
+        "file": "output/college.zh/sonnet/html/concept_reversible_process_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "second_law_of_thermodynamics",
+        "label": "Second Law Of Thermodynamics",
+        "file": "output/college.en/sonnet/html/concept_second_law_of_thermodynamics.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "second_law_of_thermodynamics_zh",
+        "label": "Second Law Of Thermodynamics Zh",
+        "file": "output/college.zh/sonnet/html/concept_second_law_of_thermodynamics_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -6468,6 +8964,13 @@
         "language": "zh"
       },
       {
+        "name": "standard_free_energy_of_formation",
+        "label": "Standard Free Energy Of Formation",
+        "file": "output/college.en/sonnet/html/concept_standard_free_energy_of_formation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "state_function",
         "label": "State Function",
         "file": "output/college.en/sonnet/html/concept_state_function.html",
@@ -6485,6 +8988,13 @@
         "name": "temperature",
         "label": "Temperature",
         "file": "output/college.en/sonnet/html/concept_temperature.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "temperature_dependence_of_spontaneity",
+        "label": "Temperature Dependence Of Spontaneity",
+        "file": "output/college.en/sonnet/html/concept_temperature_dependence_of_spontaneity.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -6599,9 +9109,64 @@
         "file": "output/college.zh/sonnet/html/book_electroplating_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "half_reaction_method",
+        "file": "output/college.en/sonnet/html/book_half_reaction_method.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "active_electrode",
+        "file": "output/college.en/sonnet/html/book_active_electrode.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "inert_electrode",
+        "file": "output/college.en/sonnet/html/book_inert_electrode.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "salt_bridge",
+        "file": "output/college.en/sonnet/html/book_salt_bridge.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "cell_notation",
+        "file": "output/college.en/sonnet/html/book_cell_notation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "electrolysis_stoichiometry",
+        "file": "output/college.en/sonnet/html/book_electrolysis_stoichiometry.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "equilibrium_potential_relation",
+        "file": "output/college.en/sonnet/html/book_equilibrium_potential_relation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "concentration_cell",
+        "file": "output/college.en/sonnet/html/book_concentration_cell.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
+      {
+        "name": "active_electrode",
+        "label": "Active Electrode",
+        "file": "output/college.en/sonnet/html/concept_active_electrode.html",
+        "model": "sonnet",
+        "language": "en"
+      },
       {
         "name": "anode",
         "label": "Anode",
@@ -6659,6 +9224,27 @@
         "language": "zh"
       },
       {
+        "name": "cell_notation",
+        "label": "Cell Notation",
+        "file": "output/college.en/sonnet/html/concept_cell_notation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "cell_potential",
+        "label": "Cell Potential",
+        "file": "output/college.en/sonnet/html/concept_cell_potential.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "concentration_cell",
+        "label": "Concentration Cell",
+        "file": "output/college.en/sonnet/html/concept_concentration_cell.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "corrosion",
         "label": "Corrosion",
         "file": "output/college.en/sonnet/html/concept_corrosion.html",
@@ -6687,6 +9273,13 @@
         "language": "zh"
       },
       {
+        "name": "electric_current",
+        "label": "Electric Current",
+        "file": "output/college.en/sonnet/html/concept_electric_current.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "electrochemical_cell",
         "label": "Electrochemical Cell",
         "file": "output/college.en/sonnet/html/concept_electrochemical_cell.html",
@@ -6701,9 +9294,23 @@
         "language": "zh"
       },
       {
+        "name": "electrode_potential",
+        "label": "Electrode Potential",
+        "file": "output/college.en/sonnet/html/concept_electrode_potential.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "electrolysis",
         "label": "Electrolysis",
         "file": "output/college.en/sonnet/html/concept_electrolysis.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "electrolysis_stoichiometry",
+        "label": "Electrolysis Stoichiometry",
+        "file": "output/college.en/sonnet/html/concept_electrolysis_stoichiometry.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -6741,6 +9348,34 @@
         "file": "output/college.zh/sonnet/html/concept_electroplating_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "equilibrium_constant",
+        "label": "Equilibrium Constant",
+        "file": "output/college.en/sonnet/html/concept_equilibrium_constant.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "equilibrium_potential_relation",
+        "label": "Equilibrium Potential Relation",
+        "file": "output/college.en/sonnet/html/concept_equilibrium_potential_relation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "faradays_constant",
+        "label": "Faradays Constant",
+        "file": "output/college.en/sonnet/html/concept_faradays_constant.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "free_energy_potential_relation",
+        "label": "Free Energy Potential Relation",
+        "file": "output/college.en/sonnet/html/concept_free_energy_potential_relation.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "fuel_cell",
@@ -6785,6 +9420,48 @@
         "language": "zh"
       },
       {
+        "name": "gibbs_free_energy",
+        "label": "Gibbs Free Energy",
+        "file": "output/college.en/sonnet/html/concept_gibbs_free_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "half_cell",
+        "label": "Half Cell",
+        "file": "output/college.en/sonnet/html/concept_half_cell.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "half_reaction",
+        "label": "Half Reaction",
+        "file": "output/college.en/sonnet/html/concept_half_reaction.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "half_reaction_method",
+        "label": "Half Reaction Method",
+        "file": "output/college.en/sonnet/html/concept_half_reaction_method.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "inert_electrode",
+        "label": "Inert Electrode",
+        "file": "output/college.en/sonnet/html/concept_inert_electrode.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nernst_equation",
+        "label": "Nernst Equation",
+        "file": "output/college.en/sonnet/html/concept_nernst_equation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "oxidation",
         "label": "Oxidation",
         "file": "output/college.en/sonnet/html/concept_oxidation.html",
@@ -6813,6 +9490,13 @@
         "language": "zh"
       },
       {
+        "name": "reaction_quotient",
+        "label": "Reaction Quotient",
+        "file": "output/college.en/sonnet/html/concept_reaction_quotient.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "redox_reaction",
         "label": "Redox Reaction",
         "file": "output/college.en/sonnet/html/concept_redox_reaction.html",
@@ -6839,6 +9523,34 @@
         "file": "output/college.zh/sonnet/html/concept_reduction_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "salt_bridge",
+        "label": "Salt Bridge",
+        "file": "output/college.en/sonnet/html/concept_salt_bridge.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "standard_cell_potential",
+        "label": "Standard Cell Potential",
+        "file": "output/college.en/sonnet/html/concept_standard_cell_potential.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "standard_electrode_potential",
+        "label": "Standard Electrode Potential",
+        "file": "output/college.en/sonnet/html/concept_standard_electrode_potential.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "standard_hydrogen_electrode",
+        "label": "Standard Hydrogen Electrode",
+        "file": "output/college.en/sonnet/html/concept_standard_hydrogen_electrode.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "pdfs": [
@@ -6960,6 +9672,66 @@
         "file": "output/college.zh/sonnet/html/book_ostwald_process_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "ionic_bonding",
+        "file": "output/college.en/sonnet/html/book_ionic_bonding.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "inert_pair_effect",
+        "file": "output/college.en/sonnet/html/book_inert_pair_effect.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "noble_gases",
+        "file": "output/college.en/sonnet/html/book_noble_gases.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "disproportionation_reaction",
+        "file": "output/college.en/sonnet/html/book_disproportionation_reaction.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "silicates",
+        "file": "output/college.en/sonnet/html/book_silicates.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "passivation",
+        "file": "output/college.en/sonnet/html/book_passivation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "ozone",
+        "file": "output/college.en/sonnet/html/book_ozone.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "amphoteric_behavior",
+        "file": "output/college.en/sonnet/html/book_amphoteric_behavior.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "semiconductor_behavior",
+        "file": "output/college.en/sonnet/html/book_semiconductor_behavior.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "interhalogens",
+        "file": "output/college.en/sonnet/html/book_interhalogens.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
@@ -7020,6 +9792,13 @@
         "language": "zh"
       },
       {
+        "name": "amphoteric_behavior",
+        "label": "Amphoteric Behavior",
+        "file": "output/college.en/sonnet/html/concept_amphoteric_behavior.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "chemical_reduction_metals",
         "label": "Chemical Reduction Metals",
         "file": "output/college.en/sonnet/html/concept_chemical_reduction_metals.html",
@@ -7060,6 +9839,13 @@
         "file": "output/college.zh/sonnet/html/concept_covalent_bonding_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "disproportionation_reaction",
+        "label": "Disproportionation Reaction",
+        "file": "output/college.en/sonnet/html/concept_disproportionation_reaction.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "downs_cell",
@@ -7174,6 +9960,27 @@
         "language": "zh"
       },
       {
+        "name": "inert_pair_effect",
+        "label": "Inert Pair Effect",
+        "file": "output/college.en/sonnet/html/concept_inert_pair_effect.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "interhalogens",
+        "label": "Interhalogens",
+        "file": "output/college.en/sonnet/html/concept_interhalogens.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "ionic_bonding",
+        "label": "Ionic Bonding",
+        "file": "output/college.en/sonnet/html/concept_ionic_bonding.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "ionization_energy",
         "label": "Ionization Energy",
         "file": "output/college.en/sonnet/html/concept_ionization_energy.html",
@@ -7186,6 +9993,13 @@
         "file": "output/college.zh/sonnet/html/concept_ionization_energy_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "lewis_acid_base",
+        "label": "Lewis Acid Base",
+        "file": "output/college.en/sonnet/html/concept_lewis_acid_base.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "metallic_character",
@@ -7202,6 +10016,13 @@
         "language": "zh"
       },
       {
+        "name": "metalloids",
+        "label": "Metalloids",
+        "file": "output/college.en/sonnet/html/concept_metalloids.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "nitrogen_fixation",
         "label": "Nitrogen Fixation",
         "file": "output/college.en/sonnet/html/concept_nitrogen_fixation.html",
@@ -7214,6 +10035,13 @@
         "file": "output/college.zh/sonnet/html/concept_nitrogen_fixation_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "noble_gases",
+        "label": "Noble Gases",
+        "file": "output/college.en/sonnet/html/concept_noble_gases.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "nonmetals",
@@ -7270,6 +10098,20 @@
         "file": "output/college.zh/sonnet/html/concept_oxyacids_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "ozone",
+        "label": "Ozone",
+        "file": "output/college.en/sonnet/html/concept_ozone.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "passivation",
+        "label": "Passivation",
+        "file": "output/college.en/sonnet/html/concept_passivation.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "periodic_table_groups",
@@ -7340,6 +10182,20 @@
         "file": "output/college.zh/sonnet/html/concept_sacrificial_anode_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "semiconductor_behavior",
+        "label": "Semiconductor Behavior",
+        "file": "output/college.en/sonnet/html/concept_semiconductor_behavior.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "silicates",
+        "label": "Silicates",
+        "file": "output/college.en/sonnet/html/concept_silicates.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ]
   },
@@ -7419,6 +10275,24 @@
         "file": "output/college.zh/sonnet/html/book_cisplatin_anticancer_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "reduction_potential",
+        "file": "output/college.zh/sonnet/html/book_reduction_potential_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "reduction_potential",
+        "file": "output/college.en/sonnet/html/book_reduction_potential.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "inner_transition_metals",
+        "file": "output/college.en/sonnet/html/book_inner_transition_metals.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
@@ -7605,6 +10479,13 @@
         "language": "zh"
       },
       {
+        "name": "inner_transition_metals",
+        "label": "Inner Transition Metals",
+        "file": "output/college.en/sonnet/html/concept_inner_transition_metals.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "lewis_acid_base_interaction",
         "label": "Lewis Acid Base Interaction",
         "file": "output/college.en/sonnet/html/concept_lewis_acid_base_interaction.html",
@@ -7657,6 +10538,20 @@
         "name": "polydentate_ligand_zh",
         "label": "Polydentate Ligand Zh",
         "file": "output/college.zh/sonnet/html/concept_polydentate_ligand_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "reduction_potential",
+        "label": "Reduction Potential",
+        "file": "output/college.en/sonnet/html/concept_reduction_potential.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "reduction_potential_zh",
+        "label": "Reduction Potential Zh",
+        "file": "output/college.zh/sonnet/html/concept_reduction_potential_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -8209,6 +11104,18 @@
         "file": "output/college.zh/sonnet/html/book_uranium_lead_dating_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "antimatter",
+        "file": "output/college.zh/sonnet/html/book_antimatter_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "nuclear_fusion",
+        "file": "output/college.zh/sonnet/html/book_nuclear_fusion_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -8223,6 +11130,13 @@
         "name": "alpha_particle_zh",
         "label": "Alpha Particle Zh",
         "file": "output/college.zh/sonnet/html/concept_alpha_particle_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "antimatter_zh",
+        "label": "Antimatter Zh",
+        "file": "output/college.zh/sonnet/html/concept_antimatter_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -8531,6 +11445,13 @@
         "name": "nuclear_fission_zh",
         "label": "Nuclear Fission Zh",
         "file": "output/college.zh/sonnet/html/concept_nuclear_fission_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "nuclear_fusion_zh",
+        "label": "Nuclear Fusion Zh",
+        "file": "output/college.zh/sonnet/html/concept_nuclear_fusion_zh.html",
         "model": "sonnet",
         "language": "zh"
       },

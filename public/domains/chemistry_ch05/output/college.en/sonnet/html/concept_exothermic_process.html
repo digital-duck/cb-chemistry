@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exothermic Process | Chemistry Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="exothermic-process">Exothermic Process</h2>
+<p>An <strong>exothermic process</strong> is a chemical reaction or physical change in which the studied material (the <strong>system</strong>) releases heat to everything around it (the <strong>surroundings</strong>). We write this as $q_{\text{system}} < 0$, where $q$ is heat.</p>
+<p>Energy is conserved, so the heat the system loses is the heat the surroundings gain:</p>
+$$q_{\text{system}} = -q_{\text{surroundings}}$$
+<p>This is why an exothermic reaction often feels <em>warm</em>: your hand is part of the surroundings.</p>
+<p>In chemical reactions, breaking bonds absorbs energy and forming bonds releases it. A reaction is exothermic when forming the new bonds releases more energy than breaking the old ones absorbs. Freezing and condensation are also exothermic, because particles settle into lower-energy arrangements.</p>
+<p>Exothermic does not mean "starts by itself." Methane needs a spark to begin burning, but once lit, it releases enough heat to keep going.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Burning methane releases 890 kJ of heat per mole. How much heat is released when $8.0\ \text{g}$ burns?</p>
+$$\text{CH}_4(g) + 2\,\text{O}_2(g) \rightarrow \text{CO}_2(g) + 2\,\text{H}_2\text{O}(l)$$
+<li>Convert mass to moles: $8.0\ \text{g} \div 16.0\ \text{g/mol} = 0.50\ \text{mol}$</li>
+<li>Scale the heat: $q_{\text{system}} = (0.50\ \text{mol})(-890\ \text{kJ/mol}) = -445\ \text{kJ}$</li>
+<p>About $4.5 \times 10^2\ \text{kJ}$ is <strong>released</strong>. The negative sign shows direction: heat leaves the system.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A student dissolves $2.00\ \text{g}$ of NaOH in $100.0\ \text{g}$ of water in an insulated cup. The temperature rises from $21.0$ to $26.2\,^\circ\text{C}$. Find the heat of dissolving per mole of NaOH. Warming 1 g of this solution by $1\,^\circ\text{C}$ takes $4.18\ \text{J}$.</p>
+<p><strong>Identify the direction.</strong> The water warmed, so dissolving is exothermic. Expect a negative $q_{\text{system}}$.</p>
+<p><strong>Find the heat gained by the solution</strong>, using its total mass and temperature rise:</p>
+$$q_{\text{surroundings}} = (102.0\ \text{g})(4.18\ \text{J/(g·}^\circ\text{C)})(5.2\,^\circ\text{C}) = 2.2 \times 10^3\ \text{J}$$
+<p><strong>Reverse the sign</strong> to get the system's heat: $q_{\text{system}} = -2.2\ \text{kJ}$.</p>
+<p><strong>Express per mole.</strong> Since $2.00\ \text{g} \div 40.00\ \text{g/mol} = 0.0500\ \text{mol}$,</p>
+$$\frac{-2.2\ \text{kJ}}{0.0500\ \text{mol}} = -44\ \text{kJ/mol}$$
+<p><strong>Check your reasoning.</strong> A common error is reporting $+44\ \text{kJ/mol}$ because the temperature went up. The thermometer measures the surroundings, so the system's heat has the opposite sign.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

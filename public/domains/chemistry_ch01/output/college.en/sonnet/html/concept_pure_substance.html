@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="pure-substance">Pure Substance</h2>
-<p>A <strong>pure substance</strong> is matter that has a uniform and definite composition throughout — every sample of it, regardless of size or origin, has exactly the same chemical makeup and properties. Pure substances fall into two categories: <strong>elements</strong> (like oxygen, O₂, or gold, Au) that cannot be broken down further by chemical means, and <strong>compounds</strong> (like water, H₂O, or table salt, NaCl) that are chemically combined from two or more elements in fixed ratios.</p>
-<p>The key distinguishing feature of a pure substance is that its intensive properties — melting point, boiling point, density, solubility — are fixed and reproducible. Water always boils at 100 °C at standard atmospheric pressure. That constancy is what separates a pure substance from a <strong>mixture</strong>, where composition varies and properties shift depending on how much of each component is present.</p>
-<p><strong>Worked example.</strong> Suppose you have three samples: (1) a clear liquid that boils at exactly 100 °C and freezes at 0 °C, (2) saltwater that boils at 100.5 °C and has no sharp freezing point, and (3) a shiny metal that melts at 1064 °C. Classify each.</p>
-<li>Sample 1: fixed, well-known boiling and freezing points → pure substance (water, a compound).</li>
-<li>Sample 2: elevated boiling point, no sharp freeze → mixture (salt dissolved in water shifts both properties).</li>
-<li>Sample 3: single, sharp melting point at 1064 °C → pure substance (gold, an element).</li>
-<p><strong>Applying the concept.</strong> In analytical chemistry and quality control, confirming that a substance is pure relies on exactly this logic: measure a sharp, reproducible phase transition. Consider a pharmaceutical lab verifying a synthesized compound. A technician records the melting point and compares it to a reference value. If the sample melts over a narrow 1–2 °C range at the expected temperature, it is likely pure. If it melts over a broad range or at the wrong temperature, impurities are present. The same principle drives gas chromatography: a pure substance produces a single, sharp peak, while a mixture produces multiple peaks. Purity is not just an academic label — it determines whether a drug is safe to administer or a reagent gives reliable results.</p>
+<p>A <strong>pure substance</strong> is matter with a constant composition throughout. Every sample of it, from any source, has the same composition and the same characteristic properties, such as density and boiling point at a given pressure. Water ($\text{H}_2\text{O}$), copper ($\text{Cu}$), and table salt ($\text{NaCl}$) are examples.</p>
+<p>Looking uniform is not enough. Salt water looks the same throughout, but you can make it more or less salty, so it is not a pure substance. The test is whether the composition is <em>fixed</em>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>What is the mass percent composition of pure water?</strong></p>
+<p>One mole of $\text{H}_2\text{O}$ has a mass of $18.02\ \text{g}$, of which hydrogen contributes $2.02\ \text{g}$.</p>
+$$\%\,\text{H} = \frac{2.02}{18.02}\times 100 = 11.2\% \qquad \%\,\text{O} = 100 - 11.2 = 88.8\%$$
+<p>Rainwater, melted glacier ice, and water made by burning hydrogen all give this result once purified. A pure substance has no adjustable recipe.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Three powders contain only copper and oxygen. Which could be the same pure substance?</strong></p>
+<p>| Sample | Total mass (g) | Copper mass (g) | |---|---|---| | A | 5.00 | 3.99 | | B | 12.00 | 9.59 | | C | 5.00 | 4.44 |</p>
+<p><strong>Step 1:</strong> Compare percentages, not masses, because sample sizes differ.</p>
+<li>A: $3.99/5.00 = 79.8\%$ Cu</li>
+<li>B: $9.59/12.00 = 79.9\%$ Cu</li>
+<li>C: $4.44/5.00 = 88.8\%$ Cu</li>
+<p><strong>Step 2:</strong> A and B agree within measurement precision, so they could be the same pure substance. Both match $\text{CuO}$ (79.9% Cu).</p>
+<p><strong>Step 3:</strong> C differs, so it is not the same material as A and B. That does not make it impure: it matches another pure substance, $\text{Cu}_2\text{O}$ (88.8% Cu).</p>
+<p><strong>Step 4:</strong> State the limit of the evidence. A blend of $\text{CuO}$ and $\text{Cu}_2\text{O}$ could have any value between 79.9% and 88.8% Cu. One matching percentage can support a claim of purity but cannot prove it.</p>
+<p><strong>Lab strategy:</strong> Check melting behavior too. A pure solid usually melts sharply, over about $1$–$2\,^\circ\text{C}$, while an impure one typically melts lower and over a broader range. Some special blends also melt sharply, so combine several tests before drawing a conclusion.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

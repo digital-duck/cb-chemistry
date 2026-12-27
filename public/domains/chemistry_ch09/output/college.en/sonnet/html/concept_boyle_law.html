@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,23 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="boyle-law">Boyle Law</h2>
-<p>Boyle's Law describes how the pressure and volume of a gas relate when temperature and the amount of gas are held constant. Formally, for a fixed quantity of gas at constant temperature, pressure and volume are inversely proportional:</p>
-$$
-P_1 V_1 = P_2 V_2
-$$
-<p>where $P_1, V_1$ are the initial pressure and volume, and $P_2, V_2$ are the pressure and volume after a change. This relationship holds because pressure arises from gas molecules colliding with the walls of their container. Compress the gas into a smaller volume and the molecules strike the walls more frequently per unit area, raising pressure. Expand the volume and collisions become less frequent, lowering pressure — provided the temperature (which governs molecular speed) doesn't change.</p>
-<p><strong>Worked example.</strong> A syringe contains $50\ \text{mL}$ of air at $1.0\ \text{atm}$. If you seal the tip and push the plunger down to compress the gas to $20\ \text{mL}$, what is the new pressure, assuming temperature stays constant?</p>
-<p>Using $P_1V_1 = P_2V_2$:</p>
-$$
-(1.0\ \text{atm})(50\ \text{mL}) = P_2 (20\ \text{mL})
-$$
-$$
-P_2 = \frac{50}{20} = 2.5\ \text{atm}
-$$
-<p>Compressing the gas to two-fifths of its original volume raises the pressure to 2.5 times its original value — consistent with the inverse relationship.</p>
-<p><strong>Problem-solving application.</strong> Boyle's Law is the tool of choice whenever a problem gives you two of the four variables ($P_1, V_1, P_2, V_2$) and asks for the third or fourth, with temperature and gas quantity fixed. A common trap is unit mismatch: if one pressure is in atm and another in kPa, convert both to the same unit before applying the formula, since the equation only balances when units are consistent on both sides. Another common scenario involves scuba diving: as a diver descends, water pressure increases, compressing air in their lungs and gear according to $P_1V_1 = P_2V_2$ — which is why divers are trained to ascend slowly and exhale continuously, preventing the reverse expansion of trapped air from over-expanding and damaging lung tissue. Recognizing "constant temperature, fixed gas amount, pressure-volume relationship" as the signature of a problem is the key skill; once identified, the algebra is a single substitution and solve.</p>
+<p><strong>Boyle's law</strong> states that for a fixed amount of gas at constant temperature, pressure and volume are inversely proportional. Halving the volume doubles the pressure.</p>
+$$PV = k \qquad\text{so}\qquad P_1V_1 = P_2V_2$$
+<p>The constant $k$ depends on the amount of gas and its temperature. At the molecular level, squeezing a gas into a smaller space makes its particles strike the walls more often. Their average speed is unchanged because the temperature is unchanged.</p>
+<p>The law describes ideal gases. Real gases follow it closely at low pressures and at temperatures well above their condensation points.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A syringe holds $60.0\ \text{mL}$ of air at $1.00\ \text{atm}$. You seal the tip and push the plunger until the volume is $25.0\ \text{mL}$. What is the new pressure, assuming the temperature stays constant?</p>
+$$P_2 = \frac{P_1V_1}{V_2} = \frac{(1.00\ \text{atm})(60.0\ \text{mL})}{25.0\ \text{mL}} = 2.40\ \text{atm}$$
+<p><strong>Check:</strong> The volume decreased, so the pressure should increase, and it did. Any units work for $P$ and $V$ if you use the same ones on both sides.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>Use this routine:</p>
+<li>Confirm that $n$ and $T$ are constant.</li>
+<li>List the initial and final states.</li>
+<li>Convert to <strong>absolute</strong> pressure and <em>total</em> volume.</li>
+<li>Solve, then check the direction of change.</li>
+<p><strong>Problem 1: Connected flasks.</strong> A $3.0\ \text{L}$ flask of gas at $4.0\ \text{atm}$ is connected to an evacuated $5.0\ \text{L}$ flask. What is the final pressure?</p>
+<p>The gas spreads through both flasks, so $V_2 = 8.0\ \text{L}$, not $5.0\ \text{L}$:</p>
+$$P_2 = \frac{(4.0)(3.0)}{8.0} = 1.5\ \text{atm}$$
+<p><strong>Problem 2: Rising bubble.</strong> A diver releases a $5.0\ \text{mL}$ bubble at a depth of $20\ \text{m}$. What is its volume just below the surface? Assume constant temperature and that no gas dissolves.</p>
+<p>Each $10\ \text{m}$ of seawater adds about $1\ \text{atm}$ to the $1\ \text{atm}$ of the atmosphere. Therefore $P_1 = 3.0\ \text{atm}$ and $P_2 = 1.0\ \text{atm}$:</p>
+$$V_2 = \frac{(3.0)(5.0\ \text{mL})}{1.0} = 15\ \text{mL}$$
+<p>The volume triples. This is why scuba divers must never hold their breath while ascending: expanding air can rupture lung tissue.</p>
+<p><strong>Your turn:</strong> A tire pump's cylinder holds $500\ \text{mL}$ of air at $1.0\ \text{atm}$. To what volume must it be compressed to reach a <em>gauge</em> pressure of $2.0\ \text{atm}$? (Remember that absolute pressure equals gauge pressure plus atmospheric pressure. Answer: about $170\ \text{mL}$.)</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solubility Rules | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="solubility-rules">Solubility Rules</h2>
+<p><strong>Solubility rules</strong> are experimentally based guidelines for predicting whether an ionic compound will dissolve in water or form a solid <strong>precipitate</strong>. A "soluble" compound dissolves appreciably, separating into ions. An "insoluble" one dissolves only very slightly.</p>
+<p>| Ions | Behavior | Important exceptions | |---|---|---| | Group 1 cations, $\text{NH}_4^+$ | Soluble | Few; none common | | $\text{NO}_3^-$, $\text{CH}_3\text{COO}^-$, $\text{ClO}_4^-$ | Soluble | $\text{AgCH}_3\text{COO}$ is only moderately soluble | | $\text{Cl}^-$, $\text{Br}^-$, $\text{I}^-$ | Soluble | With $\text{Ag}^+$, $\text{Pb}^{2+}$, $\text{Hg}_2^{2+}$ | | $\text{SO}_4^{2-}$ | Soluble | With $\text{Ba}^{2+}$, $\text{Sr}^{2+}$, $\text{Pb}^{2+}$; $\text{Ca}^{2+}$ and $\text{Ag}^+$ are slightly soluble | | $\text{OH}^-$ | Insoluble | Group 1, $\text{NH}_4^+$, $\text{Ba}^{2+}$; $\text{Ca}^{2+}$ and $\text{Sr}^{2+}$ are slightly soluble | | $\text{CO}_3^{2-}$, $\text{PO}_4^{3-}$, $\text{S}^{2-}$ | Insoluble | Group 1, $\text{NH}_4^+$; also Group 2 sulfides dissolve with reaction |</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Will a precipitate form when aqueous $\text{Pb(NO}_3)_2$ and $\text{KI}$ are mixed?</strong></p>
+<li><strong>List the ions:</strong> $\text{Pb}^{2+}$, $\text{NO}_3^-$, $\text{K}^+$, $\text{I}^-$.</li>
+<li><strong>Swap partners:</strong> The possible new compounds are $\text{PbI}_2$ and $\text{KNO}_3$.</li>
+<li><strong>Apply the rules:</strong> $\text{KNO}_3$ is soluble. $\text{PbI}_2$ is an iodide exception, so it precipitates as a bright yellow solid.</li>
+<li><strong>Write the balanced equation:</strong></li>
+$$\text{Pb(NO}_3)_2(aq) + 2\,\text{KI}(aq) \rightarrow \text{PbI}_2(s) + 2\,\text{KNO}_3(aq)$$
+<li><strong>Remove spectator ions</strong> ($\text{K}^+$ and $\text{NO}_3^-$) to get the net ionic equation:</li>
+$$\text{Pb}^{2+}(aq) + 2\,\text{I}^-(aq) \rightarrow \text{PbI}_2(s)$$
+<h3 id="problem-solving-application-separating-ions">Problem-Solving Application: Separating Ions</h3>
+<p>A solution contains the nitrates of $\text{Ag}^+$, $\text{Ba}^{2+}$, and $\text{Cu}^{2+}$. How can you remove the metal ions one at a time?</p>
+<p>The strategy is to choose, at each step, an anion that precipitates <strong>only one</strong> of the remaining cations. After each addition, filter off the solid.</p>
+<li><strong>Add $\text{NaCl}$:</strong> Only $\text{AgCl}$ precipitates.</li>
+<li><strong>Add $\text{Na}_2\text{SO}_4$:</strong> $\text{BaSO}_4$ precipitates, while $\text{CuSO}_4$ stays dissolved.</li>
+<li><strong>Add $\text{NaOH}$:</strong> $\text{Cu(OH)}_2$ precipitates.</li>
+<p>Order matters. Adding $\text{NaOH}$ first would precipitate both $\text{Cu}^{2+}$ and $\text{Ag}^+$ (as $\text{Ag}_2\text{O}$), leaving them mixed. When solving such problems, make a cation-anion grid, mark each precipitate, and then work out the sequence.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

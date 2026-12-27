@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X Ray Crystallography | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="x-ray-crystallography">X Ray Crystallography</h2>
+<p><strong>X-ray crystallography</strong> is an experimental technique that determines the arrangement of atoms in a crystal from the way the crystal diffracts X-rays. X-rays are used because their wavelengths (about 0.1 nm) are comparable to the spacing between atoms. Electrons in the atoms scatter the incoming waves, and in most directions the scattered waves cancel. They reinforce only when waves reflecting from parallel planes of atoms differ in path length by a whole number of wavelengths. This condition is <strong>Bragg's law</strong>:</p>
+$$n\lambda = 2d\sin\theta$$
+<p>Here $n$ is the diffraction order (1, 2, 3, …), $\lambda$ is the X-ray wavelength, $d$ is the spacing between planes, and $\theta$ is the angle between the incoming beam and the planes. Instruments usually report $2\theta$, the angle between the incident and diffracted beams, so halve it before using the equation.</p>
+<p>Peak positions reveal the size and shape of the repeating <strong>unit cell</strong>. Peak intensities reveal where atoms sit within it. For complex molecules such as proteins, researchers must also recover the lost phases of the scattered waves (the <em>phase problem</em>) to build an electron density map.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A gold sample is irradiated with X-rays of $\lambda = 0.15406$ nm. A first-order peak from the (111) planes appears at $2\theta = 38.2^\circ$. Find the plane spacing.</p>
+<p>Since $\theta = 19.1^\circ$,</p>
+$$d = \frac{n\lambda}{2\sin\theta} = \frac{(1)(0.15406\ \text{nm})}{2\sin 19.1^\circ} = 0.235\ \text{nm}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Gold has a face-centered cubic structure (4 atoms per unit cell) and a molar mass of 196.97 g/mol. Use the result above to predict its density.</p>
+<p><strong>Step 1: Find the cell edge.</strong> For a cubic crystal, the spacing of planes labeled $(hkl)$ is $d = a/\sqrt{h^2+k^2+l^2}$. Therefore,</p>
+$$a = d\sqrt{3} = 0.408\ \text{nm} = 4.08 \times 10^{-8}\ \text{cm}$$
+<p><strong>Step 2: Divide the mass of the cell by its volume.</strong></p>
+$$\rho = \frac{4(196.97\ \text{g/mol})}{(6.022\times10^{23}\ \text{mol}^{-1})(4.08\times10^{-8}\ \text{cm})^3} \approx 19.3\ \text{g/cm}^3$$
+<p><strong>Step 3: Check.</strong> This agrees with the measured density of gold, so the assigned structure is consistent with both experiments.</p>
+<p><strong>Try it:</strong> At what $2\theta$ would the second-order (111) reflection appear? Set $n = 2$, so $\sin\theta = \lambda/d \approx 0.654$. This gives $2\theta \approx 81.8^\circ$. Note that doubling the order does <em>not</em> double the angle. Also, because $\sin\theta \leq 1$, a reflection is possible only if $n\lambda \leq 2d$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

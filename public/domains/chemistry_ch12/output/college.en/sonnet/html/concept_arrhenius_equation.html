@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arrhenius Equation | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="arrhenius-equation">Arrhenius Equation</h2>
+<p>The <strong>Arrhenius equation</strong> describes how the rate constant $k$ of a reaction depends on temperature:</p>
+$$k = Ae^{-E_a/RT}$$
+<li>$E_a$ is the <strong>activation energy</strong> (J/mol), the minimum energy barrier that reactants must overcome.</li>
+<li>$T$ is the absolute temperature (K).</li>
+<li>$R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$ is the gas constant.</li>
+<li>$A$ is the <strong>frequency factor</strong>, which reflects how often molecules collide in an orientation that could lead to reaction. It has the same units as $k$.</li>
+<p>The exponential term $e^{-E_a/RT}$ is approximately the fraction of collisions with enough energy to react. Raising $T$ increases this fraction, while a higher $E_a$ decreases it.</p>
+<p>Taking the natural logarithm gives a straight-line form:</p>
+$$\ln k = -\frac{E_a}{R}\left(\frac{1}{T}\right) + \ln A$$
+<p>A plot of $\ln k$ against $1/T$ therefore has slope $-E_a/R$. For two temperatures, subtracting one equation from the other eliminates $A$:</p>
+$$\ln\frac{k_2}{k_1} = \frac{E_a}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right)$$
+<p>These forms assume that $A$ and $E_a$ stay constant over the temperature range studied.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>A reaction's rate constant doubles when the temperature rises from 298 K to 308 K. What is $E_a$?</strong></p>
+<p>Here $k_2/k_1 = 2$. Solving the two-temperature form for $E_a$:</p>
+$$E_a = \frac{R\ln 2}{\dfrac{1}{298}-\dfrac{1}{308}} = \frac{(8.314)(0.693)}{1.09\times10^{-4}} \approx 5.29\times10^{4}\ \text{J/mol}$$
+<p>So $E_a \approx 53$ kJ/mol. The familiar rule that "rate doubles every 10 °C" holds only for activation energies near this value and temperatures near room temperature.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Refrigeration.</strong> Suppose food spoilage has this same $E_a$. How much slower is it at 277 K (4 °C) than at 298 K (25 °C)?</p>
+$$\ln\frac{k_{277}}{k_{298}} = \frac{52{,}900}{8.314}\left(\frac{1}{298}-\frac{1}{277}\right) \approx -1.62$$
+$$\frac{k_{277}}{k_{298}} = e^{-1.62} \approx 0.20$$
+<p>Spoilage runs about five times slower, so food that lasts one day on the counter might last about five days in the refrigerator.</p>
+<p><strong>Catalysis.</strong> A catalyst lowers $E_a$ from 75 to 50 kJ/mol at 298 K. If $A$ is unchanged:</p>
+$$\frac{k_\text{cat}}{k_\text{uncat}} = e^{(75{,}000-50{,}000)/(8.314\times298)} \approx 2.4\times10^{4}$$
+<p>A modest reduction in the barrier speeds the reaction more than 20,000-fold.</p>
+<p><strong>Strategy check:</strong> convert temperatures to kelvin, express $E_a$ in J/mol, and confirm that your answer has the right direction: a higher temperature or lower barrier must give a larger $k$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

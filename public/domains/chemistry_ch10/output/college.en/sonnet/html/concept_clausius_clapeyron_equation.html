@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clausius Clapeyron Equation | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="clausius-clapeyron-equation">Clausius Clapeyron Equation</h2>
+<p>The <strong>Clausius–Clapeyron equation</strong> describes how the vapor pressure of a liquid rises with temperature. Vapor pressure is the pressure of a vapor in equilibrium with its liquid. Heating gives more molecules enough energy to escape the liquid, and the <strong>enthalpy of vaporization</strong>, $\Delta H_{vap}$, measures how much energy that escape requires. For two temperatures,</p>
+$$\ln\frac{P_2}{P_1} = -\frac{\Delta H_{vap}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)$$
+<p>where $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$. Temperatures must be in kelvin, $\Delta H_{vap}$ should be in J/mol to match $R$, and the two pressures may use any unit as long as it is the same one.</p>
+<p>The equation assumes that the vapor behaves as an ideal gas, the liquid's volume is negligible compared with the vapor's, and $\Delta H_{vap}$ is constant over the temperature range. It is therefore most reliable over modest ranges and well below the critical point.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>What is the vapor pressure of water at 80 °C?</strong> Take $\Delta H_{vap} = 40.7$ kJ/mol.</p>
+<p>The known reference point is the normal boiling point: $P_1 = 1.00$ atm at $T_1 = 373.15$ K. The target temperature is $T_2 = 353.15$ K.</p>
+$$\ln\frac{P_2}{1.00} = -\frac{40{,}700}{8.314}\left(\frac{1}{353.15}-\frac{1}{373.15}\right) = -0.743$$
+$$P_2 = e^{-0.743} = 0.476\ \text{atm}$$
+<p>This is close to the measured value of 0.467 atm. As a check, a lower temperature should give a lower vapor pressure, and it does.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Ethanol has a vapor pressure of 5.87 kPa at 20 °C and 17.9 kPa at 40 °C. Estimate its normal boiling point.</strong></p>
+<p><strong>Step 1: Find $\Delta H_{vap}$ from the two data points.</strong></p>
+$$\Delta H_{vap} = \frac{R\ln(P_2/P_1)}{1/T_1 - 1/T_2} = \frac{8.314\ln(17.9/5.87)}{1/293.15 - 1/313.15} = 4.25\times10^4\ \text{J/mol}$$
+<p><strong>Step 2: Solve for the boiling temperature $T_b$.</strong> A liquid boils when its vapor pressure equals the external pressure. For the <em>normal</em> boiling point, that pressure is 101.3 kPa.</p>
+$$\frac{1}{T_b} = \frac{1}{313.15} - \frac{8.314}{42{,}500}\ln\frac{101.3}{17.9}$$
+<p>This gives $T_b \approx 350$ K, or about 77 °C. The accepted value is 78.4 °C. The small error arises mainly from extrapolating well beyond the data while treating $\Delta H_{vap}$ as constant.</p>
+<p><strong>Strategy:</strong> Identify which of $P_1$, $T_1$, $P_2$, $T_2$, and $\Delta H_{vap}$ is unknown. Remember that "boiling point" supplies a hidden pressure value. At high altitude, where external pressure is lower, liquids boil at lower temperatures. In a pressure cooker, the reverse occurs.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

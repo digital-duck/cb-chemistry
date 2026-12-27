@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potential Energy | Chemistry Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="potential-energy">Potential Energy</h2>
+<p>Potential energy, $U$, is energy a system stores by virtue of the relative positions or configuration of its parts, released as work when that configuration is allowed to change. It is defined only for <strong>conservative forces</strong> — forces for which the work done moving between two points is independent of the path taken. For such a force $\vec{F}$, the potential energy change is defined as the negative of the work the force does:</p>
+$$\Delta U = -W_{\text{conservative}} = -\int_{\vec{r}_i}^{\vec{r}_f} \vec{F} \cdot d\vec{r}$$
+<p>Equivalently, the force is recovered from $U$ by $\vec{F} = -\nabla U$ (in one dimension, $F = -dU/dx$): the force always points toward decreasing potential energy. This is why potential energy is only well-defined for conservative forces — friction, for instance, dissipates energy as heat depending on path length, so no consistent $U(x)$ can be assigned to it.</p>
+<p><strong>Worked example.</strong> Near Earth's surface, gravity is (to excellent approximation) constant, $F = -mg$ acting downward. Choosing $U = 0$ at height $y = 0$:</p>
+$$U(y) = -\int_0^y (-mg)\,dy' = mgy$$
+<p>For a spring obeying Hooke's law, $F = -kx$, so</p>
+$$U(x) = -\int_0^x (-kx')\,dx' = \tfrac{1}{2}kx^2$$
+<p>Both results confirm the physical intuition: raising a mass or stretching a spring stores energy equal to the work done against the restoring force.</p>
+<p><strong>Problem-solving application.</strong> A 2 kg block slides from rest down a frictionless incline, dropping 1.5 m in height, then compresses a spring ($k = 800\ \text{N/m}$) at the bottom. Because gravity is conservative and the incline is frictionless, mechanical energy is conserved:</p>
+$$mgh = \tfrac{1}{2}kx^2 \implies x = \sqrt{\frac{2mgh}{k}} = \sqrt{\frac{2(2)(9.8)(1.5)}{800}} \approx 0.271\ \text{m}$$
+<p>This illustrates the core problem-solving strategy: potential energy converts a force/motion problem into an algebraic energy-balance equation, avoiding the need to solve the incline's equations of motion directly. The reference point ($U=0$) is arbitrary — only differences $\Delta U$ carry physical meaning — but once chosen, it must be held fixed throughout a single calculation.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

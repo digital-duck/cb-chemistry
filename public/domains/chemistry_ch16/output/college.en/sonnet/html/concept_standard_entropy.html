@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="standard-entropy">Standard Entropy</h2>
-<p>Standard entropy, denoted $S^\circ$, is the absolute entropy of one mole of a substance in its standard state (1 bar pressure, and typically referenced at 298 K). Unlike enthalpy, for which only <em>changes</em> are measurable and formation values are defined relative to elements, entropy has an absolute zero point: the third law of thermodynamics states that a perfect crystal at 0 K has zero entropy, because there is only one possible microscopic arrangement of the system. This gives entropy a natural absolute scale, so tables report $S^\circ$ values directly (in $\mathrm{J\,mol^{-1}\,K^{-1}}$) rather than "standard entropies of formation."</p>
-<p><strong>Worked example.</strong> Consider the combustion of methane:</p>
-$$\mathrm{CH_4(g) + 2\,O_2(g) \rightarrow CO_2(g) + 2\,H_2O(l)}$$
-<p>Using tabulated standard entropies ($S^\circ$, in $\mathrm{J\,mol^{-1}\,K^{-1}}$): $\mathrm{CH_4(g)} = 186.3$, $\mathrm{O_2(g)} = 205.2$, $\mathrm{CO_2(g)} = 213.8$, $\mathrm{H_2O(l)} = 69.9$.</p>
-$$\Delta S^\circ_{rxn} = \sum n\,S^\circ_{products} - \sum n\,S^\circ_{reactants}$$
-$$\Delta S^\circ_{rxn} = \left[213.8 + 2(69.9)\right] - \left[186.3 + 2(205.2)\right]$$
-$$\Delta S^\circ_{rxn} = 353.6 - 596.7 = -243.1\ \mathrm{J\,mol^{-1}\,K^{-1}}$$
-<p>The large negative value makes physical sense: three moles of gas (high entropy, disordered) are converted into one mole of gas plus two moles of liquid water (much lower entropy, more ordered). Whenever a reaction reduces the number of gas-phase moles, expect $\Delta S^\circ$ to be negative.</p>
-<p><strong>Problem-solving application.</strong> Standard entropies let you predict and quantify disorder changes without running an experiment — essential for combining with $\Delta H^\circ$ to compute $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$ and assess spontaneity. A practical strategy: before calculating, estimate the sign of $\Delta S^\circ$ by counting moles of gas on each side (more gas moles → higher entropy). This lets you sanity-check your arithmetic and catch sign errors immediately. For example, a reaction producing more gas moles than it consumes should always yield a positive $\Delta S^\circ_{rxn}$; if your calculation disagrees, recheck your table values or stoichiometric coefficients.</p>
+<p><strong>Standard entropy</strong>, $S^\circ$, is the absolute entropy of one mole of a substance at 1 bar, usually tabulated at 298.15 K, in units of $\text{J mol}^{-1}\text{K}^{-1}$. It can be absolute because the <strong>third law of thermodynamics</strong> supplies a zero point: a perfect crystal at 0 K has $S = 0$. Unlike standard enthalpies of formation, $S^\circ$ for an element is therefore <em>not</em> zero at 298.15 K.</p>
+<p>Calorimetry gives $S^\circ$ by measuring the heat capacity, $C_p$, from very low temperature up to 298.15 K and adding the entropy gained at each step:</p>
+$$S^\circ = \int_0^{298.15} \frac{C_p}{T}\,dT + \sum \frac{\Delta H_\text{trs}}{T_\text{trs}}$$
+<p>The sum accounts for any phase transitions (such as melting or boiling) along the way. In general, gases have larger $S^\circ$ than liquids, which exceed solids. Heavier and more structurally complex molecules also tend to have higher values.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find $S^\circ$ for solid lead</strong>, which has no phase transition below 298.15 K.</p>
+<li><strong>0 to 10 K.</strong> Measurements rarely reach 0 K, so we use the Debye approximation $C_p = aT^3$. Integrating gives $S(T) = C_p(T)/3$. With $C_p \approx 2.8$ at 10 K, $S \approx 0.9\ \text{J mol}^{-1}\text{K}^{-1}$.</li>
+<li><strong>10 to 298.15 K.</strong> Plot measured $C_p/T$ against $T$. The area under the curve is about $63.9\ \text{J mol}^{-1}\text{K}^{-1}$.</li>
+<li><strong>Total.</strong> $S^\circ \approx 0.9 + 63.9 = 64.8\ \text{J mol}^{-1}\text{K}^{-1}$.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Will ammonia synthesis remain favorable when heated?</strong></p>
+$$\text{N}_2(g) + 3\text{H}_2(g) \rightarrow 2\text{NH}_3(g)$$
+<p>Given $S^\circ$ values of 191.6 ($\text{N}_2$), 130.7 ($\text{H}_2$), and 192.8 ($\text{NH}_3$), and $\Delta H^\circ = -92.2$ kJ:</p>
+<p><strong>Step 1: Predict the sign.</strong> Four moles of gas become two, so entropy should decrease.</p>
+<p><strong>Step 2: Subtract reactants from products</strong>, weighting by coefficients:</p>
+$$\Delta S^\circ = 2(192.8) - [191.6 + 3(130.7)] = -198.1\ \text{J K}^{-1}$$
+<p><strong>Step 3: Apply $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$</strong>, converting entropy to kJ. At 298.15 K:</p>
+$$\Delta G^\circ = -92.2 - (298.15)(-0.1981) = -33.1\ \text{kJ}$$
+<p><strong>Step 4: Find the crossover temperature</strong>, where $\Delta G^\circ = 0$:</p>
+$$T = \frac{\Delta H^\circ}{\Delta S^\circ} = \frac{-92.2}{-0.1981} \approx 465\ \text{K}$$
+<p>The reaction is favorable under standard conditions below about 465 K and unfavorable above it. This estimate assumes $\Delta H^\circ$ and $\Delta S^\circ$ stay roughly constant with temperature. Industrial reactors nevertheless run near 700 K because the reaction is too slow when cool, then use high pressure to recover yield.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

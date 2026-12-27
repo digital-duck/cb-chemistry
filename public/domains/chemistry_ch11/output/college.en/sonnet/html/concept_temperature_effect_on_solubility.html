@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Effect On Solubility | Chemistry Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="temperature-effect-on-solubility">Temperature Effect On Solubility</h2>
+<p><strong>Solubility</strong> is the maximum amount of solute that dissolves in a given amount of solvent at a specified temperature (and, for gases, a specified pressure). Temperature shifts this limit, and the direction depends on the enthalpy of dissolution, $\Delta H_{\text{soln}}$. By Le Châtelier's principle, heating a saturated solution favors the heat-absorbing direction:</p>
+<li><strong>Endothermic dissolving</strong> ($\Delta H_{\text{soln}} > 0$): solubility increases with temperature. This is true of most solids, such as $\text{KNO}_3$.</li>
+<li><strong>Exothermic dissolving</strong> ($\Delta H_{\text{soln}} < 0$): solubility decreases with temperature. This is typical of gases in water, such as $\text{O}_2$ and $\text{CO}_2$. Faster-moving gas molecules escape the liquid more readily.</li>
+<p>Some solids break the usual trend. $\text{NaCl}$ barely changes, and $\text{Ce}_2(\text{SO}_4)_3$ becomes less soluble when heated.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>The solubility of $\text{KNO}_3$ is about 110 g per 100 g of water at $60^\circ\text{C}$ and 32 g per 100 g at $20^\circ\text{C}$. A saturated solution made with 250 g of water at $60^\circ\text{C}$ is cooled to $20^\circ\text{C}$. What mass crystallizes?</p>
+<p>Each 100 g of water releases</p>
+$$110 - 32 = 78 \text{ g}$$
+<p>so 250 g of water releases</p>
+$$78 \times \frac{250}{100} = 195 \text{ g of } \text{KNO}_3$$
+<p>This technique, <strong>recrystallization</strong>, purifies solids because impurities present in small amounts stay dissolved as the desired compound crystallizes.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A power plant returns warm water to a river, raising its temperature from $15^\circ\text{C}$ to $30^\circ\text{C}$. Dissolved oxygen at saturation (in air) falls from about 10.1 mg/L to 7.6 mg/L. A certain fish needs at least 8.0 mg/L. Is the warmed water suitable?</p>
+<li><strong>Identify the trend:</strong> $\text{O}_2$ is a gas, so warming lowers its solubility.</li>
+<li><strong>Compare with the requirement:</strong> $7.6 < 8.0$ mg/L, so even fully saturated water cannot support this fish.</li>
+<li><strong>Quantify the loss:</strong> $\dfrac{10.1 - 7.6}{10.1} \times 100\% \approx 25\%$.</li>
+<li><strong>Propose a fix:</strong> Cooling the discharge before release addresses the cause. Aeration helps replace consumed oxygen, but bubbling ordinary air cannot push the equilibrium concentration much above 7.6 mg/L at $30^\circ\text{C}$.</li>
+<p>The problem is worse in practice because fish metabolism speeds up in warm water, increasing oxygen demand just as supply drops.</p>
+<p><strong>Strategy for any problem:</strong> determine whether the solute's solubility rises or falls with temperature, read values at both temperatures, scale to the actual amount of solvent, and then compare or subtract.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

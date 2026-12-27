@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bond Angle | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="bond-angle">Bond Angle</h2>
+<p>A <strong>bond angle</strong> is the angle between two bonds that share a central atom, measured between the lines joining that atom's nucleus to each neighboring nucleus. In water, it is the H–O–H angle.</p>
+<p>The <strong>valence shell electron pair repulsion (VSEPR)</strong> model predicts bond angles from one idea: groups of electrons around a central atom spread out to minimize repulsion. An <strong>electron domain</strong> is a lone pair or a bond (single, double, and triple bonds each count as one domain). The number of domains sets the ideal angle:</p>
+<p>| Domains | Electron-pair geometry | Ideal angle(s) | |---|---|---| | 2 | Linear | $180^\circ$ | | 3 | Trigonal planar | $120^\circ$ | | 4 | Tetrahedral | $109.5^\circ$ | | 5 | Trigonal bipyramidal | $90^\circ, 120^\circ, 180^\circ$ | | 6 | Octahedral | $90^\circ, 180^\circ$ |</p>
+<p>Lone pairs modify these values. A lone pair is held by only one nucleus, so it spreads out more than a bonding pair. The repulsion strengths rank as</p>
+$$\text{lone–lone} > \text{lone–bonding} > \text{bonding–bonding}$$
+<p>As a result, lone pairs usually squeeze neighboring bonds closer together.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Predict the H–N–H angle in ammonia, $\mathrm{NH_3}$.</strong></p>
+<li><strong>Draw the Lewis structure.</strong> Nitrogen has three N–H bonds and one lone pair.</li>
+<li><strong>Count domains.</strong> $3 + 1 = 4$, so the electron-pair geometry is tetrahedral, with an ideal angle of $109.5^\circ$.</li>
+<li><strong>Adjust for lone pairs.</strong> The one lone pair pushes the N–H bonds together, so the angle is slightly less than $109.5^\circ$.</li>
+<p>The measured value is about $107^\circ$. The molecular shape, which describes only the atoms, is <strong>trigonal pyramidal</strong>.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Rank $\mathrm{NH_4^+}$, $\mathrm{NH_3}$, and $\mathrm{NH_2^-}$ by H–N–H bond angle.</strong></p>
+<p>All three have four domains around nitrogen, so they start from the same $109.5^\circ$ ideal. The difference is the number of lone pairs:</p>
+<p>| Species | Bonding pairs | Lone pairs | Approximate angle | |---|---|---|---| | $\mathrm{NH_4^+}$ | 4 | 0 | $109.5^\circ$ | | $\mathrm{NH_3}$ | 3 | 1 | $107^\circ$ | | $\mathrm{NH_2^-}$ | 2 | 2 | $104^\circ$ |</p>
+<p>Therefore $\mathrm{NH_4^+} > \mathrm{NH_3} > \mathrm{NH_2^-}$.</p>
+<p><strong>Strategy for any molecule:</strong> Lewis structure → count domains → assign the ideal angle → adjust for unequal repulsions.</p>
+<p>Watch for two complications. Lone pairs on opposite sides can cancel each other's effect: square planar $\mathrm{XeF_4}$ keeps exact $90^\circ$ angles. Also, double bonds repel more strongly than single bonds, so the H–C–H angle in formaldehyde, $\mathrm{H_2C{=}O}$, is about $116^\circ$ rather than $120^\circ$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

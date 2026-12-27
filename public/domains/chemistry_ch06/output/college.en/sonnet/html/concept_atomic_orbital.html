@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="atomic-orbital">Atomic Orbital</h2>
-<p>An atomic orbital is a mathematical function describing the region around an atomic nucleus where an electron is likely to be found. It arises as a solution to the Schrödinger equation for the hydrogen atom, and it replaces the older idea of a fixed orbit with a probability distribution: $|\psi(x,y,z)|^2$ gives the probability density of locating the electron at a given point in space. Each orbital is labeled by three quantum numbers — principal ($n$), angular momentum ($\ell$), and magnetic ($m_\ell$) — which together fix its energy, shape, and orientation. The familiar letters $s$, $p$, $d$, $f$ correspond to $\ell = 0, 1, 2, 3$, and orbitals combine into shells and subshells that determine how many electrons an atom can hold at each energy level.</p>
-<p><strong>Worked example.</strong> Consider the $1s$ orbital of hydrogen, the lowest-energy state. Its wavefunction is spherically symmetric:</p>
-$$
-\psi_{1s}(r) = \frac{1}{\sqrt{\pi a_0^3}} \, e^{-r/a_0},
-$$
-<p>where $r$ is the distance from the nucleus and $a_0$ is the Bohr radius ($\approx 0.529$ Å). The probability of finding the electron in a thin spherical shell at radius $r$ is $P(r)\,dr = 4\pi r^2 |\psi_{1s}(r)|^2 \, dr$. Setting the derivative of $P(r)$ to zero shows this probability peaks exactly at $r = a_0$ — the radius Bohr had guessed from a much simpler (and technically incorrect) planetary model. The orbital picture recovers that same characteristic distance, but as a probability maximum rather than a fixed orbit.</p>
-<p><strong>Problem-solving application.</strong> Orbital shape and quantum numbers let you predict chemical behavior directly. Given an electron configuration like $1s^2 2s^2 2p^3$ for nitrogen, you can determine: how many subshells are occupied (three), how many orbitals each subshell contains ($2s$ has one orbital, $2p$ has three), and how electrons distribute among degenerate orbitals using Hund's rule (one electron per $2p$ orbital before pairing). This reasoning is the basis for predicting valence, bonding capacity, and magnetic properties (unpaired electrons make an atom paramagnetic). For instance, to explain why oxygen is paramagnetic while its neighbor neon is not, you fill orbitals in order of increasing energy, applying the Pauli exclusion principle and Hund's rule, and check for unpaired electrons in the outermost subshell — a direct, checkable prediction from the orbital model rather than a memorized fact.</p>
+<p>An <strong>atomic orbital</strong> is a three-dimensional region around a nucleus where an electron is likely to be found. Each orbital is described by a wavefunction, $\psi$, and $|\psi|^2$ gives the probability density of finding the electron at each point. An orbital is not a fixed path like a planet's orbit. The shapes in textbooks are boundary surfaces that typically enclose about 90% of the electron probability.</p>
+<p>Three quantum numbers identify an orbital:</p>
+<p>| Quantum number | Allowed values | What it describes | |---|---|---| | Principal, $n$ | $1, 2, 3, \dots$ | Size and energy level (shell) | | Angular momentum, $l$ | $0$ to $n-1$ | Shape (subshell): $s, p, d, f$ for $l = 0, 1, 2, 3$ | | Magnetic, $m_l$ | $-l$ to $+l$ | Orientation in space |</p>
+<p>An $s$ orbital is spherical, a $p$ orbital has two lobes, and most $d$ orbitals have four. Each orbital holds at most <strong>two electrons</strong>, which must have opposite spins.</p>
+<p>Orbitals also contain <strong>nodes</strong>, surfaces where the probability of finding the electron is zero. There are $n-1$ nodes in total: $l$ are angular (planes or cones) and $n-l-1$ are radial (spherical shells).</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How many orbitals are in the $n = 3$ shell, and how many electrons can it hold?</strong></p>
+<li>List the allowed values of $l$: $0, 1, 2$.</li>
+<li>Count the $m_l$ values for each subshell:</li>
+<p>   - $3s$ ($l=0$): $m_l = 0$, giving 1 orbital    - $3p$ ($l=1$): $m_l = -1, 0, +1$, giving 3 orbitals    - $3d$ ($l=2$): $m_l = -2, -1, 0, +1, +2$, giving 5 orbitals</p>
+<li>Add them: $1 + 3 + 5 = 9$ orbitals.</li>
+<li>At two electrons each, the shell holds <strong>18 electrons</strong>.</li>
+<p>This matches the general results: shell $n$ has $n^2$ orbitals and holds up to $2n^2$ electrons.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>An orbital has two radial nodes and one angular node. Which subshell is it, and how many electrons can that subshell hold?</strong></p>
+<li>The number of angular nodes equals $l$, so $l = 1$, a $p$ orbital.</li>
+<li>Radial nodes equal $n - l - 1$, so $2 = n - 1 - 1$, which gives $n = 4$.</li>
+<li>The subshell is <strong>$4p$</strong>. It has three orbitals ($m_l = -1, 0, +1$) and holds <strong>6 electrons</strong>.</li>
+<p><strong>Check your reasoning:</strong> Can a $2d$ orbital exist? A $d$ orbital requires $l = 2$, but when $n = 2$, $l$ can only be $0$ or $1$. Therefore, there is no $2d$ subshell. When testing any set of quantum numbers, check them in order: $n$ first, then $l$, then $m_l$, since each limits the next.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

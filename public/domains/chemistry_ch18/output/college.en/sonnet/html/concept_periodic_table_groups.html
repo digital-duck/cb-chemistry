@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="periodic-table-groups">Periodic Table Groups</h2>
-<p><strong>Definition.</strong> The periodic table arranges the 118 known elements into rows (periods) and columns (groups, or families). Elements in the same group share the same number of valence electrons — the electrons in the outermost occupied shell — which is why they display similar chemical behavior. For example, Group 1 (the alkali metals: Li, Na, K, ...) each have one valence electron and react vigorously with water; Group 17 (the halogens: F, Cl, Br, ...) each have seven valence electrons and readily gain one more to complete a stable octet. Group 18 (the noble gases) have a full valence shell and are chemically inert under most conditions. This organization is not arbitrary bookkeeping — it reflects the quantum-mechanical structure of electron shells, so knowing an element's group tells you a great deal about its reactivity, bonding tendencies, and physical properties without memorizing each element individually.</p>
-<p><strong>Worked example.</strong> Suppose you're asked to predict the formula of the compound formed between magnesium (Mg, Group 2) and chlorine (Cl, Group 17). Mg has 2 valence electrons and tends to lose both to reach a stable configuration, forming Mg$^{2+}$. Cl has 7 valence electrons and tends to gain 1 to form Cl$^-$. To balance charge, you need two Cl$^-$ ions for every Mg$^{2+}$ ion, giving the formula MgCl$_2$. This is exactly the reasoning chemists use before ever running an experiment — group position alone predicts the ionic charge and, from there, the compound's stoichiometry.</p>
-<p><strong>Problem-solving application.</strong> Group position is a diagnostic tool. Given an unfamiliar element, you can locate its group to predict: (1) its likely ionic charge (Group 1 → +1, Group 2 → +2, Group 16 → −2, Group 17 → −1), (2) whether it will form compounds with a given partner and in what ratio, and (3) trends like reactivity (increasing down Group 1, decreasing down Group 17) or atomic size (increasing down any group). For instance, to predict the formula for the compound between aluminum (Group 13, forms Al$^{3+}$) and oxygen (Group 16, forms O$^{2-}$), find the least common multiple of the charges (6), requiring 2 Al and 3 O: Al$_2$O$_3$. Practicing this charge-balancing method across many group pairs builds the same predictive fluency a chemist uses when encountering a new reaction.</p>
+<p><strong>Definition.</strong> A <strong>group</strong> is a vertical column of the periodic table, numbered 1–18. Elements in a group usually share a similar outer-electron (valence) arrangement, so they tend to form ions and compounds in similar ways. Groups 1, 2, and 13–18 are the <strong>representative (main-group) elements</strong>, filling $s$ or $p$ orbitals. Groups 3–12 are the <strong>transition metals</strong>, generally associated with filling $d$ orbitals. The <strong>inner transition metals</strong> (lanthanides and actinides) fill $f$ orbitals and are usually set below the table without separate group numbers.</p>
+<p>For main-group elements, the group number gives the valence electron count: it equals the group number for Groups 1–2 and the group number minus 10 for Groups 13–18. Helium, with only 2 valence electrons, is the exception in Group 18.</p>
+<p>| Group | Family name | Valence electrons | Common ion charge | |---|---|---|---| | 1 | Alkali metals (excluding H) | 1 | $1+$ | | 2 | Alkaline earth metals | 2 | $2+$ | | 17 | Halogens | 7 | $1-$ | | 18 | Noble gases | 8 (He: 2) | usually none |</p>
+<p><strong>Worked example.</strong> Predict the formula of the compound formed by calcium and bromine.</p>
+<li>Calcium is in Group 2, so it has 2 valence electrons and tends to lose both, forming $\text{Ca}^{2+}$.</li>
+<li>Bromine is in Group 17, so it has 7 valence electrons and tends to gain 1, forming $\text{Br}^-$.</li>
+<li>The total charge must be zero: $(+2) + 2(-1) = 0$.</li>
+<p>The formula is $\text{CaBr}_2$.</p>
+<pre class="mermaid">flowchart TD
+    A["Element's position"] --> B{"Which region?"}
+    B -->|"Groups 1–2, 13–18"| C["Representative: s or p filling"]
+    B -->|"Groups 3–12"| D["Transition metal: d filling"]
+    B -->|"Separate bottom rows"| E["Inner transition: f filling"]
+    C --> F["Group number predicts valence electrons"]
+    D --> G["Ion charge often variable"]</pre>
+<p><em>Locating an element's region shows which prediction rules apply.</em></p>
+<p><strong>Problem-solving application.</strong> An unknown metal $\text{M}$ reacts vigorously with water, and its chloride has the formula $\text{MCl}$. A second metal, $\text{X}$, forms $\text{XCl}_2$ and is in the same period. Which groups are likely?</p>
+<li>Chloride is $\text{Cl}^-$. In $\text{MCl}$, M must be $1+$. Together with its vigorous reaction with water, this points to <strong>Group 1</strong>.</li>
+<li>In $\text{XCl}_2$, X must be $2+$. <strong>Group 2</strong> is a strong candidate, but many transition metals also form $2+$ ions, so the formula alone is not conclusive.</li>
+<li>To test further, check for other chlorides. Iron, for example, forms both $\text{FeCl}_2$ and $\text{FeCl}_3$, while Group 2 metals characteristically form only the $2+$ state.</li>
+<p><strong>Try it:</strong> What formula results from aluminum (Group 13) and oxygen (Group 16)? Balance $\text{Al}^{3+}$ against $\text{O}^{2-}$: two cations give $6+$ and three anions give $6-$, so the answer is $\text{Al}_2\text{O}_3$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,23 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="reversible-reaction">Reversible Reaction</h2>
-<p>A reversible reaction is a chemical reaction that can proceed in both the forward and reverse directions simultaneously, meaning reactants form products while products simultaneously re-form reactants. This is denoted with a double arrow, $A + B \rightleftharpoons C + D$, distinguishing it from an irreversible reaction that runs to completion in one direction. Because both directions occur at once, the system does not fully convert reactants to products; instead, it approaches a state called dynamic equilibrium, where the forward and reverse reaction rates become equal. At that point, concentrations of all species stop changing on the macroscopic scale, even though molecules continue reacting in both directions at the microscopic scale.</p>
-<p><strong>Worked example.</strong> Consider the synthesis of ammonia: $N_2(g) + 3H_2(g) \rightleftharpoons 2NH_3(g)$. At equilibrium, the rate at which $N_2$ and $H_2$ combine to form $NH_3$ exactly equals the rate at which $NH_3$ decomposes back into $N_2$ and $H_2$. The equilibrium constant expresses this balance quantitatively:</p>
-$$K_{eq} = \frac{[NH_3]^2}{[N_2][H_2]^3}$$
-<p>A large $K_{eq}$ indicates that, at equilibrium, products dominate; a small $K_{eq}$ indicates reactants dominate. Critically, $K_{eq}$ does not tell you how fast equilibrium is reached — only where the balance point lies once it is reached.</p>
-<p><strong>Problem-solving application.</strong> Suppose a sealed reactor starts with only $N_2$ and $H_2$, and you are told $K_{eq}$ at a given temperature. To find equilibrium concentrations, you build an ICE table (Initial, Change, Equilibrium) tracking each species, express the changes in terms of a single unknown $x$ using the stoichiometric ratios (1:3:2), substitute the equilibrium expressions into $K_{eq}$, and solve the resulting algebraic equation for $x$. Recognizing a reaction as reversible is therefore the first diagnostic step before applying any equilibrium calculation, since irreversible reactions are analyzed instead with straightforward stoichiometric limiting-reagent methods, not equilibrium constants.</p>
+<p>A <strong>reversible reaction</strong> is a chemical reaction that can proceed in both directions under the same conditions: reactants form products (the forward reaction) while products re-form reactants (the reverse reaction). A double arrow shows this:</p>
+$$\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\,\text{HI}(g)$$
+<p>In a closed system, the forward reaction slows as reactants are used up, and the reverse reaction speeds up as products accumulate. Eventually the two rates become equal. Concentrations then stay constant, although both reactions continue. Constant does not mean equal: there may be far more product than reactant, or the opposite.</p>
+<p>The balanced equation still governs the overall changes. Here, every net 1 mol of $\text{H}_2$ consumed also consumes 1 mol of $\text{I}_2$ and produces 2 mol of HI. A net reverse change does the opposite.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A 1.00 L flask initially holds 1.00 mol $\text{H}_2$ and 1.00 mol $\text{I}_2$. Once concentrations stop changing, it contains 1.56 mol HI. How much of each reactant remains?</p>
+<p>The balanced equation shows that forming 1.56 mol HI consumes $1.56/2 = 0.78$ mol of each reactant.</p>
+<p>| Concentration (M) | $\text{H}_2$ | $\text{I}_2$ | HI | |---|---|---|---| | Initial | 1.00 | 1.00 | 0 | | Change | −0.78 | −0.78 | +1.56 | | Final | 0.22 | 0.22 | 1.56 |</p>
+<p>Both reactants remain at 0.22 M. The reaction has not stopped: HI forms and breaks apart at equal rates.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>At the same temperature, another 1.00 L flask starts with 0.50 mol $\text{H}_2$, 0.50 mol $\text{I}_2$, and 1.00 mol HI. Which way will the net reaction go?</p>
+<p><strong>Step 1: Count the atoms.</strong> This flask contains $2(0.50) + 1.00 = 2.00$ mol of H atoms and, similarly, 2.00 mol of I atoms. These match the totals in the first flask.</p>
+<p><strong>Step 2: Identify the final mixture.</strong> With the same atom totals, volume, and temperature, this reversible system reaches the same final composition from either starting mixture: 0.22 M $\text{H}_2$, 0.22 M $\text{I}_2$, and 1.56 M HI.</p>
+<p><strong>Step 3: Determine the change.</strong> HI must rise from 1.00 M to 1.56 M, so the net reaction runs forward. The increase of 0.56 M HI requires a decrease of $0.56/2 = 0.28$ M in each reactant. Check: $0.50 - 0.28 = 0.22$ M.</p>
+<p><strong>Step 4: Test another start.</strong> A flask containing only 2.00 mol HI has the same atom totals. Its net reaction runs in reverse until HI falls to 1.56 M, forming 0.22 M of each reactant.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch13: Fundamental Equilibrium Concepts (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

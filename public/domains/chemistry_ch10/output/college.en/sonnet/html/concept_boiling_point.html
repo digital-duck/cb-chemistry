@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boiling Point | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="boiling-point">Boiling Point</h2>
+<p><strong>Definition.</strong> The boiling point of a liquid is the temperature at which its equilibrium vapor pressure equals the external pressure. At that temperature, bubbles of vapor can form and grow within the liquid, not just evaporate from its surface. When the external pressure is exactly 1 atm, this temperature is called the <strong>normal boiling point</strong> (100 °C for water).</p>
+<p>Two factors control it:</p>
+<li><strong>External pressure:</strong> Lower pressure means a lower boiling point.</li>
+<li><strong>Intermolecular forces:</strong> Stronger attractions (such as hydrogen bonding) lower the vapor pressure at a given temperature, so a higher temperature is needed to boil.</li>
+<p>The link between vapor pressure and temperature is commonly modeled by the Clausius–Clapeyron equation:</p>
+$$\ln\frac{P_2}{P_1} = -\frac{\Delta H_{\text{vap}}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)$$
+<p>Here $\Delta H_{\text{vap}}$ is the molar enthalpy of vaporization, $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$, and temperatures are in kelvin. The equation assumes the vapor behaves ideally and $\Delta H_{\text{vap}}$ stays constant over the temperature range.</p>
+<pre class="mermaid">flowchart LR
+    A[Heat the liquid] --> B[Vapor pressure rises]
+    B --> C{Vapor pressure equals external pressure?}
+    C -- No --> A
+    C -- Yes --> D[Liquid boils]</pre>
+<p><em>Heating raises vapor pressure until it matches the external pressure, at which point boiling begins.</em></p>
+<p><strong>Worked example.</strong> At high altitude, the air pressure is 0.700 atm. At what temperature does water boil? Use $\Delta H_{\text{vap}} = 40.7\ \text{kJ/mol}$.</p>
+<p>Take the normal boiling point as the known state: $P_1 = 1.00$ atm and $T_1 = 373.15$ K. Set $P_2 = 0.700$ atm and solve for $T_2$:</p>
+$$\frac{1}{T_2} = \frac{1}{373.15} - \frac{8.314\,\ln(0.700)}{40700} = 0.002753\ \text{K}^{-1}$$
+<p>So $T_2 \approx 363.3$ K, or about <strong>90 °C</strong>. The answer is below 100 °C, as expected for reduced pressure.</p>
+<p><strong>Problem-solving application.</strong> A pressure cooker holds water at 2.00 atm. Why does food cook faster, and how hot is the water?</p>
+<li><strong>Predict:</strong> Higher external pressure requires a higher vapor pressure, so the boiling point must rise.</li>
+<li><strong>Calculate:</strong></li>
+$$\frac{1}{T_2} = \frac{1}{373.15} - \frac{8.314\,\ln(2.00)}{40700} = 0.002538\ \text{K}^{-1}$$
+<p>This gives $T_2 \approx 394$ K, or about <strong>121 °C</strong>.</p>
+<li><strong>Interpret:</strong> Cooking reactions speed up at higher temperatures, so food is done sooner.</li>
+<p><strong>Try it yourself.</strong> Ethanol has a normal boiling point of 78 °C, while dimethyl ether, with the same formula ($\text{C}_2\text{H}_6\text{O}$), boils near −24 °C. Explain the difference. <em>Hint:</em> ethanol has an O–H group, so its molecules hydrogen-bond to one another. Dimethyl ether molecules cannot, so they escape into the vapor much more easily.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

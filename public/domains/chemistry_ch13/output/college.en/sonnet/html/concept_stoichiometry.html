@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,23 +43,31 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="stoichiometry">Stoichiometry</h2>
-<p>Stoichiometry is the quantitative relationship between reactants and products in a chemical reaction, based on the conservation of mass and the fixed ratios encoded in a balanced chemical equation. A balanced equation tells you not just what substances react, but exactly how many moles of each are involved. Because atoms are neither created nor destroyed in ordinary chemical reactions, the mole ratios in a balanced equation act like a conversion recipe: they let you predict how much product forms from a given amount of reactant, or how much reactant you need to make a target amount of product.</p>
-<p><strong>Worked example.</strong> Consider the combustion of propane:</p>
-$$
-\text{C}_3\text{H}_8 + 5\,\text{O}_2 \rightarrow 3\,\text{CO}_2 + 4\,\text{H}_2\text{O}
-$$
-<p>Suppose you burn 22 grams of propane ($M = 44.1\ \text{g/mol}$) completely. First convert mass to moles:</p>
-$$
-n_{\text{C}_3\text{H}_8} = \frac{22\ \text{g}}{44.1\ \text{g/mol}} \approx 0.499\ \text{mol}
-$$
-<p>The balanced equation shows a 1:3 ratio between propane and $\text{CO}_2$, so:</p>
-$$
-n_{\text{CO}_2} = 0.499\ \text{mol} \times 3 \approx 1.497\ \text{mol}
-$$
-<p>Converting back to mass using $M_{\text{CO}_2} = 44.0\ \text{g/mol}$ gives about 65.9 grams of carbon dioxide produced.</p>
-<p><strong>Problem-solving application.</strong> Real laboratory and industrial calculations rarely involve one reactant alone — you must identify the <em>limiting reactant</em>, the substance that runs out first and therefore caps how much product can form. Rather than introducing a new formula, apply the same three-step conversion from the worked example to each reactant in turn: convert its given mass to moles, then use the balanced equation's coefficients to see how far it could carry the reaction. Concretely, divide each reactant's mole amount by its own coefficient in the equation; whichever result is smallest is limiting, and all product calculations must be based on it, not on whichever reactant happens to be present in greater mass. For example, if you mix 10 g of propane with 20 g of oxygen, converting both to moles and dividing by their coefficients (1 and 5) reveals that oxygen — not propane — is exhausted first, so the actual $\text{CO}_2$ yield is smaller than the propane-only calculation would suggest. This limiting-reactant analysis underlies practical tasks such as optimizing reagent purchases, minimizing chemical waste, and scaling a reaction from a test tube to an industrial batch, where reactant costs and yields must be balanced precisely.</p>
+<p><strong>Stoichiometry</strong> is the calculation of how much reactant is consumed and how much product forms in a chemical reaction. Its central tool is the <strong>mole ratio</strong>: the ratio between the coefficients of two substances in a balanced equation. For example,</p>
+$$2\,\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\,\mathrm{H_2O}$$
+<p>means 2 mol of $\mathrm{H_2}$ react with 1 mol of $\mathrm{O_2}$ to form 2 mol of $\mathrm{H_2O}$. The mole ratio of $\mathrm{H_2O}$ to $\mathrm{O_2}$ is therefore 2:1.</p>
+<p>Coefficients do <em>not</em> give mass ratios. A balance measures grams, but the equation counts in moles, so you use molar mass to move between the two. The standard route is: <strong>grams of A → moles of A → moles of B → grams of B</strong>.</p>
+<pre class="mermaid">flowchart LR
+    A["Mass of A (g)"] -->|"divide by molar mass of A"| B["Moles of A"]
+    B -->|"multiply by mole ratio B/A"| C["Moles of B"]
+    C -->|"multiply by molar mass of B"| D["Mass of B (g)"]</pre>
+<p><em>The mole ratio from the balanced equation is the bridge between two substances.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p>How many grams of water form when 8.00 g of $\mathrm{H_2}$ burns in excess oxygen?</p>
+$$8.00\ \mathrm{g\ H_2} \times \frac{1\ \mathrm{mol\ H_2}}{2.016\ \mathrm{g\ H_2}} \times \frac{2\ \mathrm{mol\ H_2O}}{2\ \mathrm{mol\ H_2}} \times \frac{18.02\ \mathrm{g\ H_2O}}{1\ \mathrm{mol\ H_2O}} = 71.5\ \mathrm{g\ H_2O}$$
+<p>Check that each unit cancels, leaving only the one you want.</p>
+<h3 id="problem-solving-application-planning-a-synthesis">Problem-Solving Application: Planning a Synthesis</h3>
+<p>Stoichiometry also works backward, from the product you want to the reactants you need.</p>
+<p><strong>Problem:</strong> Ammonia is made by the reaction $\mathrm{N_2} + 3\,\mathrm{H_2} \rightarrow 2\,\mathrm{NH_3}$. What masses of $\mathrm{H_2}$ and $\mathrm{N_2}$ are needed to make 51.0 g of $\mathrm{NH_3}$, assuming complete reaction?</p>
+<li><strong>Convert the target to moles:</strong> $51.0/17.03 = 2.99$ mol $\mathrm{NH_3}$.</li>
+<li><strong>Apply each mole ratio:</strong></li>
+<p>   - $\mathrm{H_2}$: $2.99 \times \frac{3}{2} = 4.49$ mol    - $\mathrm{N_2}$: $2.99 \times \frac{1}{2} = 1.50$ mol</p>
+<li><strong>Convert to grams:</strong></li>
+<p>   - $\mathrm{H_2}$: $4.49 \times 2.016 = 9.06$ g    - $\mathrm{N_2}$: $1.50 \times 28.02 = 42.0$ g</p>
+<li><strong>Check your answer:</strong> Mass is conserved, so the reactant masses should add up to the product mass. Here $9.06 + 42.0 = 51.1$ g, which agrees with 51.0 g within rounding.</li>
+<p>Notice that the mole ratio always places the substance you want on top and the substance you know on the bottom. Writing the units with each ratio helps you catch an upside-down fraction before it spoils the result.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch13: Fundamental Equilibrium Concepts (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,24 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="reaction-rate">Reaction Rate</h2>
-<p>The rate of a chemical reaction measures how quickly reactants are converted into products, typically expressed as a change in concentration per unit time. For a reaction $aA + bB \rightarrow cC + dD$, the rate is defined so that it gives the same value regardless of which species you track:</p>
-$$
-\text{rate} = -\frac{1}{a}\frac{d[A]}{dt} = -\frac{1}{b}\frac{d[B]}{dt} = \frac{1}{c}\frac{d[C]}{dt} = \frac{1}{d}\frac{d[D]}{dt}
-$$
-<p>The negative signs on reactants reflect that their concentrations decrease over time, while products increase. Dividing by stoichiometric coefficients ensures the rate is a single, unambiguous number rather than one that depends arbitrarily on which molecule you happened to measure.</p>
-<p><strong>Worked example.</strong> Consider the decomposition $2N_2O_5 \rightarrow 4NO_2 + O_2$. Suppose experiments show $O_2$ forming at $2.5 \times 10^{-3}\ \text{mol/(L·s)}$. What is the rate of $NO_2$ formation, and how fast is $N_2O_5$ disappearing?</p>
-<p>Using the coefficient ratios: the overall rate equals $\frac{d[O_2]}{dt} = 2.5\times10^{-3}$ mol/(L·s). Since $NO_2$'s coefficient is 4 versus $O_2$'s coefficient of 1, $NO_2$ forms four times faster: $\frac{d[NO_2]}{dt} = 4(2.5\times10^{-3}) = 1.0\times10^{-2}$ mol/(L·s). For $N_2O_5$, coefficient 2 means it disappears twice as fast as the overall rate: $-\frac{d[N_2O_5]}{dt} = 2(2.5\times10^{-3}) = 5.0\times10^{-3}$ mol/(L·s).</p>
-<p><strong>Problem-solving application.</strong> This relationship lets chemists convert between any two species' rates without needing separate measurements for each — a critical skill in lab settings where only one species (often a colored one, measured by spectrophotometry) is convenient to monitor directly. For instance, if a kinetics experiment reports that a reactant is consumed at a known rate, you can immediately predict how fast any product forms, or vice versa, purely from the balanced equation's coefficients. This also underlies rate-law experiments: when chemists say "the rate of reaction is $k[A]^n$," they mean the standardized rate defined above, not the raw disappearance rate of an arbitrarily chosen reactant — a distinction that matters when comparing rate laws across different sources or reactions with different stoichiometry.</p>
+<p><strong>Reaction rate</strong> is the change in concentration of a reactant or product per unit time, usually in $\text{M·s}^{-1}$ (mol L$^{-1}$ s$^{-1}$). Because reactant concentrations fall, a minus sign is attached to them so that the rate is positive. For the general reaction $aA + bB \rightarrow cC + dD$, dividing by the stoichiometric coefficients gives one rate, no matter which species you track:</p>
+$$\text{rate} = -\frac{1}{a}\frac{\Delta[A]}{\Delta t} = -\frac{1}{b}\frac{\Delta[B]}{\Delta t} = \frac{1}{c}\frac{\Delta[C]}{\Delta t} = \frac{1}{d}\frac{\Delta[D]}{\Delta t}$$
+<p>This expression assumes a constant volume and no significant buildup of intermediates. Over a finite interval it gives an <strong>average rate</strong>. The <strong>instantaneous rate</strong> is the slope of the tangent to the concentration–time curve at one moment. The <strong>initial rate</strong>, measured at $t = 0$, is especially useful because little product has formed to complicate matters.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Dinitrogen pentoxide decomposes according to $2\,\text{N}_2\text{O}_5 \rightarrow 4\,\text{NO}_2 + \text{O}_2$. In one experiment, $[\text{N}_2\text{O}_5]$ drops from $0.100\ \text{M}$ to $0.070\ \text{M}$ in $150\ \text{s}$. Find the average reaction rate and the rate at which $\text{NO}_2$ appears.</p>
+<p><strong>Step 1:</strong> Find the change in concentration: $\Delta[\text{N}_2\text{O}_5] = 0.070 - 0.100 = -0.030\ \text{M}$.</p>
+<p><strong>Step 2:</strong> Apply the sign and coefficient:</p>
+$$\text{rate} = -\frac{1}{2}\left(\frac{-0.030\ \text{M}}{150\ \text{s}}\right) = 1.0\times10^{-4}\ \text{M·s}^{-1}$$
+<p><strong>Step 3:</strong> Scale by the coefficient of $\text{NO}_2$:</p>
+$$\frac{\Delta[\text{NO}_2]}{\Delta t} = 4 \times \text{rate} = 4.0\times10^{-4}\ \text{M·s}^{-1}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>For $\text{N}_2 + 3\,\text{H}_2 \rightarrow 2\,\text{NH}_3$, ammonia forms at $0.24\ \text{M·s}^{-1}$. How fast is $\text{H}_2$ consumed, and what is $[\text{H}_2]$ after $2.0\ \text{s}$ if it starts at $1.50\ \text{M}$ and the rate stays roughly constant?</p>
+<p><strong>Strategy:</strong> Convert between species using mole ratios, then multiply by time.</p>
+$$\text{H}_2 \text{ consumption} = 0.24 \times \frac{3}{2} = 0.36\ \text{M·s}^{-1}$$
+$$[\text{H}_2] = 1.50 - (0.36)(2.0) = 0.78\ \text{M}$$
+<p><strong>Check:</strong> $\text{H}_2$ has a larger coefficient than $\text{NH}_3$, so it should change faster, and it does. The constant-rate assumption is only an approximation. Most reactions slow as reactants are used up, so use it over short intervals.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

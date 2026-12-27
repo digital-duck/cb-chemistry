@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Cubic Structure | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="simple-cubic-structure">Simple Cubic Structure</h2>
+<p><strong>Definition.</strong> A simple cubic (SC), or primitive cubic, structure is a crystal lattice whose repeating unit cell is a cube with identical atoms centered only at its eight corners. Each corner atom is shared among eight neighboring cubes, so one cell contains $8 \times \tfrac{1}{8} = 1$ atom.</p>
+<p>Each atom touches six nearest neighbors (left, right, front, back, above, below), giving a <strong>coordination number</strong> of 6. Neighbors touch along the cube edge, so the edge length $a$ and atomic radius $r$ are related by $a = 2r$.</p>
+<p>The <strong>packing efficiency</strong> is the fraction of the cell's volume occupied by atoms:</p>
+$$\text{PE} = \frac{\tfrac{4}{3}\pi r^3}{(2r)^3} = \frac{\pi}{6} \approx 0.524$$
+<p>About 48% of the space is empty. Because this is inefficient, SC is rare among elements; polonium (the $\alpha$ form) is the classic example.</p>
+<figure class="cb-figure">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Cubic.svg" alt="Simple cubic unit cell with lattice points at the eight corners of a cube" class="cb-figure-img">
+  <figcaption>A primitive cubic unit cell, with points marking atom centers at the corners. Source: <a href="https://commons.wikimedia.org/wiki/File:Cubic.svg">File:Cubic.svg, Wikimedia Commons</a>, CC BY-SA 3.0.</figcaption>
+</figure>
+<p><strong>Worked example.</strong> Polonium has $a = 336\ \text{pm}$ and molar mass $M \approx 209\ \text{g/mol}$. Predict its density.</p>
+<li>Atoms per cell: $Z = 1$.</li>
+<li>Cell volume: $a^3 = (3.36 \times 10^{-8}\ \text{cm})^3 = 3.79 \times 10^{-23}\ \text{cm}^3$.</li>
+<li>Cell mass: $\dfrac{209}{6.022 \times 10^{23}} = 3.47 \times 10^{-22}\ \text{g}$.</li>
+<li>Density: $\rho = \dfrac{3.47 \times 10^{-22}}{3.79 \times 10^{-23}} \approx 9.15\ \text{g/cm}^3$.</li>
+<p>The atomic radius follows directly: $r = a/2 = 168\ \text{pm}$.</p>
+<p><strong>Problem-solving application.</strong> A metal with $M = 100\ \text{g/mol}$ has density $6.0\ \text{g/cm}^3$ and atomic radius $150\ \text{pm}$. Could it be simple cubic?</p>
+<p><em>Strategy:</em> assume SC, predict the density, and compare.</p>
+<li>If SC, then $a = 2r = 300\ \text{pm}$, so $a^3 = 2.70 \times 10^{-23}\ \text{cm}^3$.</li>
+<li>$\rho = \dfrac{Z M}{N_A a^3} = \dfrac{(1)(100)}{(6.022 \times 10^{23})(2.70 \times 10^{-23})} \approx 6.15\ \text{g/cm}^3$</li>
+<p>The prediction is within about 3% of the measured value, so the data are <strong>consistent</strong> with a simple cubic structure. To check the alternatives, remember that body-centered cubic ($Z=2$, $a = 4r/\sqrt{3}$) would give about $8.0\ \text{g/cm}^3$, and face-centered cubic ($Z=4$, $a = 2\sqrt{2}\,r$) about $8.7\ \text{g/cm}^3$. Neither fits as well. In general, identify $Z$ and the touching direction first; the density calculation then follows.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

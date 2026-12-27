@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="colloid">Colloid</h2>
-<p>A colloid is a mixture in which microscopic particles of one substance are dispersed throughout another substance, without dissolving into a true solution. The dispersed particles range from about 1 to 1000 nanometers in diameter — larger than individual molecules or ions (as in a true solution) but smaller than particles in a suspension, which settle out under gravity. Because colloidal particles are small enough to stay suspended through constant collisions with surrounding molecules (Brownian motion), a colloid can look completely uniform to the naked eye even though it is really a two-phase system: a dispersed phase and a continuous (dispersion) medium. Common examples include milk (fat droplets in water), fog (water droplets in air), whipped cream (air in liquid), and paint (solid pigment in liquid).</p>
-<p><strong>Worked example.</strong> Suppose you are given three unlabeled samples: salt water, milk, and sand water (sand shaken into water). How can you tell which is a true solution, which is a colloid, and which is a suspension — without a microscope? Shine a laser pointer through each. In salt water, the light passes through with no visible beam, because ions are far too small to scatter it. In milk, you see a distinct, glowing beam as light bounces off the fat droplets — this is called the Tyndall effect, a defining diagnostic for colloids. In the sand-water mixture, the sand quickly settles to the bottom, since its particles are too large and dense to remain suspended. This single test — light scattering plus settling behavior — lets you classify all three mixtures using particle size as the underlying variable.</p>
-<p><strong>Problem-solving application.</strong> Colloid science matters wherever formulators need a product with a specific texture, stability, or shelf life: pharmaceutical suspensions, cosmetics, food emulsions, and industrial inks. A key design tool is the emulsifier — a molecule with both water-attracting and fat-attracting ends — which prevents dispersed droplets from merging (coalescing) and separating. For instance, if a salad dressing separates into oil and vinegar layers after sitting, a formulator can add an emulsifier like lecithin or mustard to keep the oil droplets small and evenly dispersed, extending the product's stable shelf life without changing its taste or appearance.</p>
+<p>A <strong>colloid</strong> is a mixture in which particles roughly 1–1000 nm across (the <strong>dispersed phase</strong>) are spread throughout a continuous <strong>dispersing medium</strong>. The particles may be large molecules, such as proteins, or clusters of many smaller units. They sit between two other kinds of mixtures:</p>
+<p>| Property | Solution | Colloid | Suspension | |---|---|---|---| | Particle size | below about 1 nm | about 1–1000 nm | above about 1000 nm | | Settles on standing? | No | Essentially no | Yes | | Trapped by filter paper? | No | No | Usually | | Scatters a light beam? | Negligibly | Yes | Yes |</p>
+<p>The light scattering is called the <strong>Tyndall effect</strong>. Colloids stay dispersed partly because collisions with molecules of the medium jostle the particles (<strong>Brownian motion</strong>), counteracting gravity. Many also carry surface charges of the same sign, so the particles repel one another instead of clumping.</p>
+<p>Colloids are classified by the phases involved: fog is an <strong>aerosol</strong> (liquid in gas), milk is largely an <strong>emulsion</strong> (liquid fat in water), whipped cream is a <strong>foam</strong> (gas in liquid), and paint is typically a <strong>sol</strong> (solid in liquid).</p>
+<h3 id="worked-example">Worked example</h3>
+<p>You have three unlabeled mixtures. Each is left undisturbed, then filtered, and a laser is shone through the filtrate.</p>
+<li><strong>A:</strong> Nothing settles, and the beam is invisible inside the liquid.</li>
+<li><strong>B:</strong> Nothing settles, and the beam appears as a bright path.</li>
+<li><strong>C:</strong> Sediment forms, and filtering removes it, leaving a clear liquid.</li>
+<p><strong>A</strong> behaves as a solution, since its particles are too small to scatter noticeably. <strong>B</strong> is a colloid: its particles pass through the filter and remain dispersed, yet are large enough to scatter light. <strong>C</strong> was a suspension. Note that appearance alone is not enough, because a dilute colloid can look perfectly clear until light passes through it.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> River water stays cloudy for days because of fine, negatively charged clay particles. Which salt, NaCl or Al₂(SO₄)₃, would clear it more effectively at the same molar concentration?</p>
+<p><strong>Strategy:</strong> To make a colloid settle, overcome the repulsion that keeps its particles apart.</p>
+<li>Positive ions gather around the negative clay surfaces and screen their charge.</li>
+<li>Ions of higher charge do this far more effectively (the <strong>Schulze–Hardy rule</strong>). $\text{Al}^{3+}$ is therefore much more powerful than $\text{Na}^{+}$, by far more than a factor of three.</li>
+<li>Once repulsion weakens, particles stick together (<strong>coagulation</strong>) into clumps large enough to settle or be filtered.</li>
+<p><strong>Answer:</strong> Al₂(SO₄)₃. Water treatment plants use it (commonly called alum) for this purpose. It also forms gelatinous aluminum hydroxide, which traps particles as it settles. Adding too much can reverse the particles' charge and disperse them again, so the dose matters.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

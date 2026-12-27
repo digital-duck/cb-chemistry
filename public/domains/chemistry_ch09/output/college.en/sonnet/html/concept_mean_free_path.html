@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mean Free Path | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mean-free-path">Mean Free Path</h2>
+<p>The <strong>mean free path</strong>, $\lambda$, is the average distance a gas molecule travels between successive collisions with other molecules. Molecules move fast, often hundreds of meters per second, but they keep colliding and changing direction. This is why the smell of perfume takes noticeable time to cross a still room.</p>
+<p>For a gas of hard, spherical molecules,</p>
+$$\lambda = \frac{1}{\sqrt{2}\,\pi d^2 n} = \frac{k_B T}{\sqrt{2}\,\pi d^2 p}$$
+<p>where $d$ is the molecular diameter, $n$ is the number of molecules per unit volume, $T$ is the absolute temperature, $p$ is the pressure, and $k_B = 1.38\times10^{-23}\ \text{J/K}$. The factor $\sqrt{2}$ accounts for the fact that the other molecules are moving too.</p>
+<p>The relationships follow directly:</p>
+<li><strong>Lower pressure</strong> means fewer molecules in the way, so $\lambda$ increases.</li>
+<li><strong>Larger molecules</strong> are easier to hit, so $\lambda$ decreases.</li>
+<li><strong>Higher temperature at constant pressure</strong> spreads the molecules out, so $\lambda$ increases.</li>
+<h3 id="worked-example">Worked Example</h3>
+<p>Estimate $\lambda$ for $\text{N}_2$ at $298\ \text{K}$ and $1\ \text{atm}$ $(1.01\times10^5\ \text{Pa})$, taking $d = 3.7\times10^{-10}\ \text{m}$.</p>
+$$\lambda = \frac{(1.38\times10^{-23})(298)}{\sqrt{2}\,\pi\,(3.7\times10^{-10})^2\,(1.01\times10^5)} \approx 6.7\times10^{-8}\ \text{m}$$
+<p>The result is about $67\ \text{nm}$, roughly 180 molecular diameters. A molecule in ordinary air therefore collides billions of times each second.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A thin-film coating chamber needs evaporated atoms to travel $0.50\ \text{m}$ to a target, mostly without collisions. To what pressure should it be pumped? Treat the residual gas as $\text{N}_2$ at $298\ \text{K}$, and use its $\lambda$ as an estimate.</p>
+<p><strong>Strategy:</strong> Since $\lambda \propto 1/p$ at constant temperature, scale from the worked example. We need $\lambda$ to be at least $0.50\ \text{m}$.</p>
+$$p_2 = p_1\frac{\lambda_1}{\lambda_2} = (1.01\times10^5\ \text{Pa})\left(\frac{6.7\times10^{-8}}{0.50}\right) \approx 1.4\times10^{-2}\ \text{Pa}$$
+<p>The chamber must be pumped to about $10^{-7}$ of atmospheric pressure or lower. In practice, engineers aim well below this limit, because $\lambda$ is an <em>average</em>: when $\lambda$ equals the travel distance, only about $37\%$ of particles arrive without a collision.</p>
+<p><strong>Check your understanding:</strong> A sealed, rigid container of gas is heated. What happens to $\lambda$? Although $T$ rises, $p$ rises in proportion, and $n$ stays fixed. In the hard-sphere model, $\lambda$ is therefore unchanged. Molecules collide more often only because they move faster.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

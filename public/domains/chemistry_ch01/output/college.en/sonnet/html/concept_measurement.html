@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,21 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="measurement">Measurement</h2>
-<p><strong>Definition.</strong> A <em>measurement</em> is a function $m: \mathcal{Q} \to \mathbb{R} \times U$ that assigns to a physical quantity $q \in \mathcal{Q}$ a numerical value $x \in \mathbb{R}$ together with a unit $u \in U$, such that the pair $(x, u)$ satisfies the invariance condition $m(q) = (x, u) \implies m(q) = (\lambda x, u/\lambda)$ for any positive scale factor $\lambda$ applied consistently to both the quantity and the unit. This invariance formalizes the intuitive requirement that a length is "5 meters" regardless of whether we choose to express it as "500 centimeters" — the underlying physical quantity is unchanged, only its numerical representation shifts.</p>
-<p><strong>Worked example.</strong> Suppose a rod has length $q$ such that $m(q) = (5, \text{m})$. Converting to centimeters, $\lambda = 100$, so $m(q) = (5 \cdot 100, \text{m}/100) = (500, \text{cm})$. Both expressions denote the same physical length, illustrating that measurement values are unit-dependent but the underlying quantity is unit-independent.</p>
-<p><strong>Key theorem (Dimensional Consistency).</strong> If $f(q_1, \ldots, q_n)$ is a physically meaningful function relating measured quantities, then $f$ must be expressible in a form invariant under simultaneous, consistent rescaling of all units — this is the content of the Buckingham $\pi$ theorem, which guarantees that any such relation can be rewritten in terms of dimensionless products $\pi_1, \ldots, \pi_k$.</p>
-<p><strong>Lab cell (SymPy).</strong></p>
-<pre><code>from sympy import symbols, Rational
-
-# Convert 5 meters to centimeters
-x, lam = symbols('x lambda', positive=True)
-value_m = 5
-lam_val = 100  # scale factor: 1 m = 100 cm
-
-value_cm = value_m * lam_val
-print(f"{value_m} m = {value_cm} cm")  # 5 m = 500 cm</code></pre>
+<p><strong>Definition.</strong> A <em>measurement</em> is a quantitative determination that reports three things: a <strong>number</strong>, a <strong>unit</strong> of comparison, and an indication of <strong>uncertainty</strong>. A typical form is</p>
+$$m = 24.31 \pm 0.02\ \text{g}$$
+<p>Here $24.31$ is the best estimate, grams are the unit, and $\pm 0.02$ describes the range within which the value can reasonably be expected to lie. Without a unit, the number has no scale. Without uncertainty, you cannot judge whether two results actually disagree.</p>
+<p>Uncertainty is not the same as error from carelessness. Every instrument has limited resolution, and repeated readings scatter. <strong>Precision</strong> describes how closely repeated readings agree. <strong>Accuracy</strong> describes how close they are to the accepted value. <strong>Significant figures</strong> give a shorthand for precision: record all certain digits plus one estimated digit.</p>
+<p><strong>Worked example.</strong> A student determines the density of a metal sample.</p>
+<li>Mass: $m = 24.31 \pm 0.02\ \text{g}$</li>
+<li>Volume by water displacement: $V = 9.0 \pm 0.2\ \text{mL}$</li>
+<p>Density is</p>
+$$\rho = \frac{m}{V} = \frac{24.31}{9.0} = 2.701\ \text{g/mL}$$
+<p>For multiplication or division, a common introductory method adds the relative uncertainties (a conservative estimate):</p>
+$$\frac{\Delta\rho}{\rho} \approx \frac{0.02}{24.31} + \frac{0.2}{9.0} = 0.0008 + 0.022 = 0.023$$
+<p>So $\Delta\rho \approx 0.023 \times 2.701 = 0.06\ \text{g/mL}$, and the result is</p>
+$$\rho = 2.70 \pm 0.06\ \text{g/mL}$$
+<pre class="mermaid">flowchart LR
+    A[Choose instrument] --> B[Read number and unit]
+    B --> C[Estimate uncertainty]
+    C --> D[Calculate and propagate]
+    D --> E[Report and compare]</pre>
+<p><em>The path from taking a reading to drawing a conclusion.</em></p>
+<p><strong>Problem-solving application.</strong> Is the sample aluminum, whose accepted density is $2.70\ \text{g/mL}$? The measured range, $2.64$ to $2.76\ \text{g/mL}$, includes that value, so the data are <em>consistent with</em> aluminum. This does not prove the identity, since another material or alloy could have a density in the same range.</p>
+<p>How could you sharpen the test? Compare the two relative uncertainties: volume contributes about $2.2\%$, while mass contributes only $0.08\%$. Buying a better balance would barely help. Measuring volume more precisely, or using a larger sample so that the $0.2\ \text{mL}$ uncertainty is a smaller fraction of the total, would narrow the range considerably.</p>
+<p><strong>Try it:</strong> If the volume were $27.0 \pm 0.2\ \text{mL}$ for a sample three times as massive, what would $\Delta\rho$ be? (Answer: about $0.02\ \text{g/mL}$.)</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

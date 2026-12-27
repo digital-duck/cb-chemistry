@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="molecular-formula">Molecular Formula</h2>
-<p>A molecular formula specifies the exact number of each type of atom in a single molecule of a compound. Written as element symbols followed by subscript counts (e.g., $\text{C}_6\text{H}_{12}\text{O}_6$ for glucose), it is more informative than an empirical formula, which only gives the simplest whole-number ratio of atoms. Many different compounds can share the same empirical formula while having distinct molecular formulas — and distinct properties — because the actual atom count, and therefore the molecule's size and structure, differs.</p>
-<p><strong>Worked example.</strong> Suppose a compound has an empirical formula of $\text{CH}_2\text{O}$ (empirical molar mass $\approx 30.03\ \text{g/mol}$) and an experimentally determined molar mass of $180.16\ \text{g/mol}$. To find the molecular formula, divide the actual molar mass by the empirical formula mass:</p>
-$$
-n = \frac{180.16}{30.03} \approx 6
-$$
-<p>Multiplying every subscript in $\text{CH}_2\text{O}$ by $n=6$ gives $\text{C}_6\text{H}_{12}\text{O}_6$ — glucose. Formaldehyde is also built from $\text{CH}_2\text{O}$ units, yet it is chemically very different from glucose — exactly why the molecular formula, not just the ratio, matters for identifying a compound.</p>
-<p><strong>Problem-solving application.</strong> This is the standard method for identifying an unknown compound from lab data: one measurement gives you the empirical formula (from percent composition), and a separate measurement gives you the molar mass. Combine the two using the ratio above. As practice, try this: a compound is 40.0% carbon, 6.7% hydrogen, and 53.3% oxygen by mass, with a molar mass of $180\ \text{g/mol}$. First convert percentages to a mole ratio (assume 100 g of sample, divide each mass by its atomic mass, then divide through by the smallest value) to get the empirical formula, then apply the ratio method above to recover the molecular formula. You should arrive at the same glucose formula, $\text{C}_6\text{H}_{12}\text{O}_6$ — a useful check on your work, and a reminder that molecular formula determination always requires two independent pieces of data: composition and mass.</p>
+<p>A <strong>molecular formula</strong> gives the exact number of atoms of each element in one molecule of a substance. Element symbols identify the atoms, and subscripts give their counts, with a subscript of 1 left unwritten. Water, $\mathrm{H_2O}$, contains two hydrogen atoms and one oxygen atom. In a formula such as $\mathrm{(CH_3)_3COH}$, a subscript outside parentheses multiplies everything inside, giving a total of $\mathrm{C_4H_{10}O}$.</p>
+<p>A molecular formula differs from an <strong>empirical formula</strong>, which shows only the simplest whole-number ratio of elements. Glucose has the molecular formula $\mathrm{C_6H_{12}O_6}$ but the empirical formula $\mathrm{CH_2O}$. The two are related by a whole number $n$:</p>
+$$n = \frac{\text{molar mass of the compound}}{\text{empirical formula mass}}$$
+<p>Ionic compounds such as $\mathrm{NaCl}$ do not consist of separate molecules, so their formulas describe a ratio of ions called a <em>formula unit</em>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A sugar has the empirical formula $\mathrm{CH_2O}$ and a molar mass of $180.16\ \mathrm{g/mol}$. Find its molecular formula.</p>
+<li>Empirical formula mass: $12.01 + 2(1.008) + 16.00 = 30.03\ \mathrm{g/mol}$</li>
+<li>Multiplier: $n = 180.16 / 30.03 \approx 6$</li>
+<li>Multiply <strong>every</strong> subscript by 6: $\mathrm{C_6H_{12}O_6}$</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A hydrocarbon is $85.63\%$ carbon and $14.37\%$ hydrogen by mass, with a molar mass of $56.11\ \mathrm{g/mol}$. What is its molecular formula?</p>
+<p><strong>Step 1: Assume a 100 g sample</strong>, so percentages become grams.</p>
+<p><strong>Step 2: Convert to moles.</strong></p>
+$$\mathrm{C}: \frac{85.63}{12.01} = 7.13\ \mathrm{mol} \qquad \mathrm{H}: \frac{14.37}{1.008} = 14.26\ \mathrm{mol}$$
+<p><strong>Step 3: Divide by the smaller value.</strong> The C : H ratio is $1 : 2$, so the empirical formula is $\mathrm{CH_2}$ (mass $14.03\ \mathrm{g/mol}$).</p>
+<p><strong>Step 4: Scale up.</strong> $n = 56.11 / 14.03 \approx 4$, so the molecular formula is $\mathrm{C_4H_8}$.</p>
+<p><strong>Interpret the result.</strong> A molecular formula tells you <em>what</em> is in a molecule, not <em>how</em> the atoms are connected. Both 1-butene and cyclobutane are $\mathrm{C_4H_8}$, yet they have different structures and properties. Such compounds are called <strong>isomers</strong>. To tell them apart, you need a structural formula or experimental evidence, such as a spectrum or a chemical test.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Displacement Reaction | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="single-displacement-reaction">Single Displacement Reaction</h2>
+<p><strong>Definition.</strong> A single displacement (single replacement) reaction is a redox reaction in which a free element reacts with a compound, taking the place of one element that is then released. In aqueous solution, a more reactive metal is oxidized and displaces the ion of a less reactive metal:</p>
+$$\text{A}(s) + \text{BX}(aq) \rightarrow \text{AX}(aq) + \text{B}(s)$$
+<p>Here A loses electrons (it is oxidized) and $\text{B}^{+}$ gains them (it is reduced). Halogens can also displace one another; in that case the free element is <em>reduced</em> and oxidizes a halide ion.</p>
+<p>To predict whether a reaction occurs, use the <strong>activity series</strong>, listed from most to least reactive:</p>
+$$\text{K} > \text{Ca} > \text{Na} > \text{Mg} > \text{Al} > \text{Zn} > \text{Fe} > \text{Ni} > \text{Sn} > \text{Pb} > \text{H} > \text{Cu} > \text{Ag} > \text{Au}$$
+<p>A metal displaces only ions of elements <em>below</em> it.</p>
+<pre class="mermaid">flowchart LR
+    Zn["Zn metal"] -->|"gives 2 electrons"| Cu["Cu²⁺ ion"]
+    Zn -->|oxidized| Zni["Zn²⁺ in solution"]
+    Cu -->|reduced| Cus["Cu metal deposits"]</pre>
+<p><em>Electrons move from zinc to copper(II) ions, so zinc dissolves while copper plates out.</em></p>
+<p><strong>Worked example.</strong> A zinc strip is placed in copper(II) sulfate solution. Zinc is above copper, so a reaction occurs.</p>
+<li>Oxidation: $\text{Zn} \rightarrow \text{Zn}^{2+} + 2e^-$</li>
+<li>Reduction: $\text{Cu}^{2+} + 2e^- \rightarrow \text{Cu}$</li>
+<li>Net ionic: $\text{Zn}(s) + \text{Cu}^{2+}(aq) \rightarrow \text{Zn}^{2+}(aq) + \text{Cu}(s)$</li>
+<p>Sulfate is a spectator ion. You would see reddish-brown copper coating the strip and the blue color fading.</p>
+<p><strong>Problem-solving application.</strong> <em>What mass of silver forms when 0.635 g of copper reacts completely with excess silver nitrate solution?</em></p>
+<li><strong>Check reactivity.</strong> Cu is above Ag, so the reaction proceeds.</li>
+<li><strong>Balance charge.</strong> Each Cu gives up 2 electrons, but each $\text{Ag}^+$ accepts only 1:</li>
+$$\text{Cu}(s) + 2\text{AgNO}_3(aq) \rightarrow \text{Cu(NO}_3)_2(aq) + 2\text{Ag}(s)$$
+<li><strong>Convert to moles.</strong> $0.635 \text{ g} \div 63.55 \text{ g/mol} = 0.00999 \text{ mol Cu}$</li>
+<li><strong>Apply the mole ratio.</strong> $0.00999 \times 2 = 0.0200 \text{ mol Ag}$</li>
+<li><strong>Convert to mass.</strong> $0.0200 \text{ mol} \times 107.87 \text{ g/mol} = 2.16 \text{ g Ag}$</li>
+<p><strong>Check your understanding:</strong> Would copper metal react with zinc nitrate solution? No. Copper lies below zinc, so it cannot give its electrons to $\text{Zn}^{2+}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

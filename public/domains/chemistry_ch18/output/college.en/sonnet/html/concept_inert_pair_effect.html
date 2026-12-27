@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inert Pair Effect | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inert-pair-effect">Inert Pair Effect</h2>
+<p><strong>Definition.</strong> The <em>inert pair effect</em> is the tendency of heavier p-block elements to form stable compounds with an oxidation state two units below the group maximum. The outer $ns^2$ electrons stay on the atom while only the $np$ electrons are lost or used in bonding. The trend is strongest in period 6:</p>
+<p>| Group | Maximum state | Lower state | Heavy example | |---|---|---|---| | 13 | +3 | +1 | Tl⁺ | | 14 | +4 | +2 | Pb²⁺ | | 15 | +5 | +3 | Bi³⁺ |</p>
+<p>The pair is not truly inert. It is simply harder to involve than you might expect. In 6th-period atoms, electrons near the large nuclear charge move fast enough for relativistic effects to contract and stabilize the $6s$ orbital. Poor shielding by filled $d$ and $f$ subshells also holds these electrons more tightly. At the same time, bonds to large atoms are relatively weak, so forming two extra bonds may not repay the energy needed to use the $s$ pair.</p>
+<p><strong>Worked example.</strong> Predict which is the stronger oxidizing agent, $\text{PbO}_2$ or $\text{SnO}_2$.</p>
+<li>Both contain a Group 14 metal in the +4 state.</li>
+<li>Lead is below tin, so its inert pair effect is stronger and Pb(II) is favored over Pb(IV).</li>
+<li>$\text{PbO}_2$ therefore readily gains two electrons, while $\text{SnO}_2$ does not.</li>
+<p>So $\text{PbO}_2$ is the much stronger oxidizer. It can oxidize concentrated hydrochloric acid to chlorine:</p>
+$$\text{PbO}_2 + 4\,\text{HCl} \rightarrow \text{PbCl}_2 + \text{Cl}_2 + 2\,\text{H}_2\text{O}$$
+<p><strong>Problem-solving application.</strong> A student mixes aqueous $\text{Sn}^{2+}$ with $\text{Tl}^{3+}$. Will a reaction occur?</p>
+<p><em>Strategy:</em> For each element, decide which oxidation state is preferred. Tin is in period 5, where +4 is generally more stable than +2, so $\text{Sn}^{2+}$ tends to lose electrons. Thallium is in period 6, where +1 is preferred, so $\text{Tl}^{3+}$ tends to gain them. A reaction is expected:</p>
+$$\text{Sn}^{2+} + \text{Tl}^{3+} \rightarrow \text{Sn}^{4+} + \text{Tl}^{+}$$
+<p><em>Check with data:</em> The standard reduction potentials are about $+1.25$ V for $\text{Tl}^{3+}/\text{Tl}^{+}$ and $+0.15$ V for $\text{Sn}^{4+}/\text{Sn}^{2+}$. Thus $E^\circ_{\text{cell}} = 1.25 - 0.15 = +1.10$ V. The positive value confirms that the reaction is thermodynamically favorable.</p>
+<p><strong>Your turn:</strong> Would you expect $\text{BiCl}_5$ or $\text{SbCl}_5$ to be harder to prepare? Apply the same reasoning: Bi lies lower in Group 15, so Bi(V) is less stable, making $\text{BiCl}_5$ the more difficult target.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

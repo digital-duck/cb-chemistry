@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formal Charge | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="formal-charge">Formal Charge</h2>
+<p><strong>Formal charge</strong> is the hypothetical charge an atom would carry in a Lewis structure if every bonding pair were shared exactly equally. It is a bookkeeping tool, not a measured charge.</p>
+$$\text{FC} = V - \left(N + \tfrac{1}{2}B\right)$$
+<p>Here $V$ is the atom's number of valence electrons as a free atom, $N$ is the number of nonbonding (lone-pair) electrons on it, and $B$ is the number of electrons in its bonds. A quick shortcut is FC = valence electrons − lone-pair electrons − number of bonds.</p>
+<p>The formal charges must add up to the overall charge of the molecule or ion. When comparing valid Lewis structures, prefer the one that:</p>
+<li>has formal charges closest to zero, and</li>
+<li>places any negative formal charge on the more electronegative atom.</li>
+<p>Satisfying the octet rule, especially for C, N, O and F, generally takes priority.</p>
+<h3 id="worked-example-carbon-dioxide">Worked Example: Carbon Dioxide</h3>
+<p>$\text{CO}_2$ has $4 + 2(6) = 16$ valence electrons. Two octet structures are:</p>
+<p>| Structure | Left O | C | Right O | |---|---|---|---| | A: $\text{O=C=O}$ | $6-4-2=0$ | $4-0-4=0$ | $6-4-2=0$ | | B: $\text{O}{\equiv}\text{C–O}$ | $6-2-3=+1$ | $4-0-4=0$ | $6-6-1=-1$ |</p>
+<p>Both sum to zero, but A has no charge separation, so it is the better representation.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> In the cyanate ion, $\text{OCN}^-$ (atoms connected O–C–N), which structure contributes most?</p>
+<p><strong>Step 1: Count electrons.</strong> $6 + 4 + 5 + 1 = 16$.</p>
+<p><strong>Step 2: Draw octet structures and assign formal charges.</strong></p>
+<p>| Structure | O | C | N | Sum | |---|---|---|---|---| | I: $\text{O=C=N}$ | $0$ | $0$ | $-1$ | $-1$ | | II: $\text{O–C}{\equiv}\text{N}$ | $-1$ | $0$ | $0$ | $-1$ | | III: $\text{O}{\equiv}\text{C–N}$ | $+1$ | $0$ | $-2$ | $-1$ |</p>
+<p><strong>Step 3: Apply the criteria.</strong> Structure III has large charges and puts a positive charge on electronegative oxygen, so it contributes very little. I and II each have a single $-1$. Oxygen is more electronegative than nitrogen, so <strong>II is predicted to contribute most</strong>, with I also significant.</p>
+<p><strong>Check yourself:</strong> The real ion is a resonance hybrid, a blend of these structures rather than a switch between them. Formal charge estimates their relative importance.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

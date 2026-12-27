@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,29 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="measurement-uncertainty">Measurement Uncertainty</h2>
-<p><strong>Definition.</strong> Every physical measurement $x$ of a quantity is reported as $x = x_0 \pm \sigma_x$, where $x_0$ is the best estimate (typically a mean of repeated trials) and $\sigma_x$ is the <em>uncertainty</em>, an estimate of the dispersion of plausible values around $x_0$. When a derived quantity $f = f(x_1, x_2, \dots, x_n)$ is computed from measured quantities, its uncertainty is obtained by <em>propagation of uncertainty</em>.</p>
-<p><strong>Key theorem (propagation of uncertainty).</strong> If $x_1, \dots, x_n$ are independent random variables with uncertainties $\sigma_{x_1}, \dots, \sigma_{x_n}$, and $f(x_1, \dots, x_n)$ is differentiable, then to first order in a Taylor expansion about $(x_1, \dots, x_n)$,</p>
-$$
-\sigma_f^2 \approx \sum_{i=1}^n \left(\frac{\partial f}{\partial x_i}\right)^2 \sigma_{x_i}^2.
-$$
-<p><em>Proof sketch.</em> Write $f(x_1+\delta_1, \dots, x_n+\delta_n) \approx f(x_1,\dots,x_n) + \sum_i \frac{\partial f}{\partial x_i}\delta_i$. Taking the variance of both sides, and using independence (so cross terms $\mathbb{E}[\delta_i \delta_j] = 0$ for $i \neq j$), yields the stated sum of squares.</p>
-<p><strong>Worked example.</strong> A rectangle has measured side lengths $L = 5.00 \pm 0.02\ \text{cm}$ and $W = 3.00 \pm 0.01\ \text{cm}$. The area is $A = LW$. Then</p>
-$$
-\sigma_A = \sqrt{\left(\frac{\partial A}{\partial L}\right)^2 \sigma_L^2 + \left(\frac{\partial A}{\partial W}\right)^2 \sigma_W^2} = \sqrt{W^2\sigma_L^2 + L^2\sigma_W^2}.
-$$
-<p>Substituting values: $\sigma_A = \sqrt{(3.00)^2(0.02)^2 + (5.00)^2(0.01)^2} = \sqrt{0.0036 + 0.0025} \approx 0.078\ \text{cm}^2$. So $A = 15.00 \pm 0.08\ \text{cm}^2$.</p>
-<p><strong>Lab cell (SymPy).</strong></p>
-<pre><code>import sympy as sp
-
-L, W, sigma_L, sigma_W = sp.symbols('L W sigma_L sigma_W', positive=True)
-A = L * W
-
-sigma_A = sp.sqrt((sp.diff(A, L))**2 * sigma_L**2 + (sp.diff(A, W))**2 * sigma_W**2)
-sigma_A_value = sigma_A.subs({L: 5.00, W: 3.00, sigma_L: 0.02, sigma_W: 0.01})
-
-print("sigma_A =", sp.N(sigma_A_value, 3))</code></pre>
+<p><strong>Measurement uncertainty</strong> is the estimated amount by which a measured value may differ from the true value. Every non-counting measurement has some, because instruments have limited resolution, people judge readings differently, and conditions fluctuate. Counting 12 test tubes can be exact; measuring 12 mL of water cannot.</p>
+<p>A result is reported as a best estimate plus or minus its uncertainty, with units:</p>
+$$x = x_{\text{best}} \pm \Delta x$$
+<p>By convention, you record all digits you are certain of plus <strong>one estimated digit</strong>. These are the <strong>significant figures</strong>. Uncertainty relates to <strong>precision</strong> (how closely repeated readings agree), which differs from <strong>accuracy</strong> (how close they are to the true value). A miscalibrated balance can be very precise and still inaccurate.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A graduated cylinder is marked every $1\ \text{mL}$. The bottom of the meniscus sits a little above the 36 mL line.</p>
+<li>The certain digits are $36$.</li>
+<li>Estimate one digit between the marks: $36.4\ \text{mL}$.</li>
+<li>Assign an uncertainty. A common estimate is a few tenths of the smallest division, here $\pm 0.2\ \text{mL}$.</li>
+<p>Report $36.4 \pm 0.2\ \text{mL}$, meaning the volume plausibly lies between $36.2$ and $36.6\ \text{mL}$. The <strong>relative uncertainty</strong> is</p>
+$$\frac{0.2}{36.4} \times 100\% \approx 0.5\%$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> You find a liquid's density using that volume and a mass of $28.75 \pm 0.01\ \text{g}$. How should you report it, and which measurement should you improve?</p>
+<p><strong>Solution:</strong></p>
+$$\rho = \frac{28.75\ \text{g}}{36.4\ \text{mL}} = 0.7898\ldots\ \text{g/mL}$$
+<p>Compare relative uncertainties. For mass it is $0.01/28.75 \approx 0.03\%$; for volume it is about $0.5\%$. When multiplying or dividing, a simple worst-case estimate adds the relative uncertainties: about $0.58\%$ in total. Then</p>
+$$\Delta\rho \approx 0.0058 \times 0.790 \approx 0.005\ \text{g/mL}$$
+<p>Report $\rho = 0.790 \pm 0.005\ \text{g/mL}$. This agrees with the three significant figures allowed by the volume.</p>
+<p>The volume dominates the uncertainty, so a better balance would barely help. Use a volumetric pipette or a more finely graduated vessel instead.</p>
+<p><strong>Check yourself:</strong> Three trials give $0.812$, $0.813$, and $0.812\ \text{g/mL}$, but the accepted value is $0.790\ \text{g/mL}$. The results are precise but not accurate. The gap far exceeds the estimated uncertainty, which points to a <strong>systematic error</strong>, such as an uncalibrated instrument or an impure sample. Repeating trials will not remove it.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

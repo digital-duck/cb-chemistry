@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="polarity">Polarity</h2>
-<p>Polarity describes how unevenly a molecule shares its electrons, and it is the single best predictor of how a substance will behave: whether it dissolves in water, boils at a low or high temperature, or reacts readily with other compounds. Electrons in a covalent bond are not always shared equally. When two atoms differ in electronegativity — their pull on shared electrons — the more electronegative atom hogs the electron density, becoming slightly negative ($\delta^-$), while the other becomes slightly positive ($\delta^+$). This charge separation is a bond dipole. A molecule's overall polarity depends on both the presence of these dipoles and the molecule's geometry: dipoles can reinforce each other or cancel out.</p>
-<p>Consider water, $\text{H}_2\text{O}$. Oxygen is far more electronegative than hydrogen, so each O–H bond is polar, with oxygen carrying $\delta^-$ and each hydrogen $\delta^+$. Because the molecule is bent (not linear), the two bond dipoles don't cancel — they add up to a net molecular dipole pointing toward oxygen. Compare this to carbon dioxide, $\text{CO}_2$: each C=O bond is polar, but the molecule is linear, so the two dipoles point in exactly opposite directions and cancel. Despite having polar bonds, $\text{CO}_2$ is a nonpolar molecule overall. This is the key problem-solving move: never judge polarity from bond types alone — always check the molecular geometry too.</p>
-<p>This distinction has direct predictive power. Polar molecules interact strongly with other polar molecules through dipole-dipole attractions and hydrogen bonding, which is why water dissolves salts and sugars ("like dissolves like") but not oils. Nonpolar molecules, lacking these strong intermolecular pulls, tend to have lower boiling points and mix readily with other nonpolar substances.</p>
-<p>To apply this systematically: (1) draw the Lewis structure and identify each bond's polarity from electronegativity differences, (2) determine the 3D molecular geometry (e.g., using VSEPR theory), (3) treat each bond dipole as a vector and assess whether the vector sum is zero (nonpolar) or nonzero (polar). Try this on ammonia, $\text{NH}_3$: three polar N–H bonds in a trigonal pyramidal shape — the asymmetry means the dipoles don't cancel, making $\text{NH}_3$ polar, consistent with its high water solubility.</p>
+<p><strong>Polarity</strong> is the uneven distribution of electron density in a molecule, giving one region a partial negative charge ($\delta^-$) and another a partial positive charge ($\delta^+$). It starts with <strong>electronegativity</strong>, an atom's pull on shared electrons. When bonded atoms differ in electronegativity, the electrons shift toward the stronger puller, creating a <strong>bond dipole</strong>.</p>
+<p>A polar bond does not guarantee a polar molecule. Bond dipoles have both size and direction, so molecular shape determines whether they cancel. Their sum is the molecule's <strong>dipole moment</strong>, measured in debyes (D). Polar molecules attract ions and other polar molecules, which affects solubility and boiling point.</p>
+<p>To predict polarity:</p>
+<li>Draw the Lewis structure.</li>
+<li>Determine the three-dimensional shape.</li>
+<li>Identify the polar bonds.</li>
+<li>Check whether the bond dipoles cancel.</li>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Is carbon dioxide or water polar?</strong></p>
+<p><em>Carbon dioxide</em> ($\mathrm{CO_2}$): Oxygen (3.44) is more electronegative than carbon (2.55), so both C=O bonds are polar. The molecule is linear, however, so the two equal dipoles point in opposite directions and cancel. $\mathrm{CO_2}$ is <strong>nonpolar</strong>.</p>
+<p><em>Water</em> ($\mathrm{H_2O}$): Oxygen (3.44) pulls electrons away from hydrogen (2.20). Two lone pairs on oxygen give the molecule a bent shape, so the bond dipoles do not cancel. Water is <strong>polar</strong> (1.85 D), with $\delta^-$ on oxygen and $\delta^+$ on the hydrogens.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A chemist has two liquids, carbon tetrachloride ($\mathrm{CCl_4}$) and dichloromethane ($\mathrm{CH_2Cl_2}$). Which has a dipole moment, and which should mix less readily with water?</p>
+<p><strong>Solution:</strong> Both molecules are roughly tetrahedral, and C–Cl bonds are polar (Cl is 3.16). In $\mathrm{CCl_4}$, four identical bond dipoles are arranged symmetrically and cancel, so it is nonpolar.</p>
+<p>In $\mathrm{CH_2Cl_2}$, two positions hold hydrogen instead. The bond dipoles are no longer equivalent and leave a net dipole toward the chlorine side (about 1.6 D).</p>
+<p>Therefore, $\mathrm{CCl_4}$ should mix less readily with water. Water molecules attract one another strongly through hydrogen bonds, and nonpolar $\mathrm{CCl_4}$ offers little attraction to compensate for disrupting them. $\mathrm{CH_2Cl_2}$ is still only slightly soluble in water, but it dissolves considerably better than $\mathrm{CCl_4}$.</p>
+<p><strong>Takeaway:</strong> "Like dissolves like" is a useful first guide, but polarity is a matter of degree, and hydrogen bonding also matters. Always check both bond polarity and shape; the formula or the presence of polar bonds alone can mislead you.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="ph-scale">Ph Scale</h2>
-<p>The pH scale measures how acidic or basic (alkaline) a water-based solution is, based on the concentration of hydrogen ions, $\text{H}^+$, dissolved in it. Because hydrogen ion concentrations in real solutions can range across many orders of magnitude — from about $1$ mol/L in a strong acid to $10^{-14}$ mol/L in a strong base — chemists use a logarithmic scale to keep the numbers manageable. The defining relationship is</p>
-$$\text{pH} = -\log_{10}[\text{H}^+]$$
-<p>where $[\text{H}^+]$ is the hydrogen ion concentration in moles per liter. Because of the negative logarithm, a <em>higher</em> $[\text{H}^+]$ produces a <em>lower</em> pH. The scale runs roughly from 0 to 14: values below 7 are acidic, 7 is neutral (pure water), and values above 7 are basic. Each single unit on the scale represents a tenfold change in $[\text{H}^+]$ — pH 4 is ten times more acidic than pH 5, and one hundred times more acidic than pH 6.</p>
-<p><strong>Worked example.</strong> Suppose a sample of lemon juice has $[\text{H}^+] = 5 \times 10^{-3}$ mol/L. Its pH is</p>
-$$\text{pH} = -\log_{10}(5 \times 10^{-3}) = -(\log_{10} 5 + \log_{10} 10^{-3}) = -(0.70 - 3) = 2.3$$
-<p>This matches the known acidity of citrus juice, which typically falls between pH 2 and 3.</p>
-<p><strong>Problem-solving application.</strong> The logarithmic structure of pH means you often need to convert <em>between</em> pH and concentration, not just compute pH from a given concentration. To reverse the formula, exponentiate both sides: $[\text{H}^+] = 10^{-\text{pH}}$. For instance, if a water sample tests at pH 8.1 (typical of ocean water), then $[\text{H}^+] = 10^{-8.1} \approx 7.9 \times 10^{-9}$ mol/L.</p>
-<p>This inverse relationship is essential in real-world monitoring problems. Ocean acidification research, for example, tracks small pH drops — say from 8.2 to 8.1 — that actually represent roughly a 26% <em>increase</em> in $[\text{H}^+]$, a change large enough to stress coral and shellfish. Similarly, in medicine, blood pH is tightly regulated near 7.4; a shift of just a few tenths of a unit signals a serious physiological imbalance. Whenever you encounter a pH change in a problem, resist the instinct to treat it additively — always convert back to concentration first to judge the true magnitude of the change.</p>
+<p>The <strong>pH scale</strong> expresses the acidity of an aqueous solution on a logarithmic scale:</p>
+$$\text{pH} = -\log_{10}[\text{H}_3\text{O}^+] \qquad [\text{H}_3\text{O}^+] = 10^{-\text{pH}}$$
+<p>where $[\text{H}_3\text{O}^+]$ is the numerical value of the hydronium ion concentration in mol/L. The logarithm compresses concentrations spanning many powers of ten into convenient numbers, and the negative sign means that <strong>lower pH means more acidic</strong>. Each change of 1 pH unit is a tenfold change in $[\text{H}_3\text{O}^+]$.</p>
+<p>Water self-ionizes, so at 25 °C, $[\text{H}_3\text{O}^+][\text{OH}^-] = 1.0 \times 10^{-14}$. Defining $\text{pOH} = -\log_{10}[\text{OH}^-]$ gives</p>
+$$\text{pH} + \text{pOH} = 14.00$$
+<p>At this temperature, a solution is acidic if pH < 7, neutral if pH = 7, and basic if pH > 7.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A sample of fruit juice has $[\text{H}_3\text{O}^+] = 2.5 \times 10^{-4}$ M. Find its pH and $[\text{OH}^-]$.</p>
+$$\text{pH} = -\log_{10}(2.5 \times 10^{-4}) = 3.60$$
+$$[\text{OH}^-] = \frac{1.0 \times 10^{-14}}{2.5 \times 10^{-4}} = 4.0 \times 10^{-11}\ \text{M}$$
+<p>The juice is acidic. Note the significant figures: two in the concentration give two <em>decimal places</em> in the pH.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> You mix 50.0 mL of 0.100 M HCl with 49.0 mL of 0.100 M NaOH at 25 °C. The volumes are nearly equal, so is the mixture nearly neutral?</p>
+<p><strong>Strategy:</strong> Work in moles first, because neutralization consumes amounts, not pH values.</p>
+<li>Moles of $\text{H}_3\text{O}^+$: $(50.0\ \text{mL})(0.100\ \text{M}) = 5.00$ mmol</li>
+<li>Moles of $\text{OH}^-$: $(49.0\ \text{mL})(0.100\ \text{M}) = 4.90$ mmol</li>
+<li>Excess $\text{H}_3\text{O}^+$: $5.00 - 4.90 = 0.10$ mmol</li>
+<li>Divide by the <em>total</em> volume: $0.10\ \text{mmol} / 99.0\ \text{mL} = 1.0 \times 10^{-3}$ M</li>
+<li>Convert: $\text{pH} = 3.00$</li>
+<p>The mixture is far from neutral. Its $[\text{H}_3\text{O}^+]$ is 10,000 times that of pure water, even though 98% of the acid has been neutralized. This is why pH changes sharply near the equivalence point of a strong acid–strong base titration.</p>
+<p><strong>Check your reasoning:</strong> Diluting an acid tenfold usually raises its pH by 1 unit, but dilution alone can never make it basic. For extremely dilute acids (near $10^{-7}$ M or below), water's own $\text{H}_3\text{O}^+$ must be included, and the pH approaches 7 from below.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

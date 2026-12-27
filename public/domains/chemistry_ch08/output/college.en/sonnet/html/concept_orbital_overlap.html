@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbital Overlap | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orbital-overlap">Orbital Overlap</h2>
+<p><strong>Orbital overlap</strong> occurs when an orbital on one atom and an orbital on another occupy the same region of space. In valence bond theory, this is the requirement for a covalent bond: two electrons with opposite spins, typically one from each atom, share the overlapping region. There they are attracted to both nuclei, which lowers the system's energy.</p>
+<p>Three ideas let you predict the result:</p>
+<li><strong>Distance:</strong> As atoms approach, overlap increases and energy falls. If they get too close, repulsion (mainly between the nuclei) drives the energy up. The <strong>bond length</strong> is the distance at the energy minimum. For $\text{H}_2$, it is 74 pm, and breaking the bond takes 436 kJ/mol.</li>
+<li><strong>Phase:</strong> Orbital lobes have signs. Overlap of matching signs is constructive and can form a bond. If constructive and destructive regions cancel exactly, there is no net overlap.</li>
+<li><strong>Geometry:</strong> End-to-end overlap along the line joining the nuclei forms a <strong>sigma ($\sigma$) bond</strong>. Side-by-side overlap of parallel p orbitals forms a <strong>pi ($\pi$) bond</strong>, with electron density above and below that line.</li>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Which orbitals form the bond in HF?</strong></p>
+<li>Write the valence configurations: H is $1s^1$; F is $2s^2 2p^5$.</li>
+<li>Find the half-filled orbitals: the H $1s$ orbital and one F $2p$ orbital.</li>
+<li>Orient them: the $2p$ lobe points directly at hydrogen, maximizing overlap.</li>
+<li>Classify: this is end-to-end $s$–$p$ overlap, so HF has one $\sigma$ bond.</li>
+<p>F's other three valence orbitals hold its three lone pairs.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Why can groups rotate freely around the C–C bond in ethane ($\text{C}_2\text{H}_6$) but not around the C=C bond in ethene ($\text{C}_2\text{H}_4$)?</strong></p>
+<p><em>Strategy:</em> Identify each type of overlap, then ask whether twisting disrupts it.</p>
+<p>Ethane's carbons are joined by one $\sigma$ bond. It is symmetrical around the bond axis, so rotating one $\text{CH}_3$ group leaves the overlap essentially unchanged.</p>
+<p>Ethene has one $\sigma$ bond plus one $\pi$ bond. The $\pi$ bond requires two parallel p orbitals. Twisting one end by $90^\circ$ makes them perpendicular, reducing their net overlap to zero and breaking the $\pi$ bond. This costs roughly 270 kJ/mol, far more than is ordinarily available at room temperature. As a result, molecules such as 2-butene have distinct <em>cis</em> and <em>trans</em> isomers.</p>
+<p><strong>Check yourself:</strong> $\text{N}_2$ has a triple bond. Each N atom has three half-filled $2p$ orbitals. One pair overlaps end-to-end and the other two overlap side by side, giving <strong>one $\sigma$ and two $\pi$ bonds</strong>.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

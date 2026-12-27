@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="energy-level">Energy Level</h2>
-<p>An energy level is one of a discrete set of allowed total energies that a bound quantum system — such as an electron in an atom, a molecule vibrating, or a nucleus — is permitted to have. This is a departure from classical intuition: a classical object like a planet in orbit or a mass on a spring can carry any energy value along a continuous range, but a quantum system confined by a potential (bound) can only occupy specific, quantized values. The system cannot exist between these levels; it must "jump" from one to another, absorbing or emitting energy — typically as a photon — equal to exactly the difference between the two levels.</p>
-<p><strong>Worked example.</strong> The clearest illustration is the hydrogen atom. Quantum mechanics predicts (and experiment confirms) that its allowed energies are</p>
-$$E_n = -\frac{13.6\ \text{eV}}{n^2}, \qquad n = 1, 2, 3, \dots$$
-<p>where $n$ is the principal quantum number and eV (electron-volt) is a convenient energy unit at the atomic scale. The lowest level, $n=1$, gives $E_1 = -13.6$ eV — the ground state. As $n$ increases, the levels rise and crowd closer together, approaching $E=0$ (the electron becomes unbound) as $n \to \infty$. The negative sign simply reflects that the electron is bound: energy must be added to free it.</p>
-<p><strong>Problem-solving application.</strong> Suppose an electron drops from $n=3$ to $n=2$. The energy released is</p>
-$$\Delta E = E_3 - E_2 = \left(-\frac{13.6}{9}\right) - \left(-\frac{13.6}{4}\right) \approx 1.89\ \text{eV}.$$
-<p>This energy is carried away by a single photon. A useful rule of thumb at this scale is that a 1240 eV·nm photon has wavelength $\lambda = 1240/\Delta E$ (in nm), which for $\Delta E \approx 1.89$ eV gives $\lambda \approx 656$ nm — the red line of hydrogen's visible spectrum. This is exactly how astronomers identify elements in distant stars: each element has a unique ladder of energy levels, producing a unique fingerprint of spectral lines. The same reasoning — compute $\Delta E$ between two allowed levels, then convert to wavelength — is the standard problem-solving pattern used across atomic, molecular, and nuclear spectroscopy.</p>
+<p>An <strong>energy level</strong> is one of the specific, allowed energies that an electron in an atom can have. The energy is <strong>quantized</strong>: the electron may occupy one level or another, but cannot have a stable energy in between. Each principal level is labeled by a quantum number $n = 1, 2, 3, \ldots$</p>
+<p>For hydrogen, the energies are</p>
+$$E_n = -\frac{13.6\ \text{eV}}{n^2}$$
+<p>The negative sign means the electron is bound to the nucleus. Zero energy corresponds to an electron that has just escaped. As $n$ increases, the energy rises (becomes less negative) and the levels crowd closer together. The lowest level, $n=1$, is the <strong>ground state</strong>; any higher level is an <strong>excited state</strong>.</p>
+<p>An electron changes level by gaining or losing exactly the energy difference. It can absorb a photon to move up, or emit one as it moves down:</p>
+$$E_{\text{photon}} = |E_f - E_i| = \frac{hc}{\lambda}, \qquad hc \approx 1240\ \text{eV·nm}$$
+<p>This simple formula applies only to one-electron species. In atoms with more electrons, energy also depends on the sublevel ($s, p, d, f$).</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>What wavelength does hydrogen emit when an electron drops from $n=3$ to $n=2$?</strong></p>
+<li>Find each energy: $E_3 = -13.6/9 = -1.51$ eV and $E_2 = -13.6/4 = -3.40$ eV.</li>
+<li>Find the difference: $E_{\text{photon}} = 3.40 - 1.51 = 1.89$ eV.</li>
+<li>Convert to wavelength: $\lambda = 1240/1.89 \approx 656$ nm.</li>
+<p>This is red light, a prominent line in hydrogen's spectrum.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A hydrogen lamp emits a blue-green line at 486 nm. The electron ends at $n=2$. Where did it start?</strong></p>
+<p>Work backward from the light to the levels.</p>
+<li>Photon energy: $E = 1240/486 = 2.55$ eV.</li>
+<li>Emission means the electron started higher: $E_i = -3.40 + 2.55 = -0.85$ eV.</li>
+<li>Solve for $n$: $n^2 = 13.6/0.85 = 16$, so $n = 4$.</li>
+<p><strong>Strategy:</strong> Decide first whether energy is absorbed or emitted, then check that your answer matches: absorption raises $n$, and emission lowers it.</p>
+<p><strong>Try it:</strong> How much energy is needed to ionize a hydrogen atom whose electron is in $n=2$? Since ionization means reaching $E=0$, the answer is $3.40$ eV, much less than the $13.6$ eV required from the ground state.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

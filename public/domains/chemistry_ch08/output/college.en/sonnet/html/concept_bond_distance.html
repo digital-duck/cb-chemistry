@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bond Distance | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="bond-distance">Bond Distance</h2>
+<p><strong>Bond distance</strong> (or bond length), $r_0$, is the internuclear separation at which the energy of two bonded atoms is at a minimum. As atoms approach, attraction between each nucleus and the other atom's electrons lowers the energy. If they get too close, repulsion between the nuclei (and between inner electrons) raises it sharply. At $r_0$ these effects balance, and the net force is zero:</p>
+$$\left.\frac{dE}{dr}\right|_{r=r_0} = 0$$
+<p>The depth of this energy "well," measured relative to the separated atoms, indicates bond strength. For $\text{H}_2$, $r_0 = 74\ \text{pm}$ and the bond energy is about $436\ \text{kJ/mol}$. Because molecules constantly vibrate, a measured bond distance is an average position near the bottom of the well.</p>
+<p>Three trends help you predict bond distance:</p>
+<li><strong>Atomic size:</strong> larger atoms form longer bonds (H–F < H–Cl < H–Br < H–I).</li>
+<li><strong>Bond order:</strong> more shared electron pairs pull nuclei closer (triple < double < single).</li>
+<li><strong>Strength:</strong> for the same pair of atoms, shorter bonds are stronger.</li>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Estimate the C–Cl bond distance in $\text{CH}_3\text{Cl}$.</strong></p>
+<p>A single bond length is approximately the sum of the two atoms' covalent radii. Using $r_\text{C} = 76\ \text{pm}$ and $r_\text{Cl} = 102\ \text{pm}$:</p>
+$$r_{\text{C–Cl}} \approx 76 + 102 = 178\ \text{pm}$$
+<p>This agrees well with the experimental value of about $178\ \text{pm}$. The estimate is less accurate for multiple bonds or very polar bonds, which are often shorter than predicted.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Typical C–O distances are $143\ \text{pm}$ (single) and $123\ \text{pm}$ (double). Predict the three C–O distances in carbonate, $\text{CO}_3^{2-}$.</strong></p>
+<li><strong>Draw the Lewis structure.</strong> It shows one C=O and two C–O bonds.</li>
+<li><strong>Check for resonance.</strong> The double bond can be placed on any of the three oxygens, giving three equivalent structures.</li>
+<li><strong>Find the average bond order.</strong> Four bonding pairs are spread over three positions:</li>
+$$\text{bond order} = \frac{4}{3} \approx 1.33$$
+<li><strong>Predict.</strong> All three bonds should be identical, with a length between $123$ and $143\ \text{pm}$, closer to the single-bond value.</li>
+<p>Experiments show three equal bonds of about $129\ \text{pm}$, confirming the prediction. A single Lewis structure would wrongly suggest one short bond and two long ones.</p>
+<p><strong>Strategy to remember:</strong> when comparing bond distances, first identify the atoms (size), then the bond order (including resonance), and only then consider finer effects such as polarity.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

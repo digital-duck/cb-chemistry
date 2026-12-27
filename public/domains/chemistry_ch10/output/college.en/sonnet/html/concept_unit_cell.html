@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Cell | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unit-cell">Unit Cell</h2>
+<p>A <strong>unit cell</strong> is the smallest repeating unit of a crystalline solid that, when stacked in three dimensions by translation alone (no rotating or flipping), generates the entire crystal lattice and preserves its symmetry. It is described by three edge lengths ($a, b, c$) and the three angles between them. In a cubic cell, $a = b = c$ and all angles are $90^\circ$.</p>
+<p>Because neighboring cells share atoms, an atom on a boundary counts only partially toward any one cell:</p>
+<p>| Atom position | Fraction inside one cubic cell | |---|---| | Corner | $1/8$ | | Edge | $1/4$ | | Face | $1/2$ | | Interior | $1$ |</p>
+<p>The three common cubic cells are <strong>simple cubic</strong> (1 atom per cell), <strong>body-centered cubic</strong>, or BCC (2 atoms), and <strong>face-centered cubic</strong>, or FCC (4 atoms). Since the whole crystal repeats this unit, the cell's mass divided by its volume gives the density of a perfect crystal:</p>
+$$\rho = \frac{ZM}{N_A a^3}$$
+<p>Here $Z$ is the number of atoms (or formula units) per cell, $M$ is molar mass, $N_A$ is Avogadro's number, and $a$ is the cubic edge length.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Copper is FCC with $a = 361.5$ pm. Predict its density ($M = 63.55$ g/mol).</p>
+<li><strong>Count atoms:</strong> $Z = 8(1/8) + 6(1/2) = 4$.</li>
+<li><strong>Convert the edge length:</strong> $a = 3.615 \times 10^{-8}$ cm, so $a^3 = 4.724 \times 10^{-23}\ \text{cm}^3$.</li>
+<li><strong>Substitute:</strong></li>
+$$\rho = \frac{(4)(63.55)}{(6.022 \times 10^{23})(4.724 \times 10^{-23})} = 8.94\ \text{g/cm}^3$$
+<p>This agrees closely with the measured value of $8.96\ \text{g/cm}^3$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>You can also work backward from measurements to structure. Iron at room temperature has $\rho = 7.87\ \text{g/cm}^3$, $a = 286.7$ pm, and $M = 55.85$ g/mol. Which cubic cell does it have, and what is its atomic radius?</p>
+<p><strong>Find the structure</strong> by solving for $Z$:</p>
+$$Z = \frac{\rho N_A a^3}{M} = \frac{(7.87)(6.022 \times 10^{23})(2.867 \times 10^{-8})^3}{55.85} \approx 2.00$$
+<p>Two atoms per cell means iron is <strong>BCC</strong>.</p>
+<p><strong>Find the radius</strong> by identifying where atoms touch. In BCC, they touch along the body diagonal, not the edge. That diagonal has length $\sqrt{3}\,a$ and spans four radii:</p>
+$$r = \frac{\sqrt{3}\,a}{4} = \frac{\sqrt{3}(286.7)}{4} = 124\ \text{pm}$$
+<p><strong>Strategy:</strong> count shared atoms to get $Z$, locate the line of contact to relate $r$ to $a$, then use density to connect the atomic scale to laboratory measurements. For FCC, contact lies along the face diagonal, so $\sqrt{2}\,a = 4r$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

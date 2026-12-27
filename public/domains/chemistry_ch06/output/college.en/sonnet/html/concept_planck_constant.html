@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="planck-constant">Planck Constant</h2>
-<p>The Planck constant, $h = 6.626 \times 10^{-34} \, \text{J·s}$, is the fundamental scaling factor that links a photon's energy to its frequency. It arose in 1900 when Max Planck sought a formula to describe how hot objects radiate energy across different wavelengths — a problem classical physics could not solve without predicting infinite energy at short wavelengths (the "ultraviolet catastrophe"). Planck's fix was radical: he proposed that energy is not emitted continuously but in discrete packets, or <em>quanta</em>, each with energy</p>
-$$E = h f$$
-<p>where $f$ is the frequency of the radiation. This single assumption launched quantum mechanics. The constant itself is not derived from a deeper principle — it is a measured property of nature, much like the speed of light, and its tiny value explains why quantization is invisible in everyday life but dominant at atomic scales.</p>
-<p><strong>Worked example.</strong> A photon of green light has a wavelength of 550 nm. Using $c = f\lambda$, its frequency is $f = c/\lambda = (3.00 \times 10^8) / (550 \times 10^{-9}) \approx 5.45 \times 10^{14}$ Hz. Its energy is then</p>
-$$E = hf = (6.626 \times 10^{-34})(5.45 \times 10^{14}) \approx 3.61 \times 10^{-19} \, \text{J}.$$
-<p>Converting to electronvolts ($1 \, \text{eV} = 1.602 \times 10^{-19}$ J) gives about 2.25 eV — consistent with the energy needed to excite an electron in many semiconductors, which is why visible light can trigger photoelectric or photovoltaic effects.</p>
-<p><strong>Problem-solving application.</strong> Planck's constant lets you connect a measurable quantity (wavelength, frequency, or color) directly to an energy budget. In solar cell design, engineers compute $E = hf$ for incoming sunlight to determine whether a photon carries enough energy to knock an electron across a semiconductor's band gap. If $hf$ is less than the band gap energy, that photon's energy is wasted as heat rather than converted to electric current — a calculation that directly shapes material choice in photovoltaic engineering.</p>
+<p><strong>Definition.</strong> The Planck constant, $h = 6.626 \times 10^{-34}\ \text{J·s}$, sets the scale of quantum effects. It links a photon's energy to its frequency:</p>
+$$E = h f = \frac{hc}{\lambda}$$
+<p>Here $f$ is frequency, $\lambda$ is wavelength, and $c = 3.00\times10^{8}\ \text{m/s}$. Light is exchanged in discrete packets, called photons. Each photon carries energy proportional to its frequency. Doubling the frequency doubles the energy per photon.</p>
+<p>Because $h$ is so small, a single photon carries a tiny amount of energy. Quantization is invisible in everyday life, because even a dim light delivers enormous numbers of photons.</p>
+<p><strong>Worked example.</strong> Find the energy of one photon of green light with $\lambda = 520\ \text{nm}$.</p>
+$$f = \frac{c}{\lambda} = \frac{3.00\times10^{8}}{5.20\times10^{-7}} = 5.77\times10^{14}\ \text{Hz}$$
+$$E = hf = (6.626\times10^{-34})(5.77\times10^{14}) = 3.82\times10^{-19}\ \text{J}$$
+<p>Check the units: J·s × Hz = J·s × (1/s) = J. The result is about $10^{-19}$ J, far below any energy you could feel, which is why light seems continuous.</p>
+<p><strong>Problem-solving application: counting photons.</strong> Power is energy per unit time. If a source emits power $P$ at a single wavelength, the number of photons per second is</p>
+$$N = \frac{P}{E} = \frac{P\lambda}{hc}$$
+<p><em>Problem.</em> A green laser pointer ($\lambda = 520\ \text{nm}$) emits $P = 5.0\ \text{mW}$. How many photons leave it each second?</p>
+<li>Photon energy: $E = 3.82\times10^{-19}\ \text{J}$ (from above).</li>
+<li>Convert power: $P = 5.0\times10^{-3}\ \text{W} = 5.0\times10^{-3}\ \text{J/s}$.</li>
+<li>Divide:</li>
+$$N = \frac{5.0\times10^{-3}}{3.82\times10^{-19}} \approx 1.3\times10^{16}\ \text{photons/s}$$
+<p>Even this faint beam sends about thirteen quadrillion photons every second. The photons are so numerous that their discreteness is hidden. Now compare a red laser of the same power at 650 nm. Each red photon has less energy, since $E \propto 1/\lambda$. So the red laser must emit <em>more</em> photons per second to deliver the same power:</p>
+$$N_{\text{red}} = N_{\text{green}} \times \frac{650}{520} \approx 1.6\times10^{16}\ \text{photons/s}$$
+<p><strong>Common mistakes.</strong></p>
+<li>Using wavelength in nanometers without converting to meters.</li>
+<li>Forgetting that $E$ is <em>per photon</em>. Total energy is $N$ times $E$.</li>
+<li>Expecting longer wavelengths to carry more energy. The relation is inverse.</li>
+<p><strong>Check your understanding.</strong> Compare a 100 MHz FM radio photon with a 500 nm visible photon ($f \approx 6\times10^{14}$ Hz). Which has more energy, and by what factor? (Answer: the visible photon, by $f_{\text{vis}}/f_{\text{FM}} = 6\times10^{14}/10^{8} = 6\times10^{6}$.)</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

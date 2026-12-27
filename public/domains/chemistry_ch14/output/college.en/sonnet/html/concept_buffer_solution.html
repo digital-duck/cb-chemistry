@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="buffer-solution">Buffer Solution</h2>
-<p>A buffer solution resists changes in pH when small amounts of acid or base are added to it. This resistance comes from a specific composition: a buffer contains a weak acid together with its conjugate base (or a weak base together with its conjugate acid) in comparable concentrations. Because both species are present simultaneously, the solution has a built-in reserve that can neutralize incoming $\text{H}^+$ or $\text{OH}^-$ ions without producing a large swing in pH.</p>
-<p>The quantitative relationship governing buffers is the Henderson–Hasselbalch equation:</p>
-$$\text{pH} = \text{p}K_a + \log\left(\frac{[\text{A}^-]}{[\text{HA}]}\right)$$
-<p>where $\text{HA}$ is the weak acid and $\text{A}^-$ is its conjugate base. This equation is essential here because a buffer's behavior is fundamentally a statement about equilibrium ratios, and no amount of prose substitutes for tracking how that ratio shifts.</p>
-<p><strong>Worked example.</strong> Suppose you prepare a buffer from acetic acid ($K_a = 1.8 \times 10^{-5}$, so $\text{p}K_a = 4.74$) with $[\text{CH}_3\text{COOH}] = 0.20\ \text{M}$ and $[\text{CH}_3\text{COO}^-] = 0.20\ \text{M}$. Since the ratio is 1, $\log(1) = 0$, so $\text{pH} = 4.74$. Now add a small amount of strong base, enough to convert 0.02 M of the acid into its conjugate base. The new concentrations are $[\text{CH}_3\text{COOH}] = 0.18\ \text{M}$ and $[\text{CH}_3\text{COO}^-] = 0.22\ \text{M}$. Plugging in:</p>
-$$\text{pH} = 4.74 + \log\left(\frac{0.22}{0.18}\right) = 4.74 + 0.087 \approx 4.83$$
-<p>The pH shifted by less than 0.1 units — compare this to adding the same amount of base to pure water, which would jump the pH by several units.</p>
-<p><strong>Problem-solving application.</strong> Buffers are used whenever a system must maintain a stable pH despite ongoing chemical activity: human blood uses a carbonic acid/bicarbonate buffer to stay near pH 7.4 despite metabolic acid production; biochemists use phosphate or Tris buffers to keep enzyme reactions at their optimal pH; and industrial processes use buffers to protect sensitive reactions from pH drift. When solving buffer problems, always start by identifying the weak acid/base pair, find or look up its $\text{p}K_a$, and then use the desired pH to solve for the required ratio of conjugate base to acid — this ratio, not the absolute concentrations, is what determines the pH, though total concentration determines buffer capacity.</p>
+<p>A <strong>buffer solution</strong> resists changes in pH because it contains appreciable amounts of both members of a weak conjugate acid–base pair, $\mathrm{HA}$ and $\mathrm{A^-}$. Each member neutralizes one kind of intruder:</p>
+$$\mathrm{A^- + H_3O^+ \rightarrow HA + H_2O}$$
+$$\mathrm{HA + OH^- \rightarrow A^- + H_2O}$$
+<p>A strong acid or base is thus converted into a weak partner, so the pH shifts only slightly. The pH follows the <strong>Henderson–Hasselbalch equation</strong>:</p>
+$$\mathrm{pH} = \mathrm{p}K_a + \log\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}$$
+<p>Because both species share one volume, you can use a ratio of moles in place of concentrations. <strong>Buffer capacity</strong>, the amount of acid or base the solution can absorb, increases with the amounts of $\mathrm{HA}$ and $\mathrm{A^-}$. Buffers work best within about $\mathrm{p}K_a \pm 1$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A 1.00 L buffer contains 0.100 mol acetic acid and 0.100 mol sodium acetate ($\mathrm{p}K_a = 4.76$). Find the pH after adding 0.010 mol HCl, ignoring any volume change.</p>
+<p><strong>Step 1: Do the stoichiometry.</strong> The added $\mathrm{H_3O^+}$ reacts essentially completely with acetate:</p>
+<li>Acetate: $0.100 - 0.010 = 0.090$ mol</li>
+<li>Acetic acid: $0.100 + 0.010 = 0.110$ mol</li>
+<p><strong>Step 2: Find the equilibrium pH.</strong></p>
+$$\mathrm{pH} = 4.76 + \log\frac{0.090}{0.110} = 4.67$$
+<p>The pH falls by only 0.09 units. The same HCl added to 1.00 L of pure water would take the pH from 7.00 to 2.00.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>You need 1.00 L of 0.100 M phosphate buffer at pH 7.40 for a cell biology experiment. How much of each component is required?</p>
+<p><strong>Choose the pair.</strong> $\mathrm{H_2PO_4^-/HPO_4^{2-}}$ has $\mathrm{p}K_a = 7.21$, close to the target.</p>
+<p><strong>Find the ratio.</strong></p>
+$$\frac{[\mathrm{HPO_4^{2-}}]}{[\mathrm{H_2PO_4^-}]} = 10^{7.40 - 7.21} = 1.55$$
+<p><strong>Split the total.</strong> The two species must sum to 0.100 mol:</p>
+<li>$\mathrm{HPO_4^{2-}}$: $0.100 \times \dfrac{1.55}{2.55} = 0.061$ mol</li>
+<li>$\mathrm{H_2PO_4^-}$: $0.100 - 0.061 = 0.039$ mol</li>
+<p>You could weigh out both sodium salts, or start with 0.100 mol $\mathrm{NaH_2PO_4}$ and add 0.061 mol NaOH before diluting to 1.00 L. In practice, dissolved ions shift the effective $\mathrm{p}K_a$, so check the solution with a pH meter and adjust.</p>
+<p><strong>Check the limits.</strong> This buffer can absorb less than 0.061 mol of strong acid before its $\mathrm{HPO_4^{2-}}$ is used up, and its resistance weakens well before that point.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Conditions Stp | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="standard-conditions-stp">Standard Conditions Stp</h2>
+<p><strong>Standard temperature and pressure (STP)</strong> is an agreed reference state for gases: a temperature of 273.15 K (0 °C) and a pressure of 1 atm (101.325 kPa).</p>
+<p>A gas's volume depends strongly on temperature and pressure, so a statement like "I collected 2 L of gas" says little about how much gas you have. Reporting volumes at STP puts measurements on a common footing. Under these conditions, one mole of any nearly ideal gas occupies about 22.41 L, whatever its identity. This figure does not apply to liquids or solids.</p>
+<p>Check which definition your source uses. IUPAC now defines STP with a pressure of 100 kPa, where a mole of ideal gas occupies 22.71 L. This section uses the 1 atm convention.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>What volume does 8.00 g of $\text{O}_2$ occupy at STP?</strong></p>
+<li>Convert mass to moles: $n = \dfrac{8.00\ \text{g}}{32.00\ \text{g/mol}} = 0.250\ \text{mol}$</li>
+<li>Scale the volume of one mole: $V = (0.250\ \text{mol})(22.41\ \text{L/mol}) = 5.60\ \text{L}$</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Converting a lab measurement to STP.</strong> You collect 2.00 L of a dry gas at 25 °C (298.15 K) and 0.950 atm. The amount of gas is fixed, so adjust the volume with one ratio for pressure and one for temperature:</p>
+$$V_{\text{STP}} = 2.00\ \text{L} \times \frac{0.950\ \text{atm}}{1\ \text{atm}} \times \frac{273.15\ \text{K}}{298.15\ \text{K}} = 1.74\ \text{L}$$
+<p>Both corrections shrink the volume: raising the pressure compresses the gas, and cooling it contracts it. Use this to check that neither ratio is upside down. The amount of gas is then $1.74 / 22.41 = 0.0777$ mol.</p>
+<p><strong>Identifying an unknown gas.</strong> A gas has a density of 1.96 g/L at STP, meaning each liter has a mass of 1.96 g. One mole fills 22.41 L, so its mass is</p>
+$$(1.96\ \text{g/L})(22.41\ \text{L/mol}) = 43.9\ \text{g/mol}$$
+<p>This is consistent with $\text{CO}_2$ (44.01 g/mol). Propane, $\text{C}_3\text{H}_8$ (44.10 g/mol), also fits, so a chemical test would be needed to tell them apart.</p>
+<p><strong>Strategy:</strong> Use 22.41 L/mol only when the gas is at STP. If it is not, convert its volume to STP first. Always express temperature in kelvin in the temperature ratio.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

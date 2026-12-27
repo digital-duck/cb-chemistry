@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="galvanic-cell">Galvanic Cell</h2>
-<p>A galvanic cell (also called a voltaic cell) converts chemical energy into electrical energy through a spontaneous oxidation-reduction reaction. The reaction is physically split into two half-cells connected by a wire (for electron flow) and a salt bridge (for ion flow to maintain charge neutrality). At the anode, oxidation occurs and electrons are released; at the cathode, reduction occurs and electrons are consumed. Electrons flow spontaneously through the external wire from anode to cathode, generating a measurable voltage — the cell potential, $E_{cell}$.</p>
-<p><strong>Worked example.</strong> Consider the classic zinc-copper cell:</p>
-$$\text{Zn}(s) \rightarrow \text{Zn}^{2+}(aq) + 2e^- \quad (\text{oxidation, anode})$$
-$$\text{Cu}^{2+}(aq) + 2e^- \rightarrow \text{Cu}(s) \quad (\text{reduction, cathode})$$
-<p>The zinc electrode sits in a $\text{ZnSO}_4$ solution, the copper electrode in a $\text{CuSO}_4$ solution, and a salt bridge (often a KCl-saturated tube) connects the two. Using standard reduction potentials ($E^\circ_{\text{Cu}^{2+}/\text{Cu}} = +0.34\ \text{V}$, $E^\circ_{\text{Zn}^{2+}/\text{Zn}} = -0.76\ \text{V}$), the standard cell potential is:</p>
-$$E^\circ_{cell} = E^\circ_{cathode} - E^\circ_{anode} = 0.34 - (-0.76) = 1.10\ \text{V}$$
-<p>This positive value confirms the reaction is spontaneous, consistent with $\Delta G^\circ = -nFE^\circ_{cell} < 0$.</p>
-<p><strong>Problem-solving application.</strong> Suppose you're asked to determine whether a silver-nickel cell will run spontaneously, and if so, to identify the anode and predict the voltage. Given $E^\circ_{\text{Ag}^+/\text{Ag}} = +0.80\ \text{V}$ and $E^\circ_{\text{Ni}^{2+}/\text{Ni}} = -0.25\ \text{V}$, the electrode with the higher (more positive) reduction potential — silver — becomes the cathode, and nickel, forced into oxidation, becomes the anode. The cell potential is $0.80 - (-0.25) = 1.05\ \text{V}$, a spontaneous cell.</p>
-<p>This same logic underlies real batteries: a AA alkaline cell, a lithium-ion battery, and a car's lead-acid battery are all galvanic cells engineered for stable voltage, rechargeability, or high current output. When troubleshooting a "dead" battery or designing a new cell chemistry, the first question is always the same one this section answers: which half-reaction is spontaneous, and how do the electrode potentials combine to predict the voltage available to do work?</p>
+<p>A <strong>galvanic (voltaic) cell</strong> is an electrochemical cell in which a spontaneous redox reaction drives electrons through an external circuit, converting chemical energy into electrical energy. The key design idea is to <em>separate</em> oxidation from reduction into two <strong>half-cells</strong>, so the electrons must travel through a wire to get from one reactant to the other.</p>
+<li><strong>Anode:</strong> where oxidation occurs; the negative terminal.</li>
+<li><strong>Cathode:</strong> where reduction occurs; the positive terminal.</li>
+<li><strong>Salt bridge:</strong> lets ions migrate to keep both solutions electrically neutral. Anions move toward the anode and cations toward the cathode.</li>
+<p>Under standard conditions, the cell voltage is</p>
+$$E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}}$$
+<p>where both values are standard <em>reduction</em> potentials. A positive $E^\circ_{\text{cell}}$ indicates a spontaneous reaction.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A cell uses $\text{Zn}/\text{Zn}^{2+}$ ($E^\circ = -0.76\ \text{V}$) and $\text{Cu}/\text{Cu}^{2+}$ ($E^\circ = +0.34\ \text{V}$).</p>
+<p>Copper has the higher reduction potential, so it is the cathode:</p>
+<li>Anode: $\text{Zn}(s) \rightarrow \text{Zn}^{2+}(aq) + 2e^-$</li>
+<li>Cathode: $\text{Cu}^{2+}(aq) + 2e^- \rightarrow \text{Cu}(s)$</li>
+<li>Overall: $\text{Zn}(s) + \text{Cu}^{2+}(aq) \rightarrow \text{Zn}^{2+}(aq) + \text{Cu}(s)$</li>
+$$E^\circ_{\text{cell}} = 0.34 - (-0.76) = 1.10\ \text{V}$$
+<p>In shorthand, anode on the left: $\text{Zn}\,|\,\text{Zn}^{2+}\,||\,\text{Cu}^{2+}\,|\,\text{Cu}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A cell built from $\text{Ni}^{2+}/\text{Ni}$ ($-0.26\ \text{V}$) and $\text{Ag}^+/\text{Ag}$ ($+0.80\ \text{V}$) delivers a constant $0.500\ \text{A}$ for $1.00$ hour. Find $E^\circ_{\text{cell}}$ and the mass of nickel consumed.</p>
+<p><strong>1. Assign electrodes.</strong> Silver has the higher potential, so Ag is the cathode and Ni is the anode.</p>
+<p><strong>2. Find the voltage.</strong> $E^\circ_{\text{cell}} = 0.80 - (-0.26) = 1.06\ \text{V}$. Do not double the silver potential when balancing: voltage does not depend on the amount of reaction.</p>
+<p><strong>3. Balance.</strong> $\text{Ni} + 2\text{Ag}^+ \rightarrow \text{Ni}^{2+} + 2\text{Ag}$</p>
+<p><strong>4. Count electrons.</strong> Charge is current times time, and Faraday's constant converts charge to moles:</p>
+$$n_{e^-} = \frac{It}{F} = \frac{(0.500)(3600)}{96{,}485} = 0.0187\ \text{mol}$$
+<p><strong>5. Convert to mass.</strong> Each Ni atom releases two electrons:</p>
+$$m_{\text{Ni}} = \frac{0.01866}{2} \times 58.69 = 0.547\ \text{g}$$
+<p><strong>Check your reasoning:</strong> The nickel electrode loses mass while the silver electrode gains it. As $\text{Ni}^{2+}$ builds up in the anode compartment, salt-bridge anions flow toward it to balance the charge.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

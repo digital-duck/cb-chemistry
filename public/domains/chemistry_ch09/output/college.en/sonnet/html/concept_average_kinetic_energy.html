@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Average Kinetic Energy | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="average-kinetic-energy">Average Kinetic Energy</h2>
+<p><strong>Definition.</strong> Gas molecules move constantly and at many different speeds. The <strong>average translational kinetic energy</strong> is the mean energy of their movement from place to place (not rotation or vibration). For an ideal gas it depends only on absolute temperature:</p>
+$$\overline{KE}_{\text{molar}} = \frac{3}{2}RT \qquad \overline{KE}_{\text{molecule}} = \frac{3}{2}k_BT$$
+<p>Here $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$, $k_B = R/N_A = 1.381\times10^{-23}\ \text{J/K}$, and $T$ is in kelvins. Molar mass, pressure and volume do not appear separately. At the same temperature, helium and xenon atoms have the same average kinetic energy. Lighter particles simply move faster, because for each molecule $\overline{KE} = \tfrac{1}{2}m\overline{v^2}$.</p>
+<p><strong>Worked example.</strong> Find the average translational kinetic energy of nitrogen at $25\,^\circ\text{C}$, per mole and per molecule.</p>
+<li>Convert the temperature: $T = 25 + 273.15 = 298.15\ \text{K}$.</li>
+<li>Per mole: $\tfrac{3}{2}(8.314)(298.15) = 3.72\times10^{3}\ \text{J/mol} = 3.72\ \text{kJ/mol}$.</li>
+<li>Per molecule: $\tfrac{3}{2}(1.381\times10^{-23})(298.15) = 6.17\times10^{-21}\ \text{J}$.</li>
+<p>The identity of the gas was never needed.</p>
+<p><strong>Problem-solving application.</strong> A sample of neon at $27\,^\circ\text{C}$ is heated until its average kinetic energy doubles. What is the final Celsius temperature, and by what factor does the typical molecular speed change?</p>
+<p><em>Plan:</em> Since $\overline{KE} \propto T$, doubling the energy doubles the <strong>Kelvin</strong> temperature.</p>
+<p><em>Solve:</em> $T_1 = 300\ \text{K}$, so $T_2 = 600\ \text{K}$, which is about $327\,^\circ\text{C}$. Doubling the Celsius value to $54\,^\circ\text{C}$ is a common error.</p>
+<p>For speed, use the root-mean-square speed, $v_{\text{rms}} = \sqrt{\overline{v^2}}$. Because $\overline{v^2} \propto T$,</p>
+$$\frac{v_2}{v_1} = \sqrt{\frac{T_2}{T_1}} = \sqrt{2} \approx 1.41$$
+<p><em>Check your reasoning:</em> Energy doubles, but speed rises by only about 41%, because kinetic energy depends on speed squared.</p>
+<p><strong>Try it.</strong> Equal-temperature samples of $\text{H}_2$ $(M \approx 2\ \text{g/mol})$ and $\text{O}_2$ $(M \approx 32\ \text{g/mol})$ sit in separate flasks. Their average kinetic energies are identical, but hydrogen's rms speed is $\sqrt{32/2} = 4$ times greater. This difference helps explain why hydrogen effuses through a pinhole faster than oxygen.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

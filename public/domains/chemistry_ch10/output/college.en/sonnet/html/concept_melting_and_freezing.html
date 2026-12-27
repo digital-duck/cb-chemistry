@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="melting-and-freezing">Melting And Freezing</h2>
-<p>Melting and freezing are phase transitions between the solid and liquid states of a substance. Melting occurs when a solid absorbs enough energy for its particles to break free of the fixed positions in a crystal lattice and move past one another as a liquid. Freezing is the reverse: a liquid loses enough energy that its particles lock into an ordered lattice. For a pure substance at a given pressure, both transitions occur at the same fixed temperature, called the melting point (or freezing point) — for water at standard atmospheric pressure, this is $0^\circ\text{C}$ ($273.15\ \text{K}$).</p>
-<p>The key physical idea is that during the phase change itself, temperature does not rise or fall even though energy is being added or removed. All the energy goes into rearranging molecular structure (breaking or forming intermolecular bonds), not into increasing kinetic energy. This energy is called the latent heat of fusion, $L_f$. The heat required to melt (or released on freezing) a mass $m$ of a substance is:</p>
-$$Q = m L_f$$
-<p>For water, $L_f \approx 334\ \text{J/g}$. Note this is separate from the specific heat equation $Q = mc\Delta T$, which applies only while the substance stays entirely in one phase.</p>
-<p><strong>Worked example.</strong> How much energy is needed to melt 50 g of ice at $0^\circ\text{C}$ into water at $0^\circ\text{C}$?</p>
-$$Q = m L_f = (50\ \text{g})(334\ \text{J/g}) = 16{,}700\ \text{J} = 16.7\ \text{kJ}$$
-<p>No temperature change occurs — the ice and resulting water are both at $0^\circ\text{C}$; the energy is entirely used to convert the solid structure into a liquid one.</p>
-<p><strong>Problem-solving application.</strong> These problems often combine phase change with temperature change, requiring multiple steps. Suppose you want to heat 50 g of ice at $0^\circ\text{C}$ into water at $20^\circ\text{C}$. First melt the ice ($Q_1 = 16.7\ \text{kJ}$, as above), then heat the resulting water using $Q_2 = mc\Delta T = (50\ \text{g})(4.18\ \text{J/g·°C})(20^\circ\text{C}) = 4{,}180\ \text{J}$. Total energy required is $Q_1 + Q_2 = 20{,}880\ \text{J}$. Recognizing when to switch between the latent-heat formula and the specific-heat formula — and never applying $\Delta T$ during a phase change — is the essential skill for solving realistic heating and cooling problems.</p>
+<p><strong>Melting</strong> is the change from solid to liquid, and <strong>freezing</strong> is the reverse. In a solid, intermolecular forces (IMFs) hold particles in fixed positions, where they can only vibrate. Melting partially overcomes these forces, letting particles slide past one another while staying close together. Freezing re-establishes the fixed arrangement.</p>
+<p>For a pure crystalline substance, both occur at the same temperature at a given pressure. There, solid and liquid can coexist in equilibrium. While both phases are present at equilibrium, adding or removing heat changes the <em>amount</em> of each phase, not the temperature.</p>
+<p>The energy needed to melt one mole is the <strong>enthalpy of fusion</strong>, $\Delta H_{\text{fus}}$. Melting is endothermic, and freezing releases the same amount of energy:</p>
+$$q_{\text{melt}} = n\,\Delta H_{\text{fus}} \qquad q_{\text{freeze}} = -n\,\Delta H_{\text{fus}}$$
+<p>Stronger attractions in the solid generally mean a higher melting point, although molecular packing and entropy also matter.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>How much heat converts 36.0 g of ice at $-10.0\,^\circ\text{C}$ to water at $0\,^\circ\text{C}$? For ice, $c = 2.09\ \text{J/(g·°C)}$; for water, $\Delta H_{\text{fus}} = 6.01\ \text{kJ/mol}$.</p>
+<li><strong>Warm the ice:</strong> $q_1 = mc\Delta T = (36.0)(2.09)(10.0) = 752\ \text{J} = 0.752\ \text{kJ}$</li>
+<li><strong>Melt the ice:</strong> $q_2 = \left(\dfrac{36.0}{18.02}\right)(6.01) = 12.0\ \text{kJ}$</li>
+<li><strong>Add:</strong> $q = q_1 + q_2 = 12.8\ \text{kJ}$</li>
+<p>Melting takes about 16 times more energy than the 10-degree warming.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>You drop 25.0 g of ice at $0\,^\circ\text{C}$ into 200.0 g of water at $25.0\,^\circ\text{C}$ in an insulated cup. What is the final temperature? For liquid water, $c = 4.184\ \text{J/(g·°C)}$.</p>
+<p><strong>First, check whether all the ice melts.</strong></p>
+<li>Heat needed to melt it: $(25.0/18.02)(6.01) = 8.34\ \text{kJ}$</li>
+<li>Heat available from cooling the water to $0\,^\circ\text{C}$: $(200.0)(4.184)(25.0) = 20.9\ \text{kJ}$</li>
+<p>Enough heat is available, so all the ice melts.</p>
+<p><strong>Then, distribute the leftover heat.</strong> The remaining $12.6\ \text{kJ}$ warms all 225.0 g of water:</p>
+$$T_f = \frac{12{,}580}{(225.0)(4.184)} = 13.4\,^\circ\text{C}$$
+<p><strong>Try this variation:</strong> Use 80.0 g of ice instead. Melting it all would require 26.7 kJ, more than the water can supply. The final temperature is therefore $0\,^\circ\text{C}$, with only $(20.92/6.01)(18.02) = 62.7\ \text{g}$ melted and 17.3 g of ice remaining. Always make this check before solving for $T_f$; skipping it can produce an impossible answer.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

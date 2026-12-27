@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ground State | Chemistry Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ground-state">Ground State</h2>
+<p>The <strong>ground state</strong> of an atom is its lowest-energy arrangement of electrons. Any arrangement with more energy is an <strong>excited state</strong>. An atom moves up by absorbing energy and returns to a lower state by releasing it, often as light.</p>
+<p>Three rules let you predict a ground-state electron configuration:</p>
+<li><strong>Aufbau principle:</strong> fill lower-energy subshells first, usually in the order $1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p$.</li>
+<li><strong>Pauli exclusion principle:</strong> an orbital holds at most two electrons, with opposite spins.</li>
+<li><strong>Hund's rule:</strong> within a subshell, put one electron in each orbital, with parallel spins, before pairing any.</li>
+<p>An $s$ subshell has one orbital, $p$ has three, and $d$ has five.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find the ground-state configuration of oxygen ($Z = 8$).</strong></p>
+<p>A neutral oxygen atom has 8 electrons. Fill in order:</p>
+<li>$1s$ takes 2 (6 remain).</li>
+<li>$2s$ takes 2 (4 remain).</li>
+<li>$2p$ takes the last 4.</li>
+<p>The result is $1s^2\,2s^2\,2p^4$. By Hund's rule, the three $2p$ orbitals look like this:</p>
+$$2p:\quad [\uparrow\downarrow]\;[\uparrow\ ]\;[\uparrow\ ]$$
+<p>Oxygen therefore has <strong>two unpaired electrons</strong> in its ground state.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Classify each neutral-atom configuration as ground state, excited state, or impossible.</strong></p>
+<p>| Configuration | Verdict | Reasoning | |---|---|---| | (a) $1s^2\,2s^2\,2p^6\,3s^1$ | Ground state (Na) | All lower subshells are full. | | (b) $1s^2\,2s^1\,2p^3$ | Excited state (C) | A $2s$ electron has been promoted to $2p$ while $2s$ has room. | | (c) $1s^2\,2s^3$ | Impossible | An $s$ orbital cannot hold 3 electrons. |</p>
+<p><strong>Strategy:</strong> First check that no subshell exceeds its capacity. Then count the electrons to identify the element. Finally, look for a gap in a lower subshell, and check Hund's rule if an orbital diagram is given.</p>
+<p><strong>Watch for exceptions.</strong> Chromium is $[\text{Ar}]\,4s^1\,3d^5$, not $[\text{Ar}]\,4s^2\,3d^4$, and copper is $[\text{Ar}]\,4s^1\,3d^{10}$. The $4s$ and $3d$ energies are very close, and half-filled or filled $d$ subshells are part of why these arrangements are favored.</p>
+<p><strong>Try it:</strong> How many unpaired electrons does ground-state nitrogen ($Z=7$) have? Its configuration is $1s^2\,2s^2\,2p^3$, so Hund's rule gives <strong>three</strong>.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

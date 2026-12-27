@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="colligative-property">Colligative Property</h2>
-<p>A colligative property is a physical property of a solution that depends on the <em>number</em> of dissolved solute particles relative to the amount of solvent, but not on the <em>identity</em> of those particles. Whether the solute is sugar, salt, or ethylene glycol, what matters is how many particles it contributes to the solution — not its chemical nature. The four classic colligative properties are vapor pressure lowering, boiling point elevation, freezing point depression, and osmotic pressure. Each arises because adding solute particles dilutes the solvent's presence at the surface or interferes with its ability to form an ordered solid phase, shifting the equilibrium conditions.</p>
-<p>The freezing point depression is a useful entry point because it is easy to compute and directly applicable: $\Delta T_f = i \cdot K_f \cdot m$, where $m$ is the molality of the solution, $K_f$ is the solvent's freezing point depression constant, and $i$ is the van't Hoff factor — the number of particles each formula unit produces upon dissolving (for glucose, $i = 1$; for NaCl, $i \approx 2$, since it dissociates into Na⁺ and Cl⁻).</p>
-<p><strong>Worked example.</strong> Suppose you dissolve 58.5 g of NaCl (molar mass 58.5 g/mol, so 1 mol) in 1.0 kg of water. The molality is $m = 1.0\ \text{mol/kg}$. Water's $K_f = 1.86\ ^\circ\text{C·kg/mol}$. Since NaCl dissociates into two ions, $i = 2$. Then $\Delta T_f = 2 \times 1.86 \times 1.0 = 3.72\ ^\circ\text{C}$, so the solution freezes at $-3.72\ ^\circ\text{C}$ instead of $0\ ^\circ\text{C}$.</p>
-<p><strong>Problem-solving application.</strong> This is exactly why road crews spread salt on icy pavement: the dissolved ions lower the freezing point of the water film on the road, keeping it liquid at temperatures where pure water would freeze. Similarly, antifreeze (ethylene glycol) in a car radiator both raises the boiling point and lowers the freezing point of the coolant, since it doesn't dissociate ($i=1$) but still contributes particles. When solving colligative property problems, always identify $i$ correctly first — forgetting that ionic compounds dissociate is the most common source of error — then apply the appropriate formula for the property in question (freezing point, boiling point, or osmotic pressure) using consistent concentration units.</p>
+<p>A <strong>colligative property</strong> is a property of a solution that depends on the <em>concentration of dissolved solute particles</em>, not on what those particles are. The four standard ones are vapor pressure lowering, boiling point elevation, freezing point depression, and osmotic pressure.</p>
+<p>This makes problem solving a matter of counting particles. Let $i$ be the number of particles each formula unit produces in solution. Glucose stays intact ($i = 1$), while NaCl separates into Na⁺ and Cl⁻ (ideally $i = 2$). For dilute, nearly ideal solutions with a nonvolatile solute, multiplying $i$ by the solute concentration gives the particle concentration that determines the size of each effect. For example:</p>
+$$\Delta T_f = K_f(im) \qquad \Pi = (iM)RT$$
+<p>Here $\Delta T_f$ is the drop in freezing point, $\Pi$ is osmotic pressure, $m$ is molality (mol solute per kg solvent), and $M$ is molarity. Boiling point elevation follows the same pattern as freezing, with its own solvent constant.</p>
+<p>Why do particles matter? They dilute the solvent, which makes the liquid solution more favorable for solvent molecules (higher entropy). Those molecules therefore have less tendency to leave by evaporating or freezing.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><em>What is the freezing point of 10.0 g of NaCl dissolved in 200.0 g of water?</em> For water, $K_f = 1.86\ ^\circ\text{C·kg/mol}$.</p>
+<li>Moles of NaCl: $10.0 / 58.44 = 0.171$ mol</li>
+<li>Molality: $0.171 / 0.2000 = 0.856\ m$</li>
+<li>Depression: $\Delta T_f = (1.86)(2 \times 0.856) = 3.18\ ^\circ\text{C}$</li>
+<p>The solution freezes at about $-3.18\ ^\circ\text{C}$. The measured value is slightly closer to zero because some oppositely charged ions pair up, making the effective $i$ less than 2.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A solution of 1.50 g of an unknown nonelectrolyte protein in enough water to make 100.0 mL has an osmotic pressure of 5.50 torr at 298 K. Find its molar mass.</p>
+<p><strong>Strategy:</strong> Use $\Pi$ to count moles of particles ($i = 1$), then divide mass by moles.</p>
+$$M = \frac{\Pi}{RT} = \frac{5.50/760\ \text{atm}}{(0.08206)(298)} = 2.96\times10^{-4}\ \text{mol/L}$$
+<p>Moles of protein $= (2.96\times10^{-4})(0.1000) = 2.96\times10^{-5}$ mol, so</p>
+$$\text{Molar mass} = \frac{1.50\ \text{g}}{2.96\times10^{-5}\ \text{mol}} \approx 5.07\times10^{4}\ \text{g/mol}$$
+<p><strong>Why osmotic pressure?</strong> This solution's freezing point would drop by only about $0.00055\ ^\circ\text{C}$, too little to measure reliably, but 5.50 torr corresponds to roughly 7 cm of water, which is easily read.</p>
+<p><strong>Check your reasoning:</strong> Which lowers water's freezing point most: 0.10 $m$ glucose, NaCl, or CaCl₂? Compare $im$: 0.10, 0.20, and 0.30. CaCl₂ wins.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

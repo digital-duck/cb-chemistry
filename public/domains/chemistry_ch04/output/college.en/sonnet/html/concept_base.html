@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="base">Base</h2>
+<p><strong>Definition.</strong> A <strong>base</strong> is a substance that, when dissolved in water, increases the concentration of hydroxide ions, $\mathrm{OH^-}$. Sodium hydroxide is the classic case:</p>
+$$\mathrm{NaOH(s) \rightarrow Na^+(aq) + OH^-(aq)}$$
+<p>Hydroxides such as $\mathrm{NaOH}$, $\mathrm{KOH}$ and $\mathrm{Ba(OH)_2}$ dissociate essentially completely in dilute solution. A base does not have to contain hydroxide, however. Ammonia produces $\mathrm{OH^-}$ by reacting with water, although only a small fraction of its molecules do so at any moment:</p>
+$$\mathrm{NH_3(aq) + H_2O(l) \rightleftharpoons NH_4^+(aq) + OH^-(aq)}$$
+<p>In water at $25^\circ\mathrm{C}$, the hydrogen ion and hydroxide ion concentrations (in mol/L) are linked by</p>
+$$[\mathrm{H^+}][\mathrm{OH^-}] = 1.0 \times 10^{-14}$$
+<p>so adding a base lowers $[\mathrm{H^+}]$ and raises the pH above 7.</p>
+<p><strong>Worked example.</strong> Find the pH of $0.0050\ \mathrm{M}\ \mathrm{Ba(OH)_2}$ at $25^\circ\mathrm{C}$.</p>
+<li>Each formula unit of barium hydroxide releases two hydroxide ions:</li>
+$$\mathrm{Ba(OH)_2 \rightarrow Ba^{2+} + 2\,OH^-}$$
+<li>So $[\mathrm{OH^-}] = 2(0.0050) = 0.010\ \mathrm{M}$.</li>
+<li>Then $[\mathrm{H^+}] = \dfrac{1.0 \times 10^{-14}}{0.010} = 1.0 \times 10^{-12}\ \mathrm{M}$.</li>
+<li>Therefore $\mathrm{pH} = -\log(1.0 \times 10^{-12}) = 12.00$.</li>
+<p>A common mistake is to skip the factor of 2, which gives a pH of 11.70.</p>
+<p><strong>Problem-solving application.</strong> A student needs to neutralize $25.0\ \mathrm{mL}$ of $0.120\ \mathrm{M}\ \mathrm{HCl}$ using $0.100\ \mathrm{M}\ \mathrm{NaOH}$. What volume of base is required?</p>
+<p>The net reaction is $\mathrm{H^+ + OH^- \rightarrow H_2O}$, so neutralization is complete when the moles of $\mathrm{OH^-}$ added equal the moles of $\mathrm{H^+}$ present.</p>
+<li>Moles of acid: $(0.0250\ \mathrm{L})(0.120\ \mathrm{mol/L}) = 3.00 \times 10^{-3}\ \mathrm{mol}$</li>
+<li>Volume of base: $\dfrac{3.00 \times 10^{-3}\ \mathrm{mol}}{0.100\ \mathrm{mol/L}} = 0.0300\ \mathrm{L} = 30.0\ \mathrm{mL}$</li>
+<p>The answer is reasonable: the base is more dilute than the acid, so you need a larger volume of it.</p>
+<p><strong>Strategy for base problems:</strong> first ask how completely the substance produces $\mathrm{OH^-}$. If it is a hydroxide that dissociates completely, use stoichiometry directly and count every $\mathrm{OH^-}$. If it reacts only partially, as ammonia does, you cannot assume that $[\mathrm{OH^-}]$ equals the concentration of dissolved base.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

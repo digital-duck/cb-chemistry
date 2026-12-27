@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instantaneous Rate | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="instantaneous-rate">Instantaneous Rate</h2>
+<p>The <strong>instantaneous rate</strong> is the rate of a reaction at one specific moment. On a graph of concentration versus time, it comes from the slope of the line tangent to the curve at that moment. For a reactant A:</p>
+$$\text{rate of disappearance of A} = -\frac{d[\text{A}]}{dt}$$
+<p>The negative sign makes the rate positive, since reactant concentration falls over time. Product concentrations rise, so their rates use the tangent slope without the negative sign.</p>
+<p>An <em>average</em> rate, $-\Delta[\text{A}]/\Delta t$, describes a whole time interval, like the average speed of a road trip. The instantaneous rate is like the speedometer reading. Because most reactions slow as reactants are used up, the two usually differ. The <strong>initial rate</strong> is the instantaneous rate at $t = 0$.</p>
+<p>To compare species in a balanced equation, divide each one's rate by its stoichiometric coefficient. This gives a single <strong>rate of reaction</strong>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>For $2\text{N}_2\text{O}_5 \rightarrow 4\text{NO}_2 + \text{O}_2$, a tangent drawn to the $[\text{N}_2\text{O}_5]$ curve at $t = 100\ \text{s}$ passes through $(0\ \text{s},\ 0.0800\ M)$ and $(250\ \text{s},\ 0.0300\ M)$.</p>
+$$\text{slope} = \frac{0.0300 - 0.0800}{250 - 0} = -2.00 \times 10^{-4}\ M/\text{s}$$
+<p>So $\text{N}_2\text{O}_5$ is disappearing at $2.00 \times 10^{-4}\ M/\text{s}$. The rate of reaction is half this, $1.00 \times 10^{-4}\ M/\text{s}$, and $\text{NO}_2$ is forming at $4 \times (1.00 \times 10^{-4}) = 4.00 \times 10^{-4}\ M/\text{s}$.</p>
+<p>Note that the two points used for the slope lie on the <em>tangent line</em>, not necessarily on the concentration curve.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Experiments often give a data table instead of a smooth curve. For $2\text{H}_2\text{O}_2 \rightarrow 2\text{H}_2\text{O} + \text{O}_2$:</p>
+<p>| Time (s) | 0 | 200 | 400 | |---|---|---|---| | $[\text{H}_2\text{O}_2]$ ($M$) | 1.000 | 0.860 | 0.740 |</p>
+<p><strong>Problem:</strong> Estimate the rate of $\text{O}_2$ formation at $200\ \text{s}$.</p>
+<p><strong>Strategy:</strong> Use points equally spaced on both sides of $200\ \text{s}$. The slope between them closely approximates the tangent slope.</p>
+$$-\frac{d[\text{H}_2\text{O}_2]}{dt} \approx -\frac{0.740 - 1.000}{400 - 0} = 6.5 \times 10^{-4}\ M/\text{s}$$
+<p>Apply the $2:1$ mole ratio:</p>
+$$\text{rate of O}_2 \text{ formation} \approx \tfrac{1}{2}(6.5 \times 10^{-4}) = 3.3 \times 10^{-4}\ M/\text{s}$$
+<p><strong>Check:</strong> The average rate of $\text{H}_2\text{O}_2$ loss is $7.0 \times 10^{-4}\ M/\text{s}$ before $200\ \text{s}$ and $6.0 \times 10^{-4}\ M/\text{s}$ after it. The estimate falls between them, as expected for a reaction that is steadily slowing.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

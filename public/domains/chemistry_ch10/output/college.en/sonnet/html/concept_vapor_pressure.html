@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="vapor-pressure">Vapor Pressure</h2>
-<p><strong>Definition.</strong> Vapor pressure is the pressure exerted by a substance's vapor when it is in dynamic equilibrium with its liquid (or solid) phase in a closed container. At any temperature, molecules at the liquid's surface with enough kinetic energy escape into the gas phase (evaporation), while gas molecules simultaneously strike the surface and rejoin the liquid (condensation). Equilibrium is reached when these two rates are equal — not when evaporation stops, but when it is exactly balanced by condensation. Because higher temperature gives more molecules enough energy to escape, vapor pressure rises steeply and nonlinearly with temperature; this relationship is captured by the Clausius–Clapeyron equation,</p>
-$$\ln\!\left(\frac{P_2}{P_1}\right) = -\frac{\Delta H_{vap}}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right),$$
-<p>which links vapor pressure at two temperatures to the enthalpy of vaporization $\Delta H_{vap}$. This equation is necessary here because vapor pressure vs. temperature is not linear, and predicting it at an untabulated temperature requires this exponential relationship.</p>
-<p><strong>Worked example.</strong> Water has a vapor pressure of 23.8 mmHg at 25°C and a $\Delta H_{vap}$ of 40.7 kJ/mol. What is its vapor pressure at 50°C? Using $R = 8.314$ J/(mol·K), $T_1 = 298$ K, $T_2 = 323$ K:</p>
-$$\ln\!\left(\frac{P_2}{23.8}\right) = -\frac{40700}{8.314}\left(\frac{1}{323} - \frac{1}{298}\right) \approx 1.28$$
-<p>Solving gives $P_2 \approx 23.8 \times e^{1.28} \approx 85$ mmHg — close to the experimental value of about 92 mmHg, with the discrepancy arising because $\Delta H_{vap}$ itself varies slightly with temperature.</p>
-<p><strong>Problem-solving application.</strong> Vapor pressure explains and predicts everyday phenomena: a liquid boils when its vapor pressure equals the surrounding atmospheric pressure, which is why water boils below 100°C at high altitude (lower atmospheric pressure) and why pressure cookers raise boiling point by increasing pressure. It also governs practical engineering decisions — selecting refrigerants (which need high vapor pressure at low temperature), designing sealed containers for volatile chemicals, and calculating evaporation rates in industrial drying processes. Given any two temperature–pressure data points and $\Delta H_{vap}$, you can solve for pressure at a new temperature or, conversely, solve for the boiling point at a given external pressure by setting $P_2$ equal to that pressure.</p>
+<p><strong>Vapor pressure</strong> is the pressure exerted by a vapor in dynamic equilibrium with its liquid or solid phase at a given temperature. In a closed container, molecules escape the surface while others return to it. Equilibrium is reached when the rates of evaporation and condensation are equal. Both processes continue, but the pressure stays constant.</p>
+<p>A substance with a high vapor pressure is <strong>volatile</strong>. Weaker intermolecular forces let molecules escape more easily, so diethyl ether has a much higher vapor pressure than hydrogen-bonded water at the same temperature. Vapor pressure also rises steeply with temperature, because a larger fraction of molecules has enough energy to escape. It does <em>not</em> depend on the amount of liquid or the container's volume, as long as some liquid remains. A liquid boils when its vapor pressure equals the external pressure.</p>
+<p>The temperature dependence is described by the <strong>Clausius–Clapeyron equation</strong>:</p>
+$$\ln\frac{P_2}{P_1} = -\frac{\Delta H_{\text{vap}}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)$$
+<p>Here $T$ is in kelvin, $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$, and the enthalpy of vaporization, $\Delta H_{\text{vap}}$, is assumed constant over the temperature range.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Estimate the vapor pressure of water at 80 °C, given $\Delta H_{\text{vap}} = 40.7$ kJ/mol.</strong></p>
+<p>Use the normal boiling point as the reference: $P_1 = 760$ torr at $T_1 = 373.15$ K. Set $T_2 = 353.15$ K.</p>
+$$\ln\frac{P_2}{760} = -\frac{40{,}700}{8.314}\left(\frac{1}{353.15}-\frac{1}{373.15}\right) = -0.743$$
+$$P_2 = 760\,e^{-0.743} \approx 362\ \text{torr}$$
+<p>This is close to the measured value of 355 torr.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>You seal 5.00 g of water in an evacuated 10.0 L flask at 80 °C. Does it all evaporate?</strong></p>
+<p><em>Strategy:</em> First assume it all evaporates, then compare the resulting pressure with the vapor pressure.</p>
+<p>The sample contains $5.00/18.02 = 0.277$ mol. As a gas, it would exert</p>
+$$P = \frac{nRT}{V} = \frac{(0.277)(62.36)(353.15)}{10.0} \approx 611\ \text{torr}$$
+<p>This exceeds 355 torr, which is impossible at equilibrium, so some water remains liquid and the pressure settles at 355 torr. The mass in the vapor is</p>
+$$m = \frac{PV}{RT}M = \frac{(355)(10.0)}{(62.36)(353.15)}(18.02) \approx 2.90\ \text{g}$$
+<p>That leaves about <strong>2.10 g of liquid</strong>.</p>
+<p><em>Check your reasoning:</em> With only 1.00 g of water, the calculated pressure would be about 122 torr. That is below the vapor pressure, so all of it would evaporate.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

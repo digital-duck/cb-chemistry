@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isomers | Chemistry Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="isomers">Isomers</h2>
+<p><strong>Isomers</strong> are compounds with the same molecular formula but a different arrangement of atoms. A formula tells you <em>what</em> is in a molecule, not <em>how it is put together</em>, and the arrangement affects properties such as boiling point, reactivity, and biological activity.</p>
+<p>There are two main classes:</p>
+<li><strong>Constitutional (structural) isomers</strong> differ in which atoms are bonded to which.</li>
+<li><strong>Stereoisomers</strong> have the same connections but differ in orientation in space. They include:</li>
+<p>  - <strong>Enantiomers:</strong> non-superimposable mirror images, typically arising from a carbon bonded to four different groups.   - <strong>Diastereomers:</strong> stereoisomers that are not mirror images, including <em>cis/trans</em> pairs, where restricted rotation (a double bond or ring) locks groups in place.</p>
+<p>Rotation about a single bond does <em>not</em> create new isomers. It only produces different <em>conformations</em> of the same molecule.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Ethanol and dimethyl ether both have the formula $\mathrm{C_2H_6O}$.</p>
+<p>| Compound | Structure | Boiling point | |---|---|---| | Ethanol | $\mathrm{CH_3CH_2OH}$ | $78\,^\circ\mathrm{C}$ | | Dimethyl ether | $\mathrm{CH_3OCH_3}$ | $-24\,^\circ\mathrm{C}$ |</p>
+<p>Their connectivity differs, so they are constitutional isomers. Ethanol has an $\mathrm{O{-}H}$ group and can hydrogen-bond to other ethanol molecules. Dimethyl ether cannot, so it is a gas at room temperature.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Find all isomers of $\mathrm{C_2H_2Cl_2}$.</p>
+<p><strong>Step 1: Check for rings or multiple bonds.</strong> For $\mathrm{C}_c\mathrm{H}_h\mathrm{X}_x$, where X is a halogen:</p>
+$$\text{degrees of unsaturation} = \frac{2c + 2 - h - x}{2} = \frac{6 - 2 - 2}{2} = 1$$
+<p>With only two carbons, this means one $\mathrm{C{=}C}$ double bond.</p>
+<p><strong>Step 2: Vary the connectivity.</strong> The two Cl atoms can sit on the same carbon (1,1-dichloroethene) or on different carbons (1,2-dichloroethene).</p>
+<p><strong>Step 3: Check for stereoisomers.</strong> In 1,2-dichloroethene, each carbon carries two different groups (H and Cl), and the double bond prevents rotation. This gives <em>cis</em> and <em>trans</em> forms. In the 1,1 isomer, each carbon has two identical groups, so it has no <em>cis/trans</em> forms.</p>
+<p><strong>Answer:</strong> There are <strong>three</strong> isomers.</p>
+<p><strong>Step 4: Predict a property.</strong> In <em>trans</em>-1,2-dichloroethene, the two $\mathrm{C{-}Cl}$ bond dipoles point in opposite directions and cancel. In the <em>cis</em> form, they reinforce. The <em>cis</em> isomer is therefore polar and boils higher (about $60\,^\circ\mathrm{C}$ versus $48\,^\circ\mathrm{C}$).</p>
+<p><strong>Strategy to remember:</strong> calculate unsaturation, draw the distinct skeletons, move functional groups, then check each structure for stereoisomers.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

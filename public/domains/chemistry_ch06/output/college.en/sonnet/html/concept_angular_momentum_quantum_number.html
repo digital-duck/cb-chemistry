@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,19 +43,31 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="angular-momentum-quantum-number">Angular Momentum Quantum Number</h2>
-<p>The angular momentum quantum number, denoted $l$, describes the shape of an electron's orbital and the magnitude of its orbital angular momentum within an atom. For a given principal quantum number $n$, $l$ can take any integer value from $0$ to $n-1$. Each value of $l$ corresponds to a subshell, traditionally labeled with letters: $l=0$ is $s$, $l=1$ is $p$, $l=2$ is $d$, and $l=3$ is $f$. The magnitude of the orbital angular momentum itself is quantized according to</p>
-$$
-|\vec{L}| = \hbar\sqrt{l(l+1)}
-$$
-<p>This formula is not arbitrary — it falls directly out of solving the Schrödinger equation for the hydrogen atom, where separating the angular part of the wavefunction produces exactly this quantization condition. Unlike the smooth, continuous angular momentum of a spinning top in classical mechanics, an electron's orbital angular momentum can only take these discrete values.</p>
-<p><strong>Worked example.</strong> Consider an electron with $n=3$. The allowed values of $l$ are $0, 1, 2$, corresponding to the $3s$, $3p$, and $3d$ subshells. For the $3d$ electron ($l=2$), the magnitude of its orbital angular momentum is</p>
-$$
-|\vec{L}| = \hbar\sqrt{2(2+1)} = \hbar\sqrt{6} \approx 2.45\hbar
-$$
-<p>Note that this is not simply $2\hbar$, even though $l=2$ — a common student error. The $\sqrt{l(l+1)}$ relationship, not $l$ itself, gives the true magnitude.</p>
-<p><strong>Problem-solving application.</strong> The value of $l$ directly determines orbital shape and, through the subshell it defines, governs how many orbitals (and thus electrons) that subshell can hold: $2l+1$ orbitals, each capable of housing 2 electrons via the Pauli exclusion principle. This is why $s$ subshells hold 2 electrons, $p$ subshells hold 6, and $d$ subshells hold 10. When predicting an atom's electron configuration or explaining periodic trends — such as why transition metals fill $d$ orbitals or why certain elements exhibit unusual magnetic properties — you must first identify which values of $l$ are available for a given $n$, then apply the $2l+1$ orbital count. For example, to determine the maximum number of electrons in the $n=4$ shell, sum $2(2l+1)$ over $l = 0,1,2,3$, yielding $2+6+10+14 = 32$ electrons — matching the known capacity of the fourth shell.</p>
+<p><strong>Definition.</strong> The angular momentum quantum number, $l$, is an integer that specifies the <strong>shape</strong> of an atomic orbital. Its allowed values depend on the principal quantum number $n$:</p>
+$$l = 0, 1, 2, \dots, n-1$$
+<p>All orbitals in an atom that share the same $n$ and $l$ form a <strong>subshell</strong>, named by $n$ followed by a letter:</p>
+<p>| $l$ | Letter | Typical shape | Orbitals ($2l+1$) | Max electrons $2(2l+1)$ | |---|---|---|---|---| | 0 | s | sphere | 1 | 2 | | 1 | p | dumbbell (two lobes) | 3 | 6 | | 2 | d | mostly four lobes | 5 | 10 | | 3 | f | complex, multilobed | 7 | 14 |</p>
+<p>The value of $l$ also equals the number of <strong>angular nodes</strong>, which are planes or cones where the probability of finding the electron is zero. The number of <strong>radial nodes</strong> is $n - l - 1$. In atoms with more than one electron, $l$ affects energy too: within one shell, the order is $s < p < d < f$, because lower-$l$ electrons penetrate closer to the nucleus and are shielded less.</p>
+<pre class="mermaid">graph TD
+    N["Shell n = 3"] --> S["l = 0: 3s (1 orbital)"]
+    N --> P["l = 1: 3p (3 orbitals)"]
+    N --> D["l = 2: 3d (5 orbitals)"]</pre>
+<p><em>The third shell splits into three subshells, one for each allowed value of $l$.</em></p>
+<p><strong>Worked example.</strong> <em>Describe the $4d$ subshell.</em></p>
+<li>The letter d means $l = 2$. This is allowed because $2 \le n - 1 = 3$.</li>
+<li>It contains $2(2) + 1 = 5$ orbitals and holds up to $10$ electrons.</li>
+<li>Each orbital has $2$ angular nodes and $4 - 2 - 1 = 1$ radial node.</li>
+<p><strong>Problem-solving application.</strong> <em>Which of these subshells can exist: $1p$, $2s$, $3f$, $5d$? How many electrons can the entire $n = 3$ shell hold?</em></p>
+<p>Apply the test $l \le n - 1$:</p>
+<li>$1p$: $l = 1$, but the maximum is $0$. <strong>Impossible.</strong></li>
+<li>$2s$: $l = 0 \le 1$. <strong>Exists.</strong></li>
+<li>$3f$: $l = 3$, but the maximum is $2$. <strong>Impossible.</strong></li>
+<li>$5d$: $l = 2 \le 4$. <strong>Exists.</strong></li>
+<p>For $n = 3$, add the capacities of $3s$, $3p$, and $3d$:</p>
+$$2 + 6 + 10 = 18 = 2n^2$$
+<p><strong>Strategy.</strong> For any subshell question, first translate the letter into $l$, then check it against $n$, and only then count orbitals, electrons, or nodes. Keep in mind that $l$ sets the shape, while the orbital's orientation in space is given by a separate number, the magnetic quantum number $m_l$, which runs from $-l$ to $+l$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

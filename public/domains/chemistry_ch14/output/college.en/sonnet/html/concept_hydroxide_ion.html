@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="hydroxide-ion">Hydroxide Ion</h2>
-<p>The hydroxide ion, $\text{OH}^-$, is a diatomic anion consisting of one oxygen atom and one hydrogen atom sharing a covalent bond, with an extra electron giving the ion an overall charge of $-1$. It forms whenever water self-ionizes ($\text{H}_2\text{O} \rightleftharpoons \text{H}^+ + \text{OH}^-$) or when a base such as sodium hydroxide dissolves and releases $\text{OH}^-$ directly into solution. Hydroxide is the defining species of basicity: a solution is basic precisely because it contains a higher concentration of $\text{OH}^-$ than pure water does, just as an acidic solution contains excess $\text{H}^+$ (or, more precisely, hydronium, $\text{H}_3\text{O}^+$).</p>
-<p><strong>Worked example.</strong> At 25°C, pure water has $[\text{H}^+][\text{OH}^-] = 1.0 \times 10^{-14}$, the ion-product constant $K_w$. Suppose you dissolve enough NaOH in water to produce a solution with $[\text{OH}^-] = 1.0 \times 10^{-3}\ \text{M}$. Because $K_w$ must hold at equilibrium, $[\text{H}^+] = K_w / [\text{OH}^-] = 10^{-14}/10^{-3} = 10^{-11}\ \text{M}$. Taking $-\log$ of each concentration gives $\text{pOH} = 3$ and $\text{pH} = 11$, consistent with the identity $\text{pH} + \text{pOH} = 14$. This inverse relationship is the reason a rise in one ion's concentration necessarily suppresses the other: they are locked together by the same equilibrium constant.</p>
-<p><strong>Problem-solving application.</strong> The $K_w$ relationship lets you convert between $\text{H}^+$ and $\text{OH}^-$ concentrations without measuring both directly — a strategy used constantly in titration and buffer calculations. For instance, if a manufacturing process requires a cleaning solution with $\text{pH} = 12.5$, you can work backward: $[\text{H}^+] = 10^{-12.5} \approx 3.16 \times 10^{-13}\ \text{M}$, so $[\text{OH}^-] = 10^{-14}/(3.16\times10^{-13}) \approx 0.0316\ \text{M}$, telling you how much strong base to add. The same logic applies to neutralization: when acid and base are mixed, $\text{H}^+$ and $\text{OH}^-$ react to form water, $\text{H}^+ + \text{OH}^- \rightarrow \text{H}_2\text{O}$, and the moles of hydroxide added must be tracked against moles of acid present to predict the resulting pH — the basis of standard titration curve problems in introductory chemistry.</p>
+<p>The <strong>hydroxide ion</strong>, $\mathrm{OH^-}$, is the anion left behind when a water molecule donates a proton ($\mathrm{H^+}$). It consists of an oxygen atom covalently bonded to a hydrogen atom, with three lone pairs on the oxygen and an overall charge of $1-$. Those lone pairs make it a strong proton acceptor (a Brønsted base) and a good nucleophile.</p>
+<p>Even pure water contains some hydroxide, because water molecules transfer protons to one another:</p>
+$$2\,\mathrm{H_2O}(l) \rightleftharpoons \mathrm{H_3O^+}(aq) + \mathrm{OH^-}(aq)$$
+<p>At $25\,^\circ\mathrm{C}$, $K_w = [\mathrm{H_3O^+}][\mathrm{OH^-}] = 1.0\times10^{-14}$, using concentrations in mol/L. A solution is <strong>basic</strong> when $[\mathrm{OH^-}]$ exceeds $[\mathrm{H_3O^+}]$. It is convenient to define $\mathrm{pOH} = -\log[\mathrm{OH^-}]$, and at this temperature $\mathrm{pH} + \mathrm{pOH} = 14.00$.</p>
+<p>Bases raise $[\mathrm{OH^-}]$ in two ways. Strong bases such as $\mathrm{NaOH}$ dissociate essentially completely, releasing hydroxide directly. Weak bases such as ammonia produce it only partially, by taking a proton from water:</p>
+$$\mathrm{NH_3} + \mathrm{H_2O} \rightleftharpoons \mathrm{NH_4^+} + \mathrm{OH^-}$$
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find the pH of $0.0050\ \mathrm{M\ Ba(OH)_2}$ at $25\,^\circ\mathrm{C}$.</strong></p>
+<li>Each formula unit releases <em>two</em> hydroxide ions: $[\mathrm{OH^-}] = 2(0.0050) = 0.010\ \mathrm{M}$.</li>
+<li>$\mathrm{pOH} = -\log(0.010) = 2.00$.</li>
+<li>$\mathrm{pH} = 14.00 - 2.00 = 12.00$.</li>
+<p>A common error is to skip the factor of 2, which gives a pH of 11.70.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>You mix 25.0 mL of 0.200 M NaOH with 15.0 mL of 0.100 M $\mathrm{H_2SO_4}$. What is the final pH at $25\,^\circ\mathrm{C}$?</strong></p>
+<p>The key reaction is neutralization: $\mathrm{H_3O^+} + \mathrm{OH^-} \rightarrow 2\,\mathrm{H_2O}$. Work in moles first, then convert to concentration.</p>
+<li>Hydroxide supplied: $(25.0\ \mathrm{mL})(0.200\ \mathrm{M}) = 5.00\ \mathrm{mmol}$</li>
+<li>Acidic protons supplied: $(15.0\ \mathrm{mL})(0.100\ \mathrm{M})(2) = 3.00\ \mathrm{mmol}$</li>
+<li>Excess hydroxide: $5.00 - 3.00 = 2.00\ \mathrm{mmol}$</li>
+<li>Total volume: $40.0\ \mathrm{mL}$, so $[\mathrm{OH^-}] = 2.00/40.0 = 0.0500\ \mathrm{M}$</li>
+<p>Therefore $\mathrm{pOH} = 1.30$ and $\mathrm{pH} = 12.70$.</p>
+<p><strong>Strategy to reuse:</strong> count the moles of $\mathrm{OH^-}$ and $\mathrm{H_3O^+}$, subtract the limiting one, divide by the <em>total</em> volume, and only then take the logarithm.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

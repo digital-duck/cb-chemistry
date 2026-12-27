@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Bond | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="single-bond">Single Bond</h2>
+<p><strong>Definition.</strong> A <strong>single bond</strong> is a covalent bond in which two atoms share one pair of electrons (two electrons total). It is drawn as one line, as in $\text{H–H}$. The shared pair is attracted to both nuclei, which holds the atoms together. A single bond is a <strong>sigma ($\sigma$) bond</strong>: its electron density lies along the axis joining the nuclei. As a result, groups can usually rotate about it fairly freely, except where a ring or crowding restricts them.</p>
+<p>Atoms often form bonds until they reach a stable valence shell, typically eight electrons (two for hydrogen). Common single-bond counts in neutral molecules are H: 1, Cl: 1, O: 2, N: 3, and C: 4.</p>
+<pre class="mermaid">flowchart LR
+    A["H atom: 1 valence electron"] --> C["Shared electron pair"]
+    B["Cl atom: 7 valence electrons"] --> C
+    C --> D["H–Cl: one single bond"]
+    D --> E["H has 2 electrons"]
+    D --> F["Cl has 8 electrons"]</pre>
+<p><em>Hydrogen and chlorine each contribute one electron to form a single bond, completing both valence shells.</em></p>
+<p><strong>Worked example.</strong> Draw the Lewis structure of methanol, $\text{CH}_3\text{OH}$.</p>
+<li><strong>Count valence electrons:</strong> $4 \text{ (C)} + 4(1) \text{ (H)} + 6 \text{ (O)} = 14$.</li>
+<li><strong>Connect the atoms:</strong> Carbon bonds to three H atoms and to O. Oxygen bonds to the fourth H.</li>
+<li><strong>Count bonding electrons:</strong> Five single bonds use $5 \times 2 = 10$ electrons.</li>
+<li><strong>Place the remainder:</strong> The other 4 electrons form two lone pairs on oxygen.</li>
+<p>Carbon and oxygen now have octets, and each hydrogen has two electrons, so only single bonds are needed.</p>
+<p><strong>Problem-solving application.</strong> Estimate $\Delta H$ for $\text{H}_2 + \text{Cl}_2 \rightarrow 2\,\text{HCl}$, using average bond energies in kJ/mol: H–H = 436, Cl–Cl = 242, H–Cl = 431.</p>
+<p>Breaking bonds absorbs energy, and forming bonds releases it:</p>
+$$\Delta H \approx \sum E_{\text{broken}} - \sum E_{\text{formed}}$$
+$$\Delta H \approx (436 + 242) - 2(431) = -184 \text{ kJ/mol}$$
+<p>The negative sign shows that the reaction is <strong>exothermic</strong>: the two new H–Cl bonds are collectively stronger than the bonds broken.</p>
+<p><strong>Try it yourself.</strong> How many single bonds are in ethane, $\text{C}_2\text{H}_6$? Check your drawing: there should be one C–C bond and six C–H bonds, for seven in total. These use all $2(4) + 6(1) = 14$ valence electrons, leaving no lone pairs.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

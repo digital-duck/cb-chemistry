@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="transition-metals">Transition Metals</h2>
-<p><strong>Definition.</strong> Transition metals are the elements in groups 3–12 of the periodic table, characterized by partially filled <em>d</em> orbitals in at least one common oxidation state. This partial filling gives them a signature set of properties: multiple stable oxidation states, colored compounds, catalytic activity, and the ability to form complex ions with surrounding molecules or ions called ligands. Unlike main-group metals, which typically lose electrons to reach one predictable ionic charge, transition metals like iron or manganese can exist in several charge states (Fe²⁺, Fe³⁺; Mn²⁺ through Mn⁷⁺) because removing electrons from the <em>d</em> subshell requires only modest, similar amounts of energy at each step.</p>
-<p><strong>Worked example.</strong> Consider aqueous copper(II) sulfate, $\text{CuSO}_4$, which forms a striking blue solution. The blue color arises because $\text{Cu}^{2+}$ ions in water are surrounded by six water molecules, forming the complex ion $[\text{Cu}(\text{H}_2\text{O})_6]^{2+}$. The water ligands split the energy levels of copper's <em>d</em> orbitals into two slightly different groups. When white light passes through the solution, photons with just the right energy — corresponding to orange-red light — are absorbed to promote an electron between these split <em>d</em> levels. The remaining transmitted light appears blue, the complement of orange-red. Predicting the exact color requires spectroscopy, but the qualitative rule is powerful: change the ligand (say, ammonia instead of water) and the splitting energy changes, shifting which color is absorbed and producing a different observed color (a deep blue with ammonia, in this case).</p>
-<p><strong>Problem-solving application.</strong> Suppose you're given an unlabeled solution and told it contains either a transition-metal salt or a main-group salt, and you need to identify which using only visual inspection. Ask: is the solution colored? A colored solution strongly suggests a transition metal, because main-group ions (like $\text{Na}^+$ or $\text{Ca}^{2+}$) have no partially filled <em>d</em> orbitals available for electron transitions in the visible range, so their solutions are colorless. This same logic underlies real applications: transition metal catalysts (like platinum in catalytic converters, or iron in the Haber process for ammonia synthesis) work because their variable oxidation states let them temporarily bond with reactants, lower the activation energy, and then release products while returning to their original state — a cycle only possible because of that flexible <em>d</em>-electron configuration.</p>
+<p><strong>Transition metals</strong> are the elements in groups 3–11 whose atoms, or common ions, have a partially filled $d$ subshell. They form four series, filling the $3d$ (Sc–Cu), $4d$ (Y–Ag), $5d$ (Lu–Au), and $6d$ (Lr–Rg) subshells. Periodic tables differ on whether La and Ac or Lu and Lr belong in group 3. Zinc, cadmium, and mercury (group 12) are usually excluded because their atoms and common ions have full $d$ subshells.</p>
+<p>Because the outer $s$ and inner $d$ electrons are close in energy, varying numbers of them can be lost or shared. This explains several characteristic properties:</p>
+<li><strong>Multiple oxidation states</strong>, such as $\text{Fe}^{2+}$ and $\text{Fe}^{3+}$</li>
+<li><strong>Colored compounds</strong>, often because electrons absorb visible light while moving between $d$ orbitals split by surrounding ligands</li>
+<li><strong>Paramagnetism</strong>, caused by unpaired electrons</li>
+<li><strong>Catalytic activity</strong>, as in the iron catalyst of the Haber process</li>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How many unpaired electrons does the $\text{Fe}^{3+}$ ion have?</strong></p>
+<li>Neutral iron ($Z = 26$) has the configuration $[\text{Ar}]\,3d^6\,4s^2$.</li>
+<li>When forming cations, transition metals lose their $s$ electrons <strong>before</strong> their $d$ electrons. Removing two $4s$ electrons and one $3d$ electron gives $[\text{Ar}]\,3d^5$.</li>
+<li>By Hund's rule, the five electrons in a free ion occupy the five $d$ orbitals singly.</li>
+<p>The ion therefore has <strong>five unpaired electrons</strong> and is strongly paramagnetic. In a complex, strong-field ligands such as $\text{CN}^-$ can force electrons to pair, leaving only one unpaired.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Variable oxidation states make transition metals useful in redox titrations.</p>
+<p><strong>Problem:</strong> A 25.00 mL sample containing $\text{Fe}^{2+}$ requires 18.40 mL of 0.0200 M $\text{KMnO}_4$ to reach the endpoint in acid. Find $[\text{Fe}^{2+}]$.</p>
+<p><strong>Strategy:</strong> Balance the reaction, then convert volume of titrant to moles of iron.</p>
+$$\text{MnO}_4^- + 5\text{Fe}^{2+} + 8\text{H}^+ \rightarrow \text{Mn}^{2+} + 5\text{Fe}^{3+} + 4\text{H}_2\text{O}$$
+<p>Manganese goes from $+7$ to $+2$, gaining five electrons, while each iron loses one.</p>
+$$n(\text{MnO}_4^-) = (0.01840\ \text{L})(0.0200\ \text{mol/L}) = 3.68 \times 10^{-4}\ \text{mol}$$
+$$n(\text{Fe}^{2+}) = 5(3.68 \times 10^{-4}) = 1.84 \times 10^{-3}\ \text{mol}$$
+$$[\text{Fe}^{2+}] = \frac{1.84 \times 10^{-3}\ \text{mol}}{0.02500\ \text{L}} = 0.0736\ \text{M}$$
+<p>No separate indicator is needed: purple $\text{MnO}_4^-$ turns into nearly colorless $\text{Mn}^{2+}$, so the first persistent faint pink marks the endpoint.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

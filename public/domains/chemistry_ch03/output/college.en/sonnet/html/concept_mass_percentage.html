@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mass Percentage | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mass-percentage">Mass Percentage</h2>
+<p><strong>Definition.</strong> Mass percentage (also written % m/m or wt%) is the mass of a solute divided by the total mass of the solution, expressed as a percentage:</p>
+$$\text{Mass \%} = \frac{m_{\text{solute}}}{m_{\text{solution}}} \times 100\%, \qquad m_{\text{solution}} = m_{\text{solute}} + m_{\text{solvent}}$$
+<p>A 5% saline solution contains 5 g of salt in every 100 g of <em>solution</em>, not in every 100 g of water. Because it compares mass with mass, the units cancel, and the value does not change with temperature. Warming or cooling a sealed solution may change how much space it occupies, but not the masses in it.</p>
+<p><strong>Worked example.</strong> You dissolve 12.0 g of glucose in 138.0 g of water. What is the mass percentage of glucose?</p>
+<li>Find the total mass: $12.0 + 138.0 = 150.0\ \text{g}$.</li>
+<li>Apply the definition: $\dfrac{12.0}{150.0} \times 100\% = 8.00\%$.</li>
+<p>A common mistake is dividing by 138.0 g, which gives 8.70%. That is the solute-to-solvent ratio, not the mass percentage.</p>
+<p><strong>Problem-solving application.</strong> Concentrated hydrochloric acid is 37.0% HCl by mass. How much water must be added to 100.0 g of this acid to dilute it to 10.0% HCl?</p>
+<p>The key idea is that adding water changes the total mass of the solution but not the mass of solute.</p>
+<li>Find the solute mass: $0.370 \times 100.0\ \text{g} = 37.0\ \text{g HCl}$.</li>
+<li>Find the final solution mass that makes 37.0 g equal to 10.0% of the total: $\dfrac{37.0\ \text{g}}{0.100} = 370\ \text{g}$.</li>
+<li>Subtract the starting solution: $370 - 100.0 = 270\ \text{g of water}$.</li>
+<p>Check: $\dfrac{37.0}{370} \times 100\% = 10.0\%$. In the laboratory, always add the acid slowly to the water, not water to the acid, because mixing releases heat.</p>
+<pre class="mermaid">flowchart LR
+    A["Starting solution mass and mass %"] --> B["Solute mass (unchanged by dilution)"]
+    B -->|"divide by target fraction"| C["Final solution mass"]
+    C -->|"subtract starting mass"| D["Water to add"]</pre>
+<p><em>Solving a dilution problem by tracking the mass of solute.</em></p>
+<p><strong>Try it.</strong> How would you prepare 250 g of 4.0% NaCl solution? Solute: $0.040 \times 250 = 10\ \text{g}$. Water: $250 - 10 = 240\ \text{g}$. Weigh out 10 g of NaCl and dissolve it in 240 g of water.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

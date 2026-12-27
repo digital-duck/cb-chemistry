@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,27 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="temperature">Temperature</h2>
-<p><strong>Temperature</strong> is a scalar quantity that measures the average kinetic energy of the particles in a substance. More precisely, it characterizes the direction of spontaneous heat flow: energy moves from a region of higher temperature to one of lower temperature until thermal equilibrium is reached. In the SI system, temperature is measured in kelvin (K), though Celsius (°C) and Fahrenheit (°F) are common in everyday use. The conversions are:</p>
-$$T_K = T_C + 273.15 \qquad T_F = \frac{9}{5}T_C + 32$$
-<p>Absolute zero (0 K, −273.15 °C) is the theoretical lower bound, where particle motion is minimal.</p>
-<p><strong>Worked example.</strong> A recipe requires an oven at 375 °F. Your oven dial shows Celsius. What temperature should you set?</p>
-<p>Starting from $T_F = \frac{9}{5}T_C + 32$, solve for $T_C$:</p>
-$$T_C = \frac{5}{9}(T_F - 32) = \frac{5}{9}(375 - 32) = \frac{5}{9}(343) \approx 190.6 \,°C$$
-<p>Set the oven to about 191 °C. Notice the asymmetry: a 1 °F change corresponds to only a 5/9 °C change, so Fahrenheit gives finer apparent granularity at the cost of less intuitive scale.</p>
-<p><strong>Problem-solving application.</strong> Temperature shows up wherever energy transfer matters — thermodynamics, chemistry, meteorology, and materials science. In Python, analyzing a time-series of temperature readings is a typical data task:</p>
-<pre><code>import statistics
-
-readings_C = [18.2, 19.5, 22.1, 25.3, 23.8, 20.0]
-
-mean_C = statistics.mean(readings_C)
-mean_K  = mean_C + 273.15
-
-print(f"Mean: {mean_C:.2f} °C  ({mean_K:.2f} K)")
-print(f"Std dev: {statistics.stdev(readings_C):.2f} °C")</code></pre>
-<p>Running this identifies both the average thermal state and the variability — relevant for, say, detecting an overheating server rack or monitoring a patient's fever trend.</p>
-<p>Key distinctions to keep in mind: <strong>temperature</strong> is an intensive property (it does not depend on the amount of material), while <strong>heat</strong> is energy in transit. A large pot of water at 50 °C contains far more thermal energy than a drop at the same temperature, yet their temperatures are identical. Confusing the two is one of the most common errors in introductory thermodynamics.</p>
+<p><strong>Definition.</strong> Temperature is the quantity a thermometer measures. Operationally, two objects have the same temperature if no net heat flows between them when they are placed in thermal contact (the zeroth law of thermodynamics). A thermometer exploits this. It reaches equilibrium with the object, and a physical property that varies with temperature, such as the length of a mercury column, then gives a reading.</p>
+<p>Microscopically, temperature measures the average random translational kinetic energy of particles. For an ideal monatomic gas:</p>
+$$\langle K \rangle = \tfrac{3}{2} k_B T$$
+<p>where $k_B = 1.381\times10^{-23}\ \text{J/K}$ is Boltzmann's constant and $T$ is the absolute temperature in kelvin. The Kelvin scale starts at absolute zero, so $T_K = T_C + 273.15$. Use kelvin in any formula where $T$ appears directly.</p>
+<p>Temperature is not the same as heat or total thermal energy. Temperature is an intensive quantity that does not depend on how much material you have. Heat is energy transferred because of a temperature difference.</p>
+<p><strong>Worked example.</strong> Find the average kinetic energy of a helium atom at room temperature, $27^\circ\text{C}$.</p>
+<li>Convert to kelvin: $T = 27 + 273.15 \approx 300\ \text{K}$.</li>
+<li>Apply the formula:</li>
+$$\langle K \rangle = \tfrac{3}{2}(1.381\times10^{-23})(300) \approx 6.2\times10^{-21}\ \text{J}$$
+<p>This is about $0.039\ \text{eV}$, tiny per atom, but a mole of atoms carries thousands of joules.</p>
+<p><strong>Problem-solving application.</strong> Because $\langle K \rangle = \tfrac12 m\langle v^2\rangle$, the formula also gives a typical particle speed. The root-mean-square speed is</p>
+$$v_{\text{rms}} = \sqrt{\frac{3k_BT}{m}}$$
+<p><em>Problem:</em> Compare $v_{\text{rms}}$ for helium ($m = 6.64\times10^{-27}$ kg) and nitrogen ($m = 4.65\times10^{-26}$ kg) at 300 K.</p>
+<p>Helium:</p>
+$$v_{\text{rms}} = \sqrt{\frac{3(1.381\times10^{-23})(300)}{6.64\times10^{-27}}} \approx 1.37\times10^{3}\ \text{m/s}$$
+<p>Nitrogen:</p>
+$$v_{\text{rms}} = \sqrt{\frac{3(1.381\times10^{-23})(300)}{4.65\times10^{-26}}} \approx 517\ \text{m/s}$$
+<p>At the same temperature the two gases have the same average kinetic energy, but the lighter helium atoms move about 2.6 times faster. Since $v_{\text{rms}}\propto\sqrt{1/m}$, the speed ratio is $\sqrt{28/4}\approx 2.6$, which matches. This is why helium escapes Earth's atmosphere far more readily than nitrogen.</p>
+<p><strong>Check your understanding.</strong> If the Kelvin temperature doubles, by what factor does $\langle K\rangle$ change, and by what factor does $v_{\text{rms}}$ change? (Answer: $\langle K\rangle$ doubles, and $v_{\text{rms}}$ increases by $\sqrt{2}$.) Note that doubling from $20^\circ\text{C}$ to $40^\circ\text{C}$ does <em>not</em> double the kinetic energy. You must convert to kelvin first, and $293\ \text{K}\to313\ \text{K}$ is only a 7% increase.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

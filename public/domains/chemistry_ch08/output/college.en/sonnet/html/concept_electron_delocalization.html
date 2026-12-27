@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electron Delocalization | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electron-delocalization">Electron Delocalization</h2>
+<p><strong>Electron delocalization</strong> is the spreading of π electrons over three or more atoms, rather than their confinement between two. It requires a continuous row of adjacent atoms that each have a p orbital, roughly parallel to its neighbors. The p orbital may hold part of a π bond or a lone pair, or it may be empty.</p>
+<p>Resonance structures are our way of drawing delocalization with ordinary Lewis structures. The molecule does <strong>not</strong> flip between these drawings. It has a single structure, the <em>resonance hybrid</em>, which is a weighted blend of them. Spreading electrons over a larger region generally lowers their energy, making the species more stable.</p>
+<h3 id="worked-example-the-carbonate-ion">Worked Example: The Carbonate Ion</h3>
+<p><strong>Problem:</strong> For $\text{CO}_3^{2-}$, find the C–O bond order and the average formal charge on each oxygen.</p>
+<li><strong>Draw the resonance structures.</strong> Each has one C=O double bond and two C–O single bonds, with a $-1$ charge on each singly bonded oxygen. The double bond can be placed in three equivalent positions.</li>
+<li><strong>Find the bond order.</strong> Four bonding pairs are shared over three C–O links:</li>
+$$\text{bond order} = \frac{4}{3} \approx 1.33$$
+<li><strong>Find the charge per oxygen.</strong> A total charge of $-2$ is shared equally by three oxygens, giving $-\tfrac{2}{3}$ each.</li>
+<p><strong>Check against experiment:</strong> All three C–O bonds have the same length, intermediate between typical single and double bonds. No single Lewis structure predicts this.</p>
+<h3 id="problem-solving-application-comparing-acidity">Problem-Solving Application: Comparing Acidity</h3>
+<p><strong>Problem:</strong> Why is acetic acid ($\text{CH}_3\text{COOH}$, $\text{p}K_a \approx 4.8$) a far stronger acid than ethanol ($\text{CH}_3\text{CH}_2\text{OH}$, $\text{p}K_a \approx 16$)?</p>
+<p><strong>Strategy:</strong> Compare the conjugate bases. The more stable the base, the stronger the acid.</p>
+<li><strong>Ethoxide</strong>, $\text{CH}_3\text{CH}_2\text{O}^-$: the neighboring carbon has no available p orbital, so the negative charge stays localized on one oxygen.</li>
+<li><strong>Acetate</strong>, $\text{CH}_3\text{COO}^-$: two equivalent resonance structures spread the charge over two oxygens, about $-\tfrac{1}{2}$ each.</li>
+<p><strong>Conclusion:</strong> Delocalization stabilizes acetate, so acetic acid gives up its proton more readily. The electron-withdrawing effect of the second oxygen also contributes.</p>
+<p><strong>Try the same test elsewhere:</strong> In $\text{CH}_2{=}\text{CH–CH}{=}\text{CH}_2$, the four p orbitals are adjacent, so the π electrons delocalize. In $\text{CH}_2{=}\text{CH–CH}_2\text{–CH}{=}\text{CH}_2$, the central $sp^3$ carbon has no p orbital and interrupts the path, leaving two essentially separate double bonds. When solving problems, always look for that unbroken row.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

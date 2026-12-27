@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Conversion Factor | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unit-conversion-factor">Unit Conversion Factor</h2>
+<p>A <strong>unit conversion factor</strong> is a ratio of two equivalent quantities expressed in different units. Because the numerator and denominator describe the same amount, the ratio equals 1. Multiplying a measurement by it therefore changes the number and the unit, but not the physical quantity.</p>
+<p>For example, the equality $1\ \text{in} = 2.54\ \text{cm}$ gives two conversion factors:</p>
+$$\frac{2.54\ \text{cm}}{1\ \text{in}} \qquad \text{and} \qquad \frac{1\ \text{in}}{2.54\ \text{cm}}$$
+<p>Choose the one that places the unit you want to remove on the opposite side of the fraction bar, so that it cancels. This method of tracking units is called <strong>dimensional analysis</strong>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A runner moves at $5.0\ \text{m/s}$. What is this speed in kilometers per hour?</p>
+<p>Two units must change: meters to kilometers, and seconds to hours. Chain one factor for each:</p>
+$$5.0\ \frac{\text{m}}{\text{s}} \times \frac{1\ \text{km}}{1000\ \text{m}} \times \frac{3600\ \text{s}}{1\ \text{h}} = 18\ \frac{\text{km}}{\text{h}}$$
+<p>Meters and seconds cancel, leaving $\text{km/h}$. The defined factors are exact, so they do not limit significant figures. The answer keeps the two significant figures of $5.0$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A patient needs a drug dose of $15\ \text{mg}$ per kilogram of body mass. The patient weighs $154\ \text{lb}$, and the liquid medicine contains $160\ \text{mg}$ per $5.0\ \text{mL}$. What volume should be given?</p>
+<p><strong>Plan:</strong> Map the path of units before calculating:</p>
+$$\text{lb} \rightarrow \text{kg} \rightarrow \text{mg of drug} \rightarrow \text{mL of liquid}$$
+<p><strong>Solve:</strong></p>
+$$154\ \text{lb} \times \frac{1\ \text{kg}}{2.205\ \text{lb}} \times \frac{15\ \text{mg}}{1\ \text{kg}} \times \frac{5.0\ \text{mL}}{160\ \text{mg}} \approx 33\ \text{mL}$$
+<p>Notice that the dose and the concentration also act as conversion factors. Unlike $1\ \text{km} = 1000\ \text{m}$, these equivalences hold only for this particular prescription and this particular bottle.</p>
+<p><strong>Check:</strong> The patient's mass is about $70\ \text{kg}$, so the dose is about $1050\ \text{mg}$. Each milliliter supplies $32\ \text{mg}$, giving roughly $33\ \text{mL}$.</p>
+<p><strong>Common pitfall:</strong> For squared or cubed units, raise the entire factor to that power. Since $1\ \text{m} = 100\ \text{cm}$,</p>
+$$2.0\ \text{m}^3 \times \left(\frac{100\ \text{cm}}{1\ \text{m}}\right)^3 = 2.0 \times 10^6\ \text{cm}^3$$
+<p>Using $100$ only once would make the answer wrong by a factor of $10{,}000$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

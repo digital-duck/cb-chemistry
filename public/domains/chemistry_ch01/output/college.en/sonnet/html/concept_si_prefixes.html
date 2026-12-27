@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Si Prefixes | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="si-prefixes">Si Prefixes</h2>
+<p><strong>Definition.</strong> SI prefixes are standardized modifiers attached to a unit to multiply it by a power of ten. A prefixed unit such as the kilometer (km) means $10^3$ meters.</p>
+<p>| Prefix | Symbol | Factor | |---|---|---| | giga | G | $10^{9}$ | | mega | M | $10^{6}$ | | kilo | k | $10^{3}$ | | centi | c | $10^{-2}$ | | milli | m | $10^{-3}$ | | micro | µ | $10^{-6}$ | | nano | n | $10^{-9}$ | | pico | p | $10^{-12}$ |</p>
+<p>Case matters: $\text{Mm}$ is a megameter, while $\text{mm}$ is a millimeter. One quirk is that the SI base unit of mass, the kilogram, already contains a prefix. Mass prefixes therefore attach to the gram: you write mg, not µkg.</p>
+<p><strong>Worked example.</strong> A human red blood cell is about $7.5\ \mu\text{m}$ across. Express this in nanometers.</p>
+<p>First, convert to the base unit:</p>
+$$7.5\ \mu\text{m} = 7.5\times10^{-6}\ \text{m}$$
+<p>Then convert to nanometers, using $1\ \text{nm} = 10^{-9}\ \text{m}$:</p>
+$$7.5\times10^{-6}\ \text{m}\times\frac{1\ \text{nm}}{10^{-9}\ \text{m}} = 7.5\times10^{3}\ \text{nm}$$
+<p>Check the direction: a nanometer is smaller than a micrometer, so the number should get larger.</p>
+<p><strong>Problem-solving application.</strong> A patient needs a drug at $5.0\ \mu\text{g}$ per kilogram of body mass. The patient's mass is $70\ \text{kg}$, and the solution contains $0.10\ \text{mg/mL}$. What volume should be given?</p>
+<li>Find the required mass of drug:</li>
+$$70\ \text{kg}\times 5.0\ \frac{\mu\text{g}}{\text{kg}} = 350\ \mu\text{g}$$
+<li>Match the prefixes before dividing. Since $1\ \text{mg} = 10^{3}\ \mu\text{g}$, the concentration is $100\ \mu\text{g/mL}$.</li>
+<li>Calculate the volume:</li>
+$$\frac{350\ \mu\text{g}}{100\ \mu\text{g/mL}} = 3.5\ \text{mL}$$
+<p>Dividing $350$ by $0.10$ without converting would give $3500\ \text{mL}$, a thousandfold error.</p>
+<p><strong>Strategy for any problem.</strong> Replace each prefix with its power of ten, carry units through every step, and check that the answer's size is physically sensible. For squared or cubed units, the exponent applies to the prefix too:</p>
+$$1\ \text{cm}^3 = (10^{-2}\ \text{m})^3 = 10^{-6}\ \text{m}^3$$
+<p>Since $1\ \text{cm}^3 = 1\ \text{mL}$, one cubic meter holds $10^{6}\ \text{mL}$, or $1000$ liters.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

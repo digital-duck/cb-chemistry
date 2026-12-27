@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="standing-wave">Standing Wave</h2>
-<p>A standing wave forms when two waves of the same frequency and amplitude travel through the same medium in opposite directions and interfere. Rather than appearing to move, the resulting disturbance oscillates in place: certain points, called <strong>nodes</strong>, remain permanently at rest, while others, called <strong>antinodes</strong>, oscillate with maximum amplitude. This pattern arises whenever a wave reflects back on itself — for example, on a guitar string fixed at both ends, or sound resonating in an organ pipe. Superposing a rightward-traveling wave with its own reflection produces exactly this effect: the motion separates into a fixed spatial shape (which sets the amplitude at each point) multiplied by a time oscillation shared by every point, so all points move in step but with different sizes of motion — zero at the nodes, maximum at the antinodes.</p>
-<p><strong>Worked example.</strong> Consider a string of length $L = 1.2\ \text{m}$ fixed at both ends. Since both endpoints must be nodes, only certain wavelengths can fit on the string: the length must equal a whole number of half-wavelengths, $L = n\left(\frac{\lambda}{2}\right)$ for integer $n = 1, 2, 3, \dots$. Each value of $n$ is a possible standing-wave pattern the string can support. For $n = 3$, $\lambda = \frac{2L}{n} = \frac{2(1.2)}{3} = 0.8\ \text{m}$. If the wave speed on the string is $v = 40\ \text{m/s}$, the frequency is $f = v/\lambda = 40/0.8 = 50\ \text{Hz}$. This pattern has two additional nodes between the endpoints, dividing the string into three equal segments — each segment vibrating between a node and an antinode.</p>
-<p><strong>Problem-solving application.</strong> Standing-wave analysis lets you predict which frequencies a physical system will resonate at, given only its boundary behavior and wave speed — a method used in tuning musical instruments, designing microwave cavities, and analyzing vibrations in bridges or aircraft wings. To solve such a problem: (1) identify what each boundary forces the wave to do — a fixed end must be a node, a free end must be an antinode; (2) use that requirement to determine which wavelengths fit within the system's length; (3) solve for the wavelength or frequency of interest; and (4) check the result against the wave speed relation $v = f\lambda$ for physical consistency.</p>
+<h3 id="definition">Definition</h3>
+<p>A <strong>standing wave</strong> is the pattern produced when two waves of equal frequency and amplitude travel in opposite directions through the same medium and superpose. The pattern does not travel. Certain points, called <strong>nodes</strong>, never move, while points midway between them, called <strong>antinodes</strong>, oscillate with maximum amplitude.</p>
+<p>Take a right-moving wave $y_1 = A\sin(kx - \omega t)$ and a left-moving wave $y_2 = A\sin(kx + \omega t)$. Here $k = 2\pi/\lambda$ is the wave number and $\omega = 2\pi f$ is the angular frequency. By superposition and the identity $\sin a + \sin b = 2\sin\frac{a+b}{2}\cos\frac{a-b}{2}$:</p>
+$$y(x,t) = y_1 + y_2 = 2A\sin(kx)\cos(\omega t)$$
+<p>The position $x$ and the time $t$ appear in separate factors, so the pattern does not travel. Each point oscillates in place with its own amplitude $2A|\sin kx|$.</p>
+<li>Nodes occur where $\sin kx = 0$, so $x = \dfrac{n\lambda}{2}$ for $n = 0, 1, 2, \dots$</li>
+<li>Antinodes occur where $|\sin kx| = 1$, so $x = \dfrac{(2n+1)\lambda}{4}$.</li>
+<p>Adjacent nodes are therefore separated by $\lambda/2$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A string of length $L = 0.80\ \text{m}$ is fixed at both ends, and waves travel along it at $v = 120\ \text{m/s}$. Which frequencies produce standing waves?</p>
+<p>Fixed ends force nodes at $x = 0$ and $x = L$. The condition $\sin kL = 0$ requires $kL = n\pi$, so</p>
+$$L = n\,\frac{\lambda}{2}, \qquad \lambda_n = \frac{2L}{n}, \qquad f_n = \frac{v}{\lambda_n} = \frac{n v}{2L}, \quad n = 1, 2, 3,\dots$$
+<p>The fundamental (lowest) frequency is $f_1 = \dfrac{120}{2(0.80)} = 75\ \text{Hz}$. The higher modes are $150, 225, 300,\dots$ Hz. Only these discrete frequencies fit, which is why a string produces definite musical pitches.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> A second string of length $0.60\ \text{m}$ is fixed at both ends and has wave speed $90\ \text{m/s}$. A standing wave on it has exactly 3 antinodes. Find its frequency and the positions of the nodes.</p>
+<p><strong>Solution.</strong> Three antinodes means $n = 3$, so three half-wavelengths fit in $L$:</p>
+$$\lambda_3 = \frac{2L}{3} = \frac{2(0.60)}{3} = 0.40\ \text{m}, \qquad f_3 = \frac{v}{\lambda_3} = \frac{90}{0.40} = 225\ \text{Hz}$$
+<p>Nodes are spaced $\lambda/2 = 0.20\ \text{m}$ apart, starting at the fixed end: $x = 0,\ 0.20,\ 0.40,\ 0.60\ \text{m}$. The antinodes lie midway between them, at $0.10,\ 0.30,\ 0.50\ \text{m}$.</p>
+<p><strong>Strategy for any such problem:</strong></p>
+<li>Place nodes at the fixed ends.</li>
+<li>Fit $n$ half-wavelengths into $L$, so $\lambda = 2L/n$.</li>
+<li>Convert wavelength to frequency with $f = v/\lambda$.</li>
+<li>Locate nodes at multiples of $\lambda/2$ and antinodes midway between them.</li>
+<p>Boundary conditions create the standing wave. The reflected wave interferes with the incident wave, and only wavelengths matching the boundaries survive.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

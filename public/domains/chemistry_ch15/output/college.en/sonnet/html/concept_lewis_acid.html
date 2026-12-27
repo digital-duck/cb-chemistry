@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,34 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="lewis-acid">Lewis Acid</h2>
-<p>A Lewis acid is any species that can accept a pair of electrons to form a new covalent bond. This definition, proposed by Gilbert N. Lewis, is broader than the Brønsted-Lowry definition (acid = proton donor), because it does not require a hydrogen atom at all. A Lewis acid simply needs an empty orbital — or an atom that can be induced to accept electron density — that a Lewis base's lone pair can fill. Correspondingly, a Lewis base is any species that can donate an electron pair. The result of the interaction is a coordinate covalent bond, in which both electrons originate from the base while the acid supplies the empty orbital.</p>
-<p>Consider boron trifluoride, $\text{BF}_3$. Boron has only three bonding pairs and an empty p-orbital, leaving it electron-deficient. When ammonia, $\text{NH}_3$, approaches with its lone pair on nitrogen, the pair flows into boron's empty orbital, forming the adduct $\text{F}_3\text{B}\!-\!\text{NH}_3$. No proton changes hands anywhere in this reaction, yet chemists universally classify $\text{BF}_3$ as an acid — this is precisely the case the Brønsted-Lowry framework cannot describe, and it is why the Lewis definition is necessary. A second common example is the hydration of a metal cation: $\text{Cu}^{2+}$ accepts electron pairs from four surrounding water molecules to form $[\text{Cu}(\text{H}_2\text{O})_4]^{2+}$, with copper acting as the Lewis acid and water as the Lewis base.</p>
-<p>The practical value of this concept is predictive: it lets you identify reactivity in systems that show no acidic hydrogen at all. To decide whether a species is a Lewis acid, check for (1) a formal positive charge, (2) an incomplete octet, or (3) a highly electronegative atom polarizing a bond so that another atom becomes electron-poor. Using this checklist, you can predict that $\text{AlCl}_3$, $\text{Fe}^{3+}$, and $\text{CO}_2$ (whose carbon becomes electrophilic due to the two polar C=O bonds) will all accept electron pairs from nucleophiles such as $\text{OH}^-$ or amines. This reasoning underlies real applications: Lewis acid catalysts like $\text{AlCl}_3$ drive Friedel-Crafts reactions in industrial synthesis, and $\text{CO}_2$'s Lewis acidity explains why it dissolves in water to form carbonic acid.</p>
+<p><strong>Definition.</strong> A <strong>Lewis acid</strong> is any species that can accept an electron pair from a donor (a <strong>Lewis base</strong>) to form a <strong>coordinate covalent bond</strong>, in which both shared electrons come from the donor. The definition is broader than the Brønsted–Lowry one because no proton transfer is required.</p>
+<p>To recognize a Lewis acid, look for:</p>
+<li><strong>An incomplete octet:</strong> $\mathrm{BF_3}$, $\mathrm{AlCl_3}$</li>
+<li><strong>A metal cation:</strong> $\mathrm{Cu^{2+}}$, $\mathrm{Fe^{3+}}$</li>
+<li><strong>A central atom that can expand its octet:</strong> $\mathrm{SiF_4}$</li>
+<li><strong>A polar multiple bond that can shift electrons to make room:</strong> the carbon in $\mathrm{CO_2}$</li>
+<li><strong>A proton</strong>, $\mathrm{H^+}$, which has an empty $1s$ orbital</li>
+<p><strong>Worked example.</strong> Identify the Lewis acid when boron trifluoride reacts with ammonia:</p>
+$$\mathrm{BF_3 + {:}NH_3 \rightarrow F_3B{-}NH_3}$$
+<li><strong>Count electrons.</strong> Boron in $\mathrm{BF_3}$ has only six valence electrons and an empty $2p$ orbital.</li>
+<li><strong>Find the lone pair.</strong> Nitrogen in $\mathrm{NH_3}$ has one.</li>
+<li><strong>Assign roles.</strong> Nitrogen donates the pair, so $\mathrm{NH_3}$ is the Lewis base and $\mathrm{BF_3}$ is the Lewis acid.</li>
+<li><strong>Check the geometry.</strong> Boron goes from three electron domains (trigonal planar, $sp^2$) to four (tetrahedral, $sp^3$).</li>
+<pre class="mermaid">flowchart LR
+    B["Lewis base: NH3 (lone pair on N)"] -->|donates electron pair| A["Lewis acid: BF3 (empty orbital on B)"]
+    A --> P["Adduct: F3B-NH3 (coordinate covalent bond)"]</pre>
+<p><em>The base donates an electron pair into the acid's empty orbital, forming an adduct.</em></p>
+<p><strong>Problem-solving application.</strong> <em>When carbon dioxide dissolves in water, some of it forms carbonic acid. No proton moves from $\mathrm{CO_2}$, so why does the solution become acidic?</em></p>
+<p><strong>Step 1: Find the electron-poor site.</strong> The two electronegative oxygens pull electron density from carbon, leaving it partially positive.</p>
+<p><strong>Step 2: Find the donor.</strong> Water's oxygen has lone pairs, so water is the Lewis base.</p>
+<p><strong>Step 3: Move the electrons.</strong> Water's oxygen bonds to carbon while one $\mathrm{C{=}O}$ pi pair shifts onto an oxygen. This keeps carbon within its octet. A proton transfer then yields $\mathrm{H_2CO_3}$:</p>
+$$\mathrm{CO_2 + H_2O \rightleftharpoons H_2CO_3}$$
+<p><strong>Step 4: Explain the acidity.</strong> Carbonic acid then donates a proton as a Brønsted acid:</p>
+$$\mathrm{H_2CO_3 + H_2O \rightleftharpoons HCO_3^- + H_3O^+}$$
+<p>So $\mathrm{CO_2}$ acts first as a Lewis acid, and its product releases the proton.</p>
+<p><strong>Try it.</strong> In $\mathrm{Cu^{2+} + 4\,NH_3 \rightleftharpoons [Cu(NH_3)_4]^{2+}}$, which species is the Lewis acid, and how many coordinate bonds form? <em>Answer:</em> $\mathrm{Cu^{2+}}$ is the acid; it accepts four electron pairs, forming four coordinate bonds.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch15: Equilibria of Other Reaction Classes (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

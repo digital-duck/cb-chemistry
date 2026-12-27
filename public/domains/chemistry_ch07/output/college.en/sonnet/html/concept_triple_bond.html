@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triple Bond | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="triple-bond">Triple Bond</h2>
+<p>A <strong>triple bond</strong> is a covalent bond in which two atoms share three pairs of electrons (six electrons), drawn as three lines, as in $\mathrm{N{\equiv}N}$. It consists of one <strong>sigma (σ) bond</strong>, formed by head-on orbital overlap, and two <strong>pi (π) bonds</strong>, formed by side-by-side overlap of p orbitals oriented at right angles to each other. In carbon compounds such as ethyne, each triple-bonded carbon is $sp$ hybridized, giving a linear geometry with $180^\circ$ bond angles.</p>
+<p>Between the same two elements, a higher bond order pulls the nuclei closer and takes more energy to break:</p>
+<p>| Bond | Length (pm) | Average bond energy (kJ/mol) | |---|---|---| | C–C | 154 | 347 | | C=C | 134 | 614 | | C≡C | 120 | 839 |</p>
+<h3 id="worked-example-lewis-structure-of-mathrm-n_2">Worked Example: Lewis Structure of $\mathrm{N_2}$</h3>
+<li><strong>Count valence electrons:</strong> $2 \times 5 = 10$.</li>
+<li><strong>Connect the atoms</strong> with a single bond, using 2 electrons and leaving 8.</li>
+<li><strong>Distribute the rest</strong> as lone pairs. With three pairs on one N and one pair on the other, the second N has only 4 electrons around it.</li>
+<li><strong>Convert lone pairs into bonding pairs.</strong> Moving two lone pairs into the bond gives $:\mathrm{N{\equiv}N}:$</li>
+<p>Each nitrogen now has an octet: 6 shared electrons plus 2 in its lone pair.</p>
+<h3 id="problem-solving-application-making-ammonia">Problem-Solving Application: Making Ammonia</h3>
+<p>Estimate $\Delta H$ for $\mathrm{N_2 + 3H_2 \rightarrow 2NH_3}$ using average bond energies (N≡N = 945, H–H = 436, N–H = 391 kJ/mol).</p>
+<li><strong>Bonds broken:</strong> $945 + 3(436) = 2253$ kJ</li>
+<li><strong>Bonds formed:</strong> $2 \times 3 = 6$ N–H bonds, so $6(391) = 2346$ kJ</li>
+$$\Delta H \approx 2253 - 2346 = -93 \text{ kJ}$$
+<p>The reaction is exothermic, yet it is very slow at room temperature. Breaking into the strong N≡N bond creates a large activation energy, so the industrial Haber–Bosch process uses an iron catalyst and high temperature and pressure.</p>
+<p><strong>Watch out:</strong> "strongest" does not always mean "least reactive." Ethyne readily undergoes addition reactions because its π electrons are exposed and each π bond is weaker than the C–C σ bond. Judge reactivity by the available reaction pathway, not only by the total bond energy.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

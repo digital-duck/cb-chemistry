@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="bronsted-lowry-base">Bronsted Lowry Base</h2>
-<p>A Brønsted-Lowry base is any species that accepts a proton ($\text{H}^+$) in a chemical reaction. This definition, proposed independently in 1923 by Johannes Brønsted and Thomas Lowry, is broader than the earlier Arrhenius definition, which restricted bases to substances that release hydroxide ions ($\text{OH}^-$) in water. Under the Brønsted-Lowry framework, a base only needs a lone pair of electrons capable of forming a bond with $\text{H}^+$ — it does not need to contain hydroxide at all, and the reaction does not need to occur in water. Ammonia ($\text{NH}_3$), for example, has no $\text{OH}^-$ group, yet it acts as a base because its nitrogen lone pair grabs a proton.</p>
-<p>Consider the reaction of ammonia with water:</p>
-$$\text{NH}_3 + \text{H}_2\text{O} \rightleftharpoons \text{NH}_4^+ + \text{OH}^-$$
-<p>Here, $\text{NH}_3$ accepts a proton from water, becoming the ammonium ion $\text{NH}_4^+$. Water, having donated the proton, is the acid in this reaction. This exchange also introduces the idea of conjugate acid-base pairs: $\text{NH}_3$ and $\text{NH}_4^+$ form one pair, while $\text{H}_2\text{O}$ and $\text{OH}^-$ form another. Every Brønsted-Lowry base has a conjugate acid formed the instant it accepts a proton.</p>
-<p>This proton-transfer lens is essential for solving problems that the Arrhenius model cannot handle. Suppose you are asked to identify the base in the reaction:</p>
-$$\text{HCO}_3^- + \text{H}_3\text{O}^+ \rightleftharpoons \text{H}_2\text{CO}_3 + \text{H}_2\text{O}$$
-<p>Using the Brønsted-Lowry definition, you track where the proton goes: $\text{H}_3\text{O}^+$ hands off a proton, becoming $\text{H}_2\text{O}$, so $\text{H}_3\text{O}^+$ is the acid. $\text{HCO}_3^-$ receives that proton, becoming $\text{H}_2\text{CO}_3$, making $\text{HCO}_3^-$ the base. Notice that in a different reaction, $\text{HCO}_3^-$ could instead donate a proton and act as an acid — this dual capacity is called amphoterism, and identifying it correctly depends entirely on tracking proton movement rather than memorizing a fixed list of "basic" substances.</p>
-<p>When solving equilibrium or titration problems, always ask: which species is gaining an $\text{H}^+$? That species is the base, regardless of whether hydroxide is present, and its conjugate acid is simply the base plus one proton.</p>
+<p>A <strong>Brønsted–Lowry base</strong> is a substance that accepts a proton ($\text{H}^+$) from another species in a chemical reaction. To accept a proton, a base needs a lone pair of electrons that can form a new bond to it. The definition does not require the base to contain $\text{OH}^-$ or the solvent to be water.</p>
+<p>When a base gains a proton, it becomes its <strong>conjugate acid</strong>. The species that donated the proton becomes a <strong>conjugate base</strong>:</p>
+$$\text{B} + \text{HA} \rightleftharpoons \text{BH}^+ + \text{A}^-$$
+<p>The charge of the base increases by exactly one when it accepts $\text{H}^+$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Identify the base when ammonia dissolves in water:</p>
+$$\text{NH}_3(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{NH}_4^+(aq) + \text{OH}^-(aq)$$
+<li><strong>Track the proton.</strong> $\text{NH}_3$ becomes $\text{NH}_4^+$, so it gained $\text{H}^+$. Ammonia is the base.</li>
+<li><strong>Find the acid.</strong> $\text{H}_2\text{O}$ becomes $\text{OH}^-$, so it donated $\text{H}^+$.</li>
+<li><strong>Pair the conjugates.</strong> The pairs are $\text{NH}_3/\text{NH}_4^+$ and $\text{H}_2\text{O}/\text{OH}^-$.</li>
+<pre class="mermaid">flowchart LR
+    A["NH3 (base)"] -->|gains H+| B["NH4+ (conjugate acid)"]
+    C["H2O (acid)"] -->|loses H+| D["OH- (conjugate base)"]</pre>
+<p><em>Proton transfer links each reactant to its conjugate partner.</em></p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Find the pH of $0.10\ \text{M}$ $\text{NH}_3$ at $25^\circ\text{C}$, given $K_b = 1.8 \times 10^{-5}$.</p>
+<p><strong>Set up.</strong> Ammonia is a weak base, so only a small fraction of its molecules accept a proton. Let $x = [\text{OH}^-]$ at equilibrium:</p>
+$$K_b = \frac{[\text{NH}_4^+][\text{OH}^-]}{[\text{NH}_3]} = \frac{x^2}{0.10 - x}$$
+<p><strong>Solve.</strong> Because $K_b$ is small, assume $0.10 - x \approx 0.10$:</p>
+$$x = \sqrt{(1.8 \times 10^{-5})(0.10)} = 1.3 \times 10^{-3}\ \text{M}$$
+<p>The assumption holds, since $x$ is only 1.3% of $0.10\ \text{M}$.</p>
+<p><strong>Convert.</strong></p>
+$$\text{pOH} = -\log(1.3 \times 10^{-3}) = 2.89, \qquad \text{pH} = 14.00 - 2.89 = 11.11$$
+<p>The pH is above 7, as expected for a base.</p>
+<p><strong>Try it yourself:</strong> In $\text{HCO}_3^- + \text{H}_3\text{O}^+ \rightleftharpoons \text{H}_2\text{CO}_3 + \text{H}_2\text{O}$, which reactant is the base? Bicarbonate is, because it gains a proton. With $\text{OH}^-$, however, bicarbonate donates a proton and acts as an acid. Such species are <strong>amphiprotic</strong>, so always judge a substance's role from the specific reaction.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

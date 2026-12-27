@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,18 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="equilibrium">Equilibrium</h2>
-<p>An equilibrium is a state in which the forces, quantities, or influences acting on a system are balanced, so that the system has no net tendency to change over time. This does not mean nothing is happening — it means opposing changes cancel out. In a chemical reaction at equilibrium, molecules are still reacting forward and backward, but at equal rates, so concentrations stay constant. In economics, a market at equilibrium still has buyers and sellers trading, but the price has settled where quantity supplied equals quantity demanded. In physics, an object in mechanical equilibrium may have several forces acting on it, but their vector sum is zero, so it doesn't accelerate. The unifying idea is a balance point where the net effect of competing processes is zero, and the system, left alone, stays there.</p>
-<p><strong>Worked example.</strong> Consider a simple supply-and-demand market for coffee. Demand is $Q_d = 100 - 4P$ and supply is $Q_s = 10 + 6P$, where $P$ is price in dollars and $Q$ is quantity in hundreds of cups. Equilibrium occurs where $Q_d = Q_s$:</p>
-$$100 - 4P = 10 + 6P \implies 90 = 10P \implies P = 9$$
-<p>Substituting back, $Q = 100 - 4(9) = 64$. So the equilibrium price is \$9, with 6,400 cups traded. At any price above \$9, sellers offer more than buyers want, creating a surplus that pushes price down; below \$9, a shortage pushes price up. Equilibrium is the one price where these pressures vanish.</p>
-<p><strong>Problem-solving application.</strong> Equilibrium reasoning is useful whenever you need to find a "settling point" without tracking the full dynamics. A common technique: identify the two competing quantities (inflow/outflow, forces, reaction rates, supply/demand), write an expression for each, and set them equal. This works for population models (birth rate = death rate gives a stable population size), circuits (current in = current out at a node), and negotiation problems (each party's minimum acceptable terms coincide). A useful diagnostic question is whether the equilibrium is <em>stable</em>: if a small disturbance pushes the system away, does it return, or drift further? In the coffee market, a temporary price spike triggers a shortage-correcting mechanism that pulls price back toward \$9 — a stable equilibrium. Recognizing instability matters too, since some equilibria (like an unstable chemical intermediate) tip over at the slightest perturbation rather than restoring themselves.</p>
+<p>A rigid body is in <strong>equilibrium</strong> when it has zero linear acceleration and zero angular acceleration — equivalently, its net external force and net external torque both vanish. This is not the same as being at rest: a body moving at constant velocity or spinning at constant angular velocity is also in equilibrium, since neither its velocity nor angular velocity is changing. The two conditions are independent and both must hold:</p>
+$$\sum \vec{F}_{ext} = 0 \qquad \text{and} \qquad \sum \vec{\tau}_{ext} = 0$$
+<p>The first condition follows directly from Newton's second law, $\sum \vec{F} = m\vec{a}$, with $\vec{a} = 0$; the second follows from its rotational analog, $\sum \vec{\tau} = I\alpha$, with $\alpha = 0$. A body can satisfy the first condition and still rotate if the forces, though balanced, are applied off-axis — so both sums must be checked separately.</p>
+<p><strong>Worked example.</strong> A 4 m uniform beam of weight $W = 200\,\text{N}$ rests horizontally on two supports: one at the left end (A) and one 1 m from the right end (B). Find the support forces $F_A$ and $F_B$.</p>
+<p>Translational equilibrium (vertical axis):</p>
+$$F_A + F_B - W = 0$$
+<p>Rotational equilibrium, taking torques about A so that $F_A$ drops out of the equation. The beam's weight acts at its center, 2 m from A; $F_B$ acts at 3 m from A:</p>
+$$F_B(3\,\text{m}) - W(2\,\text{m}) = 0 \implies F_B = \frac{200 \times 2}{3} \approx 133.3\,\text{N}$$
+<p>Substituting back: $F_A = 200 - 133.3 \approx 66.7\,\text{N}$.</p>
+<p><strong>Problem-solving strategy.</strong> Equilibrium problems reduce to a systematic procedure: (1) isolate the body with a free-body diagram; (2) write $\sum F_x = 0$ and $\sum F_y = 0$; (3) choose a pivot and write $\sum \tau = 0$ about it; (4) solve the resulting system. Placing the pivot at an unknown force's point of application eliminates that unknown from the torque equation, since equilibrium requires zero net torque about every axis, not just one — the same trick used for $F_A$ above turns a two-unknown system into two one-unknown equations.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

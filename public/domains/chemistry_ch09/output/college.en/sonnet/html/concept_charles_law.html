@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="charles-law">Charles Law</h2>
-<p>Charles's Law states that at constant pressure, the volume of a fixed amount of gas is directly proportional to its absolute temperature. Formally, $\dfrac{V}{T} = k$, where $V$ is volume, $T$ is temperature in kelvin, and $k$ is a constant for a given sample of gas at fixed pressure. Because the relationship is a direct proportion — not merely a correlation — doubling the absolute temperature doubles the volume, provided pressure and the amount of gas do not change. This law is a special case of the ideal gas law, $PV = nRT$, obtained by holding $P$ and $n$ constant. The requirement to use absolute (kelvin) temperature is essential: the proportionality only holds when zero corresponds to zero molecular kinetic energy, which is the physical meaning of absolute zero. Using Celsius or Fahrenheit would break the direct proportionality and give incorrect predictions.</p>
-<p><strong>Worked example.</strong> A balloon holds $2.50\text{ L}$ of air at $20^\circ\text{C}$ ($293.15\text{ K}$). If the balloon is heated to $80^\circ\text{C}$ ($353.15\text{ K}$) at constant pressure, what is its new volume? Since $\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}$, we solve for $V_2$:</p>
-$$V_2 = V_1 \cdot \frac{T_2}{T_1} = 2.50\text{ L} \times \frac{353.15\text{ K}}{293.15\text{ K}} \approx 3.01\text{ L}$$
-<p>The volume increases by about 20%, matching the roughly 20% increase in absolute temperature — a direct consequence of the proportional relationship.</p>
-<p><strong>Problem-solving application.</strong> Charles's Law is the reasoning behind hot-air balloons, the behavior of weather balloons at altitude, and safety warnings on aerosol cans ("do not store above 120°F"). Suppose an engineer needs a balloon to expand from $1200\text{ m}^3$ at $15^\circ\text{C}$ to $1500\text{ m}^3$ using a propane burner, at roughly constant atmospheric pressure. Rearranging the law gives:</p>
-$$T_2 = T_1 \cdot \frac{V_2}{V_1} = 288.15\text{ K} \times \frac{1500}{1200} = 360.19\text{ K} \approx 87^\circ\text{C}$$
-<p>This calculation tells the engineer the minimum internal air temperature required — a direct, practical application of proportional reasoning to a real design constraint, and a reminder that gas laws are tools for prediction, not just descriptions of behavior.</p>
+<p><strong>Charles's law</strong> states that for a fixed amount of gas at constant pressure, volume is directly proportional to absolute (Kelvin) temperature:</p>
+$$\frac{V}{T} = k \qquad \Longrightarrow \qquad \frac{V_1}{T_1} = \frac{V_2}{T_2}$$
+<p>Heating a gas makes its particles move faster, so they hit the container walls harder. If the walls can move, as in a balloon or a piston, the gas expands until its pressure again matches the outside pressure.</p>
+<p>The temperature <strong>must</strong> be in kelvins: $T(\text{K}) = T(^\circ\text{C}) + 273.15$. Doubling a temperature from $10\,^\circ\text{C}$ to $20\,^\circ\text{C}$ does <em>not</em> double the volume, because the Celsius zero is arbitrary. The law describes ideal gases and works well for real gases that are far from condensing.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A balloon holds $2.50\ \text{L}$ of air at $22\,^\circ\text{C}$. It is placed in a freezer at $-18\,^\circ\text{C}$. What is its new volume, assuming constant pressure?</p>
+<li>Convert to kelvins: $T_1 = 295\ \text{K}$ and $T_2 = 255\ \text{K}$.</li>
+<li>Solve for the unknown:</li>
+$$V_2 = V_1 \times \frac{T_2}{T_1} = 2.50\ \text{L} \times \frac{255\ \text{K}}{295\ \text{K}} = 2.16\ \text{L}$$
+<li>Check the direction: the gas cooled, so the volume should decrease. It did.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Sometimes the fixed-amount condition needs careful thought. An <strong>open</strong> $250\ \text{mL}$ flask is heated from $20\,^\circ\text{C}$ to $100\,^\circ\text{C}$. What fraction of the air escapes?</p>
+<p>The flask's volume stays essentially constant and gas leaves it, so you cannot apply the law to "the gas in the flask." Instead, follow the <strong>original sample</strong> of gas, including the part that escapes:</p>
+$$V_2 = 250\ \text{mL} \times \frac{373\ \text{K}}{293\ \text{K}} = 318\ \text{mL}$$
+<p>Only $250\ \text{mL}$ fits in the flask, so $68\ \text{mL}$ (measured at $100\,^\circ\text{C}$) has escaped:</p>
+$$\text{fraction escaped} = \frac{68}{318} \approx 0.21$$
+<p>About 21% of the air molecules leave the flask.</p>
+<p><strong>Strategy for any Charles's law problem:</strong></p>
+<li>Confirm that pressure and amount of gas are constant for the sample you are tracking.</li>
+<li>Convert all temperatures to kelvins.</li>
+<li>Rearrange for the unknown before substituting numbers.</li>
+<li>Predict whether the answer should be larger or smaller, then check.</li>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,20 +43,23 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="physical-property">Physical Property</h2>
-<p><strong>Definition.</strong> A <em>physical property</em> is a real-valued function $Q$ that assigns to a physical system a numerical value, expressed in a chosen unit system, which can in principle be measured or derived from measurement without altering the chemical identity of the system. If a system's condition is described by measurable quantities such as mass, volume, and temperature, a physical property is any well-defined function $Q$ of those quantities.</p>
-<p><strong>Worked example.</strong> Consider a sample of gas of mass $m$ occupying volume $V$ at temperature $T$. Density $\rho = m/V$ is a physical property: it is measurable (via mass and volume determinations), it does not depend on how much gas you happen to have sampled (it is <em>intensive</em>), and it transforms consistently under unit changes, e.g., $\rho\,[\mathrm{kg/m^3}] = 1000\,\rho\,[\mathrm{g/cm^3}]$. Contrast this with mass $m$ itself, an <em>extensive</em> property that scales with system size.</p>
-<p><strong>Key theorem (Intensive–Extensive Decomposition).</strong> Every physical property $Q$ of a homogeneous system can be classified as extensive or intensive: $Q$ is extensive if $Q(\lambda S) = \lambda\, Q(S)$ for all scaling factors $\lambda > 0$ (where $\lambda S$ denotes $\lambda$ copies of the system), and intensive if $Q(\lambda S) = Q(S)$. Any extensive property $Q$ can be converted to an intensive one by dividing by another extensive property, typically mass or volume, e.g., $\rho = m/V$.</p>
-<p><em>Proof sketch.</em> Partition the homogeneous system into $\lambda$ identical subsystems. Extensive quantities (mass, volume, internal energy) sum additively across subsystems, giving the scaling law $Q(\lambda S) = \lambda Q(S)$. Intensive quantities (density, temperature, pressure) are determined locally and are unaffected by the number of subsystems, yielding $Q(\lambda S) = Q(S)$. $\blacksquare$</p>
-<p><strong>Lab cell (SymPy).</strong></p>
-<pre><code>import sympy as sp
-
-m, V, lam = sp.symbols('m V lambda', positive=True)
-rho = m / V
-
-rho_scaled = rho.subs({m: lam*m, V: lam*V})
-print(sp.simplify(rho_scaled - rho))  # 0  -&gt; confirms rho is intensive</code></pre>
+<p>A <strong>physical property</strong> is a characteristic of matter that can be observed or measured without changing the substance's chemical composition. Color, density, melting point, boiling point, solubility, electrical conductivity, and magnetism are common examples. When ice melts, its form changes, but every molecule is still $\text{H}_2\text{O}$. By contrast, burning a sample of wood to see whether it catches fire does not reveal a physical property, because the test turns the wood into different substances.</p>
+<p>Some physical properties, such as mass and volume, change with the size of the sample. Others, such as color, density, and melting point, stay the same however much you have, which makes them especially useful for identifying substances. Density, for example, is mass divided by volume:</p>
+$$d = \frac{m}{V}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A student has a silvery metal sample with a mass of $40.5\ \text{g}$. When it is submerged in a graduated cylinder, the water level rises from $20.0\ \text{mL}$ to $35.0\ \text{mL}$. What might the metal be?</p>
+<li>The sample's volume equals the volume of water it pushes aside: $V = 35.0 - 20.0 = 15.0\ \text{mL}$</li>
+<li>Calculate the density: $d = \dfrac{40.5\ \text{g}}{15.0\ \text{mL}} = 2.70\ \text{g/mL}$</li>
+<li>Compare with reference values in g/mL: aluminum $(2.70)$, iron $(7.87)$, copper $(8.96)$.</li>
+<p>The density matches <strong>aluminum</strong>. A sample twice as large would have twice the mass and twice the volume, but the same density.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A clear, colorless liquid is known to be either ethanol or isopropyl alcohol. Its measured density is $0.79\ \text{g/mL}$, and it boils at $82\ ^\circ\text{C}$ at standard pressure.</p>
+<p>| Liquid | Density (g/mL) | Boiling point (°C) | |---|---|---| | Ethanol | 0.79 | 78 | | Isopropyl alcohol | 0.79 | 83 |</p>
+<p>Color and density cannot separate these two candidates. Boiling point can: the reading of $82\ ^\circ\text{C}$ points to <strong>isopropyl alcohol</strong>.</p>
+<p>The general strategy is to choose a property that <em>differs significantly</em> among the candidates, and to confirm an identification with more than one property. Measurement conditions also matter, since density varies with temperature and boiling point varies with pressure.</p>
+<p>The same reasoning applies to separating mixtures. For sand, table salt, and iron filings, you can remove the iron with a magnet, dissolve the salt in water, filter out the sand, and evaporate the water to recover the salt. None of these steps changes the chemical identity of the three original solids.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

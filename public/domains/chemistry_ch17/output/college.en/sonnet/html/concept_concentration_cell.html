@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concentration Cell | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="concentration-cell">Concentration Cell</h2>
+<p><strong>Definition.</strong> A concentration cell is a galvanic cell in which both half-cells contain the same electrodes and redox couple, and differ only in the concentration of one species. Because the two half-reactions are identical, the standard cell potential is $E^\circ_{\text{cell}} = 0$. The voltage comes entirely from the concentration difference, as given by the Nernst equation at 25 °C:</p>
+$$E_{\text{cell}} = -\frac{0.0592\ \text{V}}{n}\log Q$$
+<p>Here $n$ is the number of moles of electrons transferred and $Q$ is the reaction quotient. The cell runs in the direction that evens out the two concentrations. For metal/metal-ion cells:</p>
+<li><strong>Anode (dilute side):</strong> metal is oxidized, raising $[\text{M}^{n+}]$.</li>
+<li><strong>Cathode (concentrated side):</strong> ions are reduced, lowering $[\text{M}^{n+}]$.</li>
+<p>Electrons flow through the wire from the dilute side to the concentrated side, while salt-bridge ions keep both solutions electrically neutral. When the concentrations become equal, $Q = 1$ and $E_{\text{cell}} = 0$.</p>
+<p><strong>Worked example.</strong> Two copper electrodes sit in 0.010 M and 1.0 M $\text{Cu}^{2+}$. Find the cell potential.</p>
+<p>The dilute half-cell is the anode, so the net process is</p>
+$$\text{Cu}^{2+}(1.0\ \text{M}) \rightarrow \text{Cu}^{2+}(0.010\ \text{M})$$
+<p>Therefore $Q = 0.010/1.0 = 0.010$ and $n = 2$:</p>
+$$E_{\text{cell}} = -\frac{0.0592}{2}\log(0.010) = +0.059\ \text{V}$$
+<p>The positive value confirms that the process is spontaneous.</p>
+<p><strong>Problem-solving application.</strong> Concentration cells can measure very small ion concentrations. Suppose a silver electrode in a solution of unknown $[\text{Ag}^+]$ is connected to a silver electrode in 0.100 M $\text{Ag}^+$. The voltmeter reads 0.240 V, and the unknown side is the anode.</p>
+<li>Write the quotient: $Q = x/0.100$, with $n = 1$.</li>
+<li>Substitute: $0.240 = -0.0592\log(x/0.100)$.</li>
+<li>Solve: $\log(x/0.100) = -4.05$, so $x/0.100 = 8.8 \times 10^{-5}$.</li>
+<li>Result: $x = 8.8 \times 10^{-6}$ M.</li>
+<p>If the unknown solution is a saturated silver salt, this concentration leads directly to its $K_{sp}$. The same principle underlies pH meters, which convert a difference in $\text{H}^+$ activity across a glass membrane into a voltage.</p>
+<p><strong>Check your reasoning.</strong> Diluting the anode solution tenfold further <em>increases</em> the voltage (by 0.0592 V when $n = 1$), because the concentration imbalance grows. Diluting the cathode solution shrinks it.</p>
+<pre class="mermaid">flowchart LR
+    A["Anode: dilute side<br/>M → Mⁿ⁺ + ne⁻"] -->|"electrons through wire"| C["Cathode: concentrated side<br/>Mⁿ⁺ + ne⁻ → M"]
+    S["Salt bridge"] -->|"anions"| A
+    S -->|"cations"| C</pre>
+<p><em>Electron and ion flow in a metal/metal-ion concentration cell.</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

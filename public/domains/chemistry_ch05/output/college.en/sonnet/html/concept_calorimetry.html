@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,21 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="calorimetry">Calorimetry</h2>
-<p>Calorimetry is the experimental technique for measuring heat transfer during physical or chemical processes. It rests on a single accounting principle: in an isolated system, energy lost by one substance equals energy gained by another. The amount of heat $q$ absorbed or released by a substance depends on its mass $m$, its specific heat capacity $c$ (the energy needed to raise 1 gram of the substance by 1°C), and the temperature change $\Delta T$:</p>
-$$q = mc\Delta T$$
-<p>Specific heat capacity is an intrinsic property — water's is unusually high ($4.18\ \text{J/g°C}$), which is why it resists rapid temperature swings and makes an excellent calorimetric medium.</p>
-<p><strong>Worked example.</strong> A 50.0 g piece of hot metal at 95.0°C is dropped into 100.0 g of water at 22.0°C in an insulated cup. The mixture reaches a final temperature of 25.0°C. What is the metal's specific heat?</p>
-<p>Because the system is isolated, heat lost by the metal equals heat gained by the water:</p>
-$$-q_{\text{metal}} = q_{\text{water}}$$
-$$-m_{\text{metal}}c_{\text{metal}}\Delta T_{\text{metal}} = m_{\text{water}}c_{\text{water}}\Delta T_{\text{water}}$$
-<p>Substituting: $\Delta T_{\text{metal}} = 25.0 - 95.0 = -70.0°C$, and $\Delta T_{\text{water}} = 25.0 - 22.0 = 3.0°C$.</p>
-$$-(50.0)(c_{\text{metal}})(-70.0) = (100.0)(4.18)(3.0)$$
-$$3500\, c_{\text{metal}} = 1254$$
-$$c_{\text{metal}} = 0.358\ \text{J/g°C}$$
-<p>This value is close to that of aluminum, illustrating how calorimetry lets you identify or characterize an unknown material from a temperature measurement alone.</p>
-<p><strong>Problem-solving application.</strong> The sign convention is the most common source of error: heat lost is negative for the object releasing energy, positive for the one absorbing it, and the two must be set equal in magnitude, opposite in sign — not simply added. Also check whether the calorimeter itself absorbs significant heat; in precise experiments, its heat capacity is treated as an additional $mc$ term on the "gaining" side of the equation, just like any other substance in the mixture. When solving multi-step problems — such as finding a final equilibrium temperature involving three substances, or one where a substance changes phase along the way — always start by identifying every substance exchanging heat, assign consistent sign conventions, and write one conservation equation summing all $q$ terms to zero before solving algebraically.</p>
+<p><strong>Calorimetry</strong> is the measurement and calculation of heat transfer between bodies. Its central technique applies when two bodies at different temperatures are placed in thermal contact inside an isolated system, meaning no net heat is lost to the surroundings. Heat flows from the hotter body to the cooler one until both reach a common <strong>equilibrium temperature</strong> $T_f$.</p>
+<h3 id="definition-and-governing-relations">Definition and governing relations</h3>
+<p>For a body of mass $m$ and specific heat capacity $c$, the heat absorbed (or released) when its temperature changes by $\Delta T = T_f - T_i$ is</p>
+$$Q = mc\,\Delta T.$$
+<p>$Q$ is positive when the body warms and negative when it cools. Energy conservation in an isolated system requires</p>
+$$\sum Q_i = 0 \quad\Longrightarrow\quad Q_{\text{gained}} = -Q_{\text{lost}}.$$
+<p>For two bodies, $m_1c_1(T_f - T_1) + m_2c_2(T_f - T_2) = 0$. Solving for $T_f$ gives</p>
+$$T_f = \frac{m_1c_1T_1 + m_2c_2T_2}{m_1c_1 + m_2c_2}.$$
+<p>So $T_f$ is a weighted average of the initial temperatures, with weights equal to each body's <strong>heat capacity</strong> $C = mc$. The body with the larger $C$ pulls the result closer to its own starting temperature. This holds only if neither body changes phase.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A $200\ \text{g}$ block of copper ($c = 0.385\ \text{J/g·°C}$) at $100\ \text{°C}$ is dropped into $300\ \text{g}$ of water ($c = 4.18\ \text{J/g·°C}$) at $20\ \text{°C}$. Find $T_f$.</p>
+<p>Heat capacities: $C_{\text{Cu}} = 200(0.385) = 77\ \text{J/°C}$ and $C_{\text{w}} = 300(4.18) = 1254\ \text{J/°C}$.</p>
+$$T_f = \frac{77(100) + 1254(20)}{77 + 1254} = \frac{7700 + 25080}{1331} \approx 24.6\ \text{°C}.$$
+<p>Check: the copper loses $77(75.4) \approx 5.8\ \text{kJ}$, and the water gains $1254(4.6) \approx 5.8\ \text{kJ}$. The water's large heat capacity keeps its temperature nearly unchanged.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>Calorimetry also works backward. A common lab task is finding an unknown specific heat. Suppose a $50.0\ \text{g}$ metal sample at $95.0\ \text{°C}$ is placed in $100\ \text{g}$ of water at $22.0\ \text{°C}$, and the system settles at $26.0\ \text{°C}$. Setting $Q_{\text{metal}} + Q_{\text{water}} = 0$:</p>
+$$50.0\,c_m(26.0 - 95.0) + 100(4.18)(26.0 - 22.0) = 0$$
+$$c_m = \frac{1672}{50.0 \times 69.0} \approx 0.485\ \text{J/g·°C}.$$
+<p><strong>A reliable procedure:</strong></p>
+<li>Identify the isolated system and confirm there is no phase change. If there is one, add latent-heat terms such as $mL$.</li>
+<li>Write $Q = mc(T_f - T_i)$ for every body. Always use final minus initial, so the signs take care of themselves.</li>
+<li>Set the sum of all $Q$ values to zero and solve for the unknown.</li>
+<li>Sanity check: $T_f$ must lie between the initial temperatures, and the hotter body's heat loss must equal the cooler body's heat gain in magnitude.</li>
+<p>In real experiments, the calorimeter cup absorbs some heat. This is handled by adding a term $C_{\text{cal}}(T_f - T_i)$ to the sum. Ignoring it makes the measured $T_f$ come out slightly low, because the cup absorbs part of the heat.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

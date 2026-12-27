@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,19 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="ideal-gas">Ideal Gas</h2>
-<p>The ideal gas law is one of the most useful approximations in physical science because it lets you predict how pressure, volume, temperature, and quantity of a gas relate to one another using a single equation:</p>
+<p>An <strong>ideal gas</strong> is a hypothetical gas whose particles have no volume of their own, exert no forces on one another, move randomly, and collide perfectly elastically (no net loss of kinetic energy). No real gas is exactly ideal, but most behave nearly ideally at <strong>low pressure</strong> and <strong>high temperature</strong>, where particles are far apart and moving too fast for attractions to matter much.</p>
+<p>Its behavior is summarized by the <strong>ideal gas law</strong>:</p>
 $$PV = nRT$$
-<p>Here $P$ is pressure, $V$ is volume, $n$ is the number of moles of gas, $T$ is absolute temperature (in kelvin), and $R$ is the universal gas constant ($8.314\ \text{J}\,\text{mol}^{-1}\text{K}^{-1}$, or equivalently $0.0821\ \text{L}\,\text{atm}\,\text{mol}^{-1}\text{K}^{-1}$). The "ideal" assumption is that gas particles have negligible volume and no intermolecular attractions — a good approximation for most gases at ordinary pressures and temperatures, though it breaks down at very high pressure or very low temperature, where real gases condense.</p>
-<p><strong>Worked example.</strong> Suppose you have 2.00 mol of an ideal gas confined to a 10.0 L tank at 300 K. What is the pressure?</p>
-<p>Solve the equation for $P$:</p>
-$$P = \frac{nRT}{V} = \frac{(2.00\ \text{mol})(0.0821\ \text{L atm mol}^{-1}\text{K}^{-1})(300\ \text{K})}{10.0\ \text{L}} \approx 4.93\ \text{atm}$$
-<p><strong>Problem-solving application.</strong> The real power of the ideal gas law is comparing two states of the same gas sample. If $n$ is constant, you can combine the law into the <strong>combined gas law</strong>:</p>
-$$\frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2}$$
-<p>For instance, a weather balloon released at ground level holds 800 L of helium at 1.00 atm and 293 K. As it rises, atmospheric pressure drops to 0.25 atm and temperature falls to 220 K. What is the new volume?</p>
-$$V_2 = V_1 \cdot \frac{P_1}{P_2} \cdot \frac{T_2}{T_1} = 800\ \text{L} \times \frac{1.00}{0.25} \times \frac{220}{293} \approx 2405\ \text{L}$$
-<p>The balloon expands roughly threefold — which is exactly why weather balloons are launched only partially inflated: engineers must design the envelope material to withstand this predictable expansion without bursting prematurely. This kind of before-and-after reasoning, holding $nR$ constant and tracking how the remaining variables trade off, is the core skill for applying the ideal gas law to real systems, from scuba tanks to internal combustion engines.</p>
+<p>Here $P$ is pressure, $V$ is volume, $n$ is the amount in moles, $T$ is absolute temperature in kelvin, and $R$ is the gas constant, $0.08206\ \text{L·atm·mol}^{-1}\text{·K}^{-1}$. Choose the value of $R$ that matches your units, and always convert Celsius to kelvin: $T = {}^\circ\text{C} + 273.15$.</p>
+<pre class="mermaid">flowchart LR
+    A[Real gas] --> B{Low P and high T?}
+    B -->|Yes| C[Particles far apart and fast]
+    C --> D[Use PV = nRT]
+    B -->|No| E[Volume and attractions matter]
+    E --> F[Use a real-gas model]</pre>
+<p><em>Deciding when the ideal gas approximation is reasonable.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p>What volume does $0.500$ mol of nitrogen occupy at $25.0\,^\circ\text{C}$ and $1.20$ atm?</p>
+<p>Convert the temperature: $T = 298.15$ K. Then solve for volume:</p>
+$$V = \frac{nRT}{P} = \frac{(0.500)(0.08206)(298.15)}{1.20} = 10.2\ \text{L}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A rigid aerosol can holds gas at $3.00$ atm and $20\,^\circ\text{C}$. It is left in a hot car and reaches $70\,^\circ\text{C}$. What is the new pressure?</p>
+<p><strong>Strategy:</strong> Identify what stays constant. The can is sealed ($n$ fixed) and rigid ($V$ fixed), so $P/T$ is constant:</p>
+$$\frac{P_1}{T_1} = \frac{P_2}{T_2}$$
+$$P_2 = (3.00\ \text{atm})\left(\frac{343\ \text{K}}{293\ \text{K}}\right) = 3.51\ \text{atm}$$
+<p><strong>Check:</strong> Heating makes particles hit the walls harder and more often, so pressure should rise, and it does. Using Celsius by mistake would predict $10.5$ atm, a serious error.</p>
+<p><strong>Know the limits:</strong> Near condensation, attractions pull particles together, lowering the pressure below the ideal prediction. At very high pressure, particle volume becomes significant, raising it above the prediction. Models such as the van der Waals equation correct for both effects.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

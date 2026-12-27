@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="cathode">Cathode</h2>
-<p>A cathode is the electrode at which reduction occurs — the site where a chemical species gains electrons. This definition holds regardless of whether you're looking at a battery, an electrolytic cell, a vacuum tube, or a diode, but the <em>polarity</em> of the cathode depends on whether the device is generating electrical energy (a galvanic cell, like a battery discharging) or consuming it (an electrolytic cell, like recharging a battery or electroplating metal). In a galvanic cell, the cathode is the positive terminal; in an electrolytic cell, it's the negative terminal. Students often try to memorize "cathode = positive" as a universal rule, which works for batteries in use but fails for electrolysis — the reliable anchor is always "reduction happens at the cathode," summarized by the mnemonic <em>"the cat gains"</em> (cathode = reduction = gain of electrons).</p>
-<p><strong>Worked example.</strong> Consider a standard alkaline battery (a galvanic cell) powering a flashlight. At the cathode, manganese dioxide is reduced: $\text{MnO}_2 + \text{H}_2\text{O} + e^- \rightarrow \text{MnOOH} + \text{OH}^-$. Electrons flow from the anode (zinc, being oxidized) through the external circuit — the flashlight bulb — to the cathode, where this reduction consumes them. Because the cathode is where electrons arrive and are consumed, and the flashlight is in "discharge" mode, this cathode is the battery's positive terminal.</p>
-<p><strong>Problem-solving application.</strong> Now consider electroplating a spoon with silver. Here you're forcing a non-spontaneous reaction using an external power source (electrolytic cell), so the polarity flips relative to a battery in use. To plate silver onto the spoon, you must make the spoon the cathode, so that $\text{Ag}^+ + e^- \rightarrow \text{Ag}(s)$ deposits silver metal onto its surface. If you mistakenly wired the spoon as the anode instead, it would oxidize and dissolve rather than gain a coating. This is the practical test to apply in any electrochemical setup: identify which electrode you want reduction (deposition, gas evolution, or ion discharge) to occur at, and connect the external circuit so that electrode is the cathode — then check whether the cell's mode (spontaneous vs. driven) tells you its actual voltage sign.</p>
+<p>The <strong>cathode</strong> is the electrode of an electrochemical cell at which <strong>reduction</strong> (gain of electrons) occurs. Electrons arrive at the cathode through the external wire and are taken up by a chemical species, often a metal ion in solution. The other electrode, the <strong>anode</strong>, is where oxidation occurs. A useful mnemonic is "<strong>red cat</strong>": <em>red</em>uction at the <em>cat</em>hode.</p>
+<p>The definition depends on the reaction, not on the sign of the terminal. In a <strong>galvanic</strong> cell, which produces electricity from a spontaneous reaction, the cathode is the positive terminal. In an <strong>electrolytic</strong> cell, where an external power supply forces a nonspontaneous reaction, the cathode is the negative terminal. In both, reduction happens there.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A galvanic cell is built from $\text{Ag}^+/\text{Ag}$ and $\text{Ni}^{2+}/\text{Ni}$ half-cells under standard conditions. Which metal is the cathode, and what is the cell voltage?</p>
+<p>The standard reduction potentials are:</p>
+$$\text{Ag}^+ + e^- \rightarrow \text{Ag} \qquad E^\circ = +0.80\ \text{V}$$
+$$\text{Ni}^{2+} + 2e^- \rightarrow \text{Ni} \qquad E^\circ = -0.25\ \text{V}$$
+<p>The half-reaction with the more positive $E^\circ$ proceeds as a reduction, so <strong>silver is the cathode</strong>. Nickel is the anode and is oxidized.</p>
+$$E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}} = 0.80 - (-0.25) = 1.05\ \text{V}$$
+<p>The balanced reaction is $\text{Ni} + 2\text{Ag}^+ \rightarrow \text{Ni}^{2+} + 2\text{Ag}$. Doubling the silver half-reaction balances the electrons but does <em>not</em> double its $E^\circ$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>In electroplating, the object to be coated is made the cathode. Suppose a current of $2.00\ \text{A}$ passes through a $\text{CuSO}_4$ solution for $30.0$ minutes. What mass of copper plates onto the cathode?</p>
+<li><strong>Find the charge:</strong> $Q = It = (2.00\ \text{A})(1800\ \text{s}) = 3600\ \text{C}$</li>
+<li><strong>Convert to moles of electrons</strong> using the Faraday constant: $n_{e^-} = \dfrac{3600\ \text{C}}{96{,}485\ \text{C/mol}} = 0.0373\ \text{mol}$</li>
+<li><strong>Apply the half-reaction</strong> $\text{Cu}^{2+} + 2e^- \rightarrow \text{Cu}$: $n_{\text{Cu}} = 0.0373/2 = 0.0187\ \text{mol}$</li>
+<li><strong>Convert to mass:</strong> $m = (0.01866\ \text{mol})(63.55\ \text{g/mol}) = 1.19\ \text{g}$</li>
+<p>This assumes that all the current goes into reducing copper. If some also reduced $\text{H}^+$ to hydrogen gas, the deposit would be lighter than calculated.</p>
+<p>For any cathode problem, first identify what is being reduced, then use its half-reaction to connect electrons to product.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

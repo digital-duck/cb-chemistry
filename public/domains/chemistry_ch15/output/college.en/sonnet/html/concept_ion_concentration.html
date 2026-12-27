@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="ion-concentration">Ion Concentration</h2>
-<p>Ion concentration measures how much of a dissolved charged species (an ion) is present in a given volume of solution, typically expressed in moles per liter, $\text{mol/L}$, denoted $M$. Because most chemical and biological reactions occur in solution, and because reaction rates, equilibrium positions, and electrical properties all depend on how many reactive particles are available, ion concentration is one of the most practically important quantities in chemistry. The defining relationship is simple:</p>
-$$C = \frac{n}{V}$$
-<p>where $C$ is molar concentration, $n$ is moles of the ion, and $V$ is the solution volume in liters.</p>
-<p><strong>Worked example.</strong> Suppose you dissolve $5.85\ \text{g}$ of table salt, $\text{NaCl}$, in enough water to make $500\ \text{mL}$ of solution. Sodium chloride's molar mass is about $58.5\ \text{g/mol}$, so you have $5.85 / 58.5 = 0.100\ \text{mol}$ of $\text{NaCl}$. Since $\text{NaCl}$ dissociates completely into $\text{Na}^+$ and $\text{Cl}^-$ in water, you get $0.100\ \text{mol}$ of each ion. Dividing by the volume, $0.500\ \text{L}$, gives $[\text{Na}^+] = [\text{Cl}^-] = 0.200\ M$. Notice that the ion concentration is not the same as the concentration of the original compound whenever dissociation produces more than one ion per formula unit — for example, $\text{CaCl}_2$ yields twice as many $\text{Cl}^-$ ions as $\text{Ca}^{2+}$ ions for every mole dissolved.</p>
-<p><strong>Problem-solving application.</strong> Ion concentration calculations become essential when you need to combine or dilute solutions — a routine task in labs, water treatment, and medicine (e.g., preparing intravenous saline at a precise concentration). The controlling tool is the dilution relationship $C_1 V_1 = C_2 V_2$, which follows directly from the fact that moles of solute don't change when you add solvent. For instance, if you have $2.0\ M$ $\text{KCl}$ stock solution and need $250\ \text{mL}$ of $0.50\ M$ $\text{KCl}$, solve for $V_1$: $V_1 = C_2 V_2 / C_1 = (0.50)(250)/2.0 = 62.5\ \text{mL}$ of stock, diluted to $250\ \text{mL}$ total. Mastering these calculations — converting mass to moles, accounting for dissociation stoichiometry, and applying dilution — is the practical foundation for later topics like reaction stoichiometry, pH calculation, and osmotic pressure, all of which depend on knowing exactly how many ions are present.</p>
+<p><strong>Definition.</strong> Ion concentration is the number of moles of a particular ion dissolved per liter of solution. It has units of mol/L, written M, and is shown with square brackets: $[\text{Cl}^-]$ means "the molarity of chloride ions."</p>
+<p>The ion concentration can differ from the concentration of the compound you dissolved. A soluble ionic compound separates into its ions, and the subscripts in its formula tell you how many of each you get:</p>
+$$\text{CaCl}_2(s) \rightarrow \text{Ca}^{2+}(aq) + 2\,\text{Cl}^-(aq)$$
+<p>So a $0.10\ \text{M}$ $\text{CaCl}_2$ solution has $[\text{Ca}^{2+}] = 0.10\ \text{M}$ and $[\text{Cl}^-] = 0.20\ \text{M}$. This rule assumes complete dissociation. Weak electrolytes, such as acetic acid, ionize only partially, so their ion concentrations must be found from equilibrium data.</p>
+<p><strong>Worked example.</strong> You dissolve $17.1\ \text{g}$ of aluminum sulfate, $\text{Al}_2(\text{SO}_4)_3$ (molar mass $342\ \text{g/mol}$), in enough water to make $500.\ \text{mL}$ of solution. Find each ion concentration.</p>
+<li>Moles of compound: $17.1\ \text{g} \div 342\ \text{g/mol} = 0.0500\ \text{mol}$</li>
+<li>Molarity of compound: $0.0500\ \text{mol} \div 0.500\ \text{L} = 0.100\ \text{M}$</li>
+<li>Apply the dissociation ratio, $\text{Al}_2(\text{SO}_4)_3 \rightarrow 2\,\text{Al}^{3+} + 3\,\text{SO}_4^{2-}$:</li>
+$$[\text{Al}^{3+}] = 0.200\ \text{M}, \qquad [\text{SO}_4^{2-}] = 0.300\ \text{M}$$
+<p><strong>Check:</strong> The solution must be electrically neutral. Positive charge is $3(0.200) = 0.600\ \text{M}$, and negative charge is $2(0.300) = 0.600\ \text{M}$. They match.</p>
+<p><strong>Problem-solving application: mixing solutions.</strong> Suppose you mix $100.\ \text{mL}$ of $0.200\ \text{M}$ $\text{NaCl}$ with $300.\ \text{mL}$ of $0.100\ \text{M}$ $\text{MgCl}_2$. What is $[\text{Cl}^-]$? Assume the volumes add.</p>
+<p>The key strategy is to <strong>add moles, not molarities</strong>.</p>
+<li>From $\text{NaCl}$: $(0.100\ \text{L})(0.200\ \text{M})(1) = 0.0200\ \text{mol Cl}^-$</li>
+<li>From $\text{MgCl}_2$: $(0.300\ \text{L})(0.100\ \text{M})(2) = 0.0600\ \text{mol Cl}^-$</li>
+$$[\text{Cl}^-] = \frac{0.0800\ \text{mol}}{0.400\ \text{L}} = 0.200\ \text{M}$$
+<p>The same approach works for any mixture without a reaction: find the moles of the ion from every source, then divide by the total volume. If ions react, for example by forming a precipitate, do the reaction stoichiometry first and then calculate what remains dissolved.</p>
+<p><strong>Try it:</strong> What is $[\text{Na}^+]$ in the mixture? Only $\text{NaCl}$ supplies sodium, so the answer is $0.0200\ \text{mol} \div 0.400\ \text{L} = 0.0500\ \text{M}$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch15: Equilibria of Other Reaction Classes (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

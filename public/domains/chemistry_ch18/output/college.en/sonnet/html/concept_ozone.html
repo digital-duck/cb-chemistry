@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ozone | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ozone">Ozone</h2>
+<p><strong>Ozone</strong>, $\mathrm{O_3}$, is an allotrope of oxygen: the same element as $\mathrm{O_2}$ in a different molecular form. It is a bent molecule (bond angle about $117^\circ$) with two equivalent O–O bonds, described by two resonance structures, giving each bond an order of about 1.5.</p>
+<p>Forming ozone from oxygen is endothermic:</p>
+$$3\,\mathrm{O_2(g)} \rightarrow 2\,\mathrm{O_3(g)} \qquad \Delta H^\circ = +285\ \text{kJ}$$
+<p>Ozone is therefore higher in energy than $\mathrm{O_2}$ and is a strong oxidizing agent. At ground level it is a harmful pollutant, but in the stratosphere it absorbs much of the Sun's ultraviolet (UV) radiation. It forms and breaks down there in a natural cycle:</p>
+$$\mathrm{O_2} \xrightarrow{h\nu} 2\,\mathrm{O} \qquad \mathrm{O + O_2 + M \rightarrow O_3 + M} \qquad \mathrm{O_3} \xrightarrow{h\nu} \mathrm{O_2 + O}$$
+<p>Here M is another molecule that carries away excess energy. Chlorine atoms from chlorofluorocarbons disrupt this balance catalytically: each atom can destroy many thousands of ozone molecules.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>What is the longest wavelength of light with enough energy to split ozone into $\mathrm{O_2}$ and O, if $\Delta H = 106.5$ kJ/mol?</strong></p>
+<p>The energy needed per mole of photons is $E = N_A hc/\lambda$. Solving for wavelength:</p>
+$$\lambda = \frac{N_A hc}{E} = \frac{0.1196\ \text{J m mol}^{-1}}{1.065 \times 10^{5}\ \text{J mol}^{-1}} = 1.12 \times 10^{-6}\ \text{m}$$
+<p>This is about 1120 nm, in the infrared. UV photons therefore carry more than enough energy. However, sufficient energy does not guarantee absorption: ozone's strongest absorption is at roughly 200–310 nm.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>A 10.0 L air sample (25 °C, 1 atm) from a room with an ozone generator is bubbled through aqueous KI. The iodine produced requires 1.50 mL of 0.00200 M $\mathrm{Na_2S_2O_3}$ to titrate. Find the ozone level in ppm by volume, assuming no other oxidants are present.</strong></p>
+<li>Write the reactions:</li>
+$$\mathrm{O_3 + 2I^- + H_2O \rightarrow O_2 + I_2 + 2OH^-}$$
+$$\mathrm{I_2 + 2S_2O_3^{2-} \rightarrow 2I^- + S_4O_6^{2-}}$$
+<li>Calculate moles of thiosulfate: $(0.00150\ \text{L})(0.00200\ \text{M}) = 3.00 \times 10^{-6}$ mol.</li>
+<li>Apply the mole ratios ($1\ \mathrm{O_3} : 1\ \mathrm{I_2} : 2\ \mathrm{S_2O_3^{2-}}$): $n_{\mathrm{O_3}} = 1.50 \times 10^{-6}$ mol.</li>
+<li>Find moles of air: $n = PV/RT = 0.409$ mol.</li>
+<li>Calculate the concentration:</li>
+$$\frac{1.50 \times 10^{-6}}{0.409} \times 10^{6} = 3.67\ \text{ppm}$$
+<p><strong>Interpretation:</strong> This far exceeds the U.S. OSHA workplace limit of 0.1 ppm (8-hour average), so the room is unsafe to occupy. The generator should be switched off and the space ventilated.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

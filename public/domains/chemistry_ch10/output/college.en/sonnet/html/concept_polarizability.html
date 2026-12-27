@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polarizability | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="polarizability">Polarizability</h2>
+<p><strong>Polarizability</strong> ($\alpha$) measures how easily an external electric field, such as one from a nearby ion, dipole, or fluctuating electron cloud, can distort a molecule's electron distribution. The distortion creates an <strong>induced dipole</strong>, which for modest fields is proportional to the field strength $E$:</p>
+$$\mu_{\text{ind}} = \alpha E$$
+<p>Polarizability generally increases with:</p>
+<li><strong>Number of electrons:</strong> more electrons can be displaced.</li>
+<li><strong>Size:</strong> outer electrons far from the nucleus are held less tightly.</li>
+<p>This matters because of <strong>London dispersion forces</strong>. A momentary uneven arrangement of electrons in one molecule induces a dipole in its neighbor, and the two dipoles attract. More polarizable molecules therefore usually attract each other more strongly. All molecules experience dispersion forces, including polar ones.</p>
+<pre class="mermaid">flowchart LR
+    A["More electrons, larger cloud"] --> B["Higher polarizability"]
+    B --> C["Stronger dispersion forces"]
+    D["Greater surface contact"] --> C
+    C --> E["Higher boiling point"]</pre>
+<p><em>How molecular size and shape influence boiling point through dispersion forces.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Why is $\mathrm{F_2}$ a gas, $\mathrm{Br_2}$ a liquid, and $\mathrm{I_2}$ a solid at room temperature?</strong></p>
+<li><strong>Identify the forces.</strong> All three are nonpolar, so dispersion forces are the main attraction.</li>
+<li><strong>Compare electron clouds.</strong> $\mathrm{F_2}$ has 18 electrons, $\mathrm{Br_2}$ has 70, and $\mathrm{I_2}$ has 106. Their valence electrons also lie progressively farther from the nuclei.</li>
+<li><strong>Connect to properties.</strong> Polarizability increases from $\mathrm{F_2}$ to $\mathrm{Br_2}$ to $\mathrm{I_2}$, so more energy is needed to separate neighboring molecules. The boiling points rise accordingly: about $-188\,^\circ\mathrm{C}$, $59\,^\circ\mathrm{C}$, and $184\,^\circ\mathrm{C}$.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Rank n-butane ($\mathrm{C_4H_{10}}$), n-pentane ($\mathrm{C_5H_{12}}$), and neopentane ($\mathrm{C_5H_{12}}$) by boiling point.</strong></p>
+<p><em>Strategy:</em> Compare electron count first, then shape.</p>
+<li>Both pentanes have 42 electrons, while butane has 34. This suggests the pentanes should boil higher.</li>
+<li>n-Pentane is an elongated chain, whereas neopentane is compact and nearly spherical. The chain allows more surface contact between neighbors, so its dispersion forces are stronger.</li>
+<p><em>Prediction:</em> n-butane < neopentane < n-pentane.</p>
+<p><em>Check:</em> The measured boiling points are about $-1\,^\circ\mathrm{C}$, $10\,^\circ\mathrm{C}$, and $36\,^\circ\mathrm{C}$.</p>
+<p><strong>Takeaway:</strong> When ranking boiling points, first check for hydrogen bonding and permanent dipoles. Among otherwise similar molecules, compare polarizability (electron count and size), then molecular shape. Shape can change the boiling point substantially even when two molecules have identical formulas.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

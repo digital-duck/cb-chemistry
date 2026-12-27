@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="chemistry">Chemistry</h2>
+<p><strong>Chemistry</strong> is the study of matter (anything that has mass and occupies space) and how it changes. Matter is built from <strong>atoms</strong>, the basic particles of the chemical elements. In a chemical reaction, such as burning natural gas or rusting iron, atoms are rearranged into new substances. They are neither created nor destroyed, so total mass is conserved.</p>
+<p>A balanced equation records this rearrangement. For the burning of methane, $\text{CH}_4$:</p>
+$$\text{CH}_4 + 2\text{O}_2 \rightarrow \text{CO}_2 + 2\text{H}_2\text{O}$$
+<p>Each side has one carbon, four hydrogen, and four oxygen atoms. The large numbers in front, called coefficients, give the ratio in which particles react and form. Changing a coefficient changes how many particles there are, not what they are.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Balance the equation for hydrogen burning in oxygen to form water.</strong></p>
+<li>Write the correct formulas:</li>
+$$\text{H}_2 + \text{O}_2 \rightarrow \text{H}_2\text{O}$$
+<li>Count atoms. The left side has two oxygen atoms, but the right has only one.</li>
+<li>Place a 2 before water to balance oxygen:</li>
+$$\text{H}_2 + \text{O}_2 \rightarrow 2\text{H}_2\text{O}$$
+<li>The right side now has four hydrogen atoms, so place a 2 before hydrogen:</li>
+$$2\text{H}_2 + \text{O}_2 \rightarrow 2\text{H}_2\text{O}$$
+<p>Both sides now have four hydrogen and two oxygen atoms. Never balance by changing the small subscripts: turning $\text{H}_2\text{O}$ into $\text{H}_2\text{O}_2$ would describe hydrogen peroxide, a different substance.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>You have 10 molecules of $\text{H}_2$ and 4 molecules of $\text{O}_2$. How many water molecules can form?</strong></p>
+<p>The balanced equation says that every 2 $\text{H}_2$ molecules need 1 $\text{O}_2$ molecule.</p>
+<li>Using all 10 hydrogen molecules would require 5 oxygen molecules.</li>
+<li>Only 4 are available, so oxygen runs out first.</li>
+<li>Those 4 oxygen molecules consume 8 hydrogen molecules and produce <strong>8 water molecules</strong>.</li>
+<li>Two hydrogen molecules are left over.</li>
+<p>Check by counting atoms. You started with 20 hydrogen and 8 oxygen atoms. The 8 water molecules contain 16 hydrogen and 8 oxygen atoms, and the leftover $\text{H}_2$ contains the other 4 hydrogen atoms.</p>
+<p>The same strategy of <strong>balancing, comparing ratios, and checking atoms</strong> helps chemists plan how much of each ingredient to use, so that costly materials are not wasted.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

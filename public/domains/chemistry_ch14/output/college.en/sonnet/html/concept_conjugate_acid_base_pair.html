@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="conjugate-acid-base-pair">Conjugate Acid Base Pair</h2>
-<p>According to the Brønsted-Lowry definition, an acid is a species that donates a proton ($\text{H}^+$), and a base is a species that accepts one. A <strong>conjugate acid-base pair</strong> consists of two species that differ from each other by exactly one proton: the acid on one side of a reaction and the base it becomes after losing that proton (or vice versa). Every acid has a conjugate base, and every base has a conjugate acid, formed simultaneously in the same reaction.</p>
-<p><strong>Worked example.</strong> Consider acetic acid dissolving in water:</p>
-$$\text{CH}_3\text{COOH} + \text{H}_2\text{O} \rightleftharpoons \text{CH}_3\text{COO}^- + \text{H}_3\text{O}^+$$
-<p>Here $\text{CH}_3\text{COOH}$ donates a proton to water, so it is the acid; its conjugate base is $\text{CH}_3\text{COO}^-$, the species left behind after losing $\text{H}^+$. Water accepts the proton, acting as the base; its conjugate acid is $\text{H}_3\text{O}^+$. Notice the two pairs: $\text{CH}_3\text{COOH}/\text{CH}_3\text{COO}^-$ and $\text{H}_2\text{O}/\text{H}_3\text{O}^+$. In each pair, the two members differ only by one $\text{H}^+$, and the reaction is reversible — the conjugate base can reclaim a proton to reform the acid, which is why a double arrow is used.</p>
-<p><strong>Problem-solving application.</strong> The main skill to practice is identifying conjugate pairs directly from a chemical equation, without needing to memorize which species is "supposed" to be the acid. Given any proton-transfer reaction, scan for a species that loses an $\text{H}$ atom (becoming the conjugate base) and match it with the species that gains that same $\text{H}$ (becoming the conjugate acid of whatever donated it). For example, in the reaction of ammonia with water,</p>
+<p>A <strong>conjugate acid-base pair</strong> consists of two species that differ by exactly one proton, $\text{H}^+$. When a Brønsted-Lowry acid donates a proton, what remains is its <strong>conjugate base</strong>. When a base accepts a proton, the product is its <strong>conjugate acid</strong>:</p>
+$$\text{HA} + \text{B} \rightleftharpoons \text{A}^- + \text{BH}^+$$
+<p>Here $\text{HA}/\text{A}^-$ is one pair and $\text{BH}^+/\text{B}$ is the other. Each pair has one member on each side of the equation. To find a conjugate base, remove one H and lower the charge by 1. To find a conjugate acid, add one H and raise the charge by 1.</p>
+<p>Strength within a pair is inversely related: the stronger the acid, the weaker its conjugate base. In water at 25 °C,</p>
+$$K_a \times K_b = K_w = 1.0 \times 10^{-14}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>Identify the conjugate pairs in</p>
 $$\text{NH}_3 + \text{H}_2\text{O} \rightleftharpoons \text{NH}_4^+ + \text{OH}^-$$
-<p>water is now the acid (donating $\text{H}^+$ to become $\text{OH}^-$), while ammonia is the base (accepting $\text{H}^+$ to become $\text{NH}_4^+$). This shows that water's role — acid or base — depends on its reaction partner, a property called amphoterism. Recognizing conjugate pairs is essential for predicting the direction of acid-base equilibria: a strong acid's conjugate base is weak, and a weak acid's conjugate base is comparatively stronger, which determines which side of the equilibrium is favored.</p>
+<li><strong>Track the proton.</strong> $\text{NH}_3$ becomes $\text{NH}_4^+$, so it gained a proton and is the base.</li>
+<li><strong>Find its partner.</strong> $\text{NH}_4^+$ is the conjugate acid of $\text{NH}_3$.</li>
+<li><strong>Check the other reactant.</strong> $\text{H}_2\text{O}$ becomes $\text{OH}^-$, so it lost a proton and is the acid. $\text{OH}^-$ is its conjugate base.</li>
+<p>The pairs are $\text{NH}_4^+/\text{NH}_3$ and $\text{H}_2\text{O}/\text{OH}^-$. Water can also act as a base, forming $\text{H}_3\text{O}^+$. A species that can either donate or accept a proton is called <strong>amphiprotic</strong>.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Acetic acid, $\text{CH}_3\text{COOH}$, has $K_a = 1.8 \times 10^{-5}$. Will a solution of sodium acetate be acidic, basic, or neutral? Find $K_b$ for acetate.</p>
+<p><strong>Solution:</strong> Sodium acetate dissociates into $\text{Na}^+$, which has a negligible effect on pH, and $\text{CH}_3\text{COO}^-$, the conjugate base of acetic acid. Acetate accepts protons from water:</p>
+$$\text{CH}_3\text{COO}^- + \text{H}_2\text{O} \rightleftharpoons \text{CH}_3\text{COOH} + \text{OH}^-$$
+<p>Because $\text{OH}^-$ forms, the solution is <strong>basic</strong>. The pair relationship gives</p>
+$$K_b = \frac{K_w}{K_a} = \frac{1.0 \times 10^{-14}}{1.8 \times 10^{-5}} = 5.6 \times 10^{-10}$$
+<p>The small $K_b$ shows that acetate is a weak base, so only a tiny fraction of it becomes protonated.</p>
+<p><strong>Watch for this trap:</strong> $\text{H}_2\text{SO}_4$ and $\text{SO}_4^{2-}$ are <em>not</em> a conjugate pair, because they differ by two protons. The pairs are $\text{H}_2\text{SO}_4/\text{HSO}_4^-$ and $\text{HSO}_4^-/\text{SO}_4^{2-}$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

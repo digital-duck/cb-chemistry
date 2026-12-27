@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,21 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="molar-concentration">Molar Concentration</h2>
-<p>Molar concentration, denoted $c$ or $[X]$, measures how much of a substance is dissolved in a given volume of solution. It is defined as</p>
+<p><strong>Molar concentration</strong> (or <strong>molarity</strong>) is the amount of a dissolved substance per liter of solution:</p>
 $$c = \frac{n}{V}$$
-<p>where $n$ is the amount of solute in moles and $V$ is the volume of solution in liters, giving units of mol/L, commonly written as M (molar). This definition is a ratio, not merely a label — it lets chemists convert freely between the amount of a substance and the volume needed to deliver it, which is the basis of every titration, dilution, and reaction-stoichiometry calculation in the laboratory.</p>
-<p><strong>Worked example.</strong> Suppose 5.85 g of sodium chloride (NaCl, molar mass 58.5 g/mol) is dissolved in enough water to make 500 mL of solution. First convert mass to moles:</p>
-$$n = \frac{5.85\ \text{g}}{58.5\ \text{g/mol}} = 0.100\ \text{mol}$$
-<p>Then convert volume to liters ($500\ \text{mL} = 0.500\ \text{L}$) and divide:</p>
-$$c = \frac{0.100\ \text{mol}}{0.500\ \text{L}} = 0.200\ \text{M}$$
-<p>The solution is 0.200 M NaCl.</p>
-<p><strong>Problem-solving application.</strong> Molar concentration becomes especially powerful when solutions are diluted or mixed, since the moles of solute stay fixed even as volume changes. This gives the dilution relation</p>
-$$c_1 V_1 = c_2 V_2$$
-<p>For instance, a chemist has 100 mL of a 6.0 M HCl stock solution and needs to prepare 1.0 L of 0.50 M HCl for a titration. Solving for the required stock volume:</p>
-$$V_1 = \frac{c_2 V_2}{c_1} = \frac{(0.50\ \text{M})(1.0\ \text{L})}{6.0\ \text{M}} = 0.083\ \text{L} = 83\ \text{mL}$$
-<p>So 83 mL of the concentrated stock is measured out and diluted with water up to 1.0 L. This same logic — tracking moles as the invariant quantity while volume and concentration trade off — underlies buffer preparation, serial dilutions in microbiology, and dosage calculations in pharmacology, making molar concentration one of the most practically load-bearing quantities in quantitative chemistry.</p>
+<p>Here $n$ is the amount of solute in moles and $V$ is the total volume of <em>solution</em> (not just the solvent) in liters. The unit, mol/L, is abbreviated M. Square brackets mean "molar concentration of," so $[\mathrm{I^-}] = 0.10\ \mathrm{M}$ describes a solution with 0.10 mol of iodide ions per liter.</p>
+<p>Concentration matters in kinetics because it measures how crowded the reacting particles are. In many reactions, raising a reactant's concentration makes collisions more frequent and speeds up the reaction. Because concentration is an amount <em>per volume</em>, a small sample and a large sample of the same well-mixed solution have the same molarity. However, molarity changes slightly with temperature as the solution expands or contracts.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>What is the molarity of a solution containing 3.40 g of hydrogen peroxide, $\mathrm{H_2O_2}$ (34.02 g/mol), in 250.0 mL of solution?</strong></p>
+<li>Convert mass to moles: $n = \dfrac{3.40\ \mathrm{g}}{34.02\ \mathrm{g/mol}} = 0.0999\ \mathrm{mol}$</li>
+<li>Convert volume to liters: $V = 0.2500\ \mathrm{L}$</li>
+<li>Divide: $[\mathrm{H_2O_2}] = \dfrac{0.0999\ \mathrm{mol}}{0.2500\ \mathrm{L}} = 0.400\ \mathrm{M}$</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>You mix 50.0 mL of 0.200 M KI with 50.0 mL of 0.100 M $\mathrm{K_2S_2O_8}$. The reaction is</strong></p>
+$$\mathrm{S_2O_8^{2-} + 3\,I^- \rightarrow 2\,SO_4^{2-} + I_3^-}$$
+<p><strong>After 20.0 s, $[\mathrm{S_2O_8^{2-}}]$ is 0.0460 M. Find $[\mathrm{I^-}]$ at that time.</strong></p>
+<p><strong>Step 1: Find the starting concentrations in the mixture.</strong> Each solute now occupies the combined volume, 0.1000 L (assuming volumes add). The moles of each solute come from rearranging the definition to $n = cV$:</p>
+$$[\mathrm{I^-}]_{\text{start}} = \frac{(0.200\ \mathrm{M})(0.0500\ \mathrm{L})}{0.1000\ \mathrm{L}} = 0.100\ \mathrm{M}$$
+$$[\mathrm{S_2O_8^{2-}}]_{\text{start}} = \frac{(0.100\ \mathrm{M})(0.0500\ \mathrm{L})}{0.1000\ \mathrm{L}} = 0.0500\ \mathrm{M}$$
+<p><strong>Step 2: Find how much peroxydisulfate reacted.</strong></p>
+$$0.0500\ \mathrm{M} - 0.0460\ \mathrm{M} = 0.0040\ \mathrm{M}$$
+<p><strong>Step 3: Apply stoichiometry.</strong> Three iodide ions are consumed for each peroxydisulfate ion. Because both are in the same solution volume, this mole ratio applies directly to their changes in molarity:</p>
+$$[\mathrm{I^-}] = 0.100 - 3(0.0040) = 0.088\ \mathrm{M}$$
+<p><strong>Strategy check:</strong> In mixing problems, calculate the concentrations in the combined solution <em>before</em> using stoichiometry. Using the stock-bottle values is a common error.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

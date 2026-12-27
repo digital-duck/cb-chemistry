@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,31 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="hydronium-ion">Hydronium Ion</h2>
-<p>Pure water is never made only of $H_2O$ molecules. A small fraction of them react with each other in a process called autoionization: one water molecule donates a proton ($H^+$) to another. The molecule that gains the proton becomes a hydronium ion, $H_3O^+$, while the one that lost it becomes a hydroxide ion, $OH^-$:</p>
-$$2\,H_2O \rightleftharpoons H_3O^+ + OH^-$$
-<p>A bare proton, $H^+$, is far too reactive to exist alone in water — it is essentially a hydrogen nucleus with no electrons. Instead, it immediately attaches to the lone pair of electrons on a neighboring water molecule's oxygen atom, forming $H_3O^+$. This is why chemists write "$H^+$(aq)" as shorthand but mean $H_3O^+$ in practice: acidity in water is really about hydronium concentration, not free protons.</p>
-<p><strong>Worked example.</strong> At $25^\circ\text{C}$, pure water has $[H_3O^+] = [OH^-] = 1.0 \times 10^{-7}\ \text{M}$, since the two ions are always produced in equal amounts by autoionization. This gives $\text{pH} = -\log(1.0\times10^{-7}) = 7.0$, the familiar neutral pH.</p>
-<p><strong>Problem-solving application.</strong> Suppose you dissolve hydrochloric acid in water so that $[H_3O^+] = 2.5 \times 10^{-3}\ \text{M}$. Two things follow. First, the pH is $-\log(2.5\times10^{-3}) \approx 2.60$ — noticeably acidic. Second, because water's ion product $K_w = [H_3O^+][OH^-] = 1.0\times10^{-14}$ holds at equilibrium regardless of what acid or base you add, you can immediately find the hydroxide concentration:</p>
-$$[OH^-] = \frac{K_w}{[H_3O^+]} = \frac{1.0\times10^{-14}}{2.5\times10^{-3}} = 4.0\times10^{-12}\ \text{M}$$
-<p>This is the key problem-solving move: given either ion concentration, you always know the other, because adding acid suppresses $[OH^-]$ even as it raises $[H_3O^+]$ — the two shift in opposite directions to keep their product constant. This relationship underlies pH calculations throughout acid–base chemistry, from titration curves to buffer design, and explains why "acidic" and "basic" solutions still contain both ions, just in very different proportions.</p>
+<p><strong>Definition.</strong> The hydronium ion, $\mathrm{H_3O^+}$, forms when a water molecule accepts a proton ($\mathrm{H^+}$) from an acid. A lone pair on oxygen becomes a new O–H bond, giving a trigonal pyramidal ion with a $+1$ charge. A bare proton does not persist in water, so "$\mathrm{H^+}(aq)$" is shorthand for hydronium, which is itself further hydrogen-bonded to neighboring water molecules.</p>
+<p>For a strong acid such as hydrochloric acid, proton transfer is essentially complete:</p>
+$$\mathrm{HCl}(aq) + \mathrm{H_2O}(l) \rightarrow \mathrm{H_3O^+}(aq) + \mathrm{Cl^-}(aq)$$
+<p>Water also transfers protons to itself (autoionization):</p>
+$$2\,\mathrm{H_2O}(l) \rightleftharpoons \mathrm{H_3O^+}(aq) + \mathrm{OH^-}(aq)$$
+<p>At $25\,^\circ\mathrm{C}$, $K_w = [\mathrm{H_3O^+}][\mathrm{OH^-}] = 1.0\times10^{-14}$, with concentrations expressed in mol/L. Acidity is reported as $\mathrm{pH} = -\log[\mathrm{H_3O^+}]$.</p>
+<pre class="mermaid">flowchart LR
+    A["HCl (proton donor)"] -->|"gives H+"| W["H2O (proton acceptor)"]
+    W --> H["H3O+ (hydronium)"]
+    A --> C["Cl- (conjugate base)"]</pre>
+<p><em>Proton transfer from an acid to water produces hydronium and the acid's conjugate base.</em></p>
+<p><strong>Worked example.</strong> Find $[\mathrm{H_3O^+}]$, $[\mathrm{OH^-}]$, and pH for $0.0050\ \mathrm{M}$ $\mathrm{HNO_3}$ at $25\,^\circ\mathrm{C}$.</p>
+<li>$\mathrm{HNO_3}$ is strong, so $[\mathrm{H_3O^+}] = 0.0050\ \mathrm{M}$. Water's own contribution is negligible.</li>
+<li>$[\mathrm{OH^-}] = \dfrac{1.0\times10^{-14}}{0.0050} = 2.0\times10^{-12}\ \mathrm{M}$.</li>
+<li>$\mathrm{pH} = -\log(0.0050) = 2.30$.</li>
+<p><strong>Problem-solving application.</strong> You mix $40.0\ \mathrm{mL}$ of $0.100\ \mathrm{M}$ HCl with $10.0\ \mathrm{mL}$ of $0.150\ \mathrm{M}$ NaOH. What is the final pH?</p>
+<p><em>Strategy:</em> Count moles, let neutralization run, then divide by the <strong>total</strong> volume.</p>
+<li>$\mathrm{H_3O^+}$: $(0.0400\ \mathrm{L})(0.100\ \mathrm{M}) = 4.00\times10^{-3}\ \mathrm{mol}$</li>
+<li>$\mathrm{OH^-}$: $(0.0100\ \mathrm{L})(0.150\ \mathrm{M}) = 1.50\times10^{-3}\ \mathrm{mol}$</li>
+<p>The reaction $\mathrm{H_3O^+} + \mathrm{OH^-} \rightarrow 2\,\mathrm{H_2O}$ leaves $2.50\times10^{-3}\ \mathrm{mol}$ of hydronium in $0.0500\ \mathrm{L}$:</p>
+$$[\mathrm{H_3O^+}] = 0.0500\ \mathrm{M}, \qquad \mathrm{pH} = 1.30$$
+<p><em>Check:</em> Acid was in excess, so an acidic pH makes sense. Forgetting the added volume is a common error.</p>
+<p><strong>Try it:</strong> What volume of that NaOH solution would exactly neutralize the original acid? (Answer: $26.7\ \mathrm{mL}$.)</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

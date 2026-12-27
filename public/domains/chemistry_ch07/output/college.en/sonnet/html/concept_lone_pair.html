@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="lone-pair">Lone Pair</h2>
-<p>A lone pair is a pair of valence electrons on an atom that is not shared with another atom in a bond. Every atom's valence electrons are either tied up in bonds (bonding pairs) or sitting on the atom by themselves (lone pairs), and both kinds count when you draw a Lewis structure or predict a molecule's geometry. Lone pairs matter because they occupy space around the central atom and repel other electron regions just as strongly as bonding pairs do — often more strongly, since they are held closer to the nucleus with no partner atom pulling them outward.</p>
-<p><strong>Worked example.</strong> Consider ammonia, $\text{NH}_3$. Nitrogen has 5 valence electrons. It forms three single bonds to hydrogen, using 3 electrons and leaving 2 electrons — one lone pair — on nitrogen. Counting electron domains around nitrogen: 3 bonding pairs + 1 lone pair = 4 total domains, so the electron geometry is tetrahedral. But molecular geometry only describes the positions of atoms, not lone pairs, so $\text{NH}_3$ is described as trigonal pyramidal. Compare this to water, $\text{H}_2\text{O}$: oxygen has 6 valence electrons, forms 2 bonds, leaving 2 lone pairs. That's still 4 total domains (tetrahedral electron geometry), but with 2 atoms and 2 lone pairs, the molecular shape is bent.</p>
-<p><strong>Problem-solving application.</strong> The key skill is using lone pairs to predict and explain bond angles. Because lone-pair electron clouds are more compact and repel neighboring domains more strongly than bonding pairs, each lone pair squeezes the bonding pairs closer together, shrinking angles below the ideal tetrahedral value of $109.5^\circ$. Methane ($\text{CH}_4$, 0 lone pairs) is exactly $109.5^\circ$; ammonia (1 lone pair) compresses to about $107^\circ$; water (2 lone pairs) compresses further to about $104.5^\circ$. So when you're asked to rank or predict bond angles across a series of related molecules, first count the lone pairs on the central atom — more lone pairs means smaller bond angles, and lone pairs also explain a molecule's polarity by pulling electron density (and dipole moment) toward themselves, away from the bonding regions.</p>
+<p>A <strong>lone pair</strong> (or nonbonding pair) is a pair of valence electrons that belongs to a single atom and is not shared in a bond with another atom. In a Lewis structure, it appears as two dots beside the atom's symbol. Although lone pairs do not hold atoms together, they strongly influence a molecule's shape, polarity, and reactivity.</p>
+<p>To count the lone pairs on an atom in a Lewis structure, use</p>
+$$\text{lone pairs} = \frac{V - B - FC}{2}$$
+<p>where $V$ is the number of valence electrons in the neutral atom, $B$ is the number of bonds to that atom (a double bond counts as 2), and $FC$ is its formal charge.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How many lone pairs are on the oxygen in water, and what shape is the molecule?</strong></p>
+<li>Oxygen has $V = 6$, forms two O–H bonds ($B = 2$), and has $FC = 0$.</li>
+<li>The number of lone pairs is $(6 - 2 - 0)/2 = 2$.</li>
+<li>Oxygen therefore has four <strong>electron domains</strong>: two bonding pairs and two lone pairs.</li>
+<li>VSEPR (valence-shell electron-pair repulsion) theory says these domains spread apart, roughly toward the corners of a tetrahedron.</li>
+<li>Molecular shape describes only the positions of the atoms, so water is <strong>bent</strong>.</li>
+<p>A lone pair is attracted by only one nucleus, so it spreads out more than a bonding pair and repels neighboring domains more strongly. This compresses the H–O–H angle from the ideal tetrahedral $109.5^\circ$ to about $104.5^\circ$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Compare $\text{NH}_3$ and $\text{NH}_4^+$. Which can accept a proton ($\text{H}^+$)?</strong></p>
+<p>For nitrogen in $\text{NH}_3$, the count is $(5 - 3 - 0)/2 = 1$ lone pair. In $\text{NH}_4^+$, it is $(5 - 4 - 1)/2 = 0$.</p>
+<p>Ammonia can donate its lone pair to $\text{H}^+$, which brings no electrons of its own:</p>
+$$\text{NH}_3 + \text{H}^+ \rightarrow \text{NH}_4^+$$
+<p>The new bond, in which one atom supplies both electrons, is called a <strong>coordinate covalent bond</strong>. Ammonia is thus a base, while $\text{NH}_4^+$ has no lone pair left to accept another proton.</p>
+<p>The shapes change too. Ammonia is <strong>trigonal pyramidal</strong> (about $107^\circ$), whereas ammonium is <strong>tetrahedral</strong> ($109.5^\circ$).</p>
+<p><strong>Strategy:</strong> Draw the Lewis structure, count lone pairs on the central atom, count all electron domains, and then determine the shape. To predict reactivity, look for an available lone pair that could be donated to an electron-poor species.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

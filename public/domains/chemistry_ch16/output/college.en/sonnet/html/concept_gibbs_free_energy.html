@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="gibbs-free-energy">Gibbs Free Energy</h2>
-<p>Gibbs free energy, denoted $G$, is the thermodynamic quantity that predicts whether a chemical or physical process will occur spontaneously at constant temperature and pressure — the conditions of nearly every reaction run in an open beaker or inside a living cell. You already know that reactions are governed by enthalpy $H$ (energy content) and entropy $S$ (disorder), and that these two often pull in opposite directions. Gibbs's contribution is to combine them into a single number that settles the trade-off:</p>
+<p><strong>Definition.</strong> You have already used enthalpy, $H$ (tracking heat exchanged at constant pressure), and entropy, $S$ (the dispersal of energy and matter). This section adds one new quantity that combines them, the <strong>Gibbs free energy</strong>:</p>
+$$G = H - TS$$
+<p>where $T$ is the temperature in kelvin. At constant temperature and pressure, its change is</p>
 $$\Delta G = \Delta H - T\Delta S$$
-<p>where $T$ is the absolute temperature in kelvin. This equation genuinely requires its mathematical form: spontaneity depends on a trade-off between two quantities with opposite signs, and only the algebraic combination — not a verbal description alone — tells you which one wins at a given temperature. The rule is simple: if $\Delta G < 0$, the process is spontaneous; if $\Delta G > 0$, it is non-spontaneous as written (it would need energy input); if $\Delta G = 0$, the system is at equilibrium.</p>
-<p><strong>Worked example.</strong> Consider ice melting: $\text{H}_2\text{O}(s) \rightarrow \text{H}_2\text{O}(l)$, with $\Delta H = +6.01\text{ kJ/mol}$ and $\Delta S = +22.0\text{ J/(mol·K)}$. At $T = 263\text{ K}$ (−10°C):</p>
-$$\Delta G = 6010\text{ J} - (263)(22.0\text{ J}) = 6010 - 5786 = +224\text{ J/mol}$$
-<p>Positive $\Delta G$ means ice does <em>not</em> melt spontaneously below freezing — consistent with observation. At $T = 283\text{ K}$ (+10°C):</p>
-$$\Delta G = 6010 - (283)(22.0) = 6010 - 6226 = -216\text{ J/mol}$$
-<p>Now $\Delta G$ is negative, so melting is spontaneous. The crossover point, where $\Delta G = 0$, gives $T = \Delta H/\Delta S = 6010/22.0 \approx 273\text{ K}$ — exactly $0°\text{C}$, the melting point.</p>
-<p><strong>Problem-solving application.</strong> This equation lets you predict a reaction's spontaneity across temperatures without running the experiment, and it explains why some endothermic reactions still occur (a large positive $\Delta S$ can outweigh a positive $\Delta H$ at high $T$). In biochemistry, cells couple non-spontaneous reactions (like protein synthesis, $\Delta G > 0$) to spontaneous ones (like ATP hydrolysis, $\Delta G < 0$) so that the net $\Delta G$ of the combined process is negative — the same arithmetic that governs ice and steam governs metabolism.</p>
+<p>The sign of $\Delta G$ tells you which way a process tends to go:</p>
+<li>$\Delta G < 0$: spontaneous in the forward direction</li>
+<li>$\Delta G > 0$: nonspontaneous forward (the reverse is spontaneous)</li>
+<li>$\Delta G = 0$: at equilibrium</li>
+<p>The equation weighs two familiar tendencies, releasing heat ($\Delta H < 0$) and increasing entropy ($\Delta S > 0$). Temperature sets how strongly the entropy change counts. "Spontaneous" means thermodynamically favorable, not fast.</p>
+<p><strong>Worked example.</strong> For the decomposition of limestone,</p>
+$$\text{CaCO}_3(s) \rightarrow \text{CaO}(s) + \text{CO}_2(g)$$
+<p>$\Delta H^\circ = +178\ \text{kJ/mol}$ and $\Delta S^\circ = +161\ \text{J/(mol·K)}$. Is it spontaneous at 298 K under standard conditions?</p>
+<p>Convert the entropy change to kilojoules so the units match: $\Delta S^\circ = 0.161\ \text{kJ/(mol·K)}$. Then</p>
+$$\Delta G^\circ = 178 - (298)(0.161) = +130\ \text{kJ/mol}$$
+<p>Because $\Delta G^\circ > 0$, limestone does not decompose appreciably at room temperature. This is why limestone buildings do not spontaneously turn into lime.</p>
+<p><strong>Problem-solving application.</strong> <em>Above what temperature must a lime kiln operate for decomposition to be spontaneous with</em> $\text{CO}_2$ <em>at 1 bar?</em></p>
+<p>The switch in direction occurs where $\Delta G^\circ = 0$. Assuming $\Delta H^\circ$ and $\Delta S^\circ$ change little with temperature,</p>
+$$T = \frac{\Delta H^\circ}{\Delta S^\circ} = \frac{178}{0.161} \approx 1110\ \text{K}$$
+<p>Above about 1110 K (roughly 830 °C), $\Delta G^\circ < 0$ and the reaction is favorable.</p>
+<p>The same reasoning classifies any reaction by its signs:</p>
+<p>| $\Delta H$ | $\Delta S$ | Spontaneous when | |---|---|---| | $-$ | $+$ | at all temperatures | | $+$ | $-$ | at no temperature | | $-$ | $-$ | at low temperature | | $+$ | $+$ | at high temperature |</p>
+<p><strong>Strategy:</strong> check the signs first to predict the behavior, convert all energy units to match, use kelvin, and then calculate. If your number contradicts the sign analysis, check the units of $\Delta S$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

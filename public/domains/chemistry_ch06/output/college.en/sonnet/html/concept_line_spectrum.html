@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="line-spectrum">Line Spectrum</h2>
-<p>When an element is heated to incandescence or excited by an electric discharge, it does not emit a continuous rainbow of colors. Instead, it emits light only at specific, discrete wavelengths, producing a pattern of bright lines when passed through a prism or diffraction grating. This pattern is called a line spectrum, and it serves as a unique fingerprint for each chemical element. No two elements produce the same set of lines, which is why spectroscopy is used to identify elements in stars, unknown compounds, and even distant galaxies.</p>
-<p>The physical origin of a line spectrum lies in the quantized energy levels of atoms. An electron in an atom can only occupy specific allowed energy states, not a continuum of energies. When an electron drops from a higher energy level to a lower one, the atom releases the energy difference as a single photon of light. Because only certain energy gaps exist between allowed levels, only certain amounts of light energy — and therefore only certain wavelengths — can be emitted. This is why the spectrum consists of sharp lines rather than a smooth band of color.</p>
-<p>For hydrogen, the simplest atom, these allowed energy levels are so well understood that the resulting wavelengths can be predicted directly with a single equation, the Rydberg formula:</p>
-$$\frac{1}{\lambda} = R_H\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right)$$
-<p>Here $\lambda$ is the wavelength of emitted light, $R_H \approx 1.097 \times 10^7 \, \text{m}^{-1}$ is the Rydberg constant, and $n_f$ and $n_i$ are whole numbers labeling the final and initial energy levels of the electron.</p>
-<p>Worked example: For the transition from $n_i = 3$ to $n_f = 2$ (part of hydrogen's visible Balmer series):</p>
-$$\frac{1}{\lambda} = 1.097\times10^7\left(\frac{1}{4}-\frac{1}{9}\right) = 1.524\times10^6 \, \text{m}^{-1}$$
-<p>giving $\lambda \approx 656 \, \text{nm}$, the well-known red line of hydrogen.</p>
-<p>Problem-solving application: If you observe an emission line at 486 nm, you can work backward using the Rydberg formula to test which combination of $n_i$ and $n_f$ produces that wavelength, confirming that the source is hydrogen and identifying the exact transition responsible. This same logic — matching observed wavelengths to known atomic transitions — is how astronomers determine the elemental composition of stars light-years away, using only the light that reaches their telescopes.</p>
+<p>A <strong>line spectrum</strong> (or emission line spectrum) is the set of discrete, sharp wavelengths of light emitted by excited gas-phase atoms. It appears as bright lines on a dark background, unlike the continuous rainbow produced by a hot solid.</p>
+<p>The lines follow from ideas you already know. An atom's electrons can occupy only certain energy levels. An electric discharge or flame raises an electron to a higher level, and when it drops back, the atom releases the energy difference as one photon:</p>
+$$\Delta E = E_{\text{upper}} - E_{\text{lower}} = \frac{hc}{\lambda}$$
+<p>Because only certain energy differences are possible, only certain wavelengths $\lambda$ appear. A larger energy drop gives a shorter wavelength. Each element has its own arrangement of levels, so its line pattern serves as a "fingerprint."</p>
+<p>The examples below use these energy levels of hydrogen, where $n$ numbers the level:</p>
+<p>| $n$ | 2 | 3 | 4 | 5 | |---|---|---|---|---| | Energy (eV) | −3.40 | −1.51 | −0.850 | −0.544 |</p>
+<p>For wavelength calculations, use $hc \approx 1240 \text{ eV·nm}$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>What wavelength is emitted when a hydrogen electron falls from $n = 3$ to $n = 2$?</strong></p>
+$$\Delta E = (-1.51) - (-3.40) = 1.89 \text{ eV}$$
+$$\lambda = \frac{hc}{\Delta E} = \frac{1240}{1.89} = 656 \text{ nm}$$
+<p>This is the red line in hydrogen's spectrum.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A hydrogen discharge tube shows a violet line at 434 nm. Which transition produces it?</strong></p>
+<li><strong>Identify the lower level.</strong> Hydrogen's visible lines come from drops that end at $n = 2$.</li>
+<li><strong>Find the photon energy:</strong></li>
+$$\Delta E = \frac{1240}{434} = 2.86 \text{ eV}$$
+<li><strong>Find the upper level's energy:</strong></li>
+$$E_{\text{upper}} = E_2 + \Delta E = -3.40 + 2.86 = -0.54 \text{ eV}$$
+<li><strong>Match it to the table.</strong> This is the $n = 5$ level, so the transition is $5 \rightarrow 2$.</li>
+<p><strong>Check:</strong> This drop is larger than $3 \rightarrow 2$, so its wavelength should be shorter than 656 nm, and it is.</p>
+<p>The same matching logic lets chemists identify elements in flame tests and astronomers determine the composition of glowing gas clouds: compare the observed lines with known laboratory patterns. A match across several lines is far more reliable than a single coincidence.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

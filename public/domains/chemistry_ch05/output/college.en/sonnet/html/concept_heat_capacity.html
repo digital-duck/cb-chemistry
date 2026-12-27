@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,27 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="heat-capacity">Heat Capacity</h2>
-<p>Heat capacity describes how much a substance's temperature changes when it absorbs or releases thermal energy. Formally, the heat capacity $C$ of an object is defined by</p>
-$$
-C = \frac{q}{\Delta T},
-$$
-<p>where $q$ is the heat energy transferred (in joules) and $\Delta T$ is the resulting temperature change (in kelvin or degrees Celsius, since the size of a degree is the same on both scales). Because heat capacity depends on the amount of material, chemists more often use <strong>specific heat capacity</strong>, $c$, defined per unit mass:</p>
-$$
-q = mc\Delta T,
-$$
-<p>where $m$ is mass. Specific heat capacity is an intensive property — it does not depend on how much substance you have — which makes it useful for identifying or comparing materials. Water, for example, has an unusually high specific heat capacity of $4.18\ \text{J/(g·°C)}$, meaning it takes a relatively large amount of energy to change its temperature. This is why large bodies of water moderate coastal climates.</p>
-<p><strong>Worked example.</strong> Suppose you heat 250 g of water from 20°C to 80°C. How much energy is required?</p>
-$$
-q = mc\Delta T = (250\ \text{g})(4.18\ \text{J/(g·°C)})(60\ \text{°C}) = 62{,}700\ \text{J} \approx 62.7\ \text{kJ}.
-$$
-<p><strong>Problem-solving application.</strong> Heat capacity problems often involve two objects reaching thermal equilibrium. In a closed system, no energy escapes to the surroundings, so the heat lost by the warmer object must equal the heat gained by the cooler one: $q_{\text{lost}} = q_{\text{gained}}$, or equivalently $m_1c_1\Delta T_1 = -m_2c_2\Delta T_2$.</p>
-<p>For instance, a 100 g piece of hot metal at 95°C is dropped into 150 g of water at 20°C, and the mixture settles at 25°C. To find the metal's specific heat, set the heat gained by the water equal to the heat lost by the metal, using $q = mc\Delta T$ for each side:</p>
-$$
-(150)(4.18)(25-20) = -(100)(c_{\text{metal}})(25-95).
-$$
-<p>The left side is the water's $q$; the right side is the metal's $q$, written with a negative sign because the metal's temperature drops. Solving gives $c_{\text{metal}} \approx (150)(4.18)(5) / (100 \times 70) \approx 0.448\ \text{J/(g·°C)}$ — close to the known specific heat of iron. This calorimetry technique, using measured temperature changes to back out an unknown thermal property, is a standard tool for identifying unknown materials or verifying energy conservation in a closed system.</p>
+<p><strong>Definition.</strong> The <strong>heat capacity</strong> $C$ of an object is the heat needed to change its temperature by $1\,^\circ\text{C}$ (equivalently, 1 K):</p>
+$$C = \frac{q}{\Delta T} \qquad \text{so} \qquad q = C\,\Delta T$$
+<p>Here $q$ is the heat absorbed ($q>0$) or released ($q<0$), and $\Delta T = T_\text{final} - T_\text{initial}$. The units are J/°C or J/K.</p>
+<p>Heat capacity is <strong>extensive</strong>: it depends on how much matter you have. A bathtub of water has a far larger $C$ than a cup of water. To compare <em>materials</em>, divide by the amount of substance:</p>
+<li><strong>Specific heat capacity</strong>, $c = C/m$, in J/(g·°C)</li>
+<li><strong>Molar heat capacity</strong>, $C_m = C/n$, in J/(mol·°C)</li>
+<p>This gives the working equation $q = mc\,\Delta T$. It applies when no phase change occurs and $c$ is roughly constant over the temperature range.</p>
+<pre class="mermaid">flowchart LR
+    A["Heat added, q"] --> B["Object with heat capacity C = mc"]
+    B --> C["Temperature change = q / C"]
+    D["Mass, m"] --> B
+    E["Specific heat, c"] --> B</pre>
+<p><em>Mass and specific heat set the heat capacity, which determines how much a given amount of heat changes the temperature.</em></p>
+<p><strong>Worked example.</strong> How much heat warms 250 g of water from $20.0\,^\circ\text{C}$ to $95.0\,^\circ\text{C}$? For liquid water, $c = 4.18$ J/(g·°C).</p>
+$$C = mc = (250)(4.18) = 1045\ \text{J/°C}$$
+$$q = C\,\Delta T = (1045)(75.0) = 7.84\times10^{4}\ \text{J} \approx 78.4\ \text{kJ}$$
+<p><strong>Problem-solving application: calorimetry.</strong> A 50.0 g metal block at $100.0\,^\circ\text{C}$ is dropped into 100.0 g of water at $22.0\,^\circ\text{C}$ in an insulated cup. The final temperature is $25.7\,^\circ\text{C}$. Identify the metal's specific heat.</p>
+<p><em>Strategy:</em> In an insulated system, heat lost by the metal equals heat gained by the water (we neglect the cup's heat capacity):</p>
+$$q_\text{metal} + q_\text{water} = 0$$
+<p><em>Water:</em> $q_w = (100.0)(4.18)(25.7-22.0) = +1547$ J</p>
+<p><em>Metal:</em> $\Delta T = 25.7 - 100.0 = -74.3\,^\circ\text{C}$, so</p>
+$$c_\text{metal} = \frac{-1547}{(50.0)(-74.3)} = 0.42\ \text{J/(g·°C)}$$
+<p>This is close to the value for iron or steel (about 0.45). The small shortfall could come from experimental error, such as heat absorbed by the cup or lost to the air.</p>
+<p><strong>Check your reasoning.</strong> The metal's temperature changed by about 74 °C, but the water's changed by under 4 °C. Water's heat capacity here (418 J/°C) is about 20 times the metal's (21 J/°C). This is also why large bodies of water moderate coastal climates.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

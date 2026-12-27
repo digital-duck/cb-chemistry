@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="enthalpy-change">Enthalpy Change</h2>
-<p>Enthalpy ($H$) is a measure of the total heat content of a system at constant pressure, defined as $H = U + PV$, where $U$ is internal energy, $P$ is pressure, and $V$ is volume. Because most chemical reactions occur in open containers exposed to constant atmospheric pressure, chemists rarely track internal energy directly — they track enthalpy change, $\Delta H$, which equals the heat absorbed or released by a reaction at constant pressure: $\Delta H = q_p$. A negative $\Delta H$ signals an exothermic reaction (heat released, energy flows to the surroundings), while a positive $\Delta H$ signals an endothermic reaction (heat absorbed from the surroundings). A key property of $\Delta H$ is that it depends only on the initial and final states of the system, not on the path taken to get there — a reaction broken into several steps has an overall $\Delta H$ equal to the sum of the $\Delta H$ values of the individual steps.</p>
-<p><strong>Worked example.</strong> Consider the combustion of methane:</p>
-$$\text{CH}_4(g) + 2\text{O}_2(g) \rightarrow \text{CO}_2(g) + 2\text{H}_2\text{O}(l), \quad \Delta H = -890.4 \text{ kJ/mol}$$
-<p>This tells us that burning one mole of methane releases 890.4 kJ of heat. Suppose a camping stove burns 32 g of methane (molar mass 16 g/mol, so 2 mol). The total heat released is:</p>
-$$\Delta H_{\text{total}} = 2 \text{ mol} \times (-890.4 \text{ kJ/mol}) = -1780.8 \text{ kJ}$$
-<p>That energy could, in principle, raise the temperature of about 4.25 L of water from room temperature to boiling, using $q = mc\Delta T$ with water's specific heat $c = 4.18 \text{ J/g·°C}$.</p>
-<p><strong>Problem-solving application.</strong> The path-independence of $\Delta H$ is the tool chemists use to calculate enthalpy changes for reactions that are difficult or dangerous to measure directly — this strategy is known as Hess's Law. For instance, to find $\Delta H$ for $\text{C(graphite)} + \frac{1}{2}\text{O}_2 \rightarrow \text{CO}$, a reaction hard to isolate from further oxidation to $\text{CO}_2$, one combines the known combustion enthalpies of graphite (to $\text{CO}_2$) and of CO (to $\text{CO}_2$), reversing and scaling equations as needed while flipping the sign of $\Delta H$ whenever a reaction is reversed. This additive strategy — decompose an unknown process into known steps, then sum the enthalpies — is the core problem-solving skill: engineers use it to estimate fuel efficiency, and biochemists use it to analyze metabolic pathways where each enzymatic step contributes its own $\Delta H$ to the overall energy balance of the cell.</p>
+<p><strong>Enthalpy change</strong>, $\Delta H$, is the heat absorbed or released by a system during a process at constant pressure:</p>
+$$\Delta H = q_p = H_{\text{final}} - H_{\text{initial}}$$
+<p>The sign describes heat flow from the system's point of view:</p>
+<li><strong>Exothermic</strong> ($\Delta H < 0$): the system releases heat, and the surroundings warm up. Combustion is an example.</li>
+<li><strong>Endothermic</strong> ($\Delta H > 0$): the system absorbs heat, and the surroundings cool. Melting ice is an example.</li>
+<p>A thermochemical equation pairs a balanced reaction with its $\Delta H$. Because enthalpy depends on the amount of substance, multiplying the equation by a factor multiplies $\Delta H$ by the same factor. Reversing the reaction flips the sign. Physical states matter, so always include them.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>How much heat is released when $8.00\ \text{g}$ of methane burns at constant pressure?</p>
+$$\text{CH}_4(g) + 2\,\text{O}_2(g) \rightarrow \text{CO}_2(g) + 2\,\text{H}_2\text{O}(l) \qquad \Delta H = -890\ \text{kJ}$$
+<p>Convert mass to moles, then use $\Delta H$ as a conversion factor:</p>
+$$n = \frac{8.00\ \text{g}}{16.04\ \text{g/mol}} = 0.499\ \text{mol}$$
+$$q_p = (0.499\ \text{mol})\left(\frac{-890\ \text{kJ}}{1\ \text{mol}}\right) = -444\ \text{kJ}$$
+<p>The reaction releases $444\ \text{kJ}$. The negative sign gives the direction of heat flow.</p>
+<h3 id="problem-solving-application-coffee-cup-calorimetry">Problem-Solving Application: Coffee-Cup Calorimetry</h3>
+<p>You mix $50.0\ \text{mL}$ of $1.00\ M$ HCl with $50.0\ \text{mL}$ of $1.00\ M$ NaOH in an insulated cup. The temperature rises from $21.0$ to $27.7\,^\circ\text{C}$. Find $\Delta H$ per mole of water formed.</p>
+<p><strong>Plan:</strong> Find the heat gained by the solution, reverse its sign to get the heat of reaction, then divide by moles. Assume the solution has the density and specific heat of water, and that the cup absorbs no heat.</p>
+$$q_{\text{soln}} = mc\Delta T = (100.\ \text{g})(4.18\ \text{J/g·}^\circ\text{C})(6.7\,^\circ\text{C}) = 2.8\ \text{kJ}$$
+$$q_{\text{rxn}} = -q_{\text{soln}} = -2.8\ \text{kJ}$$
+<p>Each reactant supplies $0.0500\ \text{mol}$, so $0.0500\ \text{mol}$ of water forms:</p>
+$$\Delta H = \frac{-2.8\ \text{kJ}}{0.0500\ \text{mol}} = -56\ \text{kJ/mol}$$
+<p><strong>Check:</strong> The solution warmed, so the reaction must be exothermic, which matches the negative sign. A common mistake is to report $q_{\text{soln}}$ as $\Delta H$, which gives the wrong sign.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

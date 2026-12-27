@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,18 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="water-autoionization">Water Autoionization</h2>
-<p>Even pure water conducts a tiny electric current, which tells us something surprising: water molecules react with each other. In this process, called autoionization, one water molecule transfers a proton to another:</p>
-$$\text{H}_2\text{O}(l) + \text{H}_2\text{O}(l) \rightleftharpoons \text{H}_3\text{O}^+(aq) + \text{OH}^-(aq)$$
-<p>Because this is an equilibrium, it has an equilibrium constant, denoted $K_w$. At 25°C, $K_w = 1.0 \times 10^{-14}$, defined as:</p>
-$$K_w = [\text{H}_3\text{O}^+][\text{OH}^-] = 1.0 \times 10^{-14}$$
-<p>This relationship is intrinsically quantitative — it's what allows us to convert between acidity and basicity — so the notation is essential here, not decorative. In pure water, the two ions form in a 1:1 ratio, so $[\text{H}_3\text{O}^+] = [\text{OH}^-] = 1.0 \times 10^{-7}\ \text{M}$.</p>
-<p><strong>Worked example.</strong> Suppose a solution has $[\text{OH}^-] = 2.0 \times 10^{-5}\ \text{M}$ (from dissolved NaOH). What is $[\text{H}_3\text{O}^+]$, and is the solution acidic or basic?</p>
-<p>Since $K_w$ must always hold, regardless of what's dissolved in the water:</p>
-$$[\text{H}_3\text{O}^+] = \frac{K_w}{[\text{OH}^-]} = \frac{1.0 \times 10^{-14}}{2.0 \times 10^{-5}} = 5.0 \times 10^{-10}\ \text{M}$$
-<p>Since $[\text{H}_3\text{O}^+] < 1.0 \times 10^{-7}\ \text{M}$, the solution is basic — consistent with adding a strong base.</p>
-<p><strong>Problem-solving application.</strong> The real power of $K_w$ is that it lets you find one ion concentration whenever you know the other — you never need to measure both directly. This matters in practical settings: a chemist testing wastewater might measure $[\text{H}_3\text{O}^+]$ with a pH probe and use $K_w$ to infer $[\text{OH}^-]$, which is harder to measure directly. It also explains why "neutral" doesn't always mean pH 7: at higher temperatures, $K_w$ increases (autoionization is endothermic), so neutral water — where $[\text{H}_3\text{O}^+] = [\text{OH}^-]$ still holds — has a pH slightly below 7. Try it yourself: at $60°C$, $K_w \approx 1.0 \times 10^{-13}$. What is the pH of neutral water at this temperature? (Answer: solve $[\text{H}_3\text{O}^+]^2 = 1.0\times10^{-13}$, giving pH $\approx 6.5$ — still neutral, just on a shifted scale.)</p>
+<p><strong>Water autoionization</strong> is the reaction in which one water molecule donates a proton to another, producing a hydronium ion and a hydroxide ion:</p>
+$$\mathrm{H_2O}(l) + \mathrm{H_2O}(l) \rightleftharpoons \mathrm{H_3O^+}(aq) + \mathrm{OH^-}(aq)$$
+<p>Water is therefore <strong>amphiprotic</strong>: it can act as both an acid and a base. The equilibrium lies far to the left. Because liquid water is the solvent, it is omitted from the equilibrium expression, leaving the <strong>ion-product constant</strong>:</p>
+$$K_w = [\mathrm{H_3O^+}][\mathrm{OH^-}] = 1.0 \times 10^{-14} \quad (25\,^\circ\mathrm{C})$$
+<p>Here concentrations are expressed relative to 1 M. This relationship holds in any dilute aqueous solution, whether acidic, basic, or neutral. Adding acid raises $[\mathrm{H_3O^+}]$, so $[\mathrm{OH^-}]$ must fall. A <strong>neutral</strong> solution is one in which the two concentrations are equal.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the pH of $2.5 \times 10^{-3}$ M NaOH at 25 °C.</p>
+<p>NaOH dissociates completely, so $[\mathrm{OH^-}] = 2.5 \times 10^{-3}$ M. Water's own contribution is negligible.</p>
+$$[\mathrm{H_3O^+}] = \frac{1.0 \times 10^{-14}}{2.5 \times 10^{-3}} = 4.0 \times 10^{-12}\ \mathrm{M}$$
+$$\mathrm{pH} = -\log(4.0 \times 10^{-12}) = 11.40$$
+<p>The result is well above 7, as expected for a base.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>When water matters.</strong> What is the pH of $1.0 \times 10^{-8}$ M HCl at 25 °C?</p>
+<p>The tempting answer, pH = 8, cannot be right: adding acid to water cannot make it basic. The acid is so dilute that autoionization must be included. Let $x = [\mathrm{H_3O^+}]$. Charge balance requires $x = [\mathrm{Cl^-}] + [\mathrm{OH^-}]$:</p>
+$$x = 1.0 \times 10^{-8} + \frac{1.0 \times 10^{-14}}{x}$$
+<p>Solving the resulting quadratic gives $x = 1.05 \times 10^{-7}$ M, so <strong>pH = 6.98</strong>, slightly acidic.</p>
+<p><strong>When temperature changes.</strong> Autoionization is endothermic, so heating increases $K_w$. At 50 °C, $K_w \approx 5.5 \times 10^{-14}$. For pure water:</p>
+$$[\mathrm{H_3O^+}] = \sqrt{5.5 \times 10^{-14}} = 2.3 \times 10^{-7}\ \mathrm{M}, \quad \mathrm{pH} = 6.63$$
+<p>This water is still neutral because $[\mathrm{H_3O^+}] = [\mathrm{OH^-}]$. "Neutral means pH 7" is true only near 25 °C.</p>
+<p><strong>Strategy:</strong> Use $K_w$ at the correct temperature. If the acid or base concentration is near $10^{-6}$ M or lower, check whether water's ions make a significant contribution.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

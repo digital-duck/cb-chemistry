@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,18 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="heat-flow">Heat Flow</h2>
-<p>Heat flow describes how thermal energy moves from a region of higher temperature to one of lower temperature. This isn't just a physics abstraction — it governs why your coffee cools, why a house loses warmth in winter, and why a CPU needs a heat sink. The rate at which heat moves depends on the temperature difference driving it, the material it passes through, and the geometry of that material. This single relationship is captured by Fourier's Law of heat conduction — one of the few cases in this topic where the underlying idea is genuinely mathematical, since it describes how energy flux responds to a temperature gradient rather than something you can fully capture with words alone.</p>
-<p>Fourier's Law states that the heat flux $q$ (energy per unit area per unit time) through a material is proportional to the negative temperature gradient:</p>
-$$q = -k \frac{dT}{dx}$$
-<p>Here $k$ is the thermal conductivity of the material — a fixed property that tells you how easily it conducts heat — and $\frac{dT}{dx}$ is how temperature changes with position along the direction of flow. The negative sign matters conceptually: heat flows from hot to cold, opposite the direction in which temperature increases.</p>
-<p><strong>Worked example.</strong> Suppose a metal rod, 2 meters long with conductivity $k = 200\ \text{W/(m·K)}$, has one end held at $100°C$ and the other at $20°C$, with the temperature settling into a constant, unchanging pattern along the rod. The temperature gradient is then uniform:</p>
-$$\frac{dT}{dx} = \frac{20 - 100}{2} = -40\ \text{°C/m}$$
-<p>The heat flux is:</p>
-$$q = -200 \times (-40) = 8000\ \text{W/m}^2$$
-<p>So every square meter of cross-section carries 8000 watts of heat from the hot end to the cold end.</p>
-<p><strong>Problem-solving application.</strong> Fourier's Law alone lets you reason about design choices without any new machinery. If you double the rod's length while holding the temperature difference fixed, the gradient — and therefore the flux — is cut in half; this is why longer conduction paths reduce heat loss, a principle used in choosing wall thickness for insulated buildings. If instead you swap in a material with lower $k$, such as replacing copper ($k \approx 400$) with a polymer ($k \approx 0.2$), the flux drops by three orders of magnitude, which is precisely why polymers make good thermal insulators and copper makes a good heat sink. Every one of these design decisions — thicker walls, better insulation, choice of heat-sink metal — is just this same equation applied with different numbers.</p>
+<p><strong>Heat flow</strong> is the transfer of thermal energy between objects, or between a system and its surroundings, because of a temperature difference. Heat, $q$, moves spontaneously from the hotter region to the colder one until both reach the same temperature (<strong>thermal equilibrium</strong>). By convention, $q>0$ when a system absorbs heat and $q<0$ when it releases heat.</p>
+<p>Heat is not the same as temperature. Temperature describes a system's state, while heat is energy in transit. For a substance that does not change phase,</p>
+$$q = mc\,\Delta T$$
+<p>where $m$ is mass, $c$ is specific heat capacity (the energy needed to warm 1 g of the substance by 1 °C), and $\Delta T = T_\text{final} - T_\text{initial}$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A 150 g piece of copper ($c = 0.385\ \text{J/g·°C}$) at 95.0 °C is dropped into 200 g of water ($c = 4.184\ \text{J/g·°C}$) at 20.0 °C in an insulated cup. Find the final temperature.</p>
+<p>Because no heat escapes, the heat lost by copper equals the heat gained by water:</p>
+$$q_\text{Cu} + q_\text{water} = 0$$
+$$(150)(0.385)(T_f - 95.0) + (200)(4.184)(T_f - 20.0) = 0$$
+<p>Solving gives $T_f = 24.8$ °C. The copper cools by about 70 °C, but the water warms by less than 5 °C because its heat capacity is far larger.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>You need to identify an unknown metal that is either aluminum ($c = 0.897\ \text{J/g·°C}$), iron ($0.449$), or copper ($0.385$). You heat a 100.0 g sample to 100.0 °C and transfer it to 150.0 g of water at 22.0 °C in an insulated cup. The final temperature is 31.8 °C.</p>
+<p><strong>Step 1: Find the heat gained by the water.</strong></p>
+$$q_\text{water} = (150.0)(4.184)(31.8 - 22.0) = 6150\ \text{J}$$
+<p><strong>Step 2: Apply the heat balance.</strong> The metal released this energy, so $q_\text{metal} = -6150$ J.</p>
+<p><strong>Step 3: Solve for the metal's specific heat.</strong></p>
+$$c = \frac{q_\text{metal}}{m\,\Delta T} = \frac{-6150}{(100.0)(31.8 - 100.0)} = 0.902\ \text{J/g·°C}$$
+<p>The metal is most likely aluminum.</p>
+<p><strong>Interpret and check.</strong> A real cup absorbs some heat and leaks some to the room. If you count only the heat gained by the water, you will usually underestimate the heat released by the metal, so the calculated $c$ will be too low. A lid and better insulation would reduce this error. When solving heat-flow problems, first identify what loses energy and what gains it, then check that the signs of your $q$ values agree.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

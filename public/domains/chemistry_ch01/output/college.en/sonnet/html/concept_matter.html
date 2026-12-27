@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,30 +43,21 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="matter">Matter</h2>
-<p><strong>Definition.</strong> In classical physics, <em>matter</em> is any substance that possesses mass and occupies volume, thereby exhibiting inertia and interacting through gravitational and electromagnetic forces. Formally, a body of matter is characterized by a mass density function $\rho(\mathbf{r}, t)$, defined so that the total mass in a region $V$ is</p>
-$$
-m = \int_V \rho(\mathbf{r}, t)\, dV.
-$$
-<p>Matter is distinguished from massless fields (such as electromagnetic radiation in vacuum) by satisfying $\rho > 0$ almost everywhere in its occupied domain, and by obeying conservation of mass, expressed locally via the continuity equation.</p>
-<p><strong>Worked example.</strong> Consider a thin rod of length $L$ with linear mass density $\lambda(x) = \lambda_0\left(1 + \dfrac{x}{L}\right)$ for $x \in [0, L]$. The total mass is</p>
-$$
-m = \int_0^L \lambda_0\left(1 + \frac{x}{L}\right) dx = \lambda_0\left[x + \frac{x^2}{2L}\right]_0^L = \frac{3}{2}\lambda_0 L.
-$$
-<p>This illustrates how the abstract definition of matter as mass-bearing substance reduces to an integral computation once a density function is specified.</p>
-<p><strong>Key theorem (Conservation of Mass).</strong> For a closed system with no mass flux across its boundary $\partial V$, the total mass is conserved:</p>
-$$
-\frac{d}{dt}\int_V \rho\, dV = -\oint_{\partial V} \rho\, \mathbf{v}\cdot \mathbf{n}\, dA = 0,
-$$
-<p>which follows from the divergence theorem applied to the continuity equation $\partial_t \rho + \nabla\cdot(\rho\mathbf{v}) = 0$.</p>
-<p><strong>Lab cell (SymPy).</strong></p>
-<pre><code>import sympy as sp
-
-x, L, lam0 = sp.symbols('x L lambda_0', positive=True)
-lam = lam0 * (1 + x/L)
-mass = sp.integrate(lam, (x, 0, L))
-print(sp.simplify(mass))  # 3*L*lambda_0/2</code></pre>
+<p>Matter is anything that has mass and occupies space. Every object you can touch, weigh, or contain in a jar — air, water, rock, your own body — qualifies as matter. According to atomic theory, all matter is composed of atoms: discrete particles of roughly $10^{-10}$ m in diameter that combine to form molecules and, ultimately, every observable substance. Matter exists in distinct physical states — solid, liquid, gas, and plasma — depending on how tightly its particles are bound and how much energy they carry. In a solid, atoms vibrate in fixed positions; in a liquid, they move past one another while staying in contact; in a gas, they move independently and spread to fill available space.</p>
+<p>A useful way to apply this concept is through the idea of conservation of mass: in any physical or chemical process, matter is neither created nor destroyed, only rearranged. Consider dissolving 5 g of salt in 100 g of water. The resulting saltwater solution has a mass of exactly 105 g — the salt hasn't vanished, it has dispersed at the atomic level among the water molecules. This principle lets chemists predict the outcomes of reactions: if 12 g of carbon reacts completely with oxygen to form carbon dioxide, the mass of $\text{CO}_2$ produced must equal the combined mass of carbon and oxygen consumed, since no atoms are lost.</p>
+<p>This idea becomes a practical problem-solving tool in chemistry. Suppose 10 g of ice melts into liquid water and then evaporates into vapor. Although the substance changes state — appearance, volume, and density all shift dramatically — the mass remains 10 g throughout, because no atoms have been added or removed, only their arrangement and spacing have changed. Recognizing this distinction between a change in state (physical change, same substance) and a change in composition (chemical change, new substances formed) is essential for correctly tracking matter through any process, from a melting ice cube to a rusting nail.</p>
+<pre class="mermaid">graph TD
+    A[Matter] --> B[Solid: fixed positions]
+    A --> C[Liquid: particles slide past each other]
+    A --> D[Gas: particles move independently]
+    A --> E[Plasma: ionized particles]
+    B -->|melting| C
+    C -->|freezing| B
+    C -->|evaporation| D
+    D -->|condensation| C</pre>
+<p><em>The four common states of matter and the transitions between them, driven by changes in particle energy and arrangement.</em></p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

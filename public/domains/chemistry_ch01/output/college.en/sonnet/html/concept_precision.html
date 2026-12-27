@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,31 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="precision">Precision</h2>
-<p><strong>Definition.</strong> Precision refers to the degree of reproducibility or agreement among repeated measurements of the same quantity under unchanged conditions. Formally, if $x_1, x_2, \ldots, x_n$ are independent measurements of a fixed quantity, precision is inversely related to the dispersion of these values, commonly quantified by the sample standard deviation</p>
-$$
-s = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2}, \qquad \bar{x} = \frac{1}{n}\sum_{i=1}^n x_i.
-$$
-<p>A small $s$ indicates high precision; a large $s$ indicates low precision. Precision concerns the <em>spread</em> of measurements around their own mean and is distinct from accuracy, which concerns the closeness of that mean to the true value $\mu$.</p>
-<p><strong>Worked example.</strong> Suppose a student measures the period of a pendulum five times, obtaining $T = 2.01, 2.03, 1.99, 2.02, 2.00$ seconds. The mean is $\bar{T} = 2.010$ s. Computing the sample standard deviation yields $s \approx 0.0158$ s. Since the values cluster tightly around $\bar{T}$, the measurements are precise, regardless of whether $\bar{T}$ equals the pendulum's true period.</p>
-<p><strong>Key theorem.</strong> <em>Bias–variance decomposition of mean squared error.</em> For an estimator $\hat{\theta}$ of a parameter $\theta$,</p>
-$$
-\mathbb{E}\big[(\hat{\theta} - \theta)^2\big] = \underbrace{\big(\mathbb{E}[\hat{\theta}] - \theta\big)^2}_{\text{bias}^2 \,(\text{accuracy})} + \underbrace{\operatorname{Var}(\hat{\theta})}_{\text{precision}}.
-$$
-<p>This identity formalizes the separation between accuracy (bias) and precision (variance): total measurement error decomposes exactly into these two independent contributions, and eliminating one does not guarantee eliminating the other.</p>
-<p><strong>Lab cell (SymPy).</strong></p>
-<pre><code>import sympy as sp
-
-data = [2.01, 2.03, 1.99, 2.02, 2.00]
-n = len(data)
-mean = sp.Rational(sum(data), n).evalf()
-
-variance = sum((sp.Rational(x) - mean)**2 for x in data) / (n - 1)
-std_dev = sp.sqrt(variance)
-
-print(f"Mean: {mean}")
-print(f"Sample standard deviation (precision measure): {std_dev.evalf()}")</code></pre>
+<p><strong>Precision</strong> is the degree to which repeated measurements of the same quantity, made under the same conditions, agree with one another. It describes the <em>spread</em> of your data, not whether the data are correct. Closeness to the true or accepted value is <strong>accuracy</strong>. A balance that reads 5.21 g, 5.21 g, and 5.22 g for a 5.00 g standard is precise but not accurate, which suggests a <strong>systematic error</strong> such as poor calibration. Scatter between trials reflects <strong>random error</strong>.</p>
+<p>Two common measures of precision are the <strong>range</strong> (largest minus smallest) and the <strong>sample standard deviation</strong>:</p>
+$$s=\sqrt{\frac{\sum (x_i-\bar{x})^2}{n-1}}$$
+<p>Here $x_i$ is each measurement, $\bar{x}$ is the mean, and $n$ is the number of trials. A smaller $s$ means higher precision.</p>
+<pre class="mermaid">flowchart TD
+    A[Repeated measurements] --> B{Close to each other?}
+    B -->|Yes| C[Precise]
+    B -->|No| D[Imprecise: large random error]
+    C --> E{Close to accepted value?}
+    E -->|Yes| F[Precise and accurate]
+    E -->|No| G[Precise, not accurate: systematic error]</pre>
+<p><em>Checking precision (agreement among trials) separately from accuracy (agreement with the accepted value).</em></p>
+<h3 id="worked-example">Worked example</h3>
+<p>Two students each measure the volume of the same liquid sample three times. Its accepted volume is 25.00 mL.</p>
+<li>Student A: 24.0, 25.1, 25.9 mL</li>
+<li>Student B: 24.31, 24.33, 24.32 mL</li>
+<p>For Student A, $\bar{x}=25.0$ mL and</p>
+$$s=\sqrt{\frac{(-1.0)^2+(0.1)^2+(0.9)^2}{2}}\approx 0.95\ \text{mL}$$
+<p>For Student B, $\bar{x}=24.32$ mL and</p>
+$$s=\sqrt{\frac{(-0.01)^2+(0.01)^2+0^2}{2}}= 0.01\ \text{mL}$$
+<p>Student B is far more precise. Student A's mean, however, is more accurate.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> What should Student B do to improve their results?</p>
+<p><strong>Reasoning:</strong> The small $s$ shows that B's technique is consistent. The mean is low by $25.00-24.32=0.68$ mL, much larger than the scatter, so random error cannot plausibly explain it. Look for a systematic cause, such as a miscalibrated pipette or consistently reading the meniscus from the wrong angle. Repeating more trials with the same setup will not remove this bias. Calibrating the glassware or correcting the reading technique can.</p>
+<p><strong>Reporting tip:</strong> Recorded digits should reflect the instrument's resolution. Writing 24.32 mL claims finer measurement than writing 24 mL. However, many displayed digits do not by themselves guarantee that repeated trials will agree.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

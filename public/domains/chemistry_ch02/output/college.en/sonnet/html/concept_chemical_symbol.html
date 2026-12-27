@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="chemical-symbol">Chemical Symbol</h2>
-<p>A chemical symbol is a one- or two-letter abbreviation that identifies a chemical element, standardized by the International Union of Pure and Applied Chemistry (IUPAC). Every symbol begins with a capital letter, and if a second letter is present, it is always lowercase — this capitalization rule exists specifically so that multi-symbol groups can be parsed unambiguously. For example, "Co" is cobalt (one element), while "CO" is carbon monoxide (carbon plus oxygen). Symbols derive from English names (H for hydrogen, O for oxygen) or from Latin or other historical names (Na for <em>natrium</em>, sodium; Fe for <em>ferrum</em>, iron; W for <em>wolfram</em>, tungsten), reflecting the discovery history of each element rather than any systematic pattern.</p>
-<p><strong>Worked example.</strong> Consider the label "NaCl" on a container. Applying the capitalization rule, you parse this as Na (one symbol, capital N + lowercase a) followed by Cl (capital C + lowercase l) — sodium and chlorine, the two elements in table salt. Contrast this with "CO2": here C stands alone as carbon, O stands alone as oxygen, and the subscript 2 indicates two oxygen atoms bonded to one carbon atom — carbon dioxide. If capitalization were ignored, "CO" could be misread as "Co" (cobalt), which is why the rule is enforced strictly.</p>
-<p><strong>Problem-solving application.</strong> Chemical symbols function as a compact code that lets you decompose any formula into its constituent elements, which is the first step in tasks like computing molar mass, balancing equations, or predicting reactivity from an element's position on the periodic table. Suppose you are given the formula for glucose, $\text{C}_6\text{H}_{12}\text{O}_6$, and asked to find its molar mass. You first parse the symbols — C, H, O — confirming three distinct elements, then look up each element's atomic mass (approximately 12.01, 1.01, and 16.00 g/mol respectively) and multiply by the subscript count before summing: $6(12.01) + 12(1.01) + 6(16.00) \approx 180.16$ g/mol. This same parsing skill scales to more complex formulas, such as distinguishing "CuSO4" (copper sulfate: Cu, S, O) from a formula containing "Co" — a common source of error for students who misread capitalization. In practice, fluency with chemical symbols is a prerequisite for nearly every quantitative task in chemistry, from stoichiometry to writing balanced reaction equations.</p>
+<p>A <strong>chemical symbol</strong> is a short abbreviation that represents an element, either the element in general or one atom of it in a formula. All 118 named elements have one- or two-letter symbols. Three-letter symbols are temporary placeholders for elements not yet officially named, such as $\text{Uue}$ (ununennium, element 119).</p>
+<p>Three rules govern how symbols are read and written:</p>
+<li><strong>The first letter is always capitalized; any others are lowercase.</strong> $\text{Co}$ is cobalt, but $\text{CO}$ is carbon monoxide, a compound of carbon and oxygen.</li>
+<li><strong>Symbols do not always match English names.</strong> Some come from Latin or other languages: sodium is $\text{Na}$ (<em>natrium</em>), iron is $\text{Fe}$ (<em>ferrum</em>), and tungsten is $\text{W}$ (<em>wolfram</em>).</li>
+<li><strong>Numbers around a symbol add information.</strong> In ${}^{A}_{Z}\text{X}^{q}$, $\text{X}$ is the symbol, $Z$ is the atomic number (protons), $A$ is the mass number (protons plus neutrons), and $q$ is the charge. A subscript to the <em>right</em>, as in $\text{O}_2$, counts atoms.</li>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How many protons, neutrons, and electrons are in ${}^{56}_{26}\text{Fe}^{3+}$?</strong></p>
+<li><strong>Protons:</strong> $Z = 26$, which identifies the element as iron.</li>
+<li><strong>Neutrons:</strong> $A - Z = 56 - 26 = 30$.</li>
+<li><strong>Electrons:</strong> A $3+$ charge means three electrons have been lost, so $26 - 3 = 23$.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Count the atoms of each element in one formula unit of $\text{Ca(NO}_3)_2$, then find its molar mass.</strong></p>
+<p><em>Step 1: Split the formula into symbols.</em> Each capital letter starts a new symbol, giving $\text{Ca}$ (calcium), $\text{N}$ (nitrogen), and $\text{O}$ (oxygen).</p>
+<p><em>Step 2: Apply the subscripts.</em> The subscript outside the parentheses multiplies everything inside:</p>
+<li>$\text{Ca}$: $1$</li>
+<li>$\text{N}$: $1 \times 2 = 2$</li>
+<li>$\text{O}$: $3 \times 2 = 6$</li>
+<p><em>Step 3: Use each symbol to look up its atomic mass on the periodic table.</em></p>
+$$M = 40.08 + 2(14.01) + 6(16.00) = 164.10\ \text{g/mol}$$
+<p><strong>Check your reading:</strong> A common error is to see $\text{Ca}$ as carbon plus some element "a." Because lowercase letters never begin a symbol, $\text{a}$ must belong to the $\text{C}$ before it.</p>
+<p><strong>Try it:</strong> How many elements are present in $\text{CoCl}_2$ compared with $\text{COCl}_2$? The first contains two (cobalt and chlorine). The second contains three (carbon, oxygen, and chlorine) and is phosgene, a highly toxic gas. One change in capitalization describes an entirely different substance.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

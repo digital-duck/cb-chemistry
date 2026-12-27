@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homogeneous Catalyst | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="homogeneous-catalyst">Homogeneous Catalyst</h2>
+<p><strong>Definition.</strong> A <strong>homogeneous catalyst</strong> is a catalyst in the same phase as the reactants, most often dissolved in a liquid solution or mixed in a gas. It reacts with a reactant to form a transient <strong>intermediate</strong>, which then reacts further to give the product and regenerate the catalyst. By providing a pathway with a lower activation energy $E_a$, it speeds up both the forward and reverse reactions without changing $\Delta H$, $\Delta G$, or the equilibrium constant. Because every catalyst particle is dispersed among the reactants, homogeneous catalysts are often highly active and selective, but recovering them from the product can be difficult.</p>
+<p><strong>Worked example.</strong> In aqueous solution, iodide ion catalyzes the decomposition of hydrogen peroxide:</p>
+$$\text{Step 1 (slow): } \ce{H2O2 + I- -> H2O + IO-}$$
+$$\text{Step 2 (fast): } \ce{H2O2 + IO- -> H2O + O2 + I-}$$
+<p>Adding the steps and canceling species that appear on both sides gives</p>
+$$\ce{2H2O2 -> 2H2O + O2}$$
+<p>$\ce{I-}$ is the <strong>catalyst</strong>: it is consumed first and regenerated later. $\ce{IO-}$ is the <strong>intermediate</strong>: it is produced first and consumed later. Since step 1 is rate-determining, the rate law is</p>
+$$\text{rate} = k[\ce{H2O2}][\ce{I-}]$$
+<p>The catalyst appears in the rate law even though it is absent from the overall equation.</p>
+<pre class="mermaid">flowchart LR
+    A["I⁻ (catalyst)"] -->|"+ H₂O₂ (slow), releases H₂O"| B["IO⁻ (intermediate)"]
+    B -->|"+ H₂O₂ (fast), releases H₂O and O₂"| A</pre>
+<p><em>The catalytic cycle: iodide is converted to hypoiodite and then regenerated.</em></p>
+<p><strong>Problem-solving application.</strong> A solution has $[\ce{H2O2}] = 0.50\ \text{M}$ and $[\ce{I-}] = 0.020\ \text{M}$. The initial rate of $\ce{H2O2}$ disappearance is $2.3 \times 10^{-4}\ \text{M s}^{-1}$. Find the observed rate constant, then predict the rate if $[\ce{I-}]$ is doubled.</p>
+<p>Here, define the rate as $-\Delta[\ce{H2O2}]/\Delta t = k_{\text{obs}}[\ce{H2O2}][\ce{I-}]$. Then</p>
+$$k_{\text{obs}} = \frac{2.3 \times 10^{-4}}{(0.50)(0.020)} = 2.3 \times 10^{-2}\ \text{M}^{-1}\text{s}^{-1}$$
+<p>Doubling $[\ce{I-}]$ to $0.040\ \text{M}$ doubles the initial rate to $4.6 \times 10^{-4}\ \text{M s}^{-1}$. The final amount of $\ce{O2}$ is unchanged, because it depends on how much $\ce{H2O2}$ you started with; the catalyst only gets you there sooner.</p>
+<p><strong>Strategy for any mechanism:</strong> a species that enters first and reappears later is a catalyst; one that is formed first and used up later is an intermediate. Then check phases: if the catalyst shares the reactants' phase, it is homogeneous.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

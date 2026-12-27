@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,18 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="amount-of-substance">Amount Of Substance</h2>
-<p><strong>Definition.</strong> Amount of substance is a measure of how many elementary entities—atoms, molecules, ions, or specified particles—are present in a sample. Its SI unit is the mole (mol), defined so that one mole contains exactly $6.02214076 \times 10^{23}$ entities, a fixed number called Avogadro's constant, $N_A$. The mole exists because chemists need a bridge between the microscopic world (individual atoms and molecules, far too numerous and small to count) and the macroscopic world (grams, liters, and reaction yields measured on a lab bench). Amount of substance, $n$, relates to particle count $N$ by</p>
-$$n = \frac{N}{N_A}$$
-<p>and to mass $m$ through the molar mass $M$ (grams per mole, found from atomic masses on the periodic table):</p>
+<p><strong>Definition.</strong> The <em>amount of substance</em>, symbol $n$, measures how many specified particles (atoms, molecules, ions, or formula units) a sample contains. Its SI unit is the <strong>mole</strong> (mol). One mole is exactly $6.02214076 \times 10^{23}$ entities, just as one dozen is 12 items.</p>
+<p>Balances measure mass, not particles. <strong>Molar mass</strong>, $M$, the mass of one mole of a substance in g/mol, links the two:</p>
 $$n = \frac{m}{M}$$
-<p><strong>Worked example.</strong> Suppose you have 18.0 g of water, $\text{H}_2\text{O}$. The molar mass of water is $2(1.01) + 16.00 = 18.02\ \text{g/mol}$. Applying the mass relation:</p>
-$$n = \frac{18.0\ \text{g}}{18.02\ \text{g/mol}} \approx 1.00\ \text{mol}$$
-<p>This tells you that 18.0 g of water contains essentially $6.02 \times 10^{23}$ water molecules—an otherwise incomprehensibly large number made tractable by the mole.</p>
-<p><strong>Problem-solving application.</strong> Amount of substance becomes indispensable in stoichiometry, where chemical equations are balanced in mole ratios, not mass ratios. Consider the combustion of methane:</p>
-$$\text{CH}_4 + 2\text{O}_2 \rightarrow \text{CO}_2 + 2\text{H}_2\text{O}$$
-<p>If you burn 4.00 g of methane ($M = 16.0\ \text{g/mol}$), you have $n = 4.00/16.0 = 0.250$ mol of $\text{CH}_4$. The balanced equation shows a 1:2 ratio between $\text{CH}_4$ and $\text{O}_2$, so you need $0.500$ mol of $\text{O}_2$, which converts back to mass as $0.500 \times 32.0 = 16.0$ g. This two-step strategy—mass to moles, apply the ratio, moles back to mass—is the standard method for predicting reactant quantities and product yields in any chemical reaction, from industrial synthesis to pharmaceutical dosing.</p>
+<p>Here $m$ is the sample's mass in grams. Chemical equations count particles, so the mole lets you move from a mass you can weigh to the reaction you want to predict.</p>
+<pre class="mermaid">flowchart LR
+    m["Mass of A (g)"] -->|"divide by M"| n["Moles of A"]
+    n -->|"mole ratio"| p["Moles of B"]
+    p -->|"multiply by M"| q["Mass of B (g)"]</pre>
+<p><em>Convert mass to moles, use the balanced equation to relate substances, then convert back to mass.</em></p>
+<p><strong>Worked example.</strong> How many moles of water, and how many moles of hydrogen atoms, are in $9.00\ \text{g}$ of water ($M = 18.02\ \text{g/mol}$)?</p>
+$$n(\text{H}_2\text{O}) = \frac{9.00}{18.02} = 0.499\ \text{mol}$$
+<p>Each $\text{H}_2\text{O}$ molecule has two H atoms, so the sample contains $2 \times 0.499 = 0.999\ \text{mol}$ of hydrogen atoms (using the unrounded value). Always state <em>which</em> entity you are counting.</p>
+<p><strong>Problem-solving application.</strong> What mass of oxygen is needed to burn $8.00\ \text{g}$ of methane completely?</p>
+$$\text{CH}_4 + 2\,\text{O}_2 \rightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}$$
+<li><strong>Convert to moles:</strong> $n(\text{CH}_4) = 8.00 / 16.04 = 0.499\ \text{mol}$</li>
+<li><strong>Apply the mole ratio:</strong> $n(\text{O}_2) = 2 \times 0.499 = 0.998\ \text{mol}$</li>
+<li><strong>Convert to mass:</strong> $m(\text{O}_2) = 0.998 \times 32.00 = 31.9\ \text{g}$</li>
+<p>The coefficients give a ratio of <em>moles</em>, not grams. Doubling the methane mass to get $16.0\ \text{g}$ of oxygen would be wrong.</p>
+<p><strong>Check yourself.</strong> Which contains more atoms: $1.0\ \text{g}$ of helium or $1.0\ \text{g}$ of carbon? Helium has the smaller molar mass ($4.00$ versus $12.01\ \text{g/mol}$), so one gram holds more moles, $0.25$ compared with $0.083$. It therefore has about three times as many atoms.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

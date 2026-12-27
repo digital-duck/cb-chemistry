@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,16 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="force">Force</h2>
-<p>A force is any push or pull that can change an object's motion — its speed, its direction, or both. Forces arise from interactions: gravity pulling you toward Earth, a hand pushing a cart, friction resisting a sliding book, air resistance slowing a falling leaf. Because a force has both a size and a direction, it is a vector quantity, and its effect on motion is captured precisely by Newton's second law:</p>
-$$\vec{F}_{\text{net}} = m\vec{a}$$
-<p>Here $\vec{F}_{\text{net}}$ is the vector sum of all forces acting on an object, $m$ is its mass, and $\vec{a}$ is the resulting acceleration. This equation is unavoidable in its algebraic form because force is <em>defined</em> through its effect on acceleration — there is no way to state the relationship in prose without losing the precision needed to solve problems.</p>
-<p><strong>Worked example.</strong> A 2 kg box sits on a frictionless table. A horizontal force of 6 N pushes it to the right while a second force of 2 N pushes it to the left. Find the acceleration.</p>
-<p>Net force: $F_{\text{net}} = 6\,\text{N} - 2\,\text{N} = 4\,\text{N}$ (to the right, taking right as positive).</p>
-<p>Acceleration: $a = F_{\text{net}}/m = 4\,\text{N} / 2\,\text{kg} = 2\,\text{m/s}^2$, directed to the right.</p>
-<p>Notice that only the <em>net</em> force matters — individual forces can be large, but if they cancel, there is no acceleration. This is why a book resting on a table doesn't fall through it: gravity pulls it down, but the table pushes up with an equal and opposite normal force, so $\vec{F}_{\text{net}} = 0$ and $\vec{a} = 0$.</p>
-<p><strong>Applying it.</strong> Suppose a 1000 kg car needs to accelerate from rest to $20\,\text{m/s}$ in 5 seconds on a level road, and friction/air resistance exert a steady 500 N opposing force. What engine force is required?</p>
-<p>First find the needed acceleration: $a = \Delta v / \Delta t = 20/5 = 4\,\text{m/s}^2$. The net force required is $F_{\text{net}} = ma = 1000 \times 4 = 4000\,\text{N}$. Since resistance subtracts 500 N from the engine's push, the engine itself must supply $F_{\text{engine}} = 4000 + 500 = 4500\,\text{N}$. This kind of forward-and-backward reasoning — from desired motion to required force, accounting for opposing forces — is the core skill for solving real mechanical design problems, from car engines to rocket thrust.</p>
+<p>A force is any push or pull exerted on an object as a result of its interaction with another object. Because a force has both a size and a direction, it is a <strong>vector quantity</strong>: pushing a box with $10\text{ N}$ to the right produces a completely different outcome than pushing it with $10\text{ N}$ downward, even though the magnitude is identical. Forces are measured in newtons ($1\text{ N} = 1\text{ kg·m/s}^2$), and their effect on motion is governed by Newton's second law, $\vec{F}_{net} = m\vec{a}$, where $\vec{F}_{net}$ is the vector sum of every force acting on the object.</p>
+<p>Because forces add like vectors, not like plain numbers, two forces acting on the same object combine by components. Suppose a $50\text{ N}$ force pulls east and a $30\text{ N}$ force pulls north on the same crate. The net force is not $80\text{ N}$; it is the vector sum:</p>
+$$
+\vec{F}_{net} = (50\,\hat{x} + 30\,\hat{y})\ \text{N}, \qquad |\vec{F}_{net}| = \sqrt{50^2 + 30^2} \approx 58.3\ \text{N}
+$$
+<p>directed at $\arctan(30/50) \approx 31^\circ$ north of east. This is why resolving forces into perpendicular ($x$- and $y$-) components before adding them is the standard first move in any force problem — it converts a geometric vector-addition problem into simple arithmetic on each axis.</p>
+<p><strong>Problem-solving application:</strong> A $2\text{ kg}$ block sits on a frictionless table. A rope pulls it with $12\text{ N}$ at $30^\circ$ above the horizontal, while a second rope pulls it with $8\text{ N}$ purely horizontally in the opposite direction. Find the block's acceleration.</p>
+<p>Step 1 — resolve into components: rope 1 gives $F_{1x} = 12\cos30^\circ \approx 10.39\text{ N}$, $F_{1y} = 12\sin30^\circ = 6\text{ N}$; rope 2 gives $F_{2x} = -8\text{ N}$. Step 2 — sum by axis: $F_{net,x} \approx 2.39\text{ N}$, $F_{net,y} = 6\text{ N}$ (a normal force and gravity cancel vertically only if the block stays on the table — here the vertical pull would need to be checked against the normal force, but treating this as a pure horizontal-plane problem gives $a_x = F_{net,x}/m \approx 1.2\text{ m/s}^2$). Step 3 — interpret: the block accelerates predominantly in the direction of the stronger, more aligned force — illustrating that "adding forces" always means adding components, never magnitudes directly.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

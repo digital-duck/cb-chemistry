@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="area">Area</h2>
-<p>Area measures the amount of two-dimensional space enclosed by a shape, expressed in square units (e.g., $\text{m}^2$, $\text{ft}^2$). It answers a practical question: how much surface — floor, land, fabric, paint coverage — does a region take up? For simple shapes, area follows directly from formulas: a rectangle of width $w$ and height $h$ has area $A = wh$; a triangle with base $b$ and height $h$ has $A = \frac{1}{2}bh$; a circle of radius $r$ has $A = \pi r^2$. For irregular or curved regions, area is defined more generally as the definite integral of a function over an interval, $A = \int_a^b f(x)\,dx$, which sums up infinitely many infinitesimally thin rectangular slices under a curve.</p>
-<p><strong>Worked example.</strong> Suppose a city park is bounded by a straight road on one side and a curved riverbank described by $f(x) = 10 - 0.1x^2$ (in hundreds of meters) for $0 \le x \le 10$. To find the park's area, integrate:</p>
-$$
-A = \int_0^{10} \left(10 - 0.1x^2\right)dx = \left[10x - \frac{0.1x^3}{3}\right]_0^{10} = 100 - \frac{100}{3} \approx 66.7
-$$
-<p>So the park covers approximately 6,670 square meters (since units were in hundreds of meters, we scale accordingly). This illustrates why integration matters: no simple polygon formula applies to a curved boundary, but the integral handles it exactly.</p>
-<p><strong>Problem-solving application.</strong> Area calculations show up constantly in applied contexts — estimating material costs, computing cross-sectional flow in engineering, or finding probabilities under a distribution curve (where "area under the curve" equals probability). A useful problem-solving strategy is decomposition: break a complex region into simpler shapes (rectangles, triangles, circular sectors) or into integrable pieces, compute each area separately, then add or subtract as needed. For example, to find the area of an annulus (a ring shape) with outer radius $R$ and inner radius $r$, compute the two circle areas separately and subtract: $A = \pi R^2 - \pi r^2$. This subtractive approach — finding the area of a whole region and removing an excluded piece — is often faster than trying to model the ring directly, and it generalizes well to irregular composite shapes encountered in real design and measurement problems.</p>
+<p><strong>Area</strong> measures how much two-dimensional surface a region covers. It is expressed in square units, such as square meters ($\text{m}^2$), because it counts how many unit squares (each 1 m by 1 m) fit inside the region. Area is additive: if a region is cut into non-overlapping pieces, the total area is the sum of the pieces' areas. Almost every area formula comes from this idea.</p>
+<p><strong>Basic formulas</strong></p>
+<p>| Shape | Area | |---|---| | Rectangle (length $l$, width $w$) | $A = lw$ | | Triangle (base $b$, height $h$) | $A = \tfrac{1}{2}bh$ | | Circle (radius $r$) | $A = \pi r^2$ | | Trapezoid (parallel sides $a, b$, height $h$) | $A = \tfrac{1}{2}(a+b)h$ |</p>
+<p>The height must be measured perpendicular to the base. It is not the length of a slanted side.</p>
+<p><strong>Worked example</strong></p>
+<p>A garden is a rectangle 8 m long and 5 m wide, with a semicircular flower bed attached to one of the 5 m sides. Find the total area.</p>
+<li>Rectangle: $A_1 = 8 \times 5 = 40\ \text{m}^2$.</li>
+<li>The semicircle has diameter 5 m, so $r = 2.5$ m:</li>
+$$A_2 = \tfrac{1}{2}\pi r^2 = \tfrac{1}{2}\pi(2.5)^2 \approx 9.82\ \text{m}^2.$$
+<li>By additivity, $A = 40 + 9.82 \approx 49.8\ \text{m}^2$.</li>
+<p><strong>Problem-solving application: curved regions</strong></p>
+<p>Not every region splits into simple shapes. When a boundary is a curve $y = f(x)$ with $f(x) \ge 0$, we slice the region into thin vertical strips of width $\Delta x$. Each strip is approximately a rectangle of area $f(x_i)\,\Delta x$. Adding the strips and letting their width shrink to zero gives the definite integral:</p>
+$$A = \int_a^b f(x)\,dx.$$
+<p><em>Example:</em> Find the area under $f(x) = x^2$ from $x = 0$ to $x = 3$.</p>
+$$A = \int_0^3 x^2\,dx = \left[\frac{x^3}{3}\right]_0^3 = \frac{27}{3} - 0 = 9\ \text{square units}.$$
+<p><em>Check:</em> The region fits inside a $3 \times 9$ rectangle of area 27, and the curve is low for most of the interval. An area of 9, one third of the rectangle, is reasonable.</p>
+<p>When the region lies between two curves, with $f(x) \ge g(x)$ on $[a,b]$, subtract the lower curve from the upper one:</p>
+$$A = \int_a^b \big[f(x) - g(x)\big]\,dx.$$
+<p><strong>Strategy for any area problem</strong></p>
+<li>Sketch the region and label the known lengths.</li>
+<li>Decide whether it splits into familiar shapes (use additivity) or has a curved boundary (use an integral).</li>
+<li>Keep units consistent. Convert before computing, since $1\ \text{m}^2 = 10{,}000\ \text{cm}^2$, not 100.</li>
+<li>Check that the answer is reasonable by comparing it with an enclosing or enclosed simple shape.</li>
+<p><strong>Common mistake:</strong> Doubling a side length multiplies the area by 4, not 2, because area scales with the square of the linear scale factor.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

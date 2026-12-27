@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="solution">Solution</h2>
-<p>A <strong>solution</strong> is any value, or set of values, that makes an equation, inequality, or system of equations true when substituted for the unknown(s). Solving is the process of finding that value systematically, rather than guessing. Every solution must be verifiable: substituting it back into the original problem should produce a true statement. This verification step is what separates a rigorous solution from a lucky guess.</p>
-<p><strong>Worked example.</strong> Consider the linear equation $3x - 7 = 2x + 5$. To solve, isolate $x$ by performing the same operation on both sides. Subtract $2x$ from both sides: $x - 7 = 5$. Add 7 to both sides: $x = 12$. Check: $3(12) - 7 = 29$ and $2(12) + 5 = 29$. Both sides match, so $x = 12$ is confirmed as the solution.</p>
-<p>Now consider a slightly harder case: the quadratic $x^2 - 5x + 6 = 0$. Factoring gives $(x-2)(x-3) = 0$, so $x = 2$ and $x = 3$ are both solutions — a reminder that a "solution" need not be unique. Substituting each value back confirms both satisfy the original equation.</p>
-<p><strong>Problem-solving application.</strong> In practice, most real problems don't arrive as a clean equation — they arrive as a scenario, and translating the scenario into an equation is the actual skill being tested. Suppose a rectangular garden's length is 3 meters more than its width, and its area is 40 square meters. Let $w$ represent the width; then the length is $w + 3$, and the area equation is $w(w+3) = 40$, or $w^2 + 3w - 40 = 0$. Factoring gives $(w+8)(w-5) = 0$, yielding $w = -8$ or $w = 5$. Here the algebra produces two mathematically valid roots, but only one is a valid <em>solution to the problem</em>: width cannot be negative, so $w = -8$ is rejected on physical grounds, leaving $w = 5$ meters (and length 8 meters) as the answer.</p>
-<p>This distinction — between an equation's roots and a problem's admissible solutions — is central to applied problem-solving. Always check candidate solutions against both the original equation and the real-world constraints (domain restrictions, sign conventions, units) that the equation was built to represent.</p>
+<p>A <strong>solution</strong> is a homogeneous mixture of two or more substances, with uniform composition and properties throughout. The <strong>solvent</strong> is usually the component present in the greatest amount, and each substance dissolved in it is a <strong>solute</strong>. Solute particles are individual molecules or ions, typically around 1 nm or smaller. They do not settle out, cannot be removed by ordinary filtration, and do not noticeably scatter light.</p>
+<p>Solutions need not be liquids. Air is a gaseous solution, and brass is a solid one.</p>
+<p>Unlike a compound, a solution has a variable composition: you can dissolve more or less solute in the same amount of solvent. To describe a particular solution, you must therefore say how much solute it contains.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>You dissolve 5.84 g of table salt (NaCl) in water and add more water until the total volume is 250.0 mL. The final solution has a mass of 253.5 g. Identify the solute and solvent, then find the mass of salt in a 10.0 mL sample.</p>
+<p><strong>Components:</strong> The mass of water is</p>
+$$253.5 \text{ g} - 5.84 \text{ g} = 247.7 \text{ g}$$
+<p>Water is present in by far the greatest amount, so it is the solvent. NaCl is the solute.</p>
+<p><strong>Sample:</strong> A solution is uniform, so every portion holds salt in proportion to its volume:</p>
+$$10.0 \text{ mL} \times \frac{5.84 \text{ g NaCl}}{250.0 \text{ mL}} = 0.234 \text{ g NaCl}$$
+<p>The sample may be taken from the top, middle, or bottom of the container. The result is the same.</p>
+<h3 id="problem-solving-application-preparing-saline">Problem-Solving Application: Preparing Saline</h3>
+<p>A lab needs 500.0 mL of saline containing 4.50 g of NaCl. How can you prepare it from the solution above, called the <em>stock</em>?</p>
+<p><strong>Key idea:</strong> Adding water changes the total volume but not the mass of salt. You need only take the portion of stock that contains 4.50 g.</p>
+<p><strong>Solve for the stock volume:</strong></p>
+$$4.50 \text{ g NaCl} \times \frac{250.0 \text{ mL stock}}{5.84 \text{ g NaCl}} = 193 \text{ mL stock}$$
+<p><strong>Procedure:</strong> Measure 193 mL of stock into a 500 mL volumetric flask, add water up to the mark, and mix thoroughly so the composition becomes uniform.</p>
+<p><strong>Check:</strong> The full 250.0 mL of stock contains 5.84 g of salt. You need less than 5.84 g, so you should need less than 250.0 mL. The answer is reasonable.</p>
+<p><strong>Watch out:</strong> Do not simply add 500 mL of water to the stock. The 500.0 mL refers to the <em>total solution</em>, not the added water.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

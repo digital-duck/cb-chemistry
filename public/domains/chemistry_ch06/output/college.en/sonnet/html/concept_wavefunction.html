@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,20 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="wavefunction">Wavefunction</h2>
-<p>In quantum mechanics, a <strong>wavefunction</strong>, denoted $\psi(x, t)$, is the mathematical object that encodes everything that can be known about a quantum system's state. Unlike a classical position or velocity, $\psi$ does not directly represent an observable quantity. Instead, the physically meaningful quantity is $|\psi(x,t)|^2$, which gives the <em>probability density</em> of finding a particle at position $x$ at time $t$. This is the Born rule, and it is essential precisely because the wavefunction is intrinsically a mathematical-probabilistic object: there is no way to state what $\psi$ "means" without the squared-modulus relationship to probability.</p>
-<p>Because $|\psi(x,t)|^2$ is a probability density, it must satisfy the normalization condition:</p>
-$$\int_{-\infty}^{\infty} |\psi(x,t)|^2 \, dx = 1$$
-<p>This says the particle must be found <em>somewhere</em> with total probability 1.</p>
-<p><strong>Worked example.</strong> Consider a particle confined to a one-dimensional box of length $L$ (an "infinite square well"), a standard model for a tightly confined electron. Its ground-state wavefunction is</p>
-$$\psi_1(x) = \sqrt{\frac{2}{L}} \sin\left(\frac{\pi x}{L}\right), \quad 0 \le x \le L$$
-<p>Check normalization:</p>
-$$\int_0^L \frac{2}{L}\sin^2\left(\frac{\pi x}{L}\right)dx = \frac{2}{L}\cdot\frac{L}{2} = 1$$
-<p>The prefactor $\sqrt{2/L}$ was chosen precisely to make this integral equal 1 — normalization is not automatic, it's a condition imposed on any valid wavefunction.</p>
-<p><strong>Problem-solving application.</strong> Suppose you want the probability of finding the particle in the left third of the box, $0 \le x \le L/3$. You compute</p>
-$$P = \int_0^{L/3} \frac{2}{L}\sin^2\left(\frac{\pi x}{L}\right)dx$$
-<p>Using the identity $\sin^2\theta = \frac{1-\cos(2\theta)}{2}$, this integral evaluates to approximately $0.195$, meaning about a 19.5% chance — notably less than the naive classical guess of $1/3$, because the wavefunction's shape concentrates probability near the center of the box. This illustrates the core skill: once you have $\psi$, extracting a testable prediction always reduces to integrating $|\psi|^2$ over the region of interest.</p>
+<p>A <strong>wavefunction</strong>, $\psi$ (psi), is a mathematical function that describes the state of an electron. For an electron in an atom, the allowed wavefunctions are solutions of the Schrödinger equation, $\hat{H}\psi = E\psi$, where $\hat{H}$ is the energy operator and $E$ is the electron's energy. Each allowed solution in an atom is called an <strong>atomic orbital</strong> and is labeled by quantum numbers (1s, 2s, 2p, and so on).</p>
+<p>The value of $\psi$ can be positive, negative, or even complex, so it is not itself a probability. Its squared magnitude, $|\psi|^2$, is the <strong>probability density</strong>: the probability per unit volume of finding the electron at a location. For a very small volume $\Delta V$,</p>
+$$\text{Probability} \approx |\psi|^2\,\Delta V$$
+<p>Because the electron must be somewhere, the total probability over all space equals 1. A point or surface where $\psi = 0$ is called a <strong>node</strong>, and the probability density there is zero.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>The hydrogen 1s wavefunction is</p>
+$$\psi_{1s} = \frac{1}{\sqrt{\pi a_0^3}}\,e^{-r/a_0}$$
+<p>where $r$ is the distance from the nucleus and $a_0 = 52.9$ pm is the Bohr radius. Estimate the probability of finding the electron in a $1.0\ \text{pm}^3$ volume located at $r = a_0$.</p>
+<li>Square the wavefunction: $|\psi_{1s}|^2 = \dfrac{1}{\pi a_0^3}e^{-2r/a_0}$</li>
+<li>Substitute $r = a_0$: $|\psi_{1s}|^2 = \dfrac{e^{-2}}{\pi (52.9)^3} \approx 2.9\times10^{-7}\ \text{pm}^{-3}$</li>
+<li>Multiply by the volume: probability $\approx 2.9\times10^{-7}$</li>
+<p>At the nucleus, the density is $e^2 \approx 7.4$ times larger.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> The hydrogen 2s wavefunction is proportional to $\left(2 - \dfrac{r}{a_0}\right)e^{-r/2a_0}$. Where is its node?</p>
+<p><strong>Strategy:</strong> A node occurs where $\psi = 0$. The exponential factor never equals zero at any finite distance, so set the other factor to zero:</p>
+$$2 - \frac{r}{a_0} = 0 \quad\Rightarrow\quad r = 2a_0 = 105.8\ \text{pm}$$
+<p><strong>Interpretation:</strong> The node is a spherical surface separating an inner region from an outer region of electron density. The wavefunction is positive inside and negative outside, but $|\psi|^2$ is positive in both regions. The sign matters when orbitals overlap to form bonds: matching signs reinforce, while opposite signs cancel.</p>
+<p><strong>Check your understanding:</strong> A 1s orbital has its highest probability <em>density</em> at the nucleus, yet the most probable <em>distance</em> is $a_0$. The reason is that a thin spherical shell has volume proportional to $4\pi r^2$, which is nearly zero close to the nucleus. When solving problems, always identify whether the question asks about a point ($|\psi|^2$) or a shell ($4\pi r^2|\psi|^2$).</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

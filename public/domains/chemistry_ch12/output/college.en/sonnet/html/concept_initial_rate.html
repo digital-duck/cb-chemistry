@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Initial Rate | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="initial-rate">Initial Rate</h2>
+<p><strong>Definition.</strong> The <strong>initial rate</strong> of a reaction is its instantaneous rate at $t = 0$, just as the reactants are mixed. On a graph of concentration versus time, it comes from the slope of the tangent line at the start of the curve. For a reaction $aA + bB \rightarrow \text{products}$,</p>
+$$\text{initial rate} = -\frac{1}{a}\left(\frac{d[A]}{dt}\right)_{t=0}$$
+<p>Chemists value this moment because the concentrations are still essentially the known starting values, and products have not built up enough to cause a significant reverse reaction. In practice, it is estimated as $-\frac{1}{a}\frac{\Delta[A]}{\Delta t}$ over a short early interval, typically while only a few percent of the reactant has been consumed.</p>
+<p><strong>Worked example.</strong> For $2\,\text{N}_2\text{O}_5 \rightarrow 4\,\text{NO}_2 + \text{O}_2$, suppose $[\text{N}_2\text{O}_5]$ falls from $0.1000\ \text{M}$ to $0.0980\ \text{M}$ in the first $40\ \text{s}$. Then</p>
+$$\text{initial rate} \approx -\frac{1}{2}\cdot\frac{0.0980 - 0.1000}{40} = 2.5\times10^{-5}\ \text{M s}^{-1}$$
+<p>The factor $\frac{1}{2}$ accounts for the stoichiometry. $\text{N}_2\text{O}_5$ disappears at $5.0\times10^{-5}\ \text{M s}^{-1}$, while $\text{NO}_2$ forms at $1.0\times10^{-4}\ \text{M s}^{-1}$.</p>
+<p><strong>Problem-solving application: the method of initial rates.</strong> Comparing initial rates from separate experiments reveals the rate law, $\text{rate} = k[A]^m[B]^n$. The exponents must be found experimentally; they need not match the balanced equation.</p>
+<p>Consider these data for $A + B \rightarrow C$ at constant temperature:</p>
+<p>| Experiment | $[A]_0$ (M) | $[B]_0$ (M) | Initial rate (M s⁻¹) | |---|---|---|---| | 1 | 0.10 | 0.10 | $3.0\times10^{-3}$ | | 2 | 0.20 | 0.10 | $1.2\times10^{-2}$ | | 3 | 0.10 | 0.20 | $6.0\times10^{-3}$ |</p>
+<li><strong>Find $m$.</strong> From experiment 1 to 2, only $[A]_0$ doubles, and the rate quadruples. Since $2^m = 4$, $m = 2$.</li>
+<li><strong>Find $n$.</strong> From experiment 1 to 3, only $[B]_0$ doubles, and the rate doubles. Since $2^n = 2$, $n = 1$.</li>
+<li><strong>Find $k$.</strong> Using experiment 1:</li>
+$$k = \frac{3.0\times10^{-3}}{(0.10)^2(0.10)} = 3.0\ \text{M}^{-2}\,\text{s}^{-1}$$
+<li><strong>Predict.</strong> If $[A]_0 = 0.30\ \text{M}$ and $[B]_0 = 0.20\ \text{M}$, the initial rate is $3.0(0.30)^2(0.20) = 5.4\times10^{-2}\ \text{M s}^{-1}$.</li>
+<p>The key strategy is to change one concentration at a time, so that any change in rate can be assigned to that reactant.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

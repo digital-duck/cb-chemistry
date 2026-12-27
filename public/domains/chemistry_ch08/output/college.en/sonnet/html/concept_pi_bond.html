@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pi Bond | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pi-bond">Pi Bond</h2>
+<p>A <strong>pi ($\pi$) bond</strong> is a covalent bond formed by the side-by-side overlap of two parallel p orbitals. The shared electron density lies in two regions on opposite sides of the internuclear axis (for example, above and below it). Between them is a <strong>nodal plane</strong> containing the axis, where the probability of finding the $\pi$ electrons is zero. Both regions together make up <em>one</em> bond holding up to two electrons.</p>
+<p>A $\pi$ bond normally accompanies a sigma ($\sigma$) bond, which comes from head-on overlap along the axis:</p>
+<li>Single bond: $1\sigma$</li>
+<li>Double bond: $1\sigma + 1\pi$</li>
+<li>Triple bond: $1\sigma + 2\pi$, with the two $\pi$ bonds at right angles to each other</li>
+<p>Sideways overlap is less effective than head-on overlap, so a $\pi$ bond is usually weaker than the corresponding $\sigma$ bond. Average bond energies show this for carbon:</p>
+$$E_\pi \approx E_{\text{C=C}} - E_{\text{C-C}} \approx 614 - 347 = 267\ \text{kJ/mol}$$
+<p>This is why alkenes tend to react by breaking the $\pi$ bond while keeping the $\sigma$ framework intact.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How many $\sigma$ and $\pi$ bonds are in acrylonitrile, $\text{CH}_2\text{=CH-C}\equiv\text{N}$?</strong></p>
+<p>| Bond | Number | $\sigma$ | $\pi$ | |---|---|---|---| | C–H | 3 | 3 | 0 | | C=C | 1 | 1 | 1 | | C–C | 1 | 1 | 0 | | C≡N | 1 | 1 | 2 | | <strong>Total</strong> | | <strong>6</strong> | <strong>3</strong> |</p>
+<p>Each carbon in C=C is $sp^2$ hybridized, leaving one unhybridized p orbital for $\pi$ bonding. The nitrile carbon and nitrogen are $sp$ hybridized, leaving two p orbitals each.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Which compound has cis–trans isomers: but-1-ene, but-2-ene, or but-2-yne?</strong></p>
+<p>The key idea is that twisting one end of a double bond by $90^\circ$ makes the p orbitals perpendicular. Their overlap drops to zero, breaking the $\pi$ bond. This costs far more energy than is normally available at room temperature, so groups stay locked in place.</p>
+<p>Apply two tests: rotation must be restricted, and <em>each</em> double-bond carbon must carry two different groups.</p>
+<li><strong>But-1-ene</strong>, $\text{CH}_2\text{=CHCH}_2\text{CH}_3$: carbon 1 has two identical H atoms, so there are no isomers.</li>
+<li><strong>But-2-ene</strong>, $\text{CH}_3\text{CH=CHCH}_3$: each double-bond carbon has H and $\text{CH}_3$. <strong>Cis and trans isomers exist.</strong></li>
+<li><strong>But-2-yne</strong>, $\text{CH}_3\text{C}\equiv\text{CCH}_3$: the geometry around the triple bond is linear, so there are no "same side" or "opposite side" arrangements.</li>
+<p><strong>Strategy:</strong> when you see a double bond, check both ends separately. A $\pi$ bond restricts rotation, but restriction alone does not guarantee isomers.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

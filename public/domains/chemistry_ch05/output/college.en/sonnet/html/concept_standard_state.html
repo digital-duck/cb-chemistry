@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="standard-state">Standard State</h2>
-<p>The <strong>standard state</strong> of a substance is a precisely defined reference condition used to tabulate thermodynamic data so that values from different sources can be compared and combined consistently. By convention, the standard state for a pure gas is the hypothetical ideal gas at exactly 1 bar of pressure; for a pure liquid or solid, it is the most stable form of the substance at 1 bar; and for a solute in solution, it is a hypothetical 1 mol/L (1 M) concentration behaving ideally. Temperature is <em>not</em> fixed by the standard state itself—it must be specified separately, though 298.15 K (25 °C) is the most common reference temperature used in tables. Properties measured under these conditions carry a superscript degree symbol, such as $\Delta H^\circ$, $\Delta G^\circ$, or $S^\circ$.</p>
-<p><strong>Worked example.</strong> Suppose you want the standard enthalpy change for the reaction $\text{CH}_4(g) + 2\text{O}_2(g) \rightarrow \text{CO}_2(g) + 2\text{H}_2\text{O}(l)$. Standard formation enthalpies from a table (all at 1 bar, 298.15 K) give: $\Delta H_f^\circ[\text{CH}_4(g)] = -74.8$ kJ/mol, $\Delta H_f^\circ[\text{CO}_2(g)] = -393.5$ kJ/mol, $\Delta H_f^\circ[\text{H}_2\text{O}(l)] = -285.8$ kJ/mol, and $\Delta H_f^\circ[\text{O}_2(g)] = 0$ (elements in their standard state are defined as zero). Summing product values and subtracting reactant values gives:</p>
-$$\Delta H_{rxn}^\circ = \left[-393.5 + 2(-285.8)\right] - \left[-74.8 + 2(0)\right] = -890.3 \text{ kJ/mol}$$
-<p>This calculation only works because every value came from the <em>same</em> reference condition—mixing data measured at different pressures or physical states would give a meaningless answer.</p>
-<p><strong>Problem-solving application.</strong> The practical value of standard states is that they let you build a universal lookup table instead of remeasuring every possible reaction. Whenever you combine thermodynamic data from a table—whether for enthalpy, entropy, or Gibbs free energy—check three things: (1) that all species are in their stated standard states (gas, liquid, aqueous solution, etc.), (2) that all values use the same reference temperature, and (3) that elements in their natural standard-state form are assigned zero for formation quantities. A common student error is forgetting that water's standard state depends on the reaction context—liquid water $(l)$ and water vapor $(g)$ have different formation enthalpies, and using the wrong one will introduce an error of tens of kilojoules per mole.</p>
+<p><strong>Definition.</strong> The <strong>standard state</strong> is an agreed reference condition for reporting thermodynamic properties, so that values measured in different laboratories can be compared and combined. A superscript $^\circ$ marks a standard-state quantity, as in $\Delta H^\circ$ or $\Delta G^\circ$.</p>
+<p>| Substance | Standard state | |---|---| | Gas | Pure gas behaving ideally at $1\ \text{bar}$ | | Liquid or solid | Pure substance at $1\ \text{bar}$ | | Solute | $1\ \text{M}$ solution behaving ideally, at $1\ \text{bar}$ |</p>
+<p>Temperature is <em>not</em> fixed by the definition. Tables usually use $298.15\ \text{K}$, but you can define a standard state at any temperature. Also, do not confuse standard state with STP ($273.15\ \text{K}$), which is used mainly for gas calculations.</p>
+<p>An element in its most stable form at $1\ \text{bar}$, such as $\text{O}_2(g)$ or graphite, is assigned $\Delta H_f^\circ = 0$ and $\Delta G_f^\circ = 0$.</p>
+<p><strong>Worked example.</strong> Find $\Delta H^\circ$ at $298.15\ \text{K}$ for</p>
+$$\text{CH}_4(g) + 2\text{O}_2(g) \rightarrow \text{CO}_2(g) + 2\text{H}_2\text{O}(l)$$
+<p>The values of $\Delta H_f^\circ$ in kJ/mol are: $\text{CH}_4(g) = -74.8$, $\text{CO}_2(g) = -393.5$, and $\text{H}_2\text{O}(l) = -285.8$.</p>
+<p>Subtract the reactants from the products, weighting each by its coefficient:</p>
+$$\Delta H^\circ = [-393.5 + 2(-285.8)] - [-74.8 + 2(0)] = -890.3\ \text{kJ/mol}$$
+<p>Note that the physical state matters: using water vapor instead of liquid would give a different answer.</p>
+<p><strong>Problem-solving application.</strong> For $\text{N}_2\text{O}_4(g) \rightleftharpoons 2\text{NO}_2(g)$, $\Delta G^\circ = +2.8\ \text{kJ/mol}$ at $298.15\ \text{K}$. Does the forward reaction proceed when $P_{\text{NO}_2} = 0.10\ \text{bar}$ and $P_{\text{N}_2\text{O}_4} = 1.0\ \text{bar}$?</p>
+<p>A positive $\Delta G^\circ$ describes only the case where both gases are at $1\ \text{bar}$. For other conditions, use</p>
+$$\Delta G = \Delta G^\circ + RT\ln Q$$
+<p>Each pressure in $Q$ is divided by the $1\ \text{bar}$ standard pressure, making $Q$ dimensionless:</p>
+$$Q = \frac{(0.10)^2}{1.0} = 0.010$$
+$$\Delta G = 2.8 + (0.008314)(298.15)\ln(0.010) = -8.6\ \text{kJ/mol}$$
+<p>Since $\Delta G < 0$, the reaction proceeds forward, forming more $\text{NO}_2$.</p>
+<p><strong>Strategy:</strong> use $\Delta G^\circ$ as the reference point, then use $Q$ to correct for the actual conditions.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

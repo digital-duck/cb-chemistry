@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,21 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="lewis-base">Lewis Base</h2>
-<p>A <strong>Lewis base</strong> is any species that donates a pair of electrons to form a new covalent bond. This definition, proposed by Gilbert N. Lewis, is broader than the Brønsted-Lowry framework, which restricts bases to proton acceptors. Every Brønsted-Lowry base is a Lewis base (since accepting a proton requires donating an electron pair to it), but the Lewis definition also captures species with no protons to accept at all — like ammonia coordinating to a metal cation, or fluoride ion bonding to boron trifluoride. What matters is structural: a Lewis base must have an available lone pair, typically on a highly electronegative atom (N, O, F) or a π system, positioned in an orbital accessible for bonding.</p>
-<p><strong>Worked example.</strong> Consider the reaction between boron trifluoride and ammonia:</p>
-$$\text{BF}_3 + :\text{NH}_3 \rightarrow \text{F}_3\text{B}-\text{NH}_3$$
-<p>Boron in $\text{BF}_3$ has only six electrons around it — an empty p-orbital — making it electron-deficient and a strong Lewis acid. Nitrogen in $\text{NH}_3$ has a lone pair pointing outward. The nitrogen lone pair fills boron's empty orbital, forming a new N–B covalent (coordinate/dative) bond. No protons moved; this reaction would be invisible to Brønsted-Lowry analysis, yet it is unmistakably an acid-base reaction under the Lewis definition.</p>
-<p><strong>Problem-solving application.</strong> To identify whether a molecule can act as a Lewis base, work through three checks in sequence: (1) draw the Lewis structure and locate any lone pairs; (2) confirm the lone pair is not already tied up in resonance delocalization that makes it unavailable (compare, for instance, the pyridine nitrogen lone pair, which is available, versus the pyrrole nitrogen lone pair, which is delocalized into the aromatic ring and much less available); (3) check that the atom holding the lone pair is not so electronegative or the pair so tightly held that donation is unfavorable (e.g., F⁻ is a weaker Lewis base than I⁻ in many solvents because of how tightly fluorine holds its electrons). This three-step check is the same reasoning chemists use to predict transition-metal complex formation, catalysis by Lewis acid catalysts (like AlCl₃ in Friedel-Crafts reactions), and even solvent behavior — solvents with strong Lewis basicity, such as DMSO, stabilize cations by donating electron density to them.</p>
+<p><strong>Definition.</strong> A <strong>Lewis base</strong> is any species that donates an electron pair to an acceptor (a <strong>Lewis acid</strong>) to form a <strong>coordinate covalent bond</strong>, a bond in which both shared electrons come from the same partner. To act as a Lewis base, a species needs an available pair, usually a lone pair (as in $\mathrm{NH_3}$, $\mathrm{H_2O}$, or $\mathrm{Cl^-}$) and sometimes a $\pi$ bond (as in ethene).</p>
+<p>This definition is broader than the Brønsted–Lowry one, where a base accepts a proton. A Brønsted base uses an electron pair to bind $\mathrm{H^+}$, so it is also a Lewis base. A Lewis base, however, can donate to many acceptors besides protons, including metal ions and electron-deficient molecules.</p>
+<p><strong>Worked example.</strong> Identify the Lewis base when ammonia reacts with boron trifluoride:</p>
+$$\mathrm{H_3N{:} + BF_3 \rightarrow H_3N{-}BF_3}$$
+<li><strong>Count electrons.</strong> Nitrogen in $\mathrm{NH_3}$ has three bonds and one lone pair. Boron in $\mathrm{BF_3}$ has only six valence electrons.</li>
+<li><strong>Follow the pair.</strong> Nitrogen's lone pair moves into boron's empty $2p$ orbital.</li>
+<li><strong>Assign roles.</strong> $\mathrm{NH_3}$ is the Lewis base and $\mathrm{BF_3}$ is the Lewis acid.</li>
+<p>The product, called an <strong>adduct</strong>, contains a new N–B bond. Boron now has an octet, and its geometry changes from trigonal planar to tetrahedral. No proton is transferred, so the Brønsted–Lowry model cannot classify this reaction.</p>
+<p><strong>Problem-solving application.</strong> <em>In the reaction below, which species is the Lewis base, and how many coordinate bonds form?</em></p>
+$$\mathrm{Cu^{2+} + 4\,NH_3 \rightarrow [Cu(NH_3)_4]^{2+}}$$
+<p><em>Strategy:</em> Look for the species that brings an electron pair. $\mathrm{Cu^{2+}}$ is electron-poor and accepts pairs. Each $\mathrm{NH_3}$ donates one pair, so ammonia is the Lewis base and <strong>four</strong> coordinate bonds form. In coordination chemistry, such donors are called <strong>ligands</strong>. The charge stays $2+$ because the ligands are neutral.</p>
+<p><em>Extension:</em> If acid is added, the deep blue color of the complex fades. Protons compete for nitrogen's lone pair, forming $\mathrm{NH_4^+}$, which has no lone pair left to donate to copper.</p>
+<p><strong>Quick check for any problem:</strong> draw the Lewis structure, locate available electron pairs, and find the partner that can accept one. Having a lone pair does not guarantee strong basicity. Highly electronegative atoms hold their pairs tightly, and bulky groups can block access to the acceptor. This is one reason $\mathrm{NF_3}$ is a far weaker base than $\mathrm{NH_3}$: fluorine pulls electron density away from nitrogen.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch15: Equilibria of Other Reaction Classes (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

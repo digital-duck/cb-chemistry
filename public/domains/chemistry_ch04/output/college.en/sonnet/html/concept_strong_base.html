@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Base | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="strong-base">Strong Base</h2>
+<p><strong>Definition.</strong> A <strong>strong base</strong> is a base that dissociates essentially completely in water to release hydroxide ions, $\mathrm{OH^-}$. Common examples are the Group 1 hydroxides, such as NaOH and KOH, and the heavier Group 2 hydroxides, such as $\mathrm{Ba(OH)_2}$. For sodium hydroxide:</p>
+$$\mathrm{NaOH}(aq) \rightarrow \mathrm{Na^+}(aq) + \mathrm{OH^-}(aq)$$
+<p>The single arrow indicates that virtually no undissociated NaOH remains. You can therefore find $[\mathrm{OH^-}]$ directly from the balanced equation, with no equilibrium calculation.</p>
+<p>"Strong" describes the <em>extent of dissociation</em>, not concentration or solubility. A $0.001\ M$ NaOH solution is dilute, but NaOH is still a strong base. $\mathrm{Ca(OH)_2}$ is only slightly soluble, but the portion that dissolves dissociates essentially completely.</p>
+<pre class="mermaid">flowchart LR
+    A["Dissolve strong base in water"] --> B["Complete dissociation"]
+    B --> C["Find OH⁻ concentration from mole ratio"]
+    C --> D["pOH = −log of OH⁻ concentration"]
+    D --> E["pH = 14.00 − pOH at 25 °C"]</pre>
+<p><em>The route from a strong base's concentration to the solution's pH.</em></p>
+<p><strong>Worked example.</strong> Find the pH of $0.020\ M\ \mathrm{Ba(OH)_2}$ at 25 °C.</p>
+<li>Write the dissociation: $\mathrm{Ba(OH)_2} \rightarrow \mathrm{Ba^{2+}} + 2\,\mathrm{OH^-}$</li>
+<li>Apply the mole ratio: $[\mathrm{OH^-}] = 2(0.020) = 0.040\ M$</li>
+<li>Calculate pOH: $\mathrm{pOH} = -\log(0.040) = 1.40$</li>
+<li>Convert to pH: $\mathrm{pH} = 14.00 - 1.40 = 12.60$</li>
+<p>Forgetting the factor of 2 is a common error in this type of problem.</p>
+<p><strong>Problem-solving application.</strong> A lab drain line requires waste to have a pH no higher than 12.00 at 25 °C. A student has $50.0\ \mathrm{mL}$ of $0.150\ M$ NaOH. To what total volume must it be diluted with water to meet this limit?</p>
+<li>Highest allowed pOH: $14.00 - 12.00 = 2.00$</li>
+<li>Highest allowed $[\mathrm{OH^-}]$: $10^{-2.00} = 0.010\ M$</li>
+<li>Moles of $\mathrm{OH^-}$ present: $(0.0500\ \mathrm{L})(0.150\ M) = 7.50 \times 10^{-3}\ \mathrm{mol}$</li>
+<li>Minimum total volume: $\dfrac{7.50 \times 10^{-3}\ \mathrm{mol}}{0.010\ M} = 0.75\ \mathrm{L}$</li>
+<p>The student must dilute the sample to at least $750\ \mathrm{mL}$. Dilution lowers the concentration of $\mathrm{OH^-}$, but it does not make NaOH a weak base.</p>
+<p><strong>Try it.</strong> What minimum total volume would be needed if the original sample were $0.150\ M\ \mathrm{Ba(OH)_2}$? It supplies twice as many moles of hydroxide, so the volume doubles to $1.5\ \mathrm{L}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compressibility Factor | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="compressibility-factor">Compressibility Factor</h2>
+<p>The <strong>compressibility factor</strong>, $Z$, measures how far a real gas departs from ideal behavior. It compares the volume a gas actually occupies with the volume the ideal gas law predicts for the same amount of gas at the same temperature and pressure:</p>
+$$Z = \frac{V_{\text{actual}}}{V_{\text{ideal}}} = \frac{PV_{\text{actual}}}{nRT}$$
+<p>The value of $Z$ tells you which molecular effect dominates:</p>
+<li><strong>$Z = 1$:</strong> The gas behaves ideally.</li>
+<li><strong>$Z < 1$:</strong> The gas takes up <em>less</em> volume than predicted. Attractions between molecules dominate, pulling them closer together.</li>
+<li><strong>$Z > 1$:</strong> The gas takes up <em>more</em> volume than predicted. Repulsions dominate, because the molecules' own size becomes significant.</li>
+<p>All gases approach $Z = 1$ as pressure approaches zero, where molecules are far apart. $Z$ depends on the gas, the temperature, and the pressure, so it is not a fixed property of a substance.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>At $300\ \text{K}$ and $100\ \text{bar}$, $1.00\ \text{mol}$ of methane occupies about $0.212\ \text{L}$. Find $Z$.</p>
+<p>First, calculate the ideal volume using $R = 0.08314\ \text{L·bar·mol}^{-1}\text{·K}^{-1}$:</p>
+$$V_{\text{ideal}} = \frac{nRT}{P} = \frac{(1.00)(0.08314)(300)}{100} = 0.249\ \text{L}$$
+<p>Then take the ratio:</p>
+$$Z = \frac{0.212}{0.249} = 0.850$$
+<p>Since $Z < 1$, attractive forces dominate under these conditions, and methane takes up about 15% less volume than an ideal gas would.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A $50.0\ \text{L}$ cylinder holds methane at $300\ \text{K}$ and $100\ \text{bar}$. How much gas does it contain, and how large is the error if you assume ideal behavior?</p>
+<p><strong>Strategy:</strong> Rearrange the definition of $Z$ to $PV = ZnRT$, where $V$ is the actual volume, then solve for $n$:</p>
+$$n = \frac{PV}{ZRT} = \frac{(100)(50.0)}{(0.850)(0.08314)(300)} = 236\ \text{mol}$$
+<p>Assuming $Z = 1$ gives</p>
+$$n_{\text{ideal}} = \frac{PV}{RT} = 200\ \text{mol}$$
+<p>The ideal gas law misses about $35\ \text{mol}$, or roughly $0.57\ \text{kg}$ of methane (molar mass $16.04\ \text{g/mol}$). That is about 15% of the actual contents, a serious error when billing for fuel or estimating a vehicle's range.</p>
+<p><strong>Check your reasoning:</strong> When $Z < 1$, a container holds <em>more</em> gas than the ideal law predicts at a given pressure. When $Z > 1$, it holds <em>less</em>. Testing your answer against this rule quickly catches the common mistake of multiplying by $Z$ instead of dividing.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

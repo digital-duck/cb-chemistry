@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -34,16 +42,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <body>
 <div class="page">
   <main>
-    <h2 id="avogadro-s-law">Avogadro's Law</h2>
-<p>Avogadro's Law states that equal volumes of gases, at the same temperature and pressure, contain equal numbers of molecules — regardless of the identity of the gas. Formally, for a fixed temperature $T$ and pressure $P$, the volume $V$ of a gas is directly proportional to the amount of substance $n$ (measured in moles):</p>
-$$V = k n \quad \text{or equivalently} \quad \frac{V_1}{n_1} = \frac{V_2}{n_2}$$
-<p>where $k$ is a constant depending only on $T$ and $P$. This relationship is one of the four pillars (along with Boyle's, Charles's, and Gay-Lussac's laws) that combine into the ideal gas law, $PV = nRT$. The reason it works is a consequence of kinetic molecular theory: at the same temperature, gas molecules — no matter their mass or chemical identity — have the same average kinetic energy and exert the same average pressure per collision, so the <em>number</em> of particles, not their type, determines the volume they collectively occupy.</p>
-<p><strong>Worked example.</strong> Suppose 2.0 L of nitrogen gas at STP contains 0.089 mol of $N_2$. How many moles of oxygen gas would occupy 5.0 L at the same temperature and pressure? Using the proportionality:</p>
-$$\frac{V_1}{n_1} = \frac{V_2}{n_2} \implies \frac{2.0\ \text{L}}{0.089\ \text{mol}} = \frac{5.0\ \text{L}}{n_2}$$
-<p>Solving, $n_2 = 0.089 \times (5.0/2.0) = 0.22$ mol of $O_2$. Notice that the answer does not depend on whether the second gas is oxygen, argon, or methane — only the volume ratio matters.</p>
-<p><strong>Problem-solving application.</strong> Avogadro's Law is the conceptual bridge that lets chemists convert between gas volumes and stoichiometric mole ratios directly, without ever computing $n$ from $PV=nRT$. In reaction stoichiometry involving gases — for example, $2H_2(g) + O_2(g) \rightarrow 2H_2O(g)$ — if all species are measured at the same $T$ and $P$, the coefficients in the balanced equation directly give the volume ratios: 2 L of $H_2$ reacts with 1 L of $O_2$ to produce 2 L of steam. This shortcut is routinely used in industrial gas-phase reactor design and in classic "gas volume" stoichiometry problems, where measuring volume is far easier than measuring mass. The key skill to practice is recognizing when temperature and pressure are held constant across all species — only then can volume ratios substitute for mole ratios.</p>
+    <h2 id="avogadros-law">Avogadros Law</h2>
+<p><strong>Avogadro's law</strong> states that at constant temperature and pressure, the volume of a gas is directly proportional to the number of moles of gas:</p>
+$$\frac{V}{n} = \text{constant} \qquad \text{or} \qquad \frac{V_1}{n_1} = \frac{V_2}{n_2}$$
+<p>Equivalently, equal volumes of gases at the same temperature and pressure contain equal numbers of molecules. The identity of the gas barely matters because gas molecules are very far apart, so their individual sizes contribute little to the total volume. The law is exact for an ideal gas and a good approximation for real gases at low pressures and temperatures well above their condensation points.</p>
+<p>At standard temperature and pressure (0 °C and 1 atm), one mole of an ideal gas occupies about $22.4\ \text{L}$. This value applies only under those conditions.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A balloon holds $0.500\ \text{mol}$ of helium and has a volume of $12.0\ \text{L}$. You add $0.300\ \text{mol}$ of helium without changing the temperature or pressure. What is the new volume?</p>
+<p>The total amount is now $n_2 = 0.500 + 0.300 = 0.800\ \text{mol}$. Solving for $V_2$:</p>
+$$V_2 = V_1 \times \frac{n_2}{n_1} = 12.0\ \text{L} \times \frac{0.800}{0.500} = 19.2\ \text{L}$$
+<p><strong>Check:</strong> More gas should take up more space, and it does. Note that $n_2$ is the <em>total</em> number of moles, not just the amount added.</p>
+<h3 id="problem-solving-application-reacting-gas-volumes">Problem-Solving Application: Reacting Gas Volumes</h3>
+<p>Because volume tracks moles, the coefficients in a balanced equation also give <strong>volume ratios</strong> for gases measured at the same temperature and pressure.</p>
+<p>Suppose $4.0\ \text{L}$ of $\text{H}_2$ reacts with $3.0\ \text{L}$ of $\text{O}_2$ at 150 °C and constant pressure:</p>
+$$2\,\text{H}_2(g) + \text{O}_2(g) \rightarrow 2\,\text{H}_2\text{O}(g)$$
+<p>What is the final total volume, assuming the reaction goes to completion?</p>
+<li><strong>Find the limiting reactant.</strong> Using all the $\text{H}_2$ requires $4.0 \times \tfrac{1}{2} = 2.0\ \text{L}$ of $\text{O}_2$. Since $3.0\ \text{L}$ is available, $\text{H}_2$ is limiting.</li>
+<li><strong>Find the product volume.</strong> The $\text{H}_2 : \text{H}_2\text{O}$ ratio is $2:2$, so $4.0\ \text{L}$ of water vapor forms.</li>
+<li><strong>Count the leftover gas.</strong> $3.0 - 2.0 = 1.0\ \text{L}$ of $\text{O}_2$ remains.</li>
+<p>The final volume is $4.0 + 1.0 = 5.0\ \text{L}$, down from $7.0\ \text{L}$. Volume is not conserved in a reaction: it decreased because the total number of gas molecules decreased.</p>
+<p>This shortcut applies only to gases. If the water condensed to liquid, you could not count it using the gas volume ratio, and only the $1.0\ \text{L}$ of $\text{O}_2$ (plus a little water vapor) would occupy the gas space.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

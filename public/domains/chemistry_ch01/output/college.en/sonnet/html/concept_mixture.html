@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mixture | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mixture">Mixture</h2>
+<p>A <strong>mixture</strong> is matter made of two or more substances that are physically combined, not chemically bonded to one another. Each component keeps its own chemical identity, the proportions can vary, and the components can be separated by physical means. A <strong>compound</strong> such as water, by contrast, has a fixed composition and can be broken into its elements only by chemical change.</p>
+<p>Mixtures fall into two broad types:</p>
+<li><strong>Homogeneous mixtures (solutions)</strong> have uniform composition throughout, as in salt water or clean air.</li>
+<li><strong>Heterogeneous mixtures</strong> have distinguishable regions or phases, as in sand in water or granite.</li>
+<p>Composition is often reported as <strong>mass percent</strong>:</p>
+$$\text{mass \% of component} = \frac{\text{mass of component}}{\text{total mass of mixture}} \times 100\%$$
+<p>Separation methods exploit differences in physical properties: filtration (particle size and solubility), distillation (boiling point), chromatography (relative attraction to two phases), and magnetism.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A 20.0 g sample contains iron filings, sand, and table salt. Separate it and find its composition.</p>
+<li><strong>Magnet:</strong> Remove the iron, which has a mass of 4.0 g.</li>
+<li><strong>Add water and stir:</strong> The salt dissolves, but the sand does not.</li>
+<li><strong>Filter:</strong> Collect the sand, then rinse and dry it. Its mass is 10.0 g.</li>
+<li><strong>Evaporate the filtrate:</strong> The salt remains, with a mass of 6.0 g.</li>
+<p>The mass percents are:</p>
+<li>Iron: $(4.0/20.0) \times 100\% = 20\%$</li>
+<li>Sand: $(10.0/20.0) \times 100\% = 50\%$</li>
+<li>Salt: $(6.0/20.0) \times 100\% = 30\%$</li>
+<p>The masses add to 20.0 g, so all the material is accounted for.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A student separates 8.50 g of a salt–sand mixture. After filtering and evaporating, they record 5.10 g of dry sand and 3.55 g of salt. What went wrong, and what is the likely percent salt?</p>
+<p><strong>Check conservation of mass:</strong> $5.10 + 3.55 = 8.65$ g, which is 0.15 g more than the starting mass. Physical separation cannot create matter, so something extra was weighed. The most likely cause is water left in the salt.</p>
+<p><strong>Correct the result:</strong> If the sand mass is reliable and no material was lost,</p>
+$$m_{\text{salt}} = 8.50 - 5.10 = 3.40 \text{ g}$$
+$$\text{mass \% salt} = \frac{3.40}{8.50} \times 100\% = 40.0\%$$
+<p><strong>Improve the procedure:</strong> Heat the salt, cool it, and weigh it repeatedly until the mass stops changing. This technique, called <em>drying to constant mass</em>, confirms that the water has been removed.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

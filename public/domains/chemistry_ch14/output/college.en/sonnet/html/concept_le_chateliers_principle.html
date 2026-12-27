@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,14 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="le-chateliers-principle">Le Chateliers Principle</h2>
-<p>When a chemical system at equilibrium is disturbed, it responds in a way that partially counteracts the disturbance and re-establishes equilibrium. This qualitative rule, formulated by Henri Le Chatelier in 1884, does not tell you the new equilibrium concentrations directly, but it correctly predicts the <em>direction</em> a reaction will shift in response to three common stresses: a change in concentration, a change in pressure or volume (for gases), or a change in temperature.</p>
-<p><strong>Worked example.</strong> Consider the industrial synthesis of ammonia:</p>
-$$\text{N}_2(g) + 3\text{H}_2(g) \rightleftharpoons 2\text{NH}_3(g) \quad \Delta H = -92\ \text{kJ/mol}$$
-<p>This reaction is exothermic and converts 4 moles of gas into 2 moles of gas. Suppose the system is at equilibrium and we increase the pressure by compressing the container. The system will shift toward the side with fewer gas moles — the product side — because that partially relieves the increased pressure by reducing the total number of gas particles. If instead we raise the temperature, the equilibrium shifts left (toward reactants), since the reverse reaction is endothermic and absorbs the added heat, counteracting the temperature increase. Notice the two stresses push in opposite directions here, which is exactly why industrial ammonia production (the Haber process) balances moderate pressure and moderate temperature rather than maximizing either.</p>
-<p><strong>Problem-solving application.</strong> To apply Le Chatelier's principle systematically, ask three questions in sequence: (1) <em>What was added or removed?</em> Adding a reactant shifts the reaction toward products (and vice versa for removing a reactant); the system consumes the excess or replaces the deficit. (2) <em>Did volume or pressure change?</em> For gas-phase reactions, compressing the system favors the side with fewer moles of gas; expanding favors the side with more. Reactions with equal moles of gas on both sides are unaffected by pressure changes. (3) <em>Did temperature change?</em> Treat heat as a reactant (exothermic) or product (endothermic) and apply the same logic as concentration changes — increasing temperature shifts equilibrium toward whichever side absorbs heat.</p>
-<p>A useful check: a catalyst speeds up both forward and reverse reactions equally, so it never shifts equilibrium position — only the rate at which equilibrium is reached. Recognizing this distinction between rate and position is often what separates a correct Le Chatelier prediction from a common student error.</p>
+<p><strong>Le Chatelier's principle</strong> states that when a system at equilibrium is disturbed, it shifts in the direction that partially counteracts the disturbance. Adding a species favors the reaction that consumes it, and removing a species favors the reaction that replaces it.</p>
+<p>The reason lies in the reaction quotient, $Q$, which has the same form as the equilibrium constant $K$ but uses current concentrations. A disturbance can make $Q \neq K$. If $Q > K$, the system shifts toward reactants; if $Q < K$, it shifts toward products. Changing concentrations does not change $K$, but changing temperature does.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A $0.100\ \text{M}$ acetic acid solution is at equilibrium:</p>
+$$\text{CH}_3\text{COOH}(aq) \rightleftharpoons \text{H}^+(aq) + \text{CH}_3\text{COO}^-(aq) \qquad K_a = 1.8 \times 10^{-5}$$
+<p>Initially, $[\text{H}^+] = [\text{CH}_3\text{COO}^-] \approx 1.3 \times 10^{-3}\ \text{M}$. Now add enough HCl to supply $0.010\ \text{M}\ \text{H}^+$, with negligible volume change. What happens?</p>
+<p><strong>Predict:</strong> The added $\text{H}^+$ makes $Q > K_a$, so the equilibrium shifts left, consuming acetate.</p>
+<p><strong>Calculate:</strong> Let $x = [\text{CH}_3\text{COO}^-]$ at the new equilibrium:</p>
+$$K_a = \frac{(0.010 + x)(x)}{0.100 - x} = 1.8 \times 10^{-5}$$
+<p>Since $x$ is small compared with $0.010$, $x \approx 1.8 \times 10^{-4}\ \text{M}$. Acetate has fallen about sevenfold, confirming the leftward shift. This suppression of ionization by an ion already in the equilibrium is called the <strong>common-ion effect</strong>.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>Magnesium hydroxide, the solid in milk of magnesia, barely dissolves in water:</p>
+$$\text{Mg(OH)}_2(s) \rightleftharpoons \text{Mg}^{2+}(aq) + 2\,\text{OH}^-(aq)$$
+<p>How can you make more of it dissolve? Use three steps: identify what the stress changes, compare $Q$ with $K$, then state the shift.</p>
+<p>| Stress | Immediate effect | Shift | Amount of solid | |---|---|---|---| | Add HCl | $\text{H}^+$ removes $\text{OH}^-$, so $Q < K$ | Right | Decreases | | Add NaOH | $[\text{OH}^-]$ rises, so $Q > K$ | Left | Increases | | Add more $\text{Mg(OH)}_2(s)$ | $Q$ is unchanged | None | Only the added amount |</p>
+<p>Acid is therefore the way to dissolve it, which is why it works as an antacid in your stomach.</p>
+<p>Notice that an added substance need not appear in the equation to cause a shift. HCl acts indirectly by removing a product. When solving problems, always ask whether the added acid or base reacts with any species already in the equilibrium.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

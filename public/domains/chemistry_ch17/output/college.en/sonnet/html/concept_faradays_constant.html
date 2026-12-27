@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faradays Constant | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="faradays-constant">Faradays Constant</h2>
+<p><strong>Definition.</strong> Faraday's constant, $F$, is the total magnitude of electric charge carried by one mole of electrons:</p>
+$$F = N_A e \approx 96{,}485 \ \text{C/mol}$$
+<p>Here $N_A$ is Avogadro's number and $e$ is the charge of one electron. It is the bridge between what you measure in a circuit (current and time) and what happens chemically (moles of substance). Since charge is $q = It$ (with current $I$ in amperes and time $t$ in seconds), the moles of electrons transferred are</p>
+$$n_{e^-} = \frac{q}{F} = \frac{It}{F}$$
+<p>The half-reaction then tells you how many moles of product correspond to those electrons.</p>
+<pre class="mermaid">flowchart LR
+    A["Current and time"] -->|"q = It"| B["Charge (C)"]
+    B -->|"divide by F"| C["Moles of electrons"]
+    C -->|"half-reaction ratio"| D["Moles of substance"]
+    D -->|"times molar mass"| E["Mass (g)"]</pre>
+<p><em>The route from electrical measurements to mass of product in electrolysis.</em></p>
+<p><strong>Worked example.</strong> A current of $2.00\ \text{A}$ passes through a copper(II) sulfate solution for $30.0$ minutes. What mass of copper plates onto the cathode?</p>
+<li>Charge: $q = (2.00\ \text{A})(1800\ \text{s}) = 3600\ \text{C}$</li>
+<li>Moles of electrons: $3600 / 96{,}485 = 0.0373\ \text{mol}$</li>
+<li>Half-reaction: $\text{Cu}^{2+} + 2e^- \rightarrow \text{Cu}$, so moles of Cu $= 0.0373 / 2 = 0.0187\ \text{mol}$</li>
+<li>Mass: $(0.0187\ \text{mol})(63.55\ \text{g/mol}) \approx 1.19\ \text{g}$</li>
+<p><strong>Problem-solving application.</strong> You can also work backward. Suppose you want to deposit $0.500\ \text{g}$ of silver on a spoon using a $0.800\ \text{A}$ current. How long should it run?</p>
+<p>Reverse the route. Moles of Ag are $0.500 / 107.87 = 4.64 \times 10^{-3}\ \text{mol}$. Because $\text{Ag}^+ + e^- \rightarrow \text{Ag}$, this equals the moles of electrons. The required charge is $q = (4.64 \times 10^{-3})(96{,}485) = 447\ \text{C}$, so $t = q/I = 447 / 0.800 \approx 559\ \text{s}$, or about $9.3$ minutes.</p>
+<p><strong>Watch for these pitfalls:</strong></p>
+<li>Convert time to seconds before using $q = It$.</li>
+<li>Do not skip the electron ratio. Forgetting the "2" for $\text{Cu}^{2+}$ doubles your answer.</li>
+<li>These calculations assume all the current drives the intended reaction. If side reactions occur, such as hydrogen gas forming, the actual mass deposited will be lower.</li>
+<p>Faraday's constant also appears in electrochemical thermodynamics. The relation $\Delta G^\circ = -nFE^\circ$ converts a cell voltage into free energy, where $n$ is the moles of electrons transferred in the balanced reaction.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

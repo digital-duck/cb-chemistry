@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,21 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="dimensional-analysis">Dimensional Analysis</h2>
-<p><strong>Definition.</strong> Every physical quantity $Q$ can be expressed as a product of powers of fundamental dimensions—typically mass $\mathsf{M}$, length $\mathsf{L}$, and time $\mathsf{T}$—written as a <em>dimensional formula</em> $[Q] = \mathsf{M}^a \mathsf{L}^b \mathsf{T}^c$. Dimensional analysis is the study of relationships among physical quantities by tracking these exponents, independent of the numerical values or units chosen (SI, CGS, etc.). A valid physical equation must be <em>dimensionally homogeneous</em>: every additive term must carry the same dimensional formula.</p>
-<p><strong>Worked example.</strong> Consider the period $T$ of a simple pendulum, hypothesized to depend on its length $\ell$, mass $m$, and gravitational acceleration $g$. Assume $T = k\, \ell^a m^b g^c$ for some dimensionless constant $k$. Substituting dimensions—$[T]=\mathsf{T}$, $[\ell]=\mathsf{L}$, $[m]=\mathsf{M}$, $[g]=\mathsf{L}\mathsf{T}^{-2}$—gives</p>
-$$\mathsf{T} = \mathsf{L}^a \mathsf{M}^b (\mathsf{L}\mathsf{T}^{-2})^c = \mathsf{L}^{a+c}\mathsf{M}^b\mathsf{T}^{-2c}.$$
-<p>Matching exponents: $b=0$ (mass), $-2c=1 \Rightarrow c=-\tfrac12$, and $a+c=0 \Rightarrow a=\tfrac12$. Thus $T = k\sqrt{\ell/g}$, recovering the correct functional form without solving the pendulum's differential equation.</p>
-<p><strong>Key theorem (Buckingham $\pi$ theorem).</strong> If a physical relation among $n$ variables involves $r$ independent fundamental dimensions, the relation can be rewritten equivalently in terms of $n-r$ dimensionless groups $\pi_1, \dots, \pi_{n-r}$. This theorem guarantees that dimensional analysis, though it cannot determine dimensionless constants like $k$, always reduces the complexity of a physical law by exactly $r$ parameters.</p>
-<p><strong>Lab cell (SymPy).</strong></p>
-<pre><code>from sympy import symbols, Rational, solve, Eq
-
-a, b, c = symbols('a b c')
-# [T]=T, [l]=L, [m]=M, [g]=L*T^-2
-eqs = [Eq(b, 0), Eq(-2*c, 1), Eq(a + c, 0)]
-sol = solve(eqs, [a, b, c])
-print(sol)  # {a: -1/2... solved as a=1/2 via a+c=0}</code></pre>
+<p><strong>Dimensional analysis</strong> (also called the <em>factor-label method</em>) is a problem-solving technique that treats units as algebraic quantities: they can be multiplied, divided, and canceled. Its key tool is the <strong>conversion factor</strong>, a ratio of two equivalent quantities, such as</p>
+$$\frac{1\ \text{km}}{1000\ \text{m}} = 1 \quad \text{or} \quad \frac{60\ \text{s}}{1\ \text{min}} = 1$$
+<p>Because each factor equals 1, multiplying by it changes how a quantity is expressed without changing the amount itself. You may flip a conversion factor either way, so choose the orientation that cancels the unit you want to remove.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Convert a highway speed of $65\ \text{mi/h}$ to meters per second, using $1\ \text{mi} = 1609\ \text{m}$ and $1\ \text{h} = 3600\ \text{s}$.</p>
+$$65\ \frac{\cancel{\text{mi}}}{\cancel{\text{h}}} \times \frac{1609\ \text{m}}{1\ \cancel{\text{mi}}} \times \frac{1\ \cancel{\text{h}}}{3600\ \text{s}} = 29\ \frac{\text{m}}{\text{s}}$$
+<p>The surviving units, m/s, match the goal, which confirms that the setup is consistent. The answer keeps two significant figures, matching the measured value of 65. The defined or conversion values do not limit the precision here.</p>
+<h3 id="applying-it-a-multi-step-problem">Applying It: A Multi-Step Problem</h3>
+<p><strong>Problem:</strong> What mass of $\text{CO}_2$ forms when $10.0\ \text{g}$ of methane burns completely?</p>
+$$\text{CH}_4 + 2\,\text{O}_2 \rightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}$$
+<p><strong>Plan:</strong> grams $\text{CH}_4$ → moles $\text{CH}_4$ → moles $\text{CO}_2$ → grams $\text{CO}_2$</p>
+<p>The molar masses supply the first and last conversion factors, and the balanced equation supplies the middle one.</p>
+$$10.0\ \text{g CH}_4 \times \frac{1\ \text{mol CH}_4}{16.04\ \text{g CH}_4} \times \frac{1\ \text{mol CO}_2}{1\ \text{mol CH}_4} \times \frac{44.01\ \text{g CO}_2}{1\ \text{mol CO}_2} = 27.4\ \text{g CO}_2$$
+<p>Notice that each label includes the substance. Grams of $\text{CH}_4$ cannot cancel grams of $\text{CO}_2$.</p>
+<h3 id="problem-solving-strategy">Problem-Solving Strategy</h3>
+<li>Write down the given quantity and the target unit.</li>
+<li>Map a path of unit changes between them.</li>
+<li>Chain conversion factors so that unwanted units cancel.</li>
+<li>Check the final units, significant figures, and whether the size of the answer is reasonable.</li>
+<p>Watch for two common traps. Squared or cubed units require the whole factor to be raised to that power: $1\ \text{m}^3 = (100\ \text{cm})^3 = 10^6\ \text{cm}^3$. Temperature scales with offset zero points, such as Celsius to Kelvin, require addition, not just a conversion factor.</p>
+<p>Correct units do not guarantee a correct answer, since a wrong mole ratio still cancels neatly. Incorrect units, however, are a sure sign that something needs fixing.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

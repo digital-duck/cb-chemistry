@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="standard-entropy-change">Standard Entropy Change</h2>
-<p>Every substance has an intrinsic entropy, $S°$, measured in $\text{J/(mol·K)}$ under standard conditions (1 bar, specified temperature, usually 298 K). Unlike enthalpy, absolute entropy values exist because of the third law of thermodynamics, which states that a perfect crystal at 0 K has zero entropy — there is a true zero point to measure from. This lets chemists tabulate $S°$ for individual substances, not just differences.</p>
-<p>The standard entropy change of a reaction, $\Delta S°_{rxn}$, is calculated the same way you calculate $\Delta H°_{rxn}$: sum the products, subtract the reactants, each weighted by stoichiometric coefficients:</p>
-$$\Delta S°_{rxn} = \sum n_p S°_{products} - \sum n_r S°_{reactants}$$
-<p><strong>Worked example.</strong> Consider the synthesis of ammonia:</p>
-$$N_2(g) + 3H_2(g) \rightarrow 2NH_3(g)$$
-<p>Using standard molar entropies ($S°$ in J/(mol·K)): $N_2(g) = 191.6$, $H_2(g) = 130.7$, $NH_3(g) = 192.8$.</p>
-$$\Delta S°_{rxn} = [2(192.8)] - [191.6 + 3(130.7)] = 385.6 - 583.7 = -198.1 \text{ J/K}$$
-<p>The negative sign makes physical sense before you even compute it: four moles of gas become two moles of gas. Gases have far more entropy than liquids or solids because their particles occupy much more accessible volume and have many more possible positions and velocities. Reducing the number of gas moles reduces the number of ways to arrange the system, so entropy drops.</p>
-<p><strong>Problem-solving application.</strong> This qualitative check — count moles of gas on each side — is your fastest tool for predicting the sign of $\Delta S°_{rxn}$ before doing arithmetic, and for catching sign errors afterward. If a reaction converts a solid and liquid into a gas, expect a large positive $\Delta S°$; if it increases the number of gas particles overall (e.g., decomposition reactions like $2H_2O_2(l) \rightarrow 2H_2O(l) + O_2(g)$), expect positive $\Delta S°$ as well. This value feeds directly into the Gibbs free energy equation, $\Delta G° = \Delta H° - T\Delta S°$, which determines whether a reaction is thermodynamically favorable at a given temperature — the subject of the next section.</p>
+<p>The <strong>standard entropy change of reaction</strong>, $\Delta S^\circ_{\text{rxn}}$, is the change in entropy when reactants in their standard states are converted to products in their standard states. Standard state means 1 bar for gases, 1 M for solutes, and the pure substance for solids and liquids, with data usually tabulated at 298 K.</p>
+$$\Delta S^\circ_{\text{rxn}} = \sum n\,S^\circ(\text{products}) - \sum m\,S^\circ(\text{reactants})$$
+<p>Here $n$ and $m$ are stoichiometric coefficients, and each $S^\circ$ is a standard molar entropy in $\text{J mol}^{-1}\text{K}^{-1}$. Unlike standard enthalpies of formation, $S^\circ$ for an element is <strong>not</strong> zero.</p>
+<p>You can often predict the sign before calculating. Gases have much higher entropy than liquids or solids, so a reaction that increases the number of moles of gas usually has $\Delta S^\circ > 0$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find $\Delta S^\circ$ for ammonia synthesis:</p>
+$$\text{N}_2(g) + 3\text{H}_2(g) \rightarrow 2\text{NH}_3(g)$$
+<p>| Substance | $S^\circ$ (J mol⁻¹ K⁻¹) | |---|---| | $\text{N}_2(g)$ | 191.6 | | $\text{H}_2(g)$ | 130.7 | | $\text{NH}_3(g)$ | 192.8 |</p>
+<p><strong>Predict:</strong> Four moles of gas become two, so $\Delta S^\circ$ should be negative.</p>
+<p><strong>Calculate:</strong></p>
+$$\Delta S^\circ = 2(192.8) - [191.6 + 3(130.7)] = 385.6 - 583.7 = -198.1\ \text{J K}^{-1}$$
+<p>The result is per mole of reaction as written. The negative sign matches the prediction. It does not by itself mean the reaction is nonspontaneous, because the entropy of the surroundings also matters.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Above what temperature does limestone decomposition become spontaneous under standard conditions?</p>
+$$\text{CaCO}_3(s) \rightarrow \text{CaO}(s) + \text{CO}_2(g)$$
+<p>Use $S^\circ$ values of 92.9, 39.7, and 213.8 $\text{J mol}^{-1}\text{K}^{-1}$, respectively, and $\Delta H^\circ = +178.3\ \text{kJ mol}^{-1}$.</p>
+<p><strong>Step 1: Find the entropy change.</strong></p>
+$$\Delta S^\circ = (39.7 + 213.8) - 92.9 = +160.6\ \text{J mol}^{-1}\text{K}^{-1}$$
+<p><strong>Step 2: Apply the Gibbs equation</strong>, $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$. The crossover occurs where $\Delta G^\circ = 0$.</p>
+<p><strong>Step 3: Match units and solve.</strong> Convert $\Delta H^\circ$ to joules:</p>
+$$T = \frac{\Delta H^\circ}{\Delta S^\circ} = \frac{178{,}300}{160.6} \approx 1110\ \text{K}$$
+<p><strong>Interpret:</strong> Above about 1110 K (roughly 840 °C), $T\Delta S^\circ$ outweighs $\Delta H^\circ$, so decomposition is spontaneous with $\text{CO}_2$ at 1 bar. This is an estimate, since it assumes $\Delta H^\circ$ and $\Delta S^\circ$ change little with temperature. It helps explain why lime kilns must run very hot.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

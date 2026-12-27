@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="electromagnetic-radiation">Electromagnetic Radiation</h2>
-<p>Electromagnetic radiation is energy that travels through space as coupled oscillating electric and magnetic fields, moving at the speed of light $c \approx 3.00 \times 10^8 \, \text{m/s}$ in a vacuum. Unlike sound, it requires no medium — it propagates through empty space, which is how sunlight reaches Earth across 150 million kilometers of vacuum. The radiation is organized by wavelength $\lambda$ and frequency $f$, related by:</p>
-$$c = \lambda f$$
-<p>Because $c$ is fixed, wavelength and frequency are inversely proportional: stretch the wavelength and the frequency drops, and vice versa. The full range of possible wavelengths — from kilometers-long radio waves to picometer-scale gamma rays — forms the electromagnetic spectrum. Visible light occupies a narrow band, roughly 400–700 nm, sandwiched between ultraviolet and infrared.</p>
-<p>Higher-frequency radiation (UV, X-rays) is more damaging to biological tissue than lower-frequency radiation (radio, microwave) of the same intensity, because each individual burst of energy it delivers is large enough to break chemical bonds or ionize atoms — a relationship that scales directly with frequency.</p>
-<p><strong>Worked example.</strong> A radio station broadcasts at 101.5 MHz. What is the wavelength of its signal, and how does it compare to visible green light (550 nm)?</p>
-<p>Solving $c = \lambda f$ for wavelength:</p>
-$$\lambda = \frac{c}{f} = \frac{3.00 \times 10^8}{1.015 \times 10^8} \approx 2.96 \, \text{m}$$
-<p>Green light's frequency, by the same relation, is $f = c/\lambda = (3.00\times10^8)/(550\times10^{-9}) \approx 5.45\times10^{14}$ Hz — nearly seven orders of magnitude higher than the radio signal's 101.5 MHz. Since damage potential tracks frequency, this gap in frequency corresponds to a similarly enormous gap in how forcefully each type of radiation interacts with matter, even though radio waves and green light are both electromagnetic radiation traveling at the same speed $c$.</p>
-<p><strong>Application.</strong> This frequency scaling explains real design and safety decisions: why microwave ovens (2.45 GHz) heat food without ionizing it, why sunscreen targets UV specifically, and why medical X-ray exposure is carefully limited and shielded. When evaluating any electromagnetic source — a cell tower, a tanning bed, an X-ray machine — the diagnostic question is always the same: what is the frequency, and therefore how strongly does this radiation interact with biological tissue?</p>
+<p><strong>Definition.</strong> Electromagnetic (EM) radiation consists of coupled, oscillating electric and magnetic fields that sustain each other as they travel through space. The two fields are perpendicular to each other and to the direction of travel, so EM waves are <em>transverse</em>. Unlike sound or water waves, they need no medium. In vacuum they all travel at the same speed:</p>
+$$c = 2.998\times 10^{8}\ \text{m/s}$$
+<p>Every EM wave is described by its frequency $f$ (oscillations per second, in Hz) and its wavelength $\lambda$ (distance between successive crests, in m). These are linked by</p>
+$$c = \lambda f.$$
+<p>Since $c$ is fixed, a higher frequency means a shorter wavelength. In order of increasing frequency, the spectrum runs through radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, and gamma rays. Visible light covers only about 400–700 nm.</p>
+<p><strong>Worked example.</strong> A Wi-Fi router transmits at $f = 2.4\ \text{GHz}$. Find its wavelength.</p>
+$$\lambda = \frac{c}{f} = \frac{2.998\times10^{8}}{2.4\times10^{9}} \approx 0.125\ \text{m}$$
+<p>The wavelength is about 12.5 cm, which is roughly the size of a hand. Radio and microwave waves have wavelengths from millimeters to kilometers, while visible light is about a million times shorter.</p>
+<p><strong>Problem-solving application.</strong> A radio station broadcasts at 98.1 MHz, and a violet laser has wavelength 405 nm. Which has the higher frequency, and by what factor?</p>
+<li>Convert the radio frequency to Hz and find its wavelength:</li>
+$$f_{\text{radio}} = 98.1\times10^{6}\ \text{Hz},\qquad \lambda_{\text{radio}} = \frac{2.998\times10^{8}}{98.1\times10^{6}} \approx 3.06\ \text{m}$$
+<li>Convert the laser wavelength to meters and find its frequency:</li>
+$$f_{\text{laser}} = \frac{c}{\lambda} = \frac{2.998\times10^{8}}{405\times10^{-9}} \approx 7.40\times10^{14}\ \text{Hz}$$
+<li>Compare:</li>
+$$\frac{f_{\text{laser}}}{f_{\text{radio}}} = \frac{7.40\times10^{14}}{9.81\times10^{7}} \approx 7.5\times10^{6}$$
+<p>The violet light has a frequency about 7.5 million times higher. Equivalently, its wavelength is about 7.5 million times shorter ($3.06\ \text{m} \div 405\ \text{nm} \approx 7.5\times10^{6}$), which confirms that $c=\lambda f$ makes frequency and wavelength inversely proportional.</p>
+<p><strong>Strategy.</strong> In any EM problem, first decide which quantity you have ($f$ or $\lambda$). Convert to the other with $c=\lambda f$. Keep units consistent: nm to m, MHz or GHz to Hz. Then check that your answer is reasonable by placing it on the spectrum: a wavelength of meters should be radio, and a wavelength of hundreds of nanometers should be visible.</p>
+<pre class="mermaid">flowchart LR
+    A["Radio<br/>long λ, low f"] --> B["Microwave"]
+    B --> C["Infrared"]
+    C --> D["Visible"]
+    D --> E["Ultraviolet"]
+    E --> F["X-ray"]
+    F --> G["Gamma<br/>short λ, high f"]</pre>
+<p><em>The electromagnetic spectrum, ordered by increasing frequency and decreasing wavelength. All of it travels at $c$ in vacuum.</em></p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

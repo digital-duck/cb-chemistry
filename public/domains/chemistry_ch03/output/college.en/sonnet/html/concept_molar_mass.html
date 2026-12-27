@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,23 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="molar-mass">Molar Mass</h2>
-<p>The <strong>molar mass</strong> of a substance is the mass of one mole of its particles, expressed in grams per mole (g/mol). Since one mole always contains Avogadro's number of particles ($6.022 \times 10^{23}$), molar mass acts as a conversion bridge between the microscopic world of atoms and molecules and the macroscopic world of grams you can measure on a balance. Numerically, the molar mass of an element in g/mol equals its atomic mass in atomic mass units (amu), as read from the periodic table. For compounds, you add the molar masses of every atom in the formula, accounting for subscripts.</p>
-<p><strong>Worked example.</strong> Find the molar mass of glucose, $C_6H_{12}O_6$.</p>
-<li>Carbon: $6 \times 12.01 = 72.06$ g/mol</li>
-<li>Hydrogen: $12 \times 1.008 = 12.10$ g/mol</li>
-<li>Oxygen: $6 \times 16.00 = 96.00$ g/mol</li>
-<p>Summing: $72.06 + 12.10 + 96.00 = 180.16$ g/mol. So one mole of glucose — $6.022 \times 10^{23}$ molecules — has a mass of 180.16 g.</p>
-<p><strong>Problem-solving application.</strong> Molar mass is the tool that lets you convert between mass and moles, which is essential for stoichiometry. Suppose a recipe calls for 0.250 mol of table salt, NaCl (molar mass $22.99 + 35.45 = 58.44$ g/mol). How many grams should you measure out?</p>
-$$
-\text{mass} = \text{moles} \times \text{molar mass} = 0.250 \text{ mol} \times 58.44 \ \frac{\text{g}}{\text{mol}} = 14.61 \text{ g}
-$$
-<p>The same relationship works in reverse: if you weigh out 10.0 g of NaCl and want to know how many moles that represents, rearrange the equation to solve for moles instead of mass:</p>
-$$
-\text{moles} = \frac{\text{mass}}{\text{molar mass}} = \frac{10.0 \text{ g}}{58.44 \ \text{g/mol}} = 0.171 \text{ mol}
-$$
-<p>This single relationship — mass equals moles times molar mass, solved for whichever quantity is unknown — underlies nearly every quantitative chemistry calculation, from determining limiting reactants in a reaction to preparing a solution of precise concentration in a laboratory setting. Mastering molar mass calculations is therefore a prerequisite skill for the stoichiometric problem-solving that follows in later sections.</p>
+<p><strong>Molar mass</strong> ($M$) is the mass of one mole of a substance, expressed in g/mol. A mole is a counting unit: exactly $6.02214076 \times 10^{23}$ particles, just as a dozen is exactly 12. Molar mass is numerically equal, to a very close approximation, to the substance's formula mass in amu. One water molecule has a mass of about 18.02 amu, and one mole of water has a mass of about 18.02 g.</p>
+<p>To find $M$, multiply each element's atomic mass by the number of its atoms in the formula, then add the results. Molar mass then converts between mass $m$ and amount in moles $n$:</p>
+$$n = \frac{m}{M} \qquad\qquad m = n \times M$$
+<pre class="mermaid">flowchart LR
+    A["Mass (g)"] -->|"divide by molar mass"| B["Amount (mol)"]
+    B -->|"multiply by molar mass"| A</pre>
+<p><em>Molar mass is the bridge between a mass you can weigh and an amount in moles.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How many moles are in 45.0 g of glucose, $\mathrm{C_6H_{12}O_6}$?</strong></p>
+<p>First, find the molar mass:</p>
+$$M = 6(12.01) + 12(1.008) + 6(16.00) = 180.16 \text{ g/mol}$$
+<p>Next, convert grams to moles:</p>
+$$n = \frac{45.0 \text{ g}}{180.16 \text{ g/mol}} = 0.250 \text{ mol}$$
+<p>The sample is one quarter of a mole, so it contains one quarter as many molecules as a full mole.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A recipe for a reaction calls for 0.100 mol of sodium carbonate, $\mathrm{Na_2CO_3}$. What mass should you weigh out?</strong></p>
+<p>A balance reads grams, not moles, so use molar mass to convert.</p>
+$$M = 2(22.99) + 12.01 + 3(16.00) = 105.99 \text{ g/mol}$$
+$$m = (0.100 \text{ mol})(105.99 \text{ g/mol}) = 10.6 \text{ g}$$
+<p><strong>Check the formula you actually have.</strong> Suppose the bottle is labeled $\mathrm{Na_2CO_3 \cdot 10H_2O}$, meaning each formula unit carries 10 water molecules. That water counts toward the mass. The molar mass is $105.99 + 10(18.02) = 286.19$ g/mol, so you would need 28.6 g. Weighing only 10.6 g from this bottle would give you about 0.0370 mol, far below the target.</p>
+<p><strong>Your turn:</strong> Which contains more molecules, 10.0 g of $\mathrm{H_2O}$ or 10.0 g of $\mathrm{CO_2}$? Find each molar mass, then compare the number of moles.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

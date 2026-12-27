@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Electrode Potential | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="standard-electrode-potential">Standard Electrode Potential</h2>
+<p>The <strong>standard electrode potential</strong>, $E^\circ$, measures how strongly a half-reaction tends to gain electrons under standard conditions: 1 M solutes, 1 bar gases, and (for tabulated values) 298 K. By convention, every half-reaction is written as a <strong>reduction</strong>.</p>
+<p>A single half-cell's voltage cannot be measured alone, so each is compared with the <strong>standard hydrogen electrode</strong>, which is assigned exactly zero:</p>
+$$2\text{H}^+(aq) + 2e^- \rightarrow \text{H}_2(g) \qquad E^\circ = 0.00\ \text{V}$$
+<p>| Reduction half-reaction | $E^\circ$ (V) | |---|---| | $\text{Br}_2 + 2e^- \rightarrow 2\text{Br}^-$ | $+1.07$ | | $\text{Ag}^+ + e^- \rightarrow \text{Ag}$ | $+0.80$ | | $\text{Fe}^{3+} + e^- \rightarrow \text{Fe}^{2+}$ | $+0.77$ | | $\text{I}_2 + 2e^- \rightarrow 2\text{I}^-$ | $+0.54$ | | $\text{Zn}^{2+} + 2e^- \rightarrow \text{Zn}$ | $-0.76$ |</p>
+<p>A more positive $E^\circ$ means the species on the left is a stronger oxidizing agent. For a complete cell,</p>
+$$E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}}$$
+<p>where reduction occurs at the cathode and oxidation at the anode. A positive $E^\circ_{\text{cell}}$ indicates a reaction that is spontaneous under standard conditions.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find the voltage of a cell built from Zn and Ag half-cells.</strong></p>
+<li>Silver has the higher $E^\circ$, so $\text{Ag}^+$ is reduced (cathode) and Zn is oxidized (anode).</li>
+<li>Balance the electrons: $\text{Zn} + 2\text{Ag}^+ \rightarrow \text{Zn}^{2+} + 2\text{Ag}$.</li>
+<li>Calculate: $E^\circ_{\text{cell}} = 0.80 - (-0.76) = 1.56\ \text{V}$.</li>
+<p>Although the silver half-reaction was doubled, its $E^\circ$ was <strong>not</strong>. Potential is energy per unit charge, so it does not depend on the amount of substance.</p>
+<p>The total energy does depend on the number of electrons transferred, $n$:</p>
+$$\Delta G^\circ = -nFE^\circ_{\text{cell}} = -(2)(96{,}485)(1.56) \approx -301\ \text{kJ/mol}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Can $\text{Fe}^{3+}$ oxidize iodide ions? Can it oxidize bromide ions?</strong></p>
+<p>Strategy: treat $\text{Fe}^{3+}$ reduction as the cathode and the halide oxidation as the anode, then check the sign.</p>
+<li>Iodide: $E^\circ_{\text{cell}} = 0.77 - 0.54 = +0.23\ \text{V}$, so the reaction is spontaneous: $2\text{Fe}^{3+} + 2\text{I}^- \rightarrow 2\text{Fe}^{2+} + \text{I}_2$.</li>
+<li>Bromide: $E^\circ_{\text{cell}} = 0.77 - 1.07 = -0.30\ \text{V}$, so the reaction is not spontaneous. Instead, $\text{Br}_2$ would oxidize $\text{Fe}^{2+}$.</li>
+<p>Keep two limits in mind. First, $E^\circ$ predicts whether a reaction is favorable, not how fast it occurs. Second, at nonstandard concentrations the actual potential differs and must be found with the Nernst equation.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

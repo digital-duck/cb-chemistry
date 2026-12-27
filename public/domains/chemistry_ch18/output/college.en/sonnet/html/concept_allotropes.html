@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="allotropes">Allotropes</h2>
-<p>Allotropes are different structural forms of the same element in the same physical state, arising from distinct ways the atoms bond to one another. Because bonding geometry determines physical behavior, allotropes of a single element can look and act like entirely different materials — one might be an electrical insulator, another a conductor; one soft, another the hardest natural substance known. The key distinction to keep straight is that allotropy is not the same as a phase change (solid, liquid, gas) or an isotope difference (which involves neutron count in the nucleus). Allotropes differ purely in the arrangement and connectivity of atoms within the same phase.</p>
-<p><strong>Worked example.</strong> Carbon is the textbook case. In diamond, each carbon atom bonds covalently to four neighbors in a rigid three-dimensional tetrahedral lattice, with every electron locked into a bonding pair. This structure makes diamond extremely hard and a poor electrical conductor. In graphite, each carbon atom bonds to only three neighbors, forming flat hexagonal sheets; the fourth electron per atom is delocalized across the sheet, allowing graphite to conduct electricity and giving it a slippery feel as sheets slide past one another. A third form, fullerenes (such as the soccer-ball-shaped C60 molecule) and graphene (a single graphite sheet), extends the same principle: identical atoms, different connectivity, different properties. Oxygen shows a simpler case — O2, the gas we breathe, versus O3 (ozone), a triatomic form that absorbs UV radiation in the stratosphere but is toxic at ground level.</p>
-<p><strong>Problem-solving application.</strong> When you encounter a material-selection or reactivity problem, use allotropy to explain property differences without assuming a change in chemical identity. For instance, if asked why a pencil (graphite) conducts electricity along its length but a diamond does not, despite both being pure carbon, the answer lies in bonding geometry, not in impurities or elemental difference. Similarly, if a problem states that a gas sample has the same empirical formula as another but different density and reactivity, check whether the two are allotropes (like O2 vs. O3) before considering compounds or isotopes. A quick diagnostic: same element, same phase, different bonding pattern, different measurable property — that combination signals allotropy, and the explanation should point to atomic connectivity rather than to composition.</p>
+<p><strong>Allotropes</strong> are two or more forms of the same element, in the same physical state, whose atoms are bonded or arranged differently. Because properties depend on structure as well as on which atoms are present, allotropes can differ greatly in hardness, conductivity, color, and reactivity. Converting one into another is a chemical change, even though no new element appears.</p>
+<p>Carbon is the classic case. In <strong>diamond</strong>, each carbon bonds covalently to four others in a rigid 3D tetrahedral network, making it extremely hard and electrically insulating. In <strong>graphite</strong>, each carbon bonds to three others in flat hexagonal sheets. The remaining valence electron is delocalized, so graphite conducts along the sheets, and weak forces between sheets let them slide. Oxygen has two common gaseous allotropes: $\text{O}_2$, which we breathe, and ozone, $\text{O}_3$, a much stronger oxidizer.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Problem:</strong> A 4.80 g sample of pure oxygen gas is entirely $\text{O}_3$. How many molecules does it contain, and how many moles of $\text{O}_2$ can it form?</p>
+<p><strong>Solution:</strong> The molar mass of ozone is $3(16.00) = 48.00$ g/mol.</p>
+$$n(\text{O}_3) = \frac{4.80\ \text{g}}{48.00\ \text{g/mol}} = 0.100\ \text{mol}$$
+<p>The number of molecules is $0.100 \times 6.022\times10^{23} = 6.02\times10^{22}$.</p>
+<p>The conversion is $2\,\text{O}_3 \rightarrow 3\,\text{O}_2$, so</p>
+$$n(\text{O}_2) = 0.100 \times \tfrac{3}{2} = 0.150\ \text{mol}$$
+<p>As a check, $0.150 \times 32.00 = 4.80$ g, so mass is conserved while the number of molecules increases.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Scenario:</strong> You have two unlabeled black-or-colorless solid samples. Each is known to be a pure element. Sample A is colorless, scratches glass, and does not conduct. Sample B is black, soft, and conducts. Burning 1.20 g of either in excess oxygen produces only $\text{CO}_2$, 4.40 g in each case. Are they allotropes?</p>
+<p><strong>Reasoning:</strong></p>
+<li>Find the moles of carbon in the product: $4.40/44.01 = 0.100$ mol.</li>
+<li>Convert to mass: $0.100 \times 12.01 = 1.20$ g. Each sample is therefore entirely carbon.</li>
+<li>Compare properties: both are solids, but hardness and conductivity differ sharply, indicating different atomic arrangements.</li>
+<p>They are allotropes, consistent with diamond (A) and graphite (B).</p>
+<p>When testing for allotropy, check three things: <strong>same element, same physical state, different structure</strong>. Ice and steam fail because water is a compound (and the states differ). Carbon-12 and carbon-14 are <em>isotopes</em>, which differ in neutron number, not in bonding arrangement.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

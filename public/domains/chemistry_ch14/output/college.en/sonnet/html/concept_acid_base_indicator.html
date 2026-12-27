@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acid Base Indicator | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="acid-base-indicator">Acid Base Indicator</h2>
+<p>An <strong>acid–base indicator</strong> is a weak acid or base whose protonated and deprotonated forms have different colors. For an indicator written as $\text{HIn}$:</p>
+$$\text{HIn} \rightleftharpoons \text{H}^+ + \text{In}^-$$
+<p>The solution's pH controls which form dominates, as described by the Henderson–Hasselbalch equation:</p>
+$$\text{pH} = \text{p}K_a + \log\frac{[\text{In}^-]}{[\text{HIn}]}$$
+<p>Your eye typically sees one pure color when that form outnumbers the other by about 10 to 1. The visible transition therefore spans roughly $\text{p}K_a \pm 1$, although the exact limits depend on the colors involved. Only a few drops are used, so the indicator consumes a negligible amount of titrant.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Bromothymol blue has $\text{p}K_a \approx 7.1$; $\text{HIn}$ is yellow and $\text{In}^-$ is blue. What color is it at pH 6.5?</p>
+$$\frac{[\text{In}^-]}{[\text{HIn}]} = 10^{6.5-7.1} = 10^{-0.6} \approx 0.25$$
+<p>There is about one blue ion for every four yellow molecules, so about 80% of the indicator is in the yellow form. The solution looks yellow with a greenish tinge. At pH 7.1 the two forms are equal, and the solution looks green.</p>
+<h3 id="problem-solving-application-choosing-an-indicator">Problem-solving application: choosing an indicator</h3>
+<p>The <strong>endpoint</strong> is where the indicator changes color. The <strong>equivalence point</strong> is where the moles of acid and base are stoichiometrically matched. A good indicator makes these nearly coincide.</p>
+<p><strong>Problem:</strong> You titrate 25.00 mL of 0.100 M acetic acid ($K_a = 1.8\times10^{-5}$) with 0.100 M NaOH. Should you use methyl orange (range 3.1–4.4) or phenolphthalein (range 8.2–10.0)?</p>
+<p><strong>Step 1.</strong> At equivalence, all the acid has become acetate, and the volume has doubled, so $[\text{A}^-] = 0.0500$ M.</p>
+<p><strong>Step 2.</strong> Acetate is a weak base:</p>
+$$K_b = \frac{1.0\times10^{-14}}{1.8\times10^{-5}} = 5.6\times10^{-10}$$
+$$[\text{OH}^-] \approx \sqrt{(5.6\times10^{-10})(0.0500)} = 5.3\times10^{-6}\text{ M}$$
+<p><strong>Step 3.</strong> $\text{pOH} = 5.28$, so $\text{pH} = 8.72$.</p>
+<p><strong>Conclusion:</strong> Phenolphthalein is the right choice, since its transition brackets the steep rise in pH around 8.72. Methyl orange would finish changing color at pH 4.4, when only about 31% of the acid has been neutralized. You would badly underestimate the acid's concentration.</p>
+<p><strong>Strategy to remember:</strong> first find the pH at equivalence, then pick an indicator whose transition range falls on the steep part of the titration curve near that pH.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

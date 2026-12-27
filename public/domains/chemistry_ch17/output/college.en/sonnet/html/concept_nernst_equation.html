@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nernst Equation | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nernst-equation">Nernst Equation</h2>
+<p>The <strong>Nernst equation</strong> gives the potential of an electrochemical cell when concentrations or pressures differ from standard conditions (1 M solutes, 1 bar gases):</p>
+$$E_{\text{cell}} = E^\circ_{\text{cell}} - \frac{RT}{nF}\ln Q$$
+<p>Here $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$, $T$ is the temperature in kelvin, $F = 96{,}485\ \text{C mol}^{-1}$, $n$ is the number of moles of electrons transferred in the balanced reaction, and $Q$ is the reaction quotient (pure solids and liquids are omitted). At 298 K this becomes</p>
+$$E_{\text{cell}} = E^\circ_{\text{cell}} - \frac{0.0592\ \text{V}}{n}\log_{10} Q$$
+<p>The logic follows Le Châtelier's principle. Building up products ($Q > 1$) lowers the driving force, while an excess of reactants ($Q < 1$) raises it. At equilibrium, $Q = K$ and $E_{\text{cell}} = 0$: the battery is "dead."</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find $E_{\text{cell}}$ at 298 K for</p>
+$$\text{Zn}(s) + \text{Cu}^{2+}(aq) \rightarrow \text{Zn}^{2+}(aq) + \text{Cu}(s)$$
+<p>with $E^\circ_{\text{cell}} = 1.10\ \text{V}$, $[\text{Zn}^{2+}] = 1.5\ \text{M}$, and $[\text{Cu}^{2+}] = 0.010\ \text{M}$.</p>
+<li><strong>Electrons:</strong> Zn loses two and $\text{Cu}^{2+}$ gains two, so $n = 2$.</li>
+<li><strong>Quotient:</strong> $Q = [\text{Zn}^{2+}]/[\text{Cu}^{2+}] = 1.5/0.010 = 150$.</li>
+<li><strong>Substitute:</strong> $E_{\text{cell}} = 1.10 - \frac{0.0592}{2}\log_{10}(150) = 1.10 - 0.064 = 1.04\ \text{V}$.</li>
+<p>The voltage is slightly below standard, as expected when $Q > 1$.</p>
+<h3 id="problem-solving-application-measuring-an-unknown-concentration">Problem-Solving Application: Measuring an Unknown Concentration</h3>
+<p>The equation also works in reverse, turning a voltmeter into a concentration sensor. Suppose the same cell, with $[\text{Zn}^{2+}] = 1.0\ \text{M}$, reads $0.98\ \text{V}$. What is $[\text{Cu}^{2+}]$?</p>
+<p>Rearrange for $\log_{10} Q$:</p>
+$$\log_{10} Q = \frac{n(E^\circ - E)}{0.0592} = \frac{2(1.10 - 0.98)}{0.0592} = 4.05$$
+<p>So $Q = 1.1 \times 10^{4}$, and</p>
+$$[\text{Cu}^{2+}] = \frac{[\text{Zn}^{2+}]}{Q} = 8.8 \times 10^{-5}\ \text{M}$$
+<p>A pH meter relies on the same principle: its voltage changes by about 59 mV per pH unit at 298 K.</p>
+<p><strong>Check your work:</strong> balance the half-reactions before choosing $n$, put products over reactants in $Q$, and never multiply $E^\circ$ values when scaling a half-reaction. Finally, confirm that the sign of the correction matches your Le Châtelier prediction.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="anode">Anode</h2>
-<p>An <strong>anode</strong> is the electrode in an electrochemical cell or electronic device at which oxidation occurs — the loss of electrons. This definition holds regardless of whether the cell generates electricity (a galvanic or voltaic cell, like a battery) or consumes it (an electrolytic cell, like one used for electroplating). The common thread is chemical, not electrical: wherever a species gives up electrons, that electrode is the anode. Its counterpart, the cathode, is where reduction — electron gain — occurs.</p>
-<p>A frequent point of confusion is polarity. In a discharging battery, the anode is negative because it is the source of electrons flowing into the external circuit. In an electrolytic cell, where an external power source forces a non-spontaneous reaction, the anode is connected to the positive terminal of that source. Students should anchor their reasoning in the chemistry (oxidation happens here) rather than memorizing a sign, which flips depending on cell type.</p>
-<p><strong>Worked example.</strong> Consider a zinc–copper galvanic cell (a Daniell cell). At the zinc electrode, metallic zinc loses electrons:</p>
-$$\text{Zn}(s) \rightarrow \text{Zn}^{2+}(aq) + 2e^-$$
-<p>This is oxidation, so the zinc electrode is the anode. Those electrons travel through an external wire to the copper electrode, where copper ions are reduced:</p>
-$$\text{Cu}^{2+}(aq) + 2e^- \rightarrow \text{Cu}(s)$$
-<p>The copper electrode, undergoing reduction, is the cathode. Adding the two half-reactions gives the overall spontaneous cell reaction, $\text{Zn}(s) + \text{Cu}^{2+}(aq) \rightarrow \text{Zn}^{2+}(aq) + \text{Cu}(s)$, which is the source of the cell's voltage.</p>
-<p><strong>Problem-solving application.</strong> Given an unfamiliar redox pair, identify the anode by determining which species has a more negative (or less positive) standard reduction potential — that species will instead undergo oxidation. For example, given $\text{Fe}^{3+}/\text{Fe}^{2+}$ ($E^\circ = +0.77\,\text{V}$) paired with $\text{Sn}^{4+}/\text{Sn}^{2+}$ ($E^\circ = +0.15\,\text{V}$), tin has the lower reduction potential, so it is oxidized: the tin electrode is the anode, and iron is reduced at the cathode. This systematic approach — compare potentials, assign oxidation to the lower one — lets you predict anode identity in any new cell rather than relying on memorized examples.</p>
+<p><strong>Definition.</strong> The <strong>anode</strong> is the electrode in an electrochemical cell at which <strong>oxidation</strong> (loss of electrons) occurs. This definition holds for every cell type. The electrode's <em>sign</em>, however, depends on the kind of cell:</p>
+<li><strong>Galvanic (voltaic) cell:</strong> a spontaneous reaction pushes electrons out of the anode, so it is the <strong>negative</strong> terminal.</li>
+<li><strong>Electrolytic cell:</strong> an external power supply pulls electrons out of the anode, so it is the <strong>positive</strong> terminal.</li>
+<p>In both, electrons leave the anode through the external wire, and anions in solution (or from a salt bridge) migrate toward it. A useful memory aid is "<strong>An Ox</strong>": <strong>an</strong>ode, <strong>ox</strong>idation.</p>
+<p><strong>Worked example.</strong> A galvanic cell is built from a Zn electrode in $\mathrm{Zn^{2+}}$ solution and a Cu electrode in $\mathrm{Cu^{2+}}$ solution. Which is the anode?</p>
+<p>Compare standard reduction potentials:</p>
+$$\mathrm{Cu^{2+} + 2e^- \rightarrow Cu} \qquad E^\circ = +0.34\ \text{V}$$
+$$\mathrm{Zn^{2+} + 2e^- \rightarrow Zn} \qquad E^\circ = -0.76\ \text{V}$$
+<p>The half-reaction with the lower reduction potential runs in reverse, as an oxidation. Zinc is therefore the anode:</p>
+$$\mathrm{Zn \rightarrow Zn^{2+} + 2e^-}$$
+<p>The cell potential is</p>
+$$E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}} = 0.34 - (-0.76) = 1.10\ \text{V}$$
+<p>The positive value confirms the reaction is spontaneous.</p>
+<pre class="mermaid">flowchart LR
+    A["Zn anode (−): oxidation"] -->|electrons through wire| C["Cu cathode (+): reduction"]
+    S["Salt bridge"] -->|anions| A
+    S -->|cations| C</pre>
+<p><em>Electron and ion flow in a zinc–copper galvanic cell.</em></p>
+<p><strong>Problem-solving application.</strong> How much mass does the zinc anode lose if the cell delivers a steady 0.500 A for 2.00 hours?</p>
+<li><strong>Find the charge:</strong> $Q = It = (0.500\ \text{A})(7200\ \text{s}) = 3600\ \text{C}$</li>
+<li><strong>Convert to moles of electrons</strong> using Faraday's constant: $n_{e^-} = \dfrac{3600}{96{,}485} = 0.0373\ \text{mol}$</li>
+<li><strong>Apply the half-reaction stoichiometry</strong> (2 electrons per Zn): $n_{\text{Zn}} = 0.0187\ \text{mol}$</li>
+<li><strong>Convert to mass:</strong> $m = (0.0187\ \text{mol})(65.38\ \text{g/mol}) = 1.22\ \text{g}$</li>
+<p>The anode loses about <strong>1.22 g</strong>, assuming all the current comes from zinc oxidation.</p>
+<p><strong>Check your reasoning.</strong> If this cell were connected to an external source greater than 1.10 V, opposing its natural voltage, the current would reverse. Zinc ions would then be reduced at the Zn electrode, making it the <em>cathode</em>, while copper would oxidize and become the anode. So identify the anode by asking where oxidation is happening, not by the metal or the sign.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,36 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="coefficient">Coefficient</h2>
-<p>A coefficient is the numerical (or symbolic) factor that multiplies a variable in a term. In the expression $7x$, the coefficient of $x$ is $7$; in $-3x^2y$, the coefficient of $x^2y$ is $-3$. A term with no visible coefficient, like $x$, has an implied coefficient of $1$, and $-x$ has coefficient $-1$. Coefficients can be integers, fractions, decimals, or even other variables (as in $ax + b$, where $a$ is the coefficient of $x$). What matters is that the coefficient scales the variable term — it tells you how much of that variable's "unit" you have.</p>
-<p><strong>Worked example.</strong> Consider the polynomial $4x^3 - 2x^2 + 9x - 5$. Reading term by term: the coefficient of $x^3$ is $4$, the coefficient of $x^2$ is $-2$, the coefficient of $x$ is $9$, and $-5$ is the constant term (not attached to any variable, so it isn't called a coefficient). Suppose you want to combine this with $x^3 + 5x^2 - 3x + 1$. Combining like terms means adding the coefficients of matching powers: $(4+1)x^3 + (-2+5)x^2 + (9-3)x + (-5+1) = 5x^3 + 3x^2 + 6x - 4$. The variable and its exponent never change — only the coefficients are added.</p>
-<p><strong>Problem-solving application.</strong> Coefficients become essential when you model real relationships. Suppose a rideshare fare is $F = 2.50 + 1.75m$, where $m$ is miles traveled. Here $1.75$ is the coefficient of $m$: it represents the marginal cost per mile, while $2.50$ is a fixed base fee (constant term, not a coefficient, since no variable multiplies it). If a new pricing policy doubles the per-mile rate, only the coefficient changes: $F = 2.50 + 3.50m$. This distinction — which number scales with the variable versus which is fixed — is exactly what lets you predict costs, compare pricing plans, or solve for break-even points. For instance, setting two fare formulas equal, $2.50 + 1.75m = 5.00 + 1.00m$, and solving gives $0.75m = 2.50$, so $m \approx 3.33$ miles — the distance at which the two plans cost the same. Recognizing coefficients correctly is the first step in reading, comparing, and manipulating any algebraic model of a real situation.</p>
+<p><strong>Definition.</strong> A <em>coefficient</em> is the whole number written in front of a chemical formula in an equation. It tells you the relative number of particles (or moles) of that substance that react or form. In</p>
+$$2\,\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\,\mathrm{H_2O}$$
+<p>the coefficients are 2, 1 (understood, not written) and 2. So 2 molecules of hydrogen react with 1 molecule of oxygen to give 2 molecules of water. Equivalently, 2 mol $\mathrm{H_2}$ reacts with 1 mol $\mathrm{O_2}$.</p>
+<p>The coefficient in $2\,\mathrm{H_2O}$ counts water molecules, while the small 2 inside the formula counts hydrogen atoms <em>within</em> each molecule. To balance an equation, you change coefficients only. Changing a number inside a formula changes the substance: $\mathrm{H_2O_2}$ is hydrogen peroxide, not water.</p>
+<p><strong>Worked example.</strong> Balance the combustion of propane:</p>
+$$\mathrm{C_3H_8 + O_2 \rightarrow CO_2 + H_2O}$$
+<li><strong>Carbon:</strong> 3 atoms on the left, so place 3 before $\mathrm{CO_2}$.</li>
+<li><strong>Hydrogen:</strong> 8 atoms on the left, so place 4 before $\mathrm{H_2O}$.</li>
+<li><strong>Oxygen:</strong> the right side now has $3(2) + 4(1) = 10$ atoms, so place 5 before $\mathrm{O_2}$.</li>
+$$\mathrm{C_3H_8 + 5\,O_2 \rightarrow 3\,CO_2 + 4\,H_2O}$$
+<p>Check: each side has 3 C, 8 H and 10 O. Atoms are conserved, as they must be in a chemical reaction.</p>
+<pre class="mermaid">flowchart LR
+    A["Unbalanced equation"] --> B["Adjust coefficients"]
+    B --> C["Count atoms on each side"]
+    C --> D["Balanced equation"]
+    D --> E["Compare coefficients"]
+    E --> F["Predict amounts"]</pre>
+<p><em>How coefficients take you from an unbalanced equation to predicted reaction amounts.</em></p>
+<p><strong>Problem-solving application.</strong> The coefficients in a balanced equation let you convert moles of one substance into moles of another. How many grams of $\mathrm{CO_2}$ form when 22.0 g of propane burns completely?</p>
+<p>Convert grams to moles (molar mass of propane is 44.1 g/mol):</p>
+$$22.0\ \mathrm{g} \times \frac{1\ \mathrm{mol}}{44.1\ \mathrm{g}} = 0.499\ \mathrm{mol\ C_3H_8}$$
+<p>Use the coefficients of $\mathrm{CO_2}$ (3) and propane (1):</p>
+$$0.499\ \mathrm{mol\ C_3H_8} \times \frac{3\ \mathrm{mol\ CO_2}}{1\ \mathrm{mol\ C_3H_8}} = 1.497\ \mathrm{mol\ CO_2}$$
+<p>Convert to grams (44.0 g/mol):</p>
+$$1.497\ \mathrm{mol} \times 44.0\ \mathrm{g/mol} = 65.9\ \mathrm{g\ CO_2}$$
+<p>(The final value comes from carrying unrounded intermediate figures.)</p>
+<p>Note that coefficients compare <strong>moles, not grams</strong>. The 1 : 3 comparison does not mean you can simply triple the mass of propane to get the mass of $\mathrm{CO_2}$. Tripling gives 66.0 g here, which is close only because the two molar masses are nearly equal.</p>
+<p><strong>Try it:</strong> Using the same equation, how many moles of $\mathrm{O_2}$ are needed to burn 2.0 mol of propane? (Answer: 10 mol.)</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

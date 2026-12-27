@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,20 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="equilibrium-constant">Equilibrium Constant</h2>
-<p>For a reversible reaction, the forward and reverse rates become equal at equilibrium, but this does not mean the reactants and products are present in equal amounts. Instead, their concentrations settle into a fixed ratio that depends on the reaction and the temperature. This ratio is captured by the equilibrium constant $K$.</p>
-<p>For a general reaction</p>
-$$aA + bB \rightleftharpoons cC + dD,$$
-<p>the equilibrium constant is defined as</p>
-$$K = \frac{[C]^c[D]^d}{[A]^a[B]^b},$$
-<p>where each concentration term is raised to the power of its stoichiometric coefficient. Pure solids and liquids are omitted because their "concentrations" (densities) do not change during the reaction. $K$ is a genuine theoretical result — it follows directly from the condition that forward and reverse rates are equal, so it earns its formal notation.</p>
-<p><strong>Worked example.</strong> Consider the synthesis of ammonia:</p>
-$$N_2(g) + 3H_2(g) \rightleftharpoons 2NH_3(g).$$
-<p>At a given temperature, an equilibrium mixture is measured to have $[N_2] = 0.50\ \text{M}$, $[H_2] = 1.00\ \text{M}$, and $[NH_3] = 0.30\ \text{M}$. Substituting into the expression:</p>
-$$K = \frac{[NH_3]^2}{[N_2][H_2]^3} = \frac{(0.30)^2}{(0.50)(1.00)^3} = \frac{0.090}{0.50} = 0.18.$$
-<p>A small $K$ like this tells us that, at equilibrium, reactants are favored over products — the mixture contains relatively little ammonia compared to nitrogen and hydrogen.</p>
-<p><strong>Problem-solving application.</strong> The real power of $K$ is predictive. Suppose you measure a mixture that is <em>not</em> yet at equilibrium — say, a flask of $N_2$, $H_2$, and $NH_3$ mixed together before any reaction occurs. Plug those concentrations into the very same expression used to define $K$. If the resulting number is smaller than the true $K$, the mixture has "too much reactant" relative to equilibrium, so the reaction will proceed forward, building up more product until the ratio matches $K$. If the resulting number is larger than $K$, the reaction runs in reverse instead, consuming product to rebuild reactant. If it already equals $K$, the mixture is at equilibrium and nothing shifts. In other words, you never need a second formula: recomputing the $K$ expression with whatever concentrations you currently have — rather than the equilibrium ones — tells you which direction the reaction is headed. This is the standard tool chemists use to answer questions like "will more product form if I add more hydrogen gas?" without re-solving the full equilibrium problem from scratch.</p>
+<p><strong>Definition.</strong> In a reversible reaction, the forward and reverse reactions occur at the same time. At equilibrium their rates are equal, so concentrations stop changing. The <strong>equilibrium constant</strong>, $K$, is a number that links those equilibrium concentrations at a fixed temperature. For</p>
+$$aA + bB \rightleftharpoons cC + dD$$
+$$K_c = \frac{[C]^c[D]^d}{[A]^a[B]^b}$$
+<p>where the brackets denote <em>equilibrium</em> molar concentrations and the subscript $c$ indicates that concentrations are used. (Strictly, each concentration is divided by a 1 M reference, so $K$ has no units.) Pure solids and pure liquids are omitted from the expression.</p>
+<p>A large $K$ $(\gg 1)$ means products dominate at equilibrium, while a small $K$ $(\ll 1)$ means reactants dominate. $K$ says nothing about how <em>fast</em> equilibrium is reached. Changing concentrations or adding a catalyst does not change $K$, but changing temperature does.</p>
+<p><strong>Worked example.</strong> At a certain temperature, a flask at equilibrium in the reaction $\mathrm{H_2(g) + I_2(g) \rightleftharpoons 2HI(g)}$ contains $[\mathrm{H_2}] = 0.10$ M, $[\mathrm{I_2}] = 0.10$ M, and $[\mathrm{HI}] = 0.70$ M. Then</p>
+$$K_c = \frac{[\mathrm{HI}]^2}{[\mathrm{H_2}][\mathrm{I_2}]} = \frac{(0.70)^2}{(0.10)(0.10)} = 49$$
+<p><strong>Problem-solving application.</strong> At the same temperature, you start with $0.50$ M each of $\mathrm{H_2}$ and $\mathrm{I_2}$ and no HI. What are the equilibrium concentrations?</p>
+<p>Let $x$ be the concentration of $\mathrm{H_2}$ consumed by the time equilibrium is reached. The balanced equation shows that $x$ M of $\mathrm{I_2}$ is also consumed and $2x$ M of HI forms. At equilibrium, therefore:</p>
+<li>$[\mathrm{H_2}] = 0.50 - x$</li>
+<li>$[\mathrm{I_2}] = 0.50 - x$</li>
+<li>$[\mathrm{HI}] = 2x$</li>
+<p>Substitute these into the expression for $K_c$:</p>
+$$49 = \frac{(2x)^2}{(0.50-x)^2}$$
+<p>Both sides are perfect squares, and concentrations must be positive, so take the positive square root:</p>
+$$7 = \frac{2x}{0.50-x} \quad\Rightarrow\quad x = \frac{3.5}{9} \approx 0.39$$
+<p>Thus $[\mathrm{H_2}] = [\mathrm{I_2}] \approx 0.11$ M and $[\mathrm{HI}] \approx 0.78$ M.</p>
+<p><strong>Check:</strong> Using the unrounded values, $(0.778)^2/(0.111)^2 \approx 49$.</p>
+<p><strong>Interpret:</strong> About 78% of the starting $\mathrm{H_2}$ was consumed. This agrees with $K = 49$, which is much greater than 1 and indicates that products should dominate.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch13: Fundamental Equilibrium Concepts (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

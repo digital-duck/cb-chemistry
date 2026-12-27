@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqueous Solution | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="aqueous-solution">Aqueous Solution</h2>
+<p><strong>Definition.</strong> An aqueous solution is a homogeneous mixture in which water is the solvent (the substance doing the dissolving). The dissolved substance is the solute, and the state symbol $(aq)$ marks it, as in $\text{NaCl}(aq)$.</p>
+<p>Water dissolves many substances because it is polar: its oxygen end is partially negative and its hydrogen ends are partially positive. Water molecules therefore attract and surround solute particles, keeping them dispersed evenly throughout the liquid.</p>
+<p>What those particles are depends on the solute:</p>
+<li>$\text{NaCl}$ and $\text{HCl}$ separate essentially completely into ions.</li>
+<li>Acetic acid forms ions only partially, so most of it remains as molecules.</li>
+<li>Glucose dissolves as intact molecules and forms no ions.</li>
+<p>This matters when solving problems, because the particles actually present in the solution may differ from the formula of the substance you added.</p>
+<p><strong>Worked example.</strong> You dissolve $11.1\ \text{g}$ of $\text{CaCl}_2$ (molar mass $111\ \text{g/mol}$) in water to make $500.\ \text{mL}$ of solution. Find the chloride ion concentration.</p>
+<li>Moles of solute: $11.1 / 111 = 0.100\ \text{mol}$</li>
+<li>Recall that molarity $(M)$ is moles of solute per liter of solution: $0.100\ \text{mol} / 0.500\ \text{L} = 0.200\ M$</li>
+<li>In water, the solid separates into ions: $\text{CaCl}_2(s) \rightarrow \text{Ca}^{2+}(aq) + 2\,\text{Cl}^-(aq)$</li>
+<li>Each formula unit gives two chloride ions, so $[\text{Cl}^-] = 0.400\ M$.</li>
+<p><strong>Problem-solving application.</strong> A lab needs $250.\ \text{mL}$ of $0.100\ M$ $\text{Cl}^-$, using the $0.200\ M$ $\text{CaCl}_2$ solution above as a stock. What volume of stock is required?</p>
+<p>First, work with the ion you care about: the stock is $0.400\ M$ in $\text{Cl}^-$. Adding water does not change the moles of solute, so the moles taken from the stock must equal the moles in the final solution:</p>
+$$M_1V_1 = M_2V_2$$
+$$V_1 = \frac{(0.100\ M)(250.\ \text{mL})}{0.400\ M} = 62.5\ \text{mL}$$
+<p>Measure $62.5\ \text{mL}$ of stock, add water until the total volume reaches $250.\ \text{mL}$, and mix. Note that you do not add $250.\ \text{mL}$ of water, because molarity is based on the final volume of <em>solution</em>.</p>
+<p><strong>Strategy to remember:</strong> identify the solute, determine what particles it forms in water, then calculate the concentration of the species the question actually asks about.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

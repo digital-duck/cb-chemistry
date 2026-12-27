@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volume Percentage | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="volume-percentage">Volume Percentage</h2>
+<p><strong>Volume percentage</strong>, written % (v/v), is the volume of solute expressed as a percentage of the total volume of the solution:</p>
+$$
+\%\,(v/v) = \frac{V_{\text{solute}}}{V_{\text{solution}}} \times 100\%
+$$
+<p>Both volumes must be in the same units. This measure is most often used when a liquid is dissolved in another liquid, because liquid volumes are easy to measure. For example, a 70% (v/v) isopropyl alcohol solution contains 70 mL of isopropyl alcohol in every 100 mL of <em>solution</em>.</p>
+<p>The denominator is the final volume of the mixture, not the volume of solvent. You cannot always find it by adding the starting volumes: mixing 50 mL of ethanol with 50 mL of water gives only about 96 mL of solution. The volume percentage of ethanol is therefore about 52%, not 50%.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A student places 35.0 mL of ethanol in a volumetric flask and adds water until the total volume is 250.0 mL. What is the volume percentage of ethanol?</p>
+$$
+\%\,(v/v) = \frac{35.0\ \text{mL}}{250.0\ \text{mL}} \times 100\% = 14.0\%
+$$
+<p>The volume of water added is not needed, since only the final solution volume appears in the formula.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A clinic has 91% (v/v) isopropyl alcohol and needs 500. mL of 70.% (v/v) disinfectant. How should it be prepared?</p>
+<p><strong>Step 1: Find the volume of alcohol the product must contain.</strong></p>
+$$
+V_{\text{alcohol}} = 0.70 \times 500.\ \text{mL} = 350\ \text{mL}
+$$
+<p><strong>Step 2: Find the volume of 91% solution that supplies this alcohol.</strong> Adding water does not change the amount of alcohol, so all 350 mL must come from the starting solution:</p>
+$$
+V_{\text{needed}} = \frac{350\ \text{mL}}{0.91} = 385\ \text{mL}
+$$
+<p><strong>Step 3: Describe the procedure.</strong> Measure 385 mL of the 91% solution, then add water <em>until the total volume reaches</em> 500. mL, mixing well.</p>
+<p>Do not simply add $500 - 385 = 115$ mL of water. Because the volumes do not add exactly, the result would be slightly less than 500 mL and slightly more concentrated than intended.</p>
+<p><strong>Check:</strong> The product is weaker than the starting solution, so the volume of starting solution should be less than the final volume. Since 385 mL < 500 mL, the answer is reasonable.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

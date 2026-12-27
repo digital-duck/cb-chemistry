@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empirical Formula Mass | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="empirical-formula-mass">Empirical Formula Mass</h2>
+<p>An <strong>empirical formula</strong> gives the simplest whole-number ratio of atoms in a compound. The <strong>empirical formula mass</strong> (EFM) is the sum of the average atomic masses of all the atoms shown in that formula:</p>
+$$\text{EFM} = \sum (\text{number of atoms of each element}) \times (\text{atomic mass of that element})$$
+<p>It is expressed in atomic mass units (u) for one formula unit, or in g/mol for one mole of formula units.</p>
+<p>The EFM matters because a <strong>molecular formula</strong>, which gives the actual number of atoms in a molecule, is always a whole-number multiple of the empirical formula. That multiplier, $n$, is</p>
+$$n = \frac{\text{molar mass of compound}}{\text{EFM}}$$
+<p>Multiply every subscript in the empirical formula by $n$ to get the molecular formula. The molar mass must be measured separately, for example by mass spectrometry, because percent composition alone reveals only the ratio of atoms.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Glucose has the empirical formula $\text{CH}_2\text{O}$ and a molar mass of $180.16\ \text{g/mol}$. Find its molecular formula.</p>
+$$\text{EFM} = 12.011 + 2(1.008) + 15.999 = 30.026\ \text{g/mol}$$
+$$n = \frac{180.16}{30.026} \approx 6$$
+<p>Multiplying each subscript by 6 gives $\text{C}_6\text{H}_{12}\text{O}_6$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A compound is $43.64\%$ phosphorus and $56.36\%$ oxygen by mass, with a molar mass of $283.89\ \text{g/mol}$. What is its molecular formula?</p>
+<p><strong>Step 1: Convert to moles.</strong> Assume a $100\ \text{g}$ sample.</p>
+$$\text{P}: \frac{43.64}{30.974} = 1.409\ \text{mol} \qquad \text{O}: \frac{56.36}{15.999} = 3.523\ \text{mol}$$
+<p><strong>Step 2: Find the simplest ratio.</strong> Dividing by the smaller value gives $\text{P} : \text{O} = 1 : 2.5$. Doubling both gives $2 : 5$, so the empirical formula is $\text{P}_2\text{O}_5$.</p>
+<p><strong>Step 3: Calculate the EFM.</strong></p>
+$$\text{EFM} = 2(30.974) + 5(15.999) = 141.94\ \text{g/mol}$$
+<p><strong>Step 4: Scale up.</strong></p>
+$$n = \frac{283.89}{141.94} \approx 2$$
+<p>The molecular formula is $\text{P}_4\text{O}_{10}$.</p>
+<p><strong>Check your work:</strong> $n$ should be very close to a positive whole number. Small differences such as $1.98$ usually reflect rounding or experimental error. A value such as $1.5$ signals a problem, so recheck the empirical formula, the EFM arithmetic, and the given molar mass. Avoid rounding a ratio like $2.5$ to $2$ or $3$ in Step 2; multiply all the ratios by a common factor instead.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

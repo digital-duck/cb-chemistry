@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="nonmetals">Nonmetals</h2>
-<p>Nonmetals are elements that generally lack the properties characteristic of metals: they are poor conductors of heat and electricity, tend to be brittle or soft rather than malleable, and — with the exception of carbon in some forms — are not lustrous. On the periodic table, nonmetals occupy the upper right region, including hydrogen, carbon, nitrogen, oxygen, phosphorus, sulfur, the halogens (fluorine, chlorine, bromine, iodine), and the noble gases. Chemically, nonmetals tend to gain or share electrons rather than lose them, because their atoms have relatively high electronegativity and hold their valence electrons tightly. This behavior distinguishes them sharply from metals, which tend to lose electrons and form cations.</p>
-<p>Consider oxygen and sulfur, both nonmetals in Group 16. When oxygen reacts with a metal like magnesium, it gains two electrons to form the oxide ion, $O^{2-}$, while magnesium loses two electrons to form $Mg^{2+}$, producing the ionic compound $MgO$. But when two nonmetals react with each other, neither has enough of an electronegativity advantage to fully strip electrons from the other. Instead, they share electron pairs, forming covalent bonds — as seen in water ($H_2O$), carbon dioxide ($CO_2$), and ammonia ($NH_3$).</p>
-<p>This gain-or-share tendency lets you predict bonding behavior without memorizing every compound. Suppose you're asked to classify the bonding in $SiCl_4$ (silicon tetrachloride) versus $NaCl$ (sodium chloride). Silicon and chlorine are both nonmetals (silicon is a metalloid but behaves nonmetallically here), so you'd predict covalent bonding — correct, as $SiCl_4$ is a molecular compound with a low melting point. Sodium, however, is a metal, so $NaCl$ should be ionic, consistent with its high melting point and electrical conductivity when molten or dissolved.</p>
-<p>This reasoning extends to a practical skill: given an unfamiliar formula, first classify each element as metal or nonmetal, then predict whether the bonding is ionic (metal + nonmetal) or covalent (nonmetal + nonmetal). This single distinction — whether electrons transfer or share — underlies why table salt dissolves in water and conducts electricity, while sugar dissolves but does not, and why nonmetal-rich compounds like plastics are electrical insulators.</p>
+<p><strong>Nonmetals</strong> are elements found mainly in the upper right of the periodic table, plus hydrogen. They include carbon, nitrogen, oxygen, phosphorus, sulfur, selenium, the halogens, and the noble gases. Apart from the largely unreactive noble gases, they tend to have high electronegativities, meaning they attract bonding electrons strongly. This leads to three useful predictions:</p>
+<li><strong>With metals</strong>, nonmetals usually gain electrons to form anions in ionic compounds, such as $\text{Cl}^-$ in $\text{NaCl}$ or $\text{O}^{2-}$ in $\text{MgO}$.</li>
+<li><strong>With other nonmetals</strong>, they share electrons to form covalent compounds, usually molecular ones, such as $\text{CO}_2$ and $\text{PCl}_3$.</li>
+<li><strong>Their oxides</strong> are typically <strong>acid anhydrides</strong>, which react with water to give acids. There are exceptions: $\text{CO}$ and $\text{N}_2\text{O}$ do not form acids in this way.</li>
+<p>For a main-group nonmetal, the common anion charge equals the group number minus 18. Group 17 gives $1-$, group 16 gives $2-$, and group 15 gives $3-$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>What mass of sulfuric acid can form when $16.0\ \text{g}$ of $\text{SO}_3$ reacts with excess water?</strong></p>
+<p>Sulfur trioxide is a nonmetal oxide, so expect an acid. Sulfur keeps its $+6$ oxidation state:</p>
+$$\text{SO}_3 + \text{H}_2\text{O} \rightarrow \text{H}_2\text{SO}_4$$
+<p>The molar masses are $80.06\ \text{g/mol}$ for $\text{SO}_3$ and $98.08\ \text{g/mol}$ for $\text{H}_2\text{SO}_4$. The mole ratio is $1:1$, so</p>
+$$16.0\ \text{g SO}_3 \times \frac{1\ \text{mol SO}_3}{80.06\ \text{g}} \times \frac{1\ \text{mol H}_2\text{SO}_4}{1\ \text{mol SO}_3} \times \frac{98.08\ \text{g}}{1\ \text{mol H}_2\text{SO}_4} = 19.6\ \text{g H}_2\text{SO}_4$$
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>A period 3 element, X, forms the ionic compound $\text{Na}_3\text{X}$ and a molecular chloride, $\text{XCl}_3$. Identify X, then predict how its highest oxide behaves in water.</strong></p>
+<p><em>Step 1: Use the ion charge.</em> Three $\text{Na}^+$ ions require $\text{X}^{3-}$, placing X in group 15. In period 3, X is <strong>phosphorus</strong>.</p>
+<p><em>Step 2: Check the chloride.</em> Phosphorus has five valence electrons. Sharing three of them with chlorine atoms gives $\text{PCl}_3$, with one lone pair left on phosphorus. This matches the clue.</p>
+<p><em>Step 3: Write the highest oxide.</em> The maximum oxidation state for group 15 is $+5$. The empirical formula is therefore $\text{P}_2\text{O}_5$, and the molecule is $\text{P}_4\text{O}_{10}$.</p>
+<p><em>Step 4: Predict the reaction.</em> As a nonmetal oxide, it should form an acid with phosphorus still in the $+5$ state:</p>
+$$\text{P}_4\text{O}_{10} + 6\,\text{H}_2\text{O} \rightarrow 4\,\text{H}_3\text{PO}_4$$
+<p><strong>Strategy to reuse:</strong> locate the element, determine its bonding partner (metal or nonmetal), then use valence electrons and oxidation states to predict formulas and reactions.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

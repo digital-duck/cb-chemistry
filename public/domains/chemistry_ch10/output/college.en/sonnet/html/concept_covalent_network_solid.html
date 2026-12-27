@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Covalent Network Solid | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="covalent-network-solid">Covalent Network Solid</h2>
+<p>A <strong>covalent network solid</strong> is a crystalline solid in which atoms are joined by covalent bonds in a continuous network extending throughout the sample. There are no separate molecules, so an entire crystal is effectively one giant molecule. Common examples are diamond (C), silicon (Si), silicon carbide (SiC), and quartz (SiO₂).</p>
+<p>Melting or scratching such a solid requires <strong>breaking covalent bonds</strong>, not merely overcoming weaker intermolecular forces. This is why these solids typically have very high melting points, great hardness, and very low solubility in common solvents. Most conduct electricity poorly because their valence electrons are localized in bonds, although silicon is a semiconductor.</p>
+<p>Structure controls the details. In diamond, each carbon bonds tetrahedrally to four others, giving a rigid three-dimensional framework. In graphite, each carbon bonds to three others in flat sheets. The sheets attract one another only weakly, so they slide easily, while delocalized electrons let graphite conduct along the sheets.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Problem:</strong> The cubic unit cell of diamond contains 8 carbon atoms and has an edge length of 356.7 pm. Calculate its density.</p>
+<p><strong>Solution:</strong> First find the mass of one unit cell:</p>
+$$m = \frac{8 \times 12.01\ \text{g/mol}}{6.022\times10^{23}\ \text{mol}^{-1}} = 1.596\times10^{-22}\ \text{g}$$
+<p>Then find its volume, using $356.7\ \text{pm} = 3.567\times10^{-8}\ \text{cm}$:</p>
+$$V = (3.567\times10^{-8}\ \text{cm})^3 = 4.538\times10^{-23}\ \text{cm}^3$$
+<p>Therefore,</p>
+$$\rho = \frac{m}{V} = 3.52\ \text{g/cm}^3$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Classify each solid as molecular, ionic, or covalent network.</p>
+<p>| Solid | Melting point | Conducts as solid? | Conducts when molten? | |---|---|---|---| | X | 801 °C | No | Yes | | Y | about 1700 °C | No | No | | Z | 80 °C | No | No |</p>
+<p><strong>Strategy:</strong> Use melting point to judge the strength of the attractions, then use conductivity to check for mobile charges.</p>
+<li><strong>X is ionic.</strong> Melting frees its ions to carry current. (These data match NaCl.)</li>
+<li><strong>Y is a covalent network.</strong> It has a very high melting point and no mobile ions even when molten. (This fits SiO₂.)</li>
+<li><strong>Z is molecular.</strong> Its low melting point indicates weak forces between molecules. (This fits naphthalene.)</li>
+<p><strong>Check your reasoning:</strong> CO₂ and SiO₂ have similar formulas, yet CO₂ is a gas at room temperature while quartz is a hard solid. CO₂ consists of discrete molecules. In SiO₂, each Si bonds to four O atoms and each O bridges two Si atoms, building a network. A chemical formula alone does not reveal the type of solid; you must know how the atoms are connected.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,18 +43,15 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="thermal-energy">Thermal Energy</h2>
-<p>Thermal energy is the total kinetic energy stored in the random motion of the particles (atoms and molecules) that make up an object. Unlike a single particle moving in a straight line, the particles in a solid, liquid, or gas jiggle, vibrate, and collide in every direction at once. Thermal energy is the sum of all that microscopic, disorganized motion. It is closely related to but not identical to temperature: temperature measures the <em>average</em> kinetic energy per particle, while thermal energy is the <em>total</em> kinetic energy summed over every particle in the object. A large iceberg at $0^\circ\text{C}$ contains far more thermal energy than a cup of boiling water at $100^\circ\text{C}$, simply because it has vastly more particles to distribute that energy among.</p>
-<p><strong>Worked example.</strong> Suppose you want to raise the temperature of $2\ \text{kg}$ of water from $20^\circ\text{C}$ to $80^\circ\text{C}$. Water's specific heat capacity is $c = 4186\ \text{J/(kg·°C)}$, meaning it takes that much energy to raise one kilogram by one degree. The thermal energy you must add is:</p>
-$$
-Q = mc\Delta T = (2\ \text{kg})(4186\ \text{J/(kg·°C)})(80^\circ\text{C} - 20^\circ\text{C})
-$$
-$$
-Q = (2)(4186)(60) = 502{,}320\ \text{J} \approx 502\ \text{kJ}
-$$
-<p>That's roughly the energy content of a small snack — a useful sanity check on how much energy everyday heating tasks actually require.</p>
-<p><strong>Problem-solving application.</strong> This same equation, $Q = mc\Delta T$, is the workhorse for a huge range of real problems: sizing a water heater, estimating how quickly a room cools, or figuring out how much ice is needed to chill a drink. It can also be applied twice at once in a "mixing problem," where a hot object and a cold object are combined and left to reach a shared final temperature. Because energy is conserved, the heat lost by the hot object must equal the heat gained by the cold one, so you write $Q = mc\Delta T$ for each object separately and set the two quantities equal. For example, if you drop a $0.5\ \text{kg}$ iron block at $150^\circ\text{C}$ into $1\ \text{kg}$ of water at $20^\circ\text{C}$, you can set the iron's heat loss ($Q$ for the iron, using its own specific heat) equal to the water's heat gain ($Q$ for the water) and solve for the final equilibrium temperature — a calculation engineers perform routinely when designing cooling systems, engines, and insulation.</p>
+<p>When a block slides across a rough table and comes to rest, its kinetic energy does not vanish—it converts into <strong>thermal energy</strong>, the internal energy associated with the random, microscopic motion and vibration of the atoms and molecules that make up an object. Unlike the ordered motion of a macroscopic object (all atoms moving together in one direction), thermal energy is disordered: individual particles jostle, vibrate, and collide in random directions. This distinction is the key difference between mechanical energy (organized, recoverable) and thermal energy (disorganized, generally not recoverable as useful work).</p>
+<p>Thermal energy is produced whenever a nonconservative force—most commonly friction or air resistance—acts on a system. Nonconservative forces dissipate mechanical energy by converting it into this random molecular motion, which is why energy "lost" to friction is not destroyed but transformed, consistent with conservation of energy:</p>
+$$\Delta KE + \Delta PE + \Delta E_{th} = 0$$
+<p>or equivalently, the mechanical energy lost equals the thermal energy gained: $\Delta E_{th} = -(\Delta KE + \Delta PE) = W_{friction}$ (in magnitude).</p>
+<p><strong>Worked example:</strong> A 2.0 kg block slides 3.0 m across a horizontal floor with a coefficient of kinetic friction $\mu_k = 0.25$, starting at 4.0 m/s. Find the thermal energy generated.</p>
+<p>The friction force is $f = \mu_k mg = 0.25(2.0)(9.8) = 4.9$ N. The work done by friction (which becomes thermal energy) is $E_{th} = f \cdot d = 4.9 \times 3.0 = 14.7$ J. Check via energy conservation: initial KE $= \frac{1}{2}(2.0)(4.0)^2 = 16.0$ J. If the block doesn't fully stop, the remaining KE plus 14.7 J of thermal energy must equal 16.0 J—here, final KE $= 1.3$ J, giving final speed $\approx 1.14$ m/s, consistent with kinematics ($v^2 = v_0^2 - 2\mu_k g d$).</p>
+<p><strong>Problem-solving application:</strong> Whenever a problem states "energy is lost to friction," "heat is generated," or gives a coefficient of friction alongside a distance, treat that scenario as a two-step energy-conservation problem: (1) compute the friction force and the mechanical energy at the start and end points, (2) set the mechanical energy deficit equal to $E_{th} = f \cdot d$. This technique bypasses needing Newton's second law directly and is especially efficient when the path is curved or the frictional force is not constant in direction, as long as you can still compute the work done against friction along the path.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

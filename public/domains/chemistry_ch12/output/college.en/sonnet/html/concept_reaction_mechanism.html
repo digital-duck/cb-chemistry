@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="reaction-mechanism">Reaction Mechanism</h2>
-<p>A chemical equation like $2\text{H}_2\text{O}_2 \rightarrow 2\text{H}_2\text{O} + \text{O}_2$ tells you the overall inputs and outputs of a reaction, but it hides how the transformation actually happens. A <strong>reaction mechanism</strong> is the step-by-step sequence of elementary reactions — individual molecular collisions or rearrangements — that together add up to the observed overall reaction. Each elementary step has its own rate law determined directly by its molecularity, and the mechanism must satisfy two requirements: the steps must sum to the correct overall equation, and the mechanism must be consistent with the experimentally measured rate law.</p>
-<p>This distinction matters because the overall equation cannot tell you the rate law — only the mechanism can. Consider the reaction of nitrogen dioxide with carbon monoxide: $\text{NO}_2 + \text{CO} \rightarrow \text{NO} + \text{CO}_2$. If this happened in one step, the rate law would be $\text{rate} = k[\text{NO}_2][\text{CO}]$. But experiments show the rate depends only on $[\text{NO}_2]^2$, independent of $[\text{CO}]$. This points to a two-step mechanism:</p>
-<p>Step 1 (slow): $\text{NO}_2 + \text{NO}_2 \rightarrow \text{NO}_3 + \text{NO}$ Step 2 (fast): $\text{NO}_3 + \text{CO} \rightarrow \text{NO}_2 + \text{CO}_2$</p>
-<p>Adding the steps cancels one $\text{NO}_2$ and the intermediate $\text{NO}_3$, regenerating the correct overall equation. Because Step 1 is much slower, it is the <strong>rate-determining step</strong>, and its rate law — $k[\text{NO}_2]^2$ — matches experiment. Species like $\text{NO}_3$ that appear in the mechanism but not in the overall equation are called <strong>reaction intermediates</strong>.</p>
-<p>To apply this in practice, use mechanisms to diagnose unexpected kinetics data. If a proposed rate law doesn't match the stoichiometric coefficients of the overall reaction, don't assume the data is wrong — propose a multi-step mechanism where the slowest step's molecularity matches the observed orders. Chemists test candidate mechanisms by checking whether they predict the correct rate law and by searching for spectroscopic or kinetic evidence of intermediates. This is also why catalysts work: a catalyst opens an alternative mechanism with a lower-energy rate-determining step, speeding up the reaction without appearing in the overall equation itself.</p>
+<p><strong>Definition.</strong> A reaction mechanism is the sequence of <strong>elementary reactions</strong> that converts reactants into products. Each elementary step is a single molecular event, so its rate law follows directly from its <strong>molecularity</strong>: a unimolecular step $\text{A} \rightarrow$ products has rate $k[\text{A}]$, and a bimolecular step $\text{A} + \text{B} \rightarrow$ products has rate $k[\text{A}][\text{B}]$. This shortcut does <em>not</em> apply to overall balanced equations.</p>
+<p>A plausible mechanism must (1) add up to the overall equation and (2) predict the experimental rate law. Passing both tests supports a mechanism but does not prove it.</p>
+<p>Species made in one step and consumed later are <strong>intermediates</strong>. A <strong>catalyst</strong> is consumed first and regenerated later. The slowest step, the <strong>rate-determining step</strong>, limits the overall rate.</p>
+<p><strong>Worked example.</strong> For $2\text{NO}(g) + \text{O}_2(g) \rightarrow 2\text{NO}_2(g)$, experiment gives rate $= k[\text{NO}]^2[\text{O}_2]$. A proposed mechanism is:</p>
+<li>$\text{NO} + \text{O}_2 \rightleftharpoons \text{NO}_3$ (fast; forward $k_1$, reverse $k_{-1}$)</li>
+<li>$\text{NO}_3 + \text{NO} \rightarrow 2\text{NO}_2$ (slow; $k_2$)</li>
+<p>The steps sum to the overall equation, and $\text{NO}_3$ is an intermediate. The slow step gives rate $= k_2[\text{NO}_3][\text{NO}]$. Because a rate law should be written in measurable species, use the fast equilibrium:</p>
+$$k_1[\text{NO}][\text{O}_2] = k_{-1}[\text{NO}_3] \quad\Rightarrow\quad [\text{NO}_3] = \frac{k_1}{k_{-1}}[\text{NO}][\text{O}_2]$$
+<p>Substituting gives rate $= \dfrac{k_1k_2}{k_{-1}}[\text{NO}]^2[\text{O}_2]$, which matches experiment.</p>
+<pre class="mermaid">flowchart LR
+    A["NO + O2"] -->|"fast"| B["NO3 (intermediate)"]
+    B -->|"fast reverse"| A
+    B -->|"+ NO, slow"| C["2 NO2"]</pre>
+<p><em>A fast, reversible first step feeds the slow, rate-determining second step.</em></p>
+<p><strong>Problem-solving application.</strong> For $\text{NO}_2 + \text{CO} \rightarrow \text{NO} + \text{CO}_2$, the observed rate law at low temperature is rate $= k[\text{NO}_2]^2$. Which mechanism fits?</p>
+<li><strong>A:</strong> one step, $\text{NO}_2 + \text{CO} \rightarrow \text{NO} + \text{CO}_2$</li>
+<li><strong>B:</strong> $2\text{NO}_2 \rightarrow \text{NO}_3 + \text{NO}$ (slow), then $\text{NO}_3 + \text{CO} \rightarrow \text{NO}_2 + \text{CO}_2$ (fast)</li>
+<p><em>Solve:</em> A predicts rate $= k[\text{NO}_2][\text{CO}]$, so reject it. B's slow step predicts rate $= k[\text{NO}_2]^2$. Its steps also sum to the overall equation after one $\text{NO}_2$ cancels from each side. B is therefore consistent, with $\text{NO}_3$ as an intermediate. CO is absent from the rate law because it reacts only <em>after</em> the slow step.</p>
+<p><strong>Strategy:</strong> add the steps, identify intermediates, write the slow step's rate law, eliminate any intermediates, and compare with the data.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Cup Calorimeter | Chemistry Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coffee-cup-calorimeter">Coffee Cup Calorimeter</h2>
+<p>A <strong>coffee cup calorimeter</strong> is a simple device for measuring the heat released or absorbed by a process in solution. It usually consists of two nested polystyrene cups, a lid, a thermometer, and a stirrer. The foam limits heat exchange with the surroundings, and because the cups are open to the atmosphere (the lid is not airtight), the pressure stays constant. The heat measured at constant pressure equals the <strong>enthalpy change</strong>, $\Delta H$.</p>
+<p>The key idea is that heat lost by the reaction is gained by the solution, and vice versa:</p>
+$$q_{\text{soln}} = mc\,\Delta T \qquad q_{\text{rxn}} = -q_{\text{soln}} \qquad \Delta H = \frac{q_{\text{rxn}}}{n}$$
+<p>Here $m$ is the solution's mass, $c$ its specific heat capacity, $\Delta T = T_f - T_i$, and $n$ the moles of reaction (set by the limiting reactant). For dilute aqueous solutions, we usually assume $c = 4.18\ \text{J g}^{-1}\,{}^\circ\text{C}^{-1}$, a density of $1.00$ g/mL, and negligible heat absorbed by the cups.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Mixing 50.0 mL of 1.00 M HCl with 50.0 mL of 1.00 M NaOH raises the temperature from $21.00\,^\circ$C to $27.70\,^\circ$C. Find $\Delta H$ per mole of water formed.</p>
+<li><strong>Heat gained by solution:</strong> $q_{\text{soln}} = (100.0)(4.18)(6.70) = 2.80 \times 10^3$ J</li>
+<li><strong>Heat of reaction:</strong> $q_{\text{rxn}} = -2.80$ kJ</li>
+<li><strong>Moles of water:</strong> $n = (0.0500\ \text{L})(1.00\ \text{M}) = 0.0500$ mol</li>
+<li><strong>Enthalpy change:</strong> $\Delta H = -2.80/0.0500 = -56.0$ kJ/mol</li>
+<p>The negative sign confirms that neutralization is <strong>exothermic</strong>.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A cold pack uses ammonium nitrate. When 4.00 g of $\text{NH}_4\text{NO}_3$ (80.04 g/mol) dissolves in 100.0 g of water, the temperature falls from $22.00\,^\circ$C to $19.05\,^\circ$C. What is the molar enthalpy of solution?</p>
+<p><strong>Solution:</strong> The total solution mass includes the solid: $m = 104.0$ g.</p>
+$$q_{\text{soln}} = (104.0)(4.18)(19.05 - 22.00) = -1.28 \times 10^3\ \text{J}$$
+<p>So $q_{\text{rxn}} = +1.28$ kJ. With $n = 4.00/80.04 = 0.0500$ mol,</p>
+$$\Delta H_{\text{soln}} = \frac{+1.28\ \text{kJ}}{0.0500\ \text{mol}} = +25.6\ \text{kJ/mol}$$
+<p>The process is <strong>endothermic</strong>: dissolving draws heat from the water.</p>
+<p><strong>Check your reasoning:</strong> Real cups leak a little heat and absorb some themselves. In both examples, this makes the observed $|\Delta T|$, and therefore the calculated $|\Delta H|$, slightly too small. Stirring well, using a lid, and determining a calorimeter constant all reduce this error.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

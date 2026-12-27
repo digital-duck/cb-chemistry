@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bragg Equation | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="bragg-equation">Bragg Equation</h2>
+<p>The <strong>Bragg equation</strong> relates the wavelength of X-rays to the spacing between planes of atoms in a crystal and the angles at which those planes produce strong diffraction:</p>
+$$n\lambda = 2d\sin\theta$$
+<p>Here $\lambda$ is the X-ray wavelength, $d$ is the distance between adjacent parallel planes, $\theta$ is the angle between the incoming beam and the planes, and $n = 1, 2, 3, \ldots$ is the diffraction order.</p>
+<p>The equation is a condition for constructive interference. A wave reflecting from the second plane travels farther than one reflecting from the first. The extra distance is $d\sin\theta$ going in and $d\sin\theta$ coming out. When this total, $2d\sin\theta$, equals a whole number of wavelengths, the waves emerge in step and produce a detectable peak. At other angles, reflections from the many planes in a crystal largely cancel.</p>
+<p>Diffractometers usually report $2\theta$, the angle between the incident and diffracted beams, so halve it before using the equation.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Sodium chloride, studied with copper $K_\alpha$ X-rays ($\lambda = 1.5406$ Å), gives a strong first-order peak at $2\theta = 31.7^\circ$. Find the plane spacing.</p>
+<p>Since $\theta = 15.85^\circ$,</p>
+$$d = \frac{n\lambda}{2\sin\theta} = \frac{(1)(1.5406\ \text{Å})}{2\sin 15.85^\circ} = 2.82\ \text{Å}$$
+<p>This peak comes from the (200) planes, which are spaced half a unit-cell edge apart. The edge length is therefore $a = 2d = 5.64$ Å.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>You can also work in reverse and predict where a peak will appear. Aluminum is face-centered cubic with $a = 4.049$ Å. At what $2\theta$ will its (111) planes diffract the same radiation?</p>
+<p><strong>Step 1: Find the spacing.</strong> For cubic crystals with Miller indices $(hkl)$,</p>
+$$d = \frac{a}{\sqrt{h^2+k^2+l^2}} = \frac{4.049}{\sqrt{3}} = 2.338\ \text{Å}$$
+<p><strong>Step 2: Solve for the angle</strong> with $n = 1$:</p>
+$$\sin\theta = \frac{1.5406}{2(2.338)} = 0.3295 \quad\Rightarrow\quad \theta = 19.24^\circ$$
+<p><strong>Step 3: Report the instrument angle:</strong> $2\theta = 38.5^\circ$.</p>
+<p><strong>How many orders are possible?</strong> Because $\sin\theta$ cannot exceed 1,</p>
+$$n \le \frac{2d}{\lambda} = \frac{2(2.338)}{1.5406} = 3.03$$
+<p>Only orders 1, 2, and 3 can occur. The same limit explains why X-rays are used: if $\lambda$ exceeds $2d$, no diffraction peak is possible. Visible light, with wavelengths of thousands of ångströms, is far too long to resolve atomic planes.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

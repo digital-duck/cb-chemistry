@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,14 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="photoelectric-effect">Photoelectric Effect</h2>
-<p>When light shines on a metal surface, it can eject electrons from that surface — a phenomenon called the photoelectric effect. Classical wave theory predicted that brighter light (more energy delivered over time) should always eject electrons, regardless of color, and that dimmer light should simply take longer to accumulate enough energy to do so. Experiments showed the opposite: below a certain frequency of light, no electrons are ejected no matter how intense the beam is, while above that frequency, electrons are ejected instantly, even from very dim light. This contradiction could only be resolved by treating light as a stream of discrete energy packets, or photons, each carrying energy $E = hf$, where $h$ is Planck's constant and $f$ is the frequency of the light.</p>
-<p>Einstein's explanation, which earned him the Nobel Prize, is captured in one equation:</p>
-$$KE_{max} = hf - \phi$$
-<p>Here $\phi$ (the work function) is the minimum energy needed to free an electron from a particular metal, and $KE_{max}$ is the maximum kinetic energy of the ejected electron. A single photon transfers all its energy to a single electron in one interaction — energy doesn't accumulate from multiple photons. If $hf < \phi$, no single photon carries enough energy to free an electron, so nothing happens, regardless of intensity.</p>
-<p><strong>Worked example:</strong> Sodium has a work function of $\phi = 2.3\text{ eV}$. Suppose ultraviolet light with frequency $f = 7.5 \times 10^{14}\text{ Hz}$ strikes a sodium surface. Using $h = 4.14 \times 10^{-15}\text{ eV·s}$, the photon energy is $hf = (4.14 \times 10^{-15})(7.5 \times 10^{14}) \approx 3.11\text{ eV}$. Since this exceeds $\phi$, electrons are ejected with maximum kinetic energy $KE_{max} = 3.11 - 2.3 = 0.81\text{ eV}$.</p>
-<p><strong>Problem-solving application:</strong> This relationship lets you predict experimental outcomes: doubling the light's intensity (more photons per second) increases the <em>number</em> of ejected electrons (photocurrent) but not their individual kinetic energy — only increasing the frequency does that. This distinction — intensity controls quantity, frequency controls energy — is the diagnostic tool for solving photoelectric problems and for identifying whether a phenomenon is behaving classically or quantum mechanically.</p>
+<p><strong>Definition.</strong> The photoelectric effect is the ejection of electrons from a metal surface when light strikes it. Recall that light delivers energy in packets called photons, each with energy $E = hf$, where $h = 6.63\times10^{-34}\ \text{J·s}$ is Planck's constant and $f$ is the light's frequency. One electron absorbs one photon. The new idea here is the metal's <strong>work function</strong> $\phi$: the minimum energy needed to free an electron from its surface. Energy conservation gives Einstein's photoelectric equation:</p>
+$$KE_{\max} = hf - \phi$$
+<p>Here $KE_{\max}$ is the kinetic energy of the fastest ejected electrons. Emission requires $hf \ge \phi$, or equivalently $f \ge \phi/h$.</p>
+<p>Frequency and intensity play different roles. Frequency sets the energy of <em>each</em> photon, and therefore $KE_{\max}$. Intensity at a fixed frequency sets the <em>number</em> of photons arriving per second, and therefore the number of electrons ejected per second. Even bright light ejects essentially no electrons if each photon's energy is less than $\phi$.</p>
+<pre class="mermaid">flowchart TD
+    A["Photon with energy hf hits metal"] --> B{"Is hf at least the work function?"}
+    B -- No --> C["No electron emitted"]
+    B -- Yes --> D["Electron can be emitted"]
+    D --> E["Maximum KE = hf minus work function"]</pre>
+<p><em>A photon's energy determines whether an electron can escape and how much kinetic energy it can have.</em></p>
+<p><strong>Worked example.</strong> Ultraviolet light of wavelength $\lambda = 250\ \text{nm}$ strikes sodium ($\phi = 2.28\ \text{eV}$). Find $KE_{\max}$.</p>
+<p>A convenient shortcut is $hc = 1240\ \text{eV·nm}$, where $c$ is the speed of light.</p>
+$$E = \frac{hc}{\lambda} = \frac{1240}{250} = 4.96\ \text{eV}$$
+$$KE_{\max} = 4.96 - 2.28 = 2.68\ \text{eV}$$
+<p>The longest wavelength that can eject electrons from sodium is $1240/2.28 = 544\ \text{nm}$.</p>
+<p><strong>Problem-solving application.</strong> Under $400\ \text{nm}$ light, a reverse voltage of $1.00\ \text{V}$ is just enough to stop the fastest electrons from a certain metal. Find its work function. What happens if the intensity doubles?</p>
+<p><em>Solution:</em></p>
+<li>Photon energy: $1240/400 = 3.10\ \text{eV}$.</li>
+<li>Stopping an electron with $1.00\ \text{V}$ means $KE_{\max} = 1.00\ \text{eV}$.</li>
+<li>Work function: $\phi = 3.10 - 1.00 = 2.10\ \text{eV}$.</li>
+<li>Doubling the intensity doubles the photon arrival rate, so the current from ejected electrons ideally doubles (with no reverse voltage). The voltage needed to stop them stays at $1.00\ \text{V}$.</li>
+<p><strong>Strategy:</strong> Convert wavelength to photon energy, subtract the work function, and treat intensity as affecting only the electron <em>count</em>.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

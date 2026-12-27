@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inert Electrode | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inert-electrode">Inert Electrode</h2>
+<p>An <strong>inert electrode</strong> is a solid conductor that carries electrons into or out of an electrochemical cell without being oxidized or reduced itself. It provides a surface where dissolved species (ions or molecules) or gases can exchange electrons. Platinum and graphite are the most common choices; gold is also used.</p>
+<p>You need an inert electrode when neither member of a redox couple is a conducting solid that can serve as the electrode. In the couple $\mathrm{Fe^{3+}/Fe^{2+}}$, both species are dissolved, so a platinum wire supplies the contact. In cell notation this appears as $\mathrm{Pt}(s)\,|\,\mathrm{Fe^{2+}}(aq), \mathrm{Fe^{3+}}(aq)$, with a comma separating species in the same phase.</p>
+<p>"Inert" depends on conditions. Graphite can be oxidized to $\mathrm{CO_2}$ when oxygen is evolved at it, and platinum dissolves slowly in chloride solutions under strongly oxidizing conditions.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A galvanic cell uses the reaction</p>
+$$\mathrm{Zn}(s) + 2\,\mathrm{Fe^{3+}}(aq) \rightarrow \mathrm{Zn^{2+}}(aq) + 2\,\mathrm{Fe^{2+}}(aq)$$
+<p><strong>Anode (oxidation):</strong> $\mathrm{Zn} \rightarrow \mathrm{Zn^{2+}} + 2e^-$. Zinc metal is both reactant and conductor, so it is an <em>active</em> electrode.</p>
+<p><strong>Cathode (reduction):</strong> $2\,\mathrm{Fe^{3+}} + 2e^- \rightarrow 2\,\mathrm{Fe^{2+}}$. No solid appears, so an inert Pt electrode is required.</p>
+<p><strong>Cell notation:</strong> $\mathrm{Zn}(s)\,|\,\mathrm{Zn^{2+}}(aq)\,||\,\mathrm{Fe^{2+}}(aq), \mathrm{Fe^{3+}}(aq)\,|\,\mathrm{Pt}(s)$</p>
+<pre class="mermaid">flowchart LR
+    A["Zn anode (active)"] -->|"electrons through wire"| B["Pt cathode (inert)"]
+    B -->|"electrons delivered"| C["Fe3+ reduced to Fe2+"]
+    A -->|"Zn atoms oxidized"| D["Zn2+ enters solution"]</pre>
+<p><em>Electrons released by zinc travel to platinum, which passes them to iron(III) ions without changing chemically.</em></p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A current of $1.50\ \mathrm{A}$ passes for $20.0$ minutes through aqueous $\mathrm{CuSO_4}$ with platinum electrodes. What mass of copper deposits, and what happens to the anode?</p>
+<p><strong>Solution:</strong> Find the charge, then moles of electrons:</p>
+$$q = It = (1.50)(1200) = 1800\ \mathrm{C}$$
+$$n_{e^-} = \frac{1800}{96485} = 0.01866\ \mathrm{mol}$$
+<p>Since $\mathrm{Cu^{2+}} + 2e^- \rightarrow \mathrm{Cu}$,</p>
+$$m = \frac{0.01866}{2}\times 63.55 = 0.593\ \mathrm{g}$$
+<p>Platinum does not dissolve, so water is oxidized at the anode instead:</p>
+$$2\,\mathrm{H_2O} \rightarrow \mathrm{O_2} + 4\,\mathrm{H^+} + 4e^-$$
+<p>The solution therefore becomes more acidic and loses $\mathrm{Cu^{2+}}$. With a <strong>copper</strong> anode, the anode itself would dissolve, replenishing $\mathrm{Cu^{2+}}$. Always check the electrode material before writing half-reactions.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Non Ideal Gas Behavior | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="non-ideal-gas-behavior">Non Ideal Gas Behavior</h2>
+<p><strong>Definition.</strong> A real gas shows non-ideal behavior when its measured pressure, volume, and temperature deviate from the predictions of $PV = nRT$. The ideal gas law assumes that molecules occupy no volume and exert no forces on one another. These assumptions become poor at <strong>high pressure</strong>, where molecules are crowded together, and at <strong>low temperature</strong>, where slow-moving molecules are more affected by attractions.</p>
+<p>The <strong>van der Waals equation</strong> corrects for both effects:</p>
+$$\left(P + \frac{an^2}{V^2}\right)(V - nb) = nRT$$
+<p>Here $a$ reflects the strength of intermolecular attractions and $b$ the volume excluded per mole of molecules.</p>
+<p><strong>Worked example.</strong> Find the pressure of 1.00 mol of $\text{CO}_2$ in 0.500 L at 300 K, using $a = 3.59\ \text{L}^2\,\text{atm/mol}^2$ and $b = 0.0427\ \text{L/mol}$.</p>
+<p>Ideal prediction:</p>
+$$P = \frac{nRT}{V} = \frac{(1.00)(0.08206)(300)}{0.500} = 49.2\ \text{atm}$$
+<p>Van der Waals prediction:</p>
+$$P = \frac{nRT}{V - nb} - \frac{an^2}{V^2} = \frac{24.62}{0.4573} - \frac{3.59}{0.250} = 53.8 - 14.4 = 39.5\ \text{atm}$$
+<p>Excluded volume raises the pressure by about 4.6 atm, but attractions lower it by 14.4 atm. Attractions win, so the pressure is about 20% below the ideal prediction.</p>
+<pre class="mermaid">flowchart TD
+    A["Real gas"] --> B["Intermolecular attractions"]
+    A --> C["Finite molecular volume"]
+    B --> D["Lowers pressure"]
+    C --> E["Raises pressure"]
+    D --> F["Net deviation depends on which effect dominates"]
+    E --> F</pre>
+<p><em>The two competing sources of deviation from ideal behavior.</em></p>
+<p><strong>Problem-solving application.</strong> A lab must choose which gas, He or $\text{NH}_3$, can be treated as ideal in a cylinder at 250 K and 20 atm.</p>
+<li><strong>Compare attractions.</strong> He is a small, nonpolar atom with weak dispersion forces ($a = 0.034$). $\text{NH}_3$ forms hydrogen bonds ($a = 4.17$).</li>
+<li><strong>Compare sizes.</strong> Their $b$ values (0.024 and 0.037 L/mol) differ far less than their $a$ values.</li>
+<li><strong>Check the conditions.</strong> At 20 atm, ammonia boils at about 322 K, so at 250 K it condenses to a liquid. Neither the ideal gas law nor the van der Waals equation should be applied to the whole sample as a gas.</li>
+<li><strong>Conclude.</strong> Helium is nearly ideal: excluded volume makes its behavior deviate by only about 2%. Ammonia requires phase data.</li>
+<p>The general strategy is to check for condensation first, then estimate the size of each correction. Use the ideal gas law to estimate $V$, then compare $an^2/V^2$ with $P$ and $nb$ with $V$. If both fractions are very small, $PV = nRT$ is a reliable approximation.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

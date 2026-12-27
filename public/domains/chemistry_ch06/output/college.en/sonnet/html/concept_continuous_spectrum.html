@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuous Spectrum | Chemistry Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="continuous-spectrum">Continuous Spectrum</h2>
+<p>A <strong>continuous spectrum</strong> is electromagnetic radiation spread over an unbroken range of wavelengths, with no gaps or isolated lines. Heated solids, liquids, and dense gases produce one. Their particles are so close together and interact so strongly that the available energy levels merge into broad bands, allowing photons of a very wide range of energies to be emitted. A thin, low-pressure gas behaves differently: its largely isolated atoms emit only certain separate wavelengths.</p>
+<pre class="mermaid">flowchart TD
+    A["Glowing source"] --> B{"Particles closely packed?"}
+    B -->|"Yes: hot solid, liquid, or dense gas"| C["Continuous spectrum: unbroken range"]
+    B -->|"No: thin, low-pressure gas"| D["Separate wavelengths only"]</pre>
+<p><em>How the arrangement of particles determines whether a spectrum is continuous.</em></p>
+<p>The key test is not how bright a source is or what color it appears, but whether any wavelengths are missing <em>within</em> its range of emission. A continuous spectrum need not cover every region of the electromagnetic spectrum, and its intensity need not be equal at all wavelengths.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A lamp's tungsten filament operates at $2800\ \text{K}$. Its light, spread out by a prism, shows an unbroken band from violet to red, and an infrared detector shows that the emission continues beyond the red, where it is strongest.</p>
+<p>The filament is a hot solid, and its spectrum has no gaps, so it is continuous. Visible light (about 400–750 nm) is only a small part of this range. Most of the output is invisible infrared, which explains why incandescent bulbs are inefficient light sources.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Classify the spectrum of (a) a glowing electric stove element, (b) a neon sign, and (c) molten lava. Which could you identify from color alone?</p>
+<p><strong>Step 1.</strong> Identify the state of the emitting material. The stove element is a solid, lava is a liquid (often containing some solid crystals), and a neon sign holds a low-pressure gas.</p>
+<p><strong>Step 2.</strong> Apply the particle-spacing rule. The element and lava have closely packed, strongly interacting particles, so their spectra are continuous. The neon atoms are far apart, so the sign emits only separate wavelengths.</p>
+<p><strong>Step 3.</strong> Consider color. All three can look orange-red, so color alone cannot distinguish them. A prism or diffraction grating can: the element and lava show unbroken bands, while neon shows separated bright lines with darkness between them.</p>
+<p><strong>Strategy tip:</strong> First ask what is emitting and how closely its particles are packed. Then confirm your prediction by spreading the light into its wavelengths.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

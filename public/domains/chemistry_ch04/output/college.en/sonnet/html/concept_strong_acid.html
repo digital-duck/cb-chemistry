@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Acid | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="strong-acid">Strong Acid</h2>
+<p>A <strong>strong acid</strong> is an acid that reacts essentially completely with water, so that virtually every dissolved molecule donates a proton to form a hydronium ion:</p>
+$$\mathrm{HA(aq) + H_2O(l) \rightarrow H_3O^+(aq) + A^-(aq)}$$
+<p>The one-way arrow matters: almost no intact $\mathrm{HA}$ remains. The common strong acids are $\mathrm{HCl}$, $\mathrm{HBr}$, $\mathrm{HI}$, $\mathrm{HNO_3}$, $\mathrm{HClO_4}$, and $\mathrm{H_2SO_4}$ (first proton only).</p>
+<p>"Strong" describes the <em>extent of ionization</em>, not concentration or danger. A $0.001\ \mathrm{M}$ solution of $\mathrm{HCl}$ is dilute, but $\mathrm{HCl}$ is still a strong acid. Hydrofluoric acid is highly hazardous, yet it does not ionize completely, so it is not a strong acid.</p>
+<p>The practical payoff is that for a strong acid that donates one proton per molecule, the initial concentration $C$ gives the hydronium concentration directly:</p>
+$$[\mathrm{H_3O^+}] = C \qquad \mathrm{pH} = -\log[\mathrm{H_3O^+}]$$
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find the pH of $0.025\ \mathrm{M}$ $\mathrm{HCl}$.</strong></p>
+<p>$\mathrm{HCl}$ ionizes completely, so $[\mathrm{H_3O^+}] = 0.025\ \mathrm{M}$ and $[\mathrm{Cl^-}] = 0.025\ \mathrm{M}$.</p>
+$$\mathrm{pH} = -\log(0.025) = 1.60$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A technician dilutes $25.0\ \mathrm{mL}$ of $0.120\ \mathrm{M}$ $\mathrm{HNO_3}$ to $500.0\ \mathrm{mL}$. What is the pH? To what total volume must the solution be diluted to reach a pH of $2.70$?</strong></p>
+<p><strong>Step 1: Find the moles of acid.</strong></p>
+$$n = (0.0250\ \mathrm{L})(0.120\ \mathrm{mol/L}) = 3.00 \times 10^{-3}\ \mathrm{mol}$$
+<p><strong>Step 2: Find the new concentration and pH.</strong> Because $\mathrm{HNO_3}$ is strong, all of these moles appear as $\mathrm{H_3O^+}$:</p>
+$$[\mathrm{H_3O^+}] = \frac{3.00 \times 10^{-3}\ \mathrm{mol}}{0.5000\ \mathrm{L}} = 6.00 \times 10^{-3}\ \mathrm{M}, \qquad \mathrm{pH} = 2.22$$
+<p><strong>Step 3: Work backward from the target pH.</strong></p>
+$$[\mathrm{H_3O^+}] = 10^{-2.70} = 2.0 \times 10^{-3}\ \mathrm{M}$$
+$$V = \frac{3.00 \times 10^{-3}\ \mathrm{mol}}{2.0 \times 10^{-3}\ \mathrm{mol/L}} = 1.5\ \mathrm{L}$$
+<p>The technician must dilute to a total volume of about $1.5\ \mathrm{L}$.</p>
+<h3 id="watch-the-limits">Watch the Limits</h3>
+<li><strong>Very dilute solutions:</strong> Near or below $10^{-6}\ \mathrm{M}$, the water itself supplies a noticeable share of the $\mathrm{H_3O^+}$. A $10^{-8}\ \mathrm{M}$ $\mathrm{HCl}$ solution has a pH just under 7 at $25\,^\circ\mathrm{C}$, not 8.</li>
+<li><strong>Sulfuric acid:</strong> Only its first proton ionizes completely. The second ionizes only partially, so $[\mathrm{H_3O^+}]$ is generally less than $2C$.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

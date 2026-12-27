@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="wave-particle-duality">Wave Particle Duality</h2>
-<p>Every quantum object — electrons, photons, atoms — behaves like a wave in some experiments and like a particle in others, depending on how you measure it. Neither picture alone is correct; the object's behavior is context-dependent, and the two descriptions are complementary rather than contradictory. This is not a statement of ignorance about the "real" nature of matter — it is an intrinsic feature confirmed experimentally, most famously by the double-slit experiment.</p>
-<p><strong>Worked example.</strong> Fire electrons one at a time at a barrier with two narrow slits, with a detector screen behind it. If electrons were purely particles, you'd expect two bright bands on the screen, matching the two slits. Instead, after many electrons accumulate, an interference pattern of alternating bright and dark fringes emerges — the signature of waves overlapping. Yet each electron arrives at the screen as a single localized dot, like a particle. The wave behavior governs the <em>probability</em> of where each particle lands; each individual event is a particle-like detection, but the statistical pattern built from many events is wave-like.</p>
-<p>Now add a detector at each slit to determine which slit each electron actually passes through. The interference pattern vanishes, replaced by two simple bands. Measuring the "which-path" information destroys the wave interference — this is the essence of complementarity: you can observe wave behavior or particle behavior, but the experimental setup that reveals one necessarily hides the other.</p>
-<p><strong>Problem-solving application.</strong> The wavelength associated with a particle is given by the de Broglie relation $\lambda = h/p$, where $h$ is Planck's constant and $p = mv$ is momentum. This lets you predict when wave effects matter: for a baseball ($m \approx 0.15$ kg, $v \approx 40$ m/s), $\lambda \approx 1.1 \times 10^{-34}$ m — far too small to observe, so the baseball behaves classically. For an electron accelerated to typical microscope energies, $\lambda$ is comparable to atomic spacings (picometers), so wave diffraction is easily observed — this is exactly why electron microscopes achieve far finer resolution than light microscopes: shorter wavelength means finer resolvable detail. When solving problems, use $\lambda = h/p$ to decide whether a system's wavelength is large enough, relative to the length scale of the experiment (slit spacing, crystal lattice, orbital radius), to produce observable wave effects — this single check tells you when classical particle intuition breaks down.</p>
+<p><strong>Wave–particle duality</strong> is the observation that light and matter show both wave behavior and particle behavior, depending on how they are probed. Waves spread out, interfere, and diffract. Particles are detected as discrete, localized events.</p>
+<p>In a double-slit experiment with electrons sent one at a time, each electron lands as a single dot on the screen. After thousands of arrivals, the dots form an interference pattern. The wave description predicts <em>where detections are likely</em>, and the particle description captures <em>what each detection looks like</em>.</p>
+<p>The <strong>de Broglie relation</strong> connects the two pictures:</p>
+$$\lambda = \frac{h}{p}$$
+<p>The wavelength $\lambda$ describes wave behavior, the momentum $p$ describes particle behavior, and Planck's constant $h = 6.626\times10^{-34}\ \text{J·s}$ links them. A larger momentum means a shorter wavelength.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find the wavelength of an electron accelerated from rest through 100 V.</strong></p>
+<p>The electron gains kinetic energy $K = eV = p^2/2m$, so $p = \sqrt{2meV}$ (valid at non-relativistic speeds).</p>
+$$p = \sqrt{2(9.11\times10^{-31})(1.60\times10^{-19})(100)} = 5.40\times10^{-24}\ \text{kg·m/s}$$
+$$\lambda = \frac{6.626\times10^{-34}}{5.40\times10^{-24}} = 1.23\times10^{-10}\ \text{m} = 0.123\ \text{nm}$$
+<p>This is comparable to atomic spacing, so crystals can diffract these electrons.</p>
+<p>By contrast, a 0.145 kg baseball at 40 m/s has $\lambda \approx 1.1\times10^{-34}$ m, far too small to produce any detectable diffraction.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>You want to probe details about 0.050 nm in size with electrons. What accelerating voltage do you need?</strong></p>
+<p>As a rule of thumb, the probe's wavelength should be no larger than the detail, so set $\lambda = 0.050$ nm.</p>
+<p>Since $\lambda = h/\sqrt{2meV}$, wavelength is proportional to $1/\sqrt{V}$. Scaling from the worked example gives $\lambda \approx 1.23\ \text{nm}/\sqrt{V}$, with $V$ in volts. Therefore</p>
+$$V = \left(\frac{1.23}{0.050}\right)^2 \approx 600\ \text{V}$$
+<p><strong>What if you used protons instead?</strong> A proton has the same size of charge but about 1836 times the mass. At the same voltage it gains the same kinetic energy but more momentum, so its wavelength is shorter. For a fixed target wavelength, the required voltage is inversely proportional to mass:</p>
+$$V_{\text{proton}} \approx \frac{600}{1836} \approx 0.33\ \text{V}$$
+<p><strong>Strategy:</strong> Start from the wavelength you need, convert it to momentum with $p = h/\lambda$, and then find the energy or voltage that supplies that momentum.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

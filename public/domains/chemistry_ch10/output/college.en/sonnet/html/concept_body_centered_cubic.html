@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Body Centered Cubic | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="body-centered-cubic">Body Centered Cubic</h2>
+<p>A <strong>body-centered cubic (BCC)</strong> lattice has a cubic unit cell with identical atoms at all eight corners and one atom at the center. Iron (at room temperature), chromium, tungsten, and sodium crystallize this way.</p>
+<p>Three features drive most BCC calculations:</p>
+<li><strong>Atoms per cell:</strong> Each corner atom is shared among eight cells, so $8 \times \tfrac{1}{8} + 1 = 2$ atoms.</li>
+<li><strong>Coordination number:</strong> The center atom touches all eight corner atoms, so the coordination number is 8.</li>
+<li><strong>Contact direction:</strong> Atoms touch along the body diagonal, not along the edges. The diagonal has length $a\sqrt{3}$ and spans four atomic radii:</li>
+$$a\sqrt{3} = 4r$$
+<p>The fraction of the cell occupied by atoms is therefore</p>
+$$\text{Packing efficiency} = \frac{2 \times \tfrac{4}{3}\pi r^3}{a^3} = \frac{\pi\sqrt{3}}{8} \approx 0.68$$
+<p>This is less than the 74% of the close-packed structures (face-centered cubic and hexagonal close-packed).</p>
+<p>Note that cesium chloride looks similar but is <em>not</em> BCC, because its center ion differs from its corner ions.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Predict the density of iron, given $r = 124$ pm and $M = 55.85$ g/mol.</strong></p>
+<li>Find the edge length:</li>
+$$a = \frac{4r}{\sqrt{3}} = \frac{4(124)}{1.732} = 286 \text{ pm} = 2.86 \times 10^{-8} \text{ cm}$$
+<li>Find the mass of the two atoms in the cell:</li>
+$$m = \frac{2(55.85)}{6.022 \times 10^{23}} = 1.855 \times 10^{-22} \text{ g}$$
+<li>Divide by the cell volume:</li>
+$$\rho = \frac{m}{a^3} = \frac{1.855 \times 10^{-22}}{2.35 \times 10^{-23}} \approx 7.90 \text{ g/cm}^3$$
+<p>This agrees well with the measured value of 7.87 g/cm³.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A BCC metal has $a = 316.5$ pm and $\rho = 19.25$ g/cm³. Identify it and estimate its atomic radius.</strong></p>
+<p><em>Strategy:</em> Run the density calculation in reverse to find molar mass.</p>
+$$M = \frac{\rho a^3 N_A}{2}$$
+$$M = \frac{(19.25)(3.165 \times 10^{-8})^3(6.022 \times 10^{23})}{2} \approx 183.8 \text{ g/mol}$$
+<p>This matches <strong>tungsten</strong>. The radius follows from the body-diagonal relationship:</p>
+$$r = \frac{\sqrt{3}\,a}{4} = \frac{(1.732)(316.5)}{4} \approx 137 \text{ pm}$$
+<p><strong>Check your setup:</strong> The most common errors are using $a = 2r$ (which applies to simple cubic), counting nine atoms instead of two, and forgetting to convert picometers to centimeters ($1 \text{ pm} = 10^{-10}$ cm).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

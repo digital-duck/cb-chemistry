@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empirical Formula | Chemistry Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="empirical-formula">Empirical Formula</h2>
+<p>An <strong>empirical formula</strong> gives the simplest whole-number ratio of atoms of each element in a compound. It does not necessarily show how many atoms are in one molecule. Glucose has the <strong>molecular formula</strong> $\mathrm{C_6H_{12}O_6}$, but its empirical formula is $\mathrm{CH_2O}$. Different compounds can share an empirical formula: formaldehyde ($\mathrm{CH_2O}$) and acetic acid ($\mathrm{C_2H_4O_2}$) also reduce to $\mathrm{CH_2O}$. For ionic compounds such as $\mathrm{NaCl}$, the formula normally written is already the empirical one.</p>
+<p>Subscripts count atoms, or equivalently moles of atoms, not grams. To find an empirical formula from mass data:</p>
+<li>Find the mass of each element. For percentages, assume a $100\ \mathrm{g}$ sample.</li>
+<li>Convert each mass to moles using $n = m/M$, where $M$ is the molar mass.</li>
+<li>Divide every mole value by the smallest one.</li>
+<li>If needed, multiply all ratios by the same small integer to obtain whole numbers.</li>
+<h3 id="worked-example">Worked Example</h3>
+<p>A compound is $40.0\%$ C, $6.7\%$ H, and $53.3\%$ O by mass. Find its empirical formula.</p>
+<p>| Element | Mass in 100 g | Moles | Divide by 3.33 | |---|---|---|---| | C | 40.0 g | $40.0/12.01 = 3.33$ | 1.00 | | H | 6.7 g | $6.7/1.008 = 6.65$ | 2.00 | | O | 53.3 g | $53.3/16.00 = 3.33$ | 1.00 |</p>
+<p>The empirical formula is $\mathrm{CH_2O}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Fractional ratios.</strong> An iron oxide is $69.9\%$ Fe and $30.1\%$ O. In a $100\ \mathrm{g}$ sample:</p>
+$$n_{\mathrm{Fe}} = \frac{69.9}{55.85} = 1.25 \qquad n_{\mathrm{O}} = \frac{30.1}{16.00} = 1.88$$
+<p>Dividing by $1.25$ gives $\mathrm{Fe : O} = 1 : 1.50$. Do not round $1.50$ to $1$ or $2$. Instead, double both numbers to get $2:3$, so the formula is $\mathrm{Fe_2O_3}$.</p>
+<p><strong>Finding the molecular formula.</strong> Suppose the compound in the worked example has a measured molar mass of $180\ \mathrm{g/mol}$. The empirical unit $\mathrm{CH_2O}$ has a mass of $30.03\ \mathrm{g/mol}$, so the number of units per molecule is</p>
+$$k = \frac{180}{30.03} \approx 6$$
+<p>Multiply every subscript by $6$ to get $\mathrm{C_6H_{12}O_6}$.</p>
+<p><strong>Check your work.</strong> Keep at least three significant figures until the final step. Round only values very close to integers, such as $1.99$ to $2$. Ratios near $1.33$, $1.50$, or $1.25$ signal that you should multiply by $3$, $2$, or $4$, respectively.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

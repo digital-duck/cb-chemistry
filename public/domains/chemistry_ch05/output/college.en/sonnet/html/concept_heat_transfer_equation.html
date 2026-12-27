@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heat Transfer Equation | Chemistry Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="heat-transfer-equation">Heat Transfer Equation</h2>
+<p><strong>Definition.</strong> The heat transfer equation gives the energy a substance absorbs or releases when its temperature changes:</p>
+$$q = mc\Delta T$$
+<li>$q$ is the heat transferred, in joules (J).</li>
+<li>$m$ is the mass, usually in grams (g).</li>
+<li>$c$ is the <strong>specific heat capacity</strong>, the energy needed to raise the temperature of 1 g of a substance by 1 °C, in J/(g·°C).</li>
+<li>$\Delta T = T_{\text{final}} - T_{\text{initial}}$.</li>
+<p>The sign of $q$ shows the direction of energy flow. A positive $q$ means the substance absorbed heat. A negative $q$ means it released heat.</p>
+<p>A substance with a high specific heat warms and cools slowly. Liquid water, at $4.184$ J/(g·°C), resists temperature change far more than copper, at about $0.385$ J/(g·°C).</p>
+<p>The equation applies only while the substance stays in one phase. During melting or boiling of a pure substance, heat flows but temperature does not change, so this equation cannot account for that energy. It also assumes $c$ is constant over the temperature range.</p>
+<p><strong>Worked example.</strong> How much heat is needed to warm 500. g of water from 20.0 °C to 80.0 °C?</p>
+<li>Find the temperature change: $\Delta T = 80.0 - 20.0 = 60.0$ °C.</li>
+<li>Substitute: $q = (500.\ \text{g})(4.184\ \text{J/(g·°C)})(60.0\ \text{°C})$.</li>
+<li>Solve: $q = 1.26 \times 10^{5}$ J, or about $126$ kJ.</li>
+<p>The value is positive because the water absorbed heat.</p>
+<p><strong>Problem-solving application: identifying a metal.</strong> An electric heater delivers $1.42 \times 10^{3}$ J to a 50.0 g metal sample, raising its temperature from 22.0 °C to 96.6 °C. Assume all the heat goes into the metal. Is the metal aluminum ($c = 0.897$), iron ($0.449$), copper ($0.385$), or lead ($0.129$), with $c$ in J/(g·°C)?</p>
+<p>The key idea is that specific heat is a property of the substance, so calculating it helps identify the material.</p>
+<p>First, find the temperature change:</p>
+$$\Delta T = 96.6 - 22.0 = 74.6\ \text{°C}$$
+<p>Then rearrange the equation to solve for $c$:</p>
+$$c = \frac{q}{m\Delta T} = \frac{1.42 \times 10^{3}}{(50.0)(74.6)} = 0.381\ \text{J/(g·°C)}$$
+<p>This most closely matches copper.</p>
+<p><strong>Check your reasoning.</strong> The same heat would raise 50.0 g of water by only about 6.8 °C. The metal's much larger temperature rise makes sense because its specific heat is far lower than water's.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

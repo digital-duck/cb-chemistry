@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="ions">Ions</h2>
-<p>An ion is an atom or molecule that has gained or lost one or more electrons, giving it a net electric charge. A neutral atom has equal numbers of protons and electrons, so its charges balance exactly. When an atom loses electrons, protons outnumber electrons and the result is a positively charged ion, called a cation. When an atom gains electrons, electrons outnumber protons and the result is a negatively charged ion, called an anion. The charge on an ion is written as a superscript after the chemical symbol, such as $\text{Na}^+$ or $\text{O}^{2-}$, where the number indicates how many electrons were lost or gained.</p>
-<p><strong>Worked example.</strong> Consider a neutral sodium atom, which has 11 protons and 11 electrons. Sodium tends to lose its single outer electron to achieve a more stable electron arrangement, leaving 11 protons and 10 electrons. The net charge is $+1$, so the ion is written $\text{Na}^+$. Now consider a neutral chlorine atom, with 17 protons and 17 electrons. Chlorine tends to gain one electron, giving it 17 protons and 18 electrons, for a net charge of $-1$, written $\text{Cl}^-$. When $\text{Na}^+$ and $\text{Cl}^-$ come together, their opposite charges attract, forming the ionic compound sodium chloride (table salt).</p>
-<p><strong>Problem-solving application.</strong> Ion charges let you predict how atoms combine to form neutral compounds, since the total positive and negative charge in a compound must sum to zero. Suppose you are given that magnesium forms $\text{Mg}^{2+}$ and that chlorine forms $\text{Cl}^-$. To build a neutral compound, you need enough $\text{Cl}^-$ ions to cancel the $+2$ charge of one $\text{Mg}^{2+}$ ion — that requires two chloride ions, giving the formula $\text{MgCl}_2$. This charge-balancing approach works generally: to combine a cation of charge $+m$ with an anion of charge $-n$, you need $n$ cations for every $m$ anions, or more simply, the subscripts in the formula are the charge magnitudes swapped (after reducing to lowest terms). This same reasoning underlies practical applications such as predicting the formulas of salts, understanding how electrolytes carry current in solution, and interpreting ion concentrations in biological fluids like blood plasma, where sodium, potassium, and chloride ions regulate nerve signaling and fluid balance.</p>
+<p>An <strong>ion</strong> is an atom or group of atoms carrying a net electric charge because its total number of electrons differs from its total number of protons. Losing electrons produces a positive <strong>cation</strong>; gaining electrons produces a negative <strong>anion</strong>. The proton number never changes in this process, so the element keeps its identity. The net charge, in units of the elementary charge, is</p>
+$$q = (\text{number of protons}) - (\text{number of electrons})$$
+<p>Ions made from a single atom, such as $\text{Na}^+$ or $\text{Cl}^-$, are <strong>monatomic</strong>. Charged groups of covalently bonded atoms, such as $\text{NH}_4^+$ or $\text{SO}_4^{2-}$, are <strong>polyatomic</strong> and usually stay intact when ionic compounds dissolve.</p>
+<p>Main-group elements often form ions with the electron count of a nearby noble gas. Group 1 metals typically form $1+$ ions, group 2 metals $2+$, group 17 nonmetals $1-$, and group 16 nonmetals often $2-$. Many transition metals have more than one common charge, such as $\text{Fe}^{2+}$ and $\text{Fe}^{3+}$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>How many protons, neutrons, and electrons are in $^{56}_{26}\text{Fe}^{3+}$?</strong></p>
+<li>The atomic number gives the protons: $26$.</li>
+<li>Neutrons equal mass number minus atomic number: $56 - 26 = 30$.</li>
+<li>A $3+$ charge means three fewer electrons than protons: $26 - 3 = 23$.</li>
+<p>The ion has 26 protons, 30 neutrons, and 23 electrons. Its electron configuration is $[\text{Ar}]\,3d^5$, because transition metals lose their $4s$ electrons before their $3d$ electrons.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Predict the formula of the compound formed from calcium and phosphate.</strong></p>
+<p>An ionic compound must be electrically neutral overall. Calcium forms $\text{Ca}^{2+}$, and phosphate is $\text{PO}_4^{3-}$. The smallest total charge that both $2$ and $3$ divide into is $6$:</p>
+$$3(+2) + 2(-3) = 0$$
+<p>So three calcium ions combine with two phosphate ions, giving $\text{Ca}_3(\text{PO}_4)_2$. The parentheses show that the whole phosphate group occurs twice.</p>
+<p>The same reasoning works in reverse. In $\text{Fe}_2(\text{SO}_4)_3$, three sulfate ions contribute $3(-2) = -6$. The two iron ions must supply $+6$, so each is $\text{Fe}^{3+}$, and the compound is iron(III) sulfate.</p>
+<p><strong>Check your approach:</strong> for any formula, multiply each ion's charge by its count and confirm that the sum is zero. When the compound dissolves completely, those counts also tell you the particles released: each formula unit of $\text{Fe}_2(\text{SO}_4)_3$ yields two $\text{Fe}^{3+}$ and three $\text{SO}_4^{2-}$ ions.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

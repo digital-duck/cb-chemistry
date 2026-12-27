@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="covalent-bonding">Covalent Bonding</h2>
-<p>A covalent bond forms when two atoms share one or more pairs of electrons, allowing each atom to attain a more stable, lower-energy electron configuration—typically a full outer shell of eight electrons (the octet rule) or two electrons for hydrogen. Unlike ionic bonding, where electrons transfer completely from one atom to another, covalent bonding involves electrons occupying a shared region of space between the two nuclei. This shared electron pair is attracted simultaneously to both nuclei, and that mutual attraction is what holds the atoms together.</p>
-<p>Consider the formation of a chlorine molecule, $\text{Cl}_2$. Each chlorine atom has seven valence electrons and needs one more to complete its octet. Neither atom can simply take an electron from the other, since both have the same electronegativity. Instead, each contributes one electron to a shared pair, so both atoms effectively "count" eight electrons around themselves. The result is a single covalent bond, written $\text{Cl-Cl}$.</p>
-<p>When solving structural problems, the key skill is determining how many bonds and lone pairs a molecule needs. A reliable method is to count total valence electrons across all atoms, then distribute them to give every atom (except hydrogen) an octet, using shared pairs for bonds and remaining pairs as lone pairs on individual atoms. Applying this to $\text{Cl}_2$: two chlorine atoms contribute seven electrons each, for a total of fourteen. One pair (two electrons) forms the shared bond between the atoms, leaving twelve electrons—six on each chlorine—distributed as three lone pairs per atom. Checking the result, each chlorine atom is now surrounded by eight electrons: two from the shared bond and six from its own lone pairs, satisfying the octet rule and confirming the structure is correct.</p>
-<p>This bookkeeping approach—counting electrons, then assigning bonds and lone pairs to satisfy each atom's stability requirement—generalizes directly to more complex molecules with multiple atoms, multiple bonds, or double and triple bonds, and is the practical foundation for predicting molecular structure, which in turn determines a molecule's shape, polarity, and reactivity in later topics such as VSEPR theory and intermolecular forces.</p>
+<p>A <strong>covalent bond</strong> is a chemical bond in which two atoms share one or more pairs of electrons. It typically forms between nonmetals, which both attract electrons too strongly for either to simply hand them over. The shared electrons are attracted to both nuclei at once, and this attraction holds the atoms together.</p>
+<p>Atoms often share enough electrons to reach a filled outer shell: eight electrons for most main-group elements (the <strong>octet rule</strong>), but only two for hydrogen. Sharing one, two, or three pairs gives a single, double, or triple bond. For a given pair of elements, more shared pairs generally means a shorter and stronger bond.</p>
+<p>Sharing is not always equal. A large difference in <strong>electronegativity</strong> (an atom's pull on bonding electrons) makes a bond <strong>polar</strong>. As a rough guide, differences below about 0.4 are considered nonpolar, and those from about 0.4 to 1.8 polar covalent.</p>
+<h3 id="worked-example-lewis-structure-of-text-co-_2">Worked Example: Lewis Structure of $\text{CO}_2$</h3>
+<li><strong>Count valence electrons:</strong> $4 + 2(6) = 16$.</li>
+<li><strong>Connect the atoms:</strong> Carbon goes in the center (O–C–O). Two single bonds use 4 electrons, leaving 12.</li>
+<li><strong>Complete the outer atoms:</strong> Each oxygen receives 6 nonbonding electrons, using all 12.</li>
+<li><strong>Check the central atom:</strong> Carbon has only 4 electrons. Move one lone pair from each oxygen into a bonding position.</li>
+<p>The result is $\ddot{\text{O}}{=}\text{C}{=}\ddot{\text{O}}$, with two lone pairs on each oxygen. Every atom now has an octet.</p>
+<p>Each C=O bond is polar (electronegativity difference $3.44 - 2.55 = 0.89$). However, the molecule is linear, so the two equal bond dipoles point in opposite directions and cancel. $\text{CO}_2$ is therefore nonpolar overall.</p>
+<h3 id="problem-solving-application-estimating-reaction-energy">Problem-Solving Application: Estimating Reaction Energy</h3>
+<p><strong>Problem:</strong> Is the reaction $\text{H}_2 + \text{Cl}_2 \rightarrow 2\,\text{HCl}$ exothermic? Use these bond energies in kJ/mol: H–H = 436, Cl–Cl = 243, H–Cl = 432.</p>
+<p><strong>Strategy:</strong> Breaking bonds absorbs energy, and forming bonds releases it. Therefore,</p>
+$$\Delta H \approx \sum E_{\text{bonds broken}} - \sum E_{\text{bonds formed}}$$
+<p><strong>Solution:</strong></p>
+$$\Delta H \approx (436 + 243) - 2(432) = -185\ \text{kJ/mol}$$
+<p>The negative sign shows that the reaction is <strong>exothermic</strong>: the two new H–Cl bonds are collectively stronger than the bonds broken. The value applies per mole of reaction as written, which produces two moles of HCl.</p>
+<p><strong>Try it:</strong> Draw the Lewis structure of $\text{N}_2$, and use it to explain why nitrogen gas is so unreactive. (Check: it has a triple bond and one lone pair on each atom, and breaking that bond takes about 945 kJ/mol.)</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

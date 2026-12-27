@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="bronsted-lowry-acid">Bronsted Lowry Acid</h2>
-<p>A Brønsted–Lowry acid is any substance that donates a proton, $\mathrm{H^+}$, to another substance in a chemical reaction. This definition, proposed independently by Johannes Brønsted and Thomas Lowry in 1923, broadened the older Arrhenius definition (which restricted acids to substances that release $\mathrm{H^+}$ specifically in water) to cover proton transfer in any solvent, or even in the gas phase. Every Brønsted–Lowry acid reaction requires a partner: the acid gives up a proton, and a base accepts it. This pairing means acids and bases are always defined relative to each other, and the same molecule can act as an acid in one reaction and a base in another.</p>
-<p>Consider the reaction between hydrochloric acid and ammonia:</p>
-$$\mathrm{HCl + NH_3 \rightarrow Cl^- + NH_4^+}$$
-<p>Here, $\mathrm{HCl}$ donates a proton to $\mathrm{NH_3}$, so $\mathrm{HCl}$ is the Brønsted–Lowry acid and $\mathrm{NH_3}$ is the base. After the transfer, $\mathrm{Cl^-}$ and $\mathrm{NH_4^+}$ form a conjugate acid–base pair with the original species: $\mathrm{Cl^-}$ is the conjugate base of $\mathrm{HCl}$, and $\mathrm{NH_4^+}$ is the conjugate acid of $\mathrm{NH_3}$. Notice that no water is involved at all, which is exactly the kind of reaction the Arrhenius definition could not classify.</p>
-<p>The practical value of this definition shows up when you need to identify acids and bases in unfamiliar reactions, especially ones involving polyprotic species or amphoteric substances. Take bicarbonate, $\mathrm{HCO_3^-}$, reacting with hydronium:</p>
-$$\mathrm{HCO_3^- + H_3O^+ \rightarrow H_2CO_3 + H_2O}$$
-<p>Here $\mathrm{H_3O^+}$ donates a proton and acts as the acid, while $\mathrm{HCO_3^-}$ accepts it and acts as the base. But in a different reaction, bicarbonate can donate a proton to hydroxide instead:</p>
-$$\mathrm{HCO_3^- + OH^- \rightarrow CO_3^{2-} + H_2O}$$
-<p>Now $\mathrm{HCO_3^-}$ is the acid. To solve problems involving proton transfer, first identify which species has an $\mathrm{H}$ available to donate and which species has a lone pair or negative site ready to accept it; the direction of transfer tells you which is the acid and which is the base in that specific reaction, regardless of how the same molecule behaved elsewhere.</p>
+<p>A <strong>Brønsted–Lowry acid</strong> is a species that donates a proton ($\mathrm{H^+}$) to another species in a chemical reaction. The species that accepts the proton is a <strong>Brønsted–Lowry base</strong>. Acid behavior is therefore defined by what a substance <em>does</em> in a particular reaction, and it always requires a partner.</p>
+<p>For a generic acid $\mathrm{HA}$ reacting with a base $\mathrm{B}$:</p>
+$$\mathrm{HA + B \rightleftharpoons A^- + BH^+}$$
+<p>When $\mathrm{HA}$ loses its proton, it becomes its <strong>conjugate base</strong>, $\mathrm{A^-}$. When $\mathrm{B}$ gains that proton, it becomes its <strong>conjugate acid</strong>, $\mathrm{BH^+}$. The two members of a conjugate pair differ by exactly one $\mathrm{H^+}$. A strong acid donates its proton almost completely in water, while a weak acid donates it only partially.</p>
+<pre class="mermaid">flowchart LR
+    HA["HA (acid)"] -- "loses H+" --> A["A⁻ (conjugate base)"]
+    B["B (base)"] -- "gains H+" --> BH["BH⁺ (conjugate acid)"]</pre>
+<p><em>Proton transfer converts an acid and a base into their conjugate partners.</em></p>
+<h3 id="worked-example">Worked example</h3>
+<p>Identify the acid, base, and conjugate pairs in:</p>
+$$\mathrm{NH_4^+ + H_2O \rightleftharpoons NH_3 + H_3O^+}$$
+<li>Compare formulas across the arrow. $\mathrm{NH_4^+}$ becomes $\mathrm{NH_3}$, so it lost one $\mathrm{H^+}$ and is the <strong>acid</strong>.</li>
+<li>$\mathrm{H_2O}$ becomes $\mathrm{H_3O^+}$, so it gained the proton and is the <strong>base</strong>.</li>
+<li>The conjugate pairs are $\mathrm{NH_4^+/NH_3}$ and $\mathrm{H_3O^+/H_2O}$.</li>
+<p>Check the charge: $+1$ on the left and $+1$ on the right.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> The hydrogen carbonate ion, $\mathrm{HCO_3^-}$, is in blood. Write its reaction with (a) $\mathrm{OH^-}$ and (b) $\mathrm{H_3O^+}$. In which is it a Brønsted–Lowry acid?</p>
+<p><strong>Strategy:</strong> Decide what the partner can do. $\mathrm{OH^-}$ readily accepts protons, whereas $\mathrm{H_3O^+}$ readily donates them.</p>
+<p>(a) $\mathrm{HCO_3^- + OH^- \rightleftharpoons CO_3^{2-} + H_2O}$</p>
+<p>Here $\mathrm{HCO_3^-}$ donates a proton, so it is an <strong>acid</strong>.</p>
+<p>(b) $\mathrm{HCO_3^- + H_3O^+ \rightleftharpoons H_2CO_3 + H_2O}$</p>
+<p>Here it accepts a proton, so it is a <strong>base</strong>.</p>
+<p>A species that can do either is called <strong>amphiprotic</strong>. This dual behavior helps blood resist pH changes, because $\mathrm{HCO_3^-}$ can consume added acid, while its conjugate acid, $\mathrm{H_2CO_3}$, can neutralize added base.</p>
+<p><strong>Your turn:</strong> In $\mathrm{HF + H_2O \rightleftharpoons F^- + H_3O^+}$, name both conjugate pairs. (Answer: $\mathrm{HF/F^-}$ and $\mathrm{H_3O^+/H_2O}$.)</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="heisenberg-uncertainty-principle">Heisenberg Uncertainty Principle</h2>
-<p>At the quantum scale, some pairs of physical properties cannot both be known with arbitrary precision at the same time — not because of measurement clumsiness, but as a fundamental feature of nature. The most famous pair is position and momentum. Werner Heisenberg formalized this in 1927:</p>
-$$\Delta x \, \Delta p \geq \frac{\hbar}{2}$$
-<p>Here $\Delta x$ is the uncertainty (standard deviation) in a particle's position, $\Delta p$ is the uncertainty in its momentum, and $\hbar = h/2\pi \approx 1.055 \times 10^{-34}\ \text{J·s}$ is the reduced Planck constant. The inequality says that the product of these two uncertainties has an unavoidable floor: shrink one, and the other must grow to compensate. This is not a limitation of instruments — it follows from the wave nature of matter itself. A particle with a perfectly defined momentum corresponds to a wave of a single, infinitely extended wavelength, which has no localized position at all; to localize the particle, you must superpose many wavelengths, which spreads out its momentum.</p>
-<p><strong>Worked example.</strong> Suppose an electron is confined to a region of width $\Delta x = 1.0 \times 10^{-10}\ \text{m}$ (roughly the size of an atom). The minimum uncertainty in momentum is:</p>
-$$\Delta p \geq \frac{\hbar}{2 \Delta x} = \frac{1.055 \times 10^{-34}}{2 \times 1.0 \times 10^{-10}} \approx 5.3 \times 10^{-25}\ \text{kg·m/s}$$
-<p>Dividing by the electron's mass ($m_e \approx 9.11 \times 10^{-31}\ \text{kg}$) converts this to a speed uncertainty of about $5.8 \times 10^{5}\ \text{m/s}$ — a substantial fraction of typical atomic electron speeds. This is why electrons in atoms cannot be pictured as tiny orbiting balls with a definite position and velocity; confining an electron to an atomic-sized region forces a large spread in its speed.</p>
-<p><strong>Problem-solving application.</strong> The principle is a practical constraint, not just a curiosity. It explains why atoms don't collapse: squeezing an electron closer to the nucleus (reducing $\Delta x$) forces $\Delta p$ up, raising kinetic energy and creating an effective outward pressure that balances electrostatic attraction. Setting the two energy contributions — the electrostatic attraction pulling the electron in and the kinetic energy implied by the momentum uncertainty pushing it out — against each other, and finding the radius that minimizes total energy, reproduces the correct order of magnitude for the size of a hydrogen atom, without ever solving the full Schrödinger equation. The same reasoning sets practical design limits in technologies like scanning tunneling microscopes and quantum sensors, where engineers must budget how tightly they can localize a particle before momentum noise degrades a measurement.</p>
+<p><strong>Definition.</strong> Quantum systems cannot have perfectly sharp values for certain <em>pairs</em> of quantities at once. The best-known pair is position and momentum, $\Delta x\,\Delta p \ge h/4\pi$. The pair that matters here is energy and time:</p>
+$$\Delta E\,\Delta t \ge \frac{h}{4\pi}$$
+<p>Here $\Delta E$ is the uncertainty in a system's energy. $\Delta t$ is the time interval over which that energy is observed, or the lifetime of the state. Planck's constant is $h = 6.626\times10^{-34}\ \text{J·s}$. The product $h/4\pi \approx 5.27\times10^{-35}$ J·s is extremely small. That is why the effects are invisible for everyday objects.</p>
+<p>The relation does not describe a flaw in our instruments. It is a property of nature. A state that exists only briefly has no sharply defined energy. Equivalently, over a very short time the energy of a system can fluctuate by an amount $\Delta E$ without violating the physics. The "borrowed" energy must be repaid within roughly $\Delta t \approx h/(4\pi\,\Delta E)$. Averaged over longer times, conservation of energy still holds.</p>
+<p><strong>Worked example.</strong> Estimate how long a virtual electron–positron pair can exist. Creating the pair needs energy equal to the rest mass of two electrons:</p>
+$$\Delta E = 2m_ec^2 = 2(8.19\times10^{-14}\ \text{J}) = 1.64\times10^{-13}\ \text{J}$$
+<p>Solve for the maximum time:</p>
+$$\Delta t \approx \frac{h}{4\pi\,\Delta E} = \frac{5.27\times10^{-35}}{1.64\times10^{-13}} \approx 3.2\times10^{-22}\ \text{s}$$
+<p>The pair can exist for only about $10^{-22}$ s. This is far too short to observe directly.</p>
+<p><strong>Problem-solving application.</strong> The principle explains why excited atomic states have a "natural linewidth." A state with lifetime $\Delta t = 1.0\times10^{-8}$ s has an energy spread of at least</p>
+$$\Delta E \ge \frac{5.27\times10^{-35}}{1.0\times10^{-8}} = 5.3\times10^{-27}\ \text{J}\approx 3.3\times10^{-8}\ \text{eV}.$$
+<p>So the emitted photons do not all have exactly the same energy. The spectral line has a small, unavoidable width. Short-lived states give broad lines, and long-lived states give narrow ones. Particle physicists use the same reasoning in reverse. They measure the width $\Delta E$ of a resonance peak to find the lifetime of an unstable particle that is far too short-lived to track.</p>
+<p>A second use is estimating the range of a force. A force carrier of mass $m$ can be "borrowed" for $\Delta t \approx h/(4\pi\,mc^2)$. Even at the speed of light it travels only $r \approx c\,\Delta t$. This is how Yukawa estimated the range of the nuclear force from the pion mass, which gives about $10^{-15}$ m.</p>
+<p><strong>Key points.</strong></p>
+<li>A short lifetime means a large energy uncertainty, and a long lifetime means a small one.</li>
+<li>Energy "borrowing" is temporary, and the larger the amount, the shorter the loan.</li>
+<li>Use $\Delta E\,\Delta t \approx h/4\pi$ for order-of-magnitude estimates of lifetimes, linewidths, and force ranges.</li>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

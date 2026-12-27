@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="spontaneous-process">Spontaneous Process</h2>
-<p>A spontaneous process is one that occurs on its own, without continuous external intervention, once it has begun. "Spontaneous" does not mean fast — rusting iron is spontaneous but slow, while an explosion is spontaneous and fast. The defining feature is direction: a spontaneous process moves a system toward a state that is thermodynamically favored, based on the combined effect of enthalpy change ($\Delta H$) and entropy change ($\Delta S$). The governing relationship is the Gibbs free energy equation:</p>
+<p>A <strong>spontaneous process</strong> occurs naturally under a given set of conditions without continuous input of energy from an external source. Ice melts on a warm counter, iron rusts in moist air, and a drop of dye spreads through water. The reverse of each change does not happen on its own under the same conditions.</p>
+<p>"Spontaneous" does not mean "fast." Diamond turning into graphite is spontaneous at room conditions but far too slow to observe. Spontaneity tells you whether a change is favored, not how quickly it happens. A spontaneous process may also need a brief push to start, as a match does.</p>
+<p>You can test for spontaneity using quantities you already know: the enthalpy change $\Delta H$, the entropy change of the system $\Delta S$, and the kelvin temperature $T$. At constant temperature and pressure, combine them as the Gibbs free energy change:</p>
 $$\Delta G = \Delta H - T\Delta S$$
-<p>A process is spontaneous at a given temperature $T$ (in kelvin) when $\Delta G < 0$. If $\Delta G > 0$, the process is nonspontaneous as written — though the reverse process will be spontaneous. If $\Delta G = 0$, the system is at equilibrium.</p>
-<p><strong>Worked example.</strong> Consider ice melting at 1 atm: $\text{H}_2\text{O}(s) \rightarrow \text{H}_2\text{O}(l)$. This process has $\Delta H > 0$ (heat must be absorbed to break the hydrogen-bonded lattice) and $\Delta S > 0$ (liquid water is more disordered than solid ice). Whether melting is spontaneous depends entirely on temperature. Using approximate values $\Delta H = 6.01\ \text{kJ/mol}$ and $\Delta S = 22.0\ \text{J/(mol·K)}$:</p>
-$$\Delta G = 6010\ \text{J/mol} - T(22.0\ \text{J/(mol·K)})$$
-<p>Setting $\Delta G = 0$ gives $T = 6010/22.0 \approx 273\ \text{K}$ — the melting point of water. Above 273 K, $\Delta G < 0$ and ice melts spontaneously; below 273 K, $\Delta G > 0$ and melting is nonspontaneous (freezing is spontaneous instead).</p>
-<p><strong>Problem-solving application.</strong> This equation lets you predict, rather than just observe, when a reaction or phase change will proceed. Given tabulated $\Delta H$ and $\Delta S$ values for a reaction, you can solve for the crossover temperature where spontaneity flips sign — the same calculation used above for ice, but applied to any reaction. This matters in fields ranging from materials processing (when does a metal oxide reduce spontaneously?) to biochemistry (why some reactions require coupling to a second, highly favorable reaction to become spontaneous overall). The key skill is recognizing that spontaneity is not about speed or about enthalpy alone — a reaction can be highly exothermic yet nonspontaneous if entropy loss dominates at high temperature, so both terms must be evaluated together at the temperature of interest.</p>
+<p>If $\Delta G<0$, the process is spontaneous; if $\Delta G>0$, the reverse process is spontaneous; if $\Delta G=0$, the system is at equilibrium.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Is melting ice spontaneous at $-10\,^\circ\text{C}$ and at $25\,^\circ\text{C}$ (1 atm)? For melting, $\Delta H = +6.01\ \text{kJ/mol}$ and $\Delta S = +22.0\ \text{J/(mol·K)}$, treated as constant.</p>
+<p>Convert $\Delta S$ to $0.0220\ \text{kJ/(mol·K)}$ so the units match.</p>
+<li>At 263 K: $\Delta G = 6.01 - (263)(0.0220) = +0.22\ \text{kJ/mol}$. Melting is not spontaneous, so liquid water at this temperature tends to freeze.</li>
+<li>At 298 K: $\Delta G = 6.01 - (298)(0.0220) = -0.55\ \text{kJ/mol}$. Melting is spontaneous, even though it absorbs heat.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A lime kiln decomposes limestone:</p>
+$$\text{CaCO}_3(s) \rightarrow \text{CaO}(s) + \text{CO}_2(g)$$
+<p>Given $\Delta H^\circ = +178\ \text{kJ/mol}$ and $\Delta S^\circ = +161\ \text{J/(mol·K)}$, above what temperature is the reaction spontaneous with $\text{CO}_2$ at 1 bar?</p>
+<p><strong>Strategy:</strong> The switch in spontaneity occurs where $\Delta G^\circ = 0$, so solve for $T$:</p>
+$$T = \frac{\Delta H^\circ}{\Delta S^\circ} = \frac{178\ \text{kJ/mol}}{0.161\ \text{kJ/(mol·K)}} \approx 1110\ \text{K}$$
+<p>The kiln must operate above about $1110\ \text{K}$ $(\approx 830\,^\circ\text{C})$. This is an estimate because $\Delta H^\circ$ and $\Delta S^\circ$ vary somewhat with temperature.</p>
+<p><strong>Check the signs:</strong> When $\Delta H$ and $\Delta S$ are both positive, high temperature favors the process. When both are negative, low temperature favors it. If $\Delta H<0$ and $\Delta S>0$, it is spontaneous at all temperatures; the opposite signs make it nonspontaneous at all temperatures.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

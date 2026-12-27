@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Dependence Of Spontaneity | Chemistry Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="temperature-dependence-of-spontaneity">Temperature Dependence Of Spontaneity</h2>
+<p><strong>Definition.</strong> Recall that at constant temperature and pressure, a process is spontaneous (thermodynamically favored) when its Gibbs free energy change is negative:</p>
+$$\Delta G = \Delta H - T\Delta S$$
+<p>The new idea in this section is the <strong>crossover temperature</strong>, $T^*$: the temperature at which $\Delta G$ changes sign. Setting $\Delta G = 0$ gives</p>
+$$T^* = \frac{\Delta H}{\Delta S}$$
+<p>To a good approximation, $\Delta H$ and $\Delta S$ stay constant over moderate temperature ranges if no phase changes occur. Their signs then give four cases:</p>
+<p>| $\Delta H$ | $\Delta S$ | Spontaneous ($\Delta G<0$) | |---|---|---| | $-$ | $+$ | at all temperatures | | $+$ | $-$ | at no temperature | | $-$ | $-$ | below $T^*$ | | $+$ | $+$ | above $T^*$ |</p>
+<p>A crossover exists only when $\Delta H$ and $\Delta S$ share a sign, so that the two terms compete. When standard values ($\Delta H^\circ$, $\Delta S^\circ$) are used, $T^*$ is the temperature at which the system is at equilibrium under standard conditions.</p>
+<p><strong>Worked example.</strong> For the decomposition $\text{CaCO}_3(s) \rightarrow \text{CaO}(s) + \text{CO}_2(g)$, $\Delta H^\circ = +178\ \text{kJ/mol}$ and $\Delta S^\circ = +161\ \text{J/(mol·K)}$. When is it spontaneous under standard conditions?</p>
+<p>Both signs are positive, so the reaction is favored above $T^*$. Convert entropy to $0.161\ \text{kJ/(mol·K)}$ so the units match:</p>
+$$T^* = \frac{178}{0.161} \approx 1110\ \text{K}$$
+<p>At $298\ \text{K}$, $\Delta G^\circ = 178 - (298)(0.161) = +130\ \text{kJ/mol}$, so limestone is stable. At $1500\ \text{K}$, $\Delta G^\circ = -64\ \text{kJ/mol}$, so decomposition is favored. This is why lime kilns must run very hot.</p>
+<p><strong>Problem-solving application.</strong> A reaction is spontaneous below $350\ \text{K}$ but not above it, and $\Delta H^\circ = -42\ \text{kJ/mol}$. Find $\Delta S^\circ$.</p>
+<li><strong>Identify the case.</strong> Spontaneity only at low temperature means $\Delta H^\circ<0$ and $\Delta S^\circ<0$.</li>
+<li><strong>Use the crossover.</strong> $\Delta S^\circ = \Delta H^\circ / T^* = -42{,}000\ \text{J/mol} \div 350\ \text{K} = -120\ \text{J/(mol·K)}$.</li>
+<li><strong>Check.</strong> At $300\ \text{K}$, $\Delta G^\circ = -42 + (300)(0.120) = -6\ \text{kJ/mol}$, which is spontaneous, as required.</li>
+<p><strong>Strategy.</strong> Determine the signs first to predict the behavior, then calculate. Keep in mind that "spontaneous" says nothing about speed: a reaction with negative $\Delta G$ may still be immeasurably slow.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

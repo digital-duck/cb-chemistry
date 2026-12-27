@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,14 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="electrolysis">Electrolysis</h2>
-<p>Electrolysis is the process of using electrical energy to drive a non-spontaneous chemical reaction — typically decomposing a compound into its elements or simpler substances. A direct current source is connected to two electrodes (an anode and a cathode) immersed in a molten or dissolved electrolyte. At the cathode, reduction occurs as electrons are supplied to positive ions (cations); at the anode, oxidation occurs as electrons are pulled away from negative ions (anions) or from the electrode material itself. Unlike a galvanic cell, which generates electricity spontaneously from a favorable reaction, electrolysis forces an unfavorable reaction to proceed by supplying external energy.</p>
-<p><strong>Worked example.</strong> Consider the electrolysis of molten sodium chloride (NaCl), a classic industrial process for producing sodium metal and chlorine gas. At the cathode, sodium ions gain electrons: $\text{Na}^+ + e^- \rightarrow \text{Na}(l)$. At the anode, chloride ions lose electrons: $2\text{Cl}^- \rightarrow \text{Cl}_2(g) + 2e^-$. Combining these half-reactions (balancing electrons) gives the overall reaction: $2\text{NaCl}(l) \rightarrow 2\text{Na}(l) + \text{Cl}_2(g)$.</p>
-<p>The one new tool we need to quantify electrolysis is <strong>Faraday's law</strong>: the amount of product formed is proportional to the total electric charge passed through the cell. Charge is current multiplied by time ($Q = It$, in coulombs), and every 96,485 coulombs of charge corresponds to one mole of electrons — a quantity called Faraday's constant, $F$. So moles of electrons $= Q/F$.</p>
-<p><strong>Problem-solving application.</strong> Suppose a current of 5.0 A is passed through molten NaCl for 2 hours. Charge passed: $Q = It = (5.0\ \text{A})(7200\ \text{s}) = 36{,}000\ \text{C}$. Moles of electrons: $36{,}000 / 96{,}485 \approx 0.373\ \text{mol } e^-$.</p>
-<p>Now apply the stoichiometry from the half-reactions above. One electron produces one atom of Na, so we get about 0.373 mol Na — roughly 8.6 g. Two electrons are needed per molecule of $\text{Cl}_2$, so we get half as many moles of gas: about 0.187 mol, or roughly 4.18 L at standard conditions.</p>
-<p>This pattern — current and time give charge, charge and Faraday's constant give moles of electrons, and the balanced half-reactions convert that into moles of product — is the essential skill for solving any electrolysis problem, whether refining aluminum, electroplating metal, or producing hydrogen fuel by splitting water.</p>
+<p><strong>Electrolysis</strong> uses an external power source to drive a redox reaction that would not occur on its own ($E^\circ_{\text{cell}} < 0$, $\Delta G^\circ > 0$). It takes place in an <strong>electrolytic cell</strong>: two electrodes in a molten salt or electrolyte solution, connected to a power supply.</p>
+<li><strong>Cathode</strong> (negative terminal): reduction occurs as the supply pushes electrons in.</li>
+<li><strong>Anode</strong> (positive terminal): oxidation occurs as electrons are pulled out.</li>
+<p>The amount of product depends on how much charge passes through the cell:</p>
+$$Q = It \qquad n_{e^-} = \frac{Q}{F}$$
+<p>Here $I$ is current in amperes (C/s), $t$ is time in seconds, and $F = 96{,}485$ C/mol $e^-$. The half-reaction then links moles of electrons to moles of product.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>What mass of copper is deposited by a 2.00 A current flowing for 30.0 min through aqueous $\text{CuSO}_4$?</strong></p>
+<li>Charge: $Q = (2.00)(30.0 \times 60) = 3600$ C</li>
+<li>Moles of electrons: $3600 / 96{,}485 = 0.0373$ mol</li>
+<li>Half-reaction: $\text{Cu}^{2+} + 2e^- \rightarrow \text{Cu}$, so moles of Cu $= 0.0373/2 = 0.01866$ mol</li>
+<li>Mass: $0.01866 \times 63.55 = 1.19$ g</li>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>A current of 3.00 A passes through aqueous $\text{CuBr}_2$ with inert electrodes. How long does it take to produce 5.00 g of $\text{Br}_2$, and what mass of copper forms meanwhile?</strong></p>
+<p><strong>Predict the products.</strong> In water, the solvent can also react, so compare the candidates. At the cathode, $\text{Cu}^{2+}$ is reduced much more easily than water, giving Cu. At the anode, either $\text{Br}^-$ or water could be oxidized. Although oxygen formation is slightly favored thermodynamically, it is slow and needs considerable extra voltage (<strong>overpotential</strong>), so $\text{Br}_2$ forms.</p>
+$$\text{Cu}^{2+} + 2\text{Br}^- \rightarrow \text{Cu} + \text{Br}_2$$
+<p><strong>Check the voltage.</strong> $E^\circ_{\text{cell}} = 0.34 - 1.07 = -0.73$ V, so the supply must provide <em>more than</em> about 0.73 V under standard conditions.</p>
+<p><strong>Work backward from the product.</strong></p>
+<li>$\text{Br}_2$: $5.00 / 159.8 = 0.0313$ mol</li>
+<li>Electrons: $2 \times 0.0313 = 0.0626$ mol</li>
+<li>Charge: $0.0626 \times 96{,}485 = 6.04 \times 10^3$ C</li>
+<li>Time: $t = Q/I = 6.04 \times 10^3 / 3.00 = 2.01 \times 10^3$ s, or <strong>33.5 min</strong></li>
+<p><strong>Find the copper.</strong> Both half-reactions involve two electrons, so Cu and $\text{Br}_2$ form in a 1:1 mole ratio: $0.0313 \times 63.55 =$ <strong>1.99 g Cu</strong>.</p>
+<p><strong>Strategy:</strong> identify the half-reactions first, then follow the chain: mass ↔ moles ↔ electrons ↔ charge ↔ current and time.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

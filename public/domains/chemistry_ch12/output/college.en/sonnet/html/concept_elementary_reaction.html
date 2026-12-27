@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="elementary-reaction">Elementary Reaction</h2>
-<p>An elementary reaction is a chemical reaction that proceeds in a single molecular step, with no intermediate species formed along the way. The reactants shown in the balanced equation collide (or a single molecule rearranges) and transform directly into products. This distinguishes elementary reactions from overall (net) reactions, which are often the sum of several elementary steps occurring in sequence — a mechanism. Because an elementary reaction reflects an actual molecular event, its rate law can be written directly from its stoichiometry: the exponents in the rate expression equal the coefficients of the reactants in that step. This is the one place in kinetics where reaction order is genuinely predictable from the equation, since the rate law describes how many molecules must physically come together.</p>
-<p>For a unimolecular elementary step, $A \rightarrow \text{products}$, the rate law is $\text{rate} = k[A]$. For a bimolecular step, $A + B \rightarrow \text{products}$, it is $\text{rate} = k[A][B]$, and for $2A \rightarrow \text{products}$, it is $\text{rate} = k[A]^2$. Termolecular steps (three species colliding simultaneously) are rare because the probability of a three-body collision is very low.</p>
-<p><strong>Worked example.</strong> Consider the elementary step $\text{NO}_2 + \text{CO} \rightarrow \text{NO} + \text{CO}_2$. Because this is stated to be elementary, the rate law follows directly from the coefficients: $\text{rate} = k[\text{NO}_2][\text{CO}]$, a second-order reaction overall (first order in each reactant). No experimental data are needed to deduce this — the mechanism itself specifies the order.</p>
-<p><strong>Problem-solving application.</strong> The key skill is recognizing when this shortcut applies. Given an overall reaction such as $2\text{NO} + \text{O}_2 \rightarrow 2\text{NO}_2$, you cannot assume the rate law is $k[\text{NO}]^2[\text{O}_2]$ unless you are told this is a single elementary step; overall equations frequently mask multi-step mechanisms whose rate law must instead be determined experimentally. When a proposed mechanism is given as a sequence of elementary steps, you can write a rate law for each step, identify the rate-determining (slowest) step, and use it — together with steady-state or equilibrium approximations for any intermediates — to derive the rate law for the overall reaction, then check it against experimental kinetics data.</p>
+<p>An <strong>elementary reaction</strong> is a reaction that happens in a single molecular event, exactly as its equation is written. There are no hidden intermediates or earlier steps. The number of reactant particles taking part is its <strong>molecularity</strong>: unimolecular (one), bimolecular (two), or termolecular (three, which is rare because three particles seldom collide at once).</p>
+<p>Because the equation describes the actual event, you can write the rate law directly from it. For an elementary step $aA + bB \rightarrow \text{products}$,</p>
+$$\text{rate} = k[A]^a[B]^b$$
+<p>This works because the frequency of collisions depends on the concentration of each colliding particle. The shortcut does <strong>not</strong> apply to an overall reaction, whose rate law must be determined by experiment.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>The following gas-phase reaction, important in atmospheric chemistry, is elementary:</p>
+$$\text{NO} + \text{O}_3 \rightarrow \text{NO}_2 + \text{O}_2$$
+<p>At 298 K, $k \approx 1.1 \times 10^{7}\ \text{M}^{-1}\text{s}^{-1}$. Find the initial rate when $[\text{NO}] = 2.0 \times 10^{-6}$ M and $[\text{O}_3] = 5.0 \times 10^{-7}$ M.</p>
+<p>The step is bimolecular, so it is first order in each reactant and second order overall:</p>
+$$\text{rate} = k[\text{NO}][\text{O}_3]$$
+$$\text{rate} = (1.1 \times 10^{7})(2.0 \times 10^{-6})(5.0 \times 10^{-7}) = 1.1 \times 10^{-5}\ \text{M/s}$$
+<p>Doubling either concentration would double the rate. Doubling both would quadruple it.</p>
+<h3 id="problem-solving-application-is-it-elementary">Problem-Solving Application: Is It Elementary?</h3>
+<p>For the reaction $2\text{NO}_2 + \text{F}_2 \rightarrow 2\text{NO}_2\text{F}$, experiments give $\text{rate} = k[\text{NO}_2][\text{F}_2]$. Could it occur in one step?</p>
+<p><strong>Step 1: Predict.</strong> A single step would require $\text{rate} = k[\text{NO}_2]^2[\text{F}_2]$.</p>
+<p><strong>Step 2: Compare.</strong> The prediction disagrees with experiment, so the reaction is not elementary.</p>
+<p><strong>Step 3: Propose a mechanism</strong>, a sequence of elementary steps:</p>
+<li>$\text{NO}_2 + \text{F}_2 \rightarrow \text{NO}_2\text{F} + \text{F}$ (slow)</li>
+<li>$\text{NO}_2 + \text{F} \rightarrow \text{NO}_2\text{F}$ (fast)</li>
+<p><strong>Step 4: Check.</strong> The steps add to the overall equation, with the intermediate F canceling. The slow, rate-determining step gives $\text{rate} = k[\text{NO}_2][\text{F}_2]$, which matches the data.</p>
+<p>Keep the logic one-directional. An elementary reaction must obey its stoichiometric rate law, but a matching rate law does not prove that a reaction is elementary. A multistep mechanism can produce the same expression, so chemists look for further evidence, such as detectable intermediates.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="solute">Solute</h2>
-<p>A solute is the substance that is dissolved in a solution, present in a smaller amount than the solvent, which is the substance doing the dissolving. When you stir sugar into water, sugar is the solute and water is the solvent; the same logic applies whether the solution is a gas (oxygen dissolved in nitrogen, as in air), a liquid (ethanol in water), or even a solid (carbon dissolved in iron, forming steel). The defining feature of a solute is that its particles — molecules or ions — spread out evenly at the molecular level throughout the solvent, so any sample you take from the resulting mixture has the same composition as any other.</p>
-<p>Consider table salt, NaCl, dissolving in water. Solid NaCl is an ionic lattice held together by electrostatic attraction between $\text{Na}^+$ and $\text{Cl}^-$. Water molecules, being polar, surround each ion — oxygen ends orienting toward $\text{Na}^+$, hydrogen ends toward $\text{Cl}^-$ — and pull the lattice apart, letting the ions disperse individually through the liquid. The solute here has undergone a physical change, not a chemical one: no new substance is formed, and evaporating the water recovers the original NaCl.</p>
-<p>Solute identification matters because it determines how you calculate solution composition, a core skill in both chemistry and quantitative fields like pharmacology or environmental science. Suppose you dissolve 5.85 g of NaCl (molar mass 58.5 g/mol) in enough water to make 1.00 L of solution. The moles of solute are $5.85 \, \text{g} / 58.5 \, \text{g/mol} = 0.100 \, \text{mol}$, giving a molarity of $0.100 \, \text{mol/L}$, or 0.100 M. This calculation only works because you correctly identified NaCl — not water — as the solute; reversing the roles would give a nonsensical result.</p>
-<p>A practical pitfall: in mixtures of two liquids (say, ethanol and water), the "solute" label is simply a matter of which component is present in smaller quantity, and it can shift depending on the ratio — a reminder that solute and solvent describe relative roles in a mixture, not fixed identities of the substances themselves.</p>
+<p>A <strong>solute</strong> is a substance dissolved in a solution, usually the component present in the smaller amount. The substance that does the dissolving is the <strong>solvent</strong>. The solute is dispersed uniformly as individual molecules or ions, so it does not settle out and usually cannot be removed by ordinary filtration.</p>
+<p>A solute can be a solid (table salt in water), a liquid (acetic acid in vinegar), or a gas (carbon dioxide in soda). "Smaller amount" usually refers to the number of particles, not to volume or physical state. In water-based solutions, chemists often call water the solvent even when it is not the major component, as in concentrated sulfuric acid.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A student stirs $5\ \text{g}$ of table sugar into $100\ \text{g}$ of water until the liquid is clear. Which substance is the solute, and what is the mass of the solution?</p>
+<li><strong>Identify the solute.</strong> Sugar is present in the smaller amount and is dispersed in the water, so sugar is the solute and water is the solvent.</li>
+<li><strong>Find the solution mass.</strong> Dissolving does not destroy matter, so the masses add:</li>
+$$m_{\text{solution}} = 5\ \text{g} + 100\ \text{g} = 105\ \text{g}$$
+<p>The sugar is no longer visible, but it is still there. Its molecules are spread evenly among the water molecules, so a sip from the top tastes as sweet as a sip from the bottom.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>You are given a clear, colorless liquid and asked whether it is pure water or contains a dissolved solid. Looking at it will not settle the question, and neither will filtering, because solute particles pass through filter paper along with the solvent.</p>
+<p><strong>1. Choose a method that separates by a different property.</strong> Water evaporates readily, while solids such as salt and sugar do not.</p>
+<p><strong>2. Weigh an empty, dry dish:</strong> $40.00\ \text{g}$.</p>
+<p><strong>3. Add some of the liquid and gently evaporate all the water.</strong></p>
+<p><strong>4. Reweigh the cooled, dry dish:</strong> $40.30\ \text{g}$.</p>
+<p><strong>5. Interpret the result.</strong></p>
+$$m_{\text{solute}} = 40.30\ \text{g} - 40.00\ \text{g} = 0.30\ \text{g}$$
+<p>The leftover residue shows that the liquid was a solution containing $0.30\ \text{g}$ of solid solute in the portion tested.</p>
+<p><strong>Check your reasoning:</strong> An empty dish afterward would not prove the liquid was pure water. A liquid or gas solute could have escaped during heating, so this test detects only solutes that remain behind.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

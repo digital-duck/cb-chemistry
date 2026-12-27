@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="reduction-potential">Reduction Potential</h2>
-<p><strong>Definition.</strong> Reduction potential, denoted $E^\circ$, is a quantitative measure of a chemical species' tendency to gain electrons and be reduced, measured in volts relative to the standard hydrogen electrode (SHE), which is defined as $0.00\ \text{V}$. A more positive $E^\circ$ means a species has a stronger pull on electrons — it is a better oxidizing agent. A more negative $E^\circ$ means the species holds onto its electrons weakly and instead tends to be oxidized (lose electrons), acting as a reducing agent. Reduction potentials are tabulated for standard half-reactions, always written as reductions (e.g., $\text{Cu}^{2+} + 2e^- \rightarrow \text{Cu}$, $E^\circ = +0.34\ \text{V}$).</p>
-<p><strong>Worked example.</strong> Consider a galvanic cell built from zinc ($E^\circ = -0.76\ \text{V}$ for $\text{Zn}^{2+} + 2e^- \rightarrow \text{Zn}$) and copper ($E^\circ = +0.34\ \text{V}$). Because copper's potential is higher, copper ions are reduced (cathode) while zinc is oxidized (anode). The overall cell voltage is the difference between the two:</p>
-$$E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}} = 0.34 - (-0.76) = 1.10\ \text{V}$$
-<p>This matches the classic Daniell cell voltage, and the positive result confirms the reaction is spontaneous as written.</p>
-<p><strong>Problem-solving application.</strong> Reduction potential tables let you predict, without running any experiment, which pairs of substances will react and in which direction. Given a list of candidate half-reactions, the substance with the more positive $E^\circ$ always gets reduced; its partner is oxidized. This logic underlies practical decisions: choosing a sacrificial anode (like magnesium or zinc, both strongly negative) to protect a ship's steel hull from corrosion, selecting battery electrode pairs to maximize voltage, or predicting whether a metal will dissolve in a given solution. As practice, try ranking $\text{Ag}^+/\text{Ag}$ ($+0.80\ \text{V}$), $\text{Fe}^{2+}/\text{Fe}$ ($-0.44\ \text{V}$), and $\text{Li}^+/\text{Li}$ ($-3.04\ \text{V}$) by oxidizing strength, then determine which metal would corrode first if all three were electrically connected in seawater. The metal with the most negative $E^\circ$ (lithium) is oxidized preferentially, sacrificing itself and protecting the others — the same principle engineers exploit deliberately in corrosion protection.</p>
+<p><strong>Reduction potential</strong> measures how strongly a species tends to gain electrons (be reduced). The <strong>standard reduction potential</strong>, $E^\circ$, is measured in volts at 1 M solute concentrations and 1 bar gas pressure, usually at 25 °C. It is measured relative to the hydrogen half-reaction, which is assigned exactly zero:</p>
+$$2\text{H}^+(aq) + 2e^- \rightarrow \text{H}_2(g) \qquad E^\circ = 0.00\ \text{V}$$
+<p>| Reduction half-reaction | $E^\circ$ (V) | |---|---| | $\text{Ag}^+ + e^- \rightarrow \text{Ag}$ | $+0.80$ | | $\text{Cu}^{2+} + 2e^- \rightarrow \text{Cu}$ | $+0.34$ | | $\text{Fe}^{2+} + 2e^- \rightarrow \text{Fe}$ | $-0.44$ | | $\text{Zn}^{2+} + 2e^- \rightarrow \text{Zn}$ | $-0.76$ |</p>
+<p>A more positive $E^\circ$ means the species on the left is a stronger oxidizing agent. A more negative $E^\circ$ means the species on the right is a stronger reducing agent. For a complete redox reaction,</p>
+$$E^\circ_{\text{cell}} = E^\circ_{\text{reduction}} - E^\circ_{\text{oxidation}}$$
+<p>where both values are taken from the table <em>as reductions</em>. A positive $E^\circ_{\text{cell}}$ indicates a reaction that is spontaneous under standard conditions.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Will zinc or copper release hydrogen gas from 1 M hydrochloric acid?</strong></p>
+<p>In each case, $\text{H}^+$ would be reduced and the metal oxidized.</p>
+<li>Zinc: $E^\circ_{\text{cell}} = 0.00 - (-0.76) = +0.76\ \text{V}$. The reaction is spontaneous: $\text{Zn} + 2\text{H}^+ \rightarrow \text{Zn}^{2+} + \text{H}_2$.</li>
+<li>Copper: $E^\circ_{\text{cell}} = 0.00 - (+0.34) = -0.34\ \text{V}$. The reaction is not spontaneous, so copper does not dissolve.</li>
+<p>This prediction applies to acids such as HCl, where $\text{H}^+$ is the oxidizing agent. Nitric acid can dissolve copper because nitrate is a stronger oxidizer. Also, $E^\circ$ says nothing about reaction speed.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>A 1.00 g sample of a copper–zinc alloy reacts with excess HCl, producing 0.224 L of $\text{H}_2$ at 25 °C and 1.00 atm. What percentage of the alloy is zinc?</strong></p>
+<li><strong>Identify what reacts.</strong> From the potentials, only zinc produces $\text{H}_2$.</li>
+<li><strong>Find moles of gas.</strong></li>
+$$n = \frac{PV}{RT} = \frac{(1.00)(0.224)}{(0.08206)(298)} = 9.16 \times 10^{-3}\ \text{mol}$$
+<li><strong>Apply stoichiometry.</strong> One mole of Zn gives one mole of $\text{H}_2$, so</li>
+$$m_{\text{Zn}} = (9.16 \times 10^{-3}\ \text{mol})(65.38\ \text{g/mol}) = 0.599\ \text{g}$$
+<li><strong>Calculate the percentage.</strong> The alloy is <strong>59.9% zinc</strong> by mass.</li>
+<p><strong>Check your understanding:</strong> Would iron metal reduce $\text{Ag}^+$? Here $E^\circ_{\text{cell}} = 0.80 - (-0.44) = +1.24\ \text{V}$, so it would. Although the balanced equation requires $2\text{Ag}^+$ per Fe, do <strong>not</strong> double silver's $E^\circ$. Potential is energy per unit charge, so it does not scale with the amount of substance.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

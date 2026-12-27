@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reducing Agent | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="reducing-agent">Reducing Agent</h2>
+<p><strong>Definition.</strong> A <strong>reducing agent</strong> (reductant) is a substance that donates electrons to another species, causing it to be reduced. By losing those electrons, the reducing agent is itself <strong>oxidized</strong>, so its oxidation number increases. Its partner, the <strong>oxidizing agent</strong>, accepts the electrons. A helpful memory aid is <strong>OIL RIG</strong>: Oxidation Is Loss, Reduction Is Gain (of electrons).</p>
+<p>The name describes what the substance does to <em>others</em>, not what happens to itself.</p>
+<p><strong>Worked example.</strong> Zinc metal placed in copper(II) sulfate solution becomes coated with copper:</p>
+$$\text{Zn}(s) + \text{Cu}^{2+}(aq) \rightarrow \text{Zn}^{2+}(aq) + \text{Cu}(s)$$
+<p>Zinc goes from $0$ to $+2$ (oxidized), while copper goes from $+2$ to $0$ (reduced). Therefore <strong>Zn is the reducing agent</strong> and $\text{Cu}^{2+}$ is the oxidizing agent. The half-reactions show the electron transfer:</p>
+$$\text{Zn} \rightarrow \text{Zn}^{2+} + 2e^- \qquad \text{Cu}^{2+} + 2e^- \rightarrow \text{Cu}$$
+<pre class="mermaid">flowchart LR
+    A["Zn (reducing agent)"] -->|"gives 2 electrons"| B["Cu²⁺ (oxidizing agent)"]
+    A -->|"is oxidized to"| C["Zn²⁺"]
+    B -->|"is reduced to"| D["Cu"]</pre>
+<p><em>Zinc donates electrons to copper(II) ions, so zinc is oxidized and copper is reduced.</em></p>
+<p><strong>Problem-solving application.</strong> In a blast furnace,</p>
+$$\text{Fe}_2\text{O}_3 + 3\,\text{CO} \rightarrow 2\,\text{Fe} + 3\,\text{CO}_2$$
+<p><em>Identify the reducing agent, and find how many moles of electrons it transfers when 2.00 mol of Fe forms.</em></p>
+<li><strong>Assign oxidation numbers.</strong> Oxygen is $-2$. Iron changes from $+3$ to $0$. Carbon changes from $+2$ in CO to $+4$ in $\text{CO}_2$.</li>
+<li><strong>Find what is oxidized.</strong> Carbon's oxidation number rises, so <strong>CO is the reducing agent</strong>. Name the whole compound, not just the carbon atom.</li>
+<li><strong>Count electrons.</strong> Each CO loses $2e^-$. Forming 2.00 mol Fe uses 3.00 mol CO, so $3.00 \times 2 = 6.00$ mol $e^-$ are transferred.</li>
+<li><strong>Check.</strong> Iron gains $2.00 \times 3 = 6.00$ mol $e^-$. Electrons lost equal electrons gained.</li>
+<p><strong>Choosing a reducing agent.</strong> Strong reducing agents give up electrons readily. In aqueous solution, they have more negative standard reduction potentials. Since $E^\circ$ is $-0.76$ V for $\text{Zn}^{2+}/\text{Zn}$ and $+0.34$ V for $\text{Cu}^{2+}/\text{Cu}$, zinc can reduce $\text{Cu}^{2+}$, but copper metal will not reduce $\text{Zn}^{2+}$ under standard conditions.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="oxidation">Oxidation</h2>
-<p>Oxidation is the loss of electrons by an atom, ion, or molecule during a chemical reaction. The term originated from reactions with oxygen, but the modern definition is broader: any species that loses electrons is oxidized, regardless of whether oxygen is involved. Oxidation always occurs together with reduction (electron gain) in what chemists call a redox reaction — electrons removed from one species must be accepted by another.</p>
-<p>To track electron loss without drawing out every electron, chemists assign an <strong>oxidation number</strong> (or oxidation state) to each atom in a compound. This is a bookkeeping charge that an atom would have if all bonds were purely ionic. Rules include: elements in their natural form have an oxidation number of 0; oxygen is usually $-2$; hydrogen is usually $+1$; and the sum of oxidation numbers in a neutral compound equals 0 (or equals the ion's charge). When an atom's oxidation number increases, it has been oxidized.</p>
-<p><strong>Worked example.</strong> Consider the reaction:</p>
-$$
-2\text{Mg} + \text{O}_2 \rightarrow 2\text{MgO}
-$$
-<p>In elemental magnesium, Mg has an oxidation number of 0. In MgO, magnesium is $+2$ and oxygen is $-2$. Magnesium's oxidation number rose from $0$ to $+2$, so magnesium was oxidized — it lost two electrons to oxygen. Oxygen's number fell from $0$ to $-2$, so oxygen was reduced.</p>
-<p><strong>Problem-solving application.</strong> Suppose you're given the reaction $\text{Fe}_2\text{O}_3 + 2\text{Al} \rightarrow 2\text{Fe} + \text{Al}_2\text{O}_3$ and asked to identify what is oxidized. Assign oxidation numbers: Al starts at 0 (elemental) and becomes $+3$ in $\text{Al}_2\text{O}_3$ — an increase, so aluminum is oxidized. Iron starts at $+3$ in $\text{Fe}_2\text{O}_3$ and drops to 0 as elemental Fe — a decrease, so iron is reduced. This systematic approach — assign oxidation numbers before and after, then compare — works for identifying oxidation in any reaction, from rusting metal to combustion to the electron-transfer steps inside a battery, where the oxidized species is the one that ends up donating electrons at the anode.</p>
+<p><strong>Oxidation</strong> is the loss of electrons by an atom, ion, or molecule. You can detect it by tracking charge: losing negatively charged electrons makes a species more positive. For example, $\text{Na} \rightarrow \text{Na}^+ + e^-$ is an oxidation. Despite the name, oxygen does not need to be involved.</p>
+<p>Electrons do not simply disappear. Whatever one species loses, another must accept. An equation that shows only the loss, with the electrons written as products, is called an oxidation half-reaction. In a balanced overall equation, the electrons lost and gained cancel exactly.</p>
+<p>To identify oxidation:</p>
+<li>Compare the charge on each element before and after the reaction.</li>
+<li>Find the element whose charge becomes more positive.</li>
+<li>Count the electrons lost, including <em>all</em> atoms of that element.</li>
+<h3 id="worked-example">Worked Example</h3>
+<p>When zinc metal is placed in copper(II) sulfate solution, the net ionic equation is</p>
+$$\text{Zn}(s) + \text{Cu}^{2+}(aq) \rightarrow \text{Zn}^{2+}(aq) + \text{Cu}(s)$$
+<p>Zinc changes from a charge of $0$ to $+2$, so it is oxidized:</p>
+$$\text{Zn} \rightarrow \text{Zn}^{2+} + 2e^-$$
+<p>The $\text{Cu}^{2+}$ ions accept those two electrons and become copper metal. The sulfate ions do not change charge and take no part in the electron transfer.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A strip of aluminum is placed in a silver nitrate solution, and silver metal forms:</p>
+$$\text{Al}(s) + 3\text{Ag}^+(aq) \rightarrow \text{Al}^{3+}(aq) + 3\text{Ag}(s)$$
+<p>What mass of aluminum must be oxidized to produce $2.00\ \text{g}$ of silver?</p>
+<p><strong>Step 1: Identify the oxidation.</strong> Aluminum goes from $0$ to $+3$, so it is the element oxidized:</p>
+$$\text{Al} \rightarrow \text{Al}^{3+} + 3e^-$$
+<p><strong>Step 2: Match the electrons.</strong> Each $\text{Ag}^+$ accepts one electron, so one aluminum atom supplies enough electrons to form three silver atoms.</p>
+<p><strong>Step 3: Calculate moles.</strong></p>
+$$n(\text{Ag}) = \frac{2.00\ \text{g}}{107.87\ \text{g/mol}} = 0.01854\ \text{mol}$$
+$$n(\text{Al}) = \frac{0.01854\ \text{mol}}{3} = 0.006180\ \text{mol}$$
+<p><strong>Step 4: Convert to mass.</strong></p>
+$$m(\text{Al}) = (0.006180\ \text{mol})(26.98\ \text{g/mol}) = 0.167\ \text{g}$$
+<p><strong>Check your reasoning:</strong> The total charge is $+3$ on both sides of the overall equation, confirming that every electron lost by aluminum was gained by silver ions.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase Diagram | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="phase-diagram">Phase Diagram</h2>
+<p>A <strong>phase diagram</strong> is a graph of pressure ($P$) against temperature ($T$) showing which phase of a pure substance (solid, liquid, or gas) is stable under each set of conditions. Temperature is on the horizontal axis and pressure on the vertical. The solid region lies at low $T$, the gas region at low $P$ and higher $T$, and the liquid region between them at sufficiently high pressure.</p>
+<p>The lines separating the regions are <strong>phase boundaries</strong>, where two phases coexist in equilibrium: melting (solid–liquid), vaporization (liquid–gas), and sublimation (solid–gas). All three meet at the <strong>triple point</strong>, where all three phases coexist. The vaporization curve ends at the <strong>critical point</strong>, beyond which liquid and gas are no longer distinct and the substance is a <em>supercritical fluid</em>.</p>
+<p>For most substances the melting line slopes upward, because pressure favors the denser solid. Water is a notable exception: ice is less dense than liquid water, so its melting line slopes slightly backward.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Carbon dioxide has a triple point at $-56.6\ ^\circ\text{C}$ and $5.11$ atm, and a critical point at $31.0\ ^\circ\text{C}$ and $72.8$ atm. What happens when dry ice warms at $1$ atm?</p>
+<li>Compare the pressure with the triple point: $1\ \text{atm} < 5.11\ \text{atm}$.</li>
+<li>Below the triple-point pressure, no stable liquid exists.</li>
+<li>A horizontal line drawn at $1$ atm therefore crosses only the sublimation curve, at $-78.5\ ^\circ\text{C}$.</li>
+<p>Dry ice <strong>sublimes</strong> directly to gas. To obtain liquid $\text{CO}_2$, you must raise the pressure to at least $5.11$ atm.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A food scientist wants to freeze-dry strawberries, removing water without ever melting the ice. The berries are held at $-20\ ^\circ\text{C}$, where the vapor pressure of ice is about $103$ Pa. What chamber conditions will work?</p>
+<p><strong>Strategy:</strong> Locate the starting state, then choose a path that crosses the sublimation curve rather than the melting line.</p>
+<p><strong>Solution:</strong> Water's triple point is $0.01\ ^\circ\text{C}$ and $612$ Pa. At $-20\ ^\circ\text{C}$, ice turns to vapor if the partial pressure of water vapor stays below $103$ Pa. The chamber is therefore evacuated to well below this value, for example $30$ Pa, and a cold condenser traps the released vapor so it cannot build up. Gentle heating supplies the energy that sublimation absorbs, but the ice must stay frozen.</p>
+<p><strong>Check yourself:</strong> Why would heating the frozen berries at $101{,}325$ Pa ($1$ atm) fail? That horizontal path crosses the melting line first, producing liquid water and mushy fruit.</p>
+<p><strong>General method:</strong> Plot the initial point, draw the path (horizontal for constant pressure, vertical for constant temperature), and note each boundary crossed.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

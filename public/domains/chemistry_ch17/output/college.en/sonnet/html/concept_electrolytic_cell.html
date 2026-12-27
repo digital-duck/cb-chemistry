@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="electrolytic-cell">Electrolytic Cell</h2>
-<p>An electrolytic cell is a device that uses electrical energy to force a non-spontaneous chemical reaction to occur. This is the reverse relationship of a galvanic (voltaic) cell, which generates electrical energy from a spontaneous redox reaction. In an electrolytic cell, an external power source — a battery or rectifier — pushes electrons through the circuit, driving oxidation at the anode and reduction at the cathode even though the reaction would not proceed on its own. The process of using electricity to drive such a reaction is called electrolysis.</p>
-<p>Structurally, an electrolytic cell looks similar to a galvanic cell: two electrodes immersed in an electrolyte, connected by an external circuit. The key difference is the polarity assignment. Because an outside power source controls electron flow, the anode in an electrolytic cell is connected to the positive terminal of the source (making it where oxidation occurs, as electrons are pulled away), and the cathode is connected to the negative terminal (where reduction occurs, as electrons are pushed in). This is the opposite polarity convention from a galvanic cell, even though "oxidation at the anode, reduction at the cathode" still holds in both.</p>
-<p>Consider the electrolysis of molten sodium chloride, used industrially to produce sodium metal and chlorine gas. Left alone, $\text{Na}^+$ and $\text{Cl}^-$ ions are stable and will not spontaneously convert back to elemental sodium and chlorine — that reverse reaction requires energy input. By applying a voltage across electrodes in molten NaCl, electrons are forced onto the cathode, reducing $\text{Na}^+$ to $\text{Na}(l)$, while at the anode, $\text{Cl}^-$ ions are oxidized to $\text{Cl}_2(g)$. The minimum voltage needed is determined by the cell's non-spontaneous nature: it must exceed the reverse of the spontaneous cell potential, meaning the applied voltage must overcome a negative cell potential to push the reaction forward.</p>
-<p>In practice, engineers apply this to problems like electroplating, refining aluminum from bauxite (the Hall-Héroult process), and charging rechargeable batteries. When solving quantitative problems, chemists use Faraday's laws to relate the quantity of charge passed to the mass of substance produced: $m = \dfrac{Q \cdot M}{n \cdot F}$, where $Q$ is total charge in coulombs, $M$ is molar mass, $n$ is moles of electrons per mole of product, and $F$ is Faraday's constant ($96{,}485\ \text{C/mol}$). This lets one calculate, for example, how long a given current must run to deposit a specific mass of copper onto an object during electroplating — a direct, practical application of the cell's operating principle.</p>
+<p>An <strong>electrolytic cell</strong> uses an external power source to drive a redox reaction that would not occur on its own ($\Delta G > 0$, $E_{\text{cell}} < 0$). The source pulls electrons from one electrode and pushes them onto the other.</p>
+<li><strong>Anode:</strong> oxidation occurs here; it is the <em>positive</em> electrode.</li>
+<li><strong>Cathode:</strong> reduction occurs here; it is the <em>negative</em> electrode.</li>
+<p>"Oxidation at the anode, reduction at the cathode" holds for both galvanic and electrolytic cells, but the electrode signs are reversed. In the electrolyte, cations migrate toward the cathode and anions toward the anode. The applied voltage must exceed $|E_{\text{cell}}|$, often by a substantial extra amount called the <strong>overpotential</strong>.</p>
+<p>The amount of product depends on how much charge passes through the cell:</p>
+$$Q = It \qquad n_{e^-} = \frac{Q}{F} \qquad F = 96{,}485\ \text{C/mol}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A current of 2.00 A passes through 1 M aqueous $\text{CuCl}_2$ for 30.0 minutes using inert electrodes. What minimum voltage is required in theory, and what mass of copper forms?</p>
+<p><strong>Half-reactions</strong></p>
+<li>Cathode: $\text{Cu}^{2+} + 2e^- \rightarrow \text{Cu}$, with $E^\circ_{\text{red}} = +0.34$ V</li>
+<li>Anode: $2\text{Cl}^- \rightarrow \text{Cl}_2 + 2e^-$, with $E^\circ_{\text{red}} = +1.36$ V</li>
+<p><strong>Voltage:</strong> $E^\circ_{\text{cell}} = 0.34 - 1.36 = -1.02$ V, so more than 1.02 V must be applied.</p>
+<p><strong>Mass:</strong></p>
+$$Q = (2.00\ \text{A})(1800\ \text{s}) = 3600\ \text{C}$$
+$$m_{\text{Cu}} = 3600\ \text{C} \times \frac{1\ \text{mol } e^-}{96{,}485\ \text{C}} \times \frac{1\ \text{mol Cu}}{2\ \text{mol } e^-} \times \frac{63.55\ \text{g}}{1\ \text{mol Cu}} = 1.19\ \text{g}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Electroplating:</strong> How long must a 1.50 A current run to plate 0.500 g of silver onto a spoon?</p>
+<li><strong>Place the object.</strong> Metal is deposited by reduction, so the spoon must be the cathode: $\text{Ag}^+ + e^- \rightarrow \text{Ag}$.</li>
+<li><strong>Convert mass to moles of electrons.</strong> $0.500/107.87 = 4.64 \times 10^{-3}$ mol Ag, requiring the same number of moles of electrons.</li>
+<li><strong>Find the charge.</strong> $Q = (4.64 \times 10^{-3})(96{,}485) = 447$ C.</li>
+<li><strong>Solve for time.</strong> $t = Q/I = 447/1.50 = 298$ s, about 5.0 minutes.</li>
+<p><strong>Watch for competing reactions.</strong> In aqueous solutions, water can be oxidized or reduced instead of the dissolved ions. Electrolyzing aqueous NaCl produces $\text{H}_2$ gas at the cathode, not sodium metal, because water is much easier to reduce than $\text{Na}^+$. To obtain sodium, industry electrolyzes <em>molten</em> NaCl, which contains no water.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

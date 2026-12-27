@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="law-of-mass-action">Law Of Mass Action</h2>
-<p>The law of mass action describes how the rate of a chemical reaction depends on the concentrations of the reacting substances. For a reaction where reactants $A$ and $B$ combine, the rate is proportional to the product of their concentrations raised to powers related to the reaction's stoichiometry:</p>
-$$\text{rate} = k[A]^m[B]^n$$
-<p>Here $[A]$ and $[B]$ denote molar concentrations, $k$ is the rate constant (specific to the reaction and temperature), and $m$, $n$ are the reaction orders — determined experimentally, not simply read off the balanced equation, except for elementary (single-step) reactions where they do match the stoichiometric coefficients. This formalism is unavoidable here: without the exponents and the multiplicative structure, you cannot predict how doubling a reactant's concentration changes the rate, which is the entire practical payoff of the law.</p>
-<p>Consider the elementary reaction $2\text{NO} + \text{O}_2 \rightarrow 2\text{NO}_2$. Because it is elementary, the rate law follows directly from stoichiometry: $\text{rate} = k[\text{NO}]^2[\text{O}_2]$. Suppose $k = 7.1 \times 10^9 \, \text{M}^{-2}\text{s}^{-1}$, $[\text{NO}] = 0.020 \, \text{M}$, and $[\text{O}_2] = 0.010 \, \text{M}$. Substituting gives $\text{rate} = 7.1 \times 10^9 \times (0.020)^2 \times 0.010 = 2.84 \times 10^4 \, \text{M/s}$. Now suppose a technician doubles the NO concentration to $0.040 \, \text{M}$, holding $\text{O}_2$ fixed. Because the rate depends on $[\text{NO}]^2$, doubling $[\text{NO}]$ quadruples the rate — a prediction you can verify by recomputing: $7.1 \times 10^9 \times (0.040)^2 \times 0.010 = 1.14 \times 10^5 \, \text{M/s}$, exactly four times the original value.</p>
-<p>This kind of reasoning is the core problem-solving skill: given a rate law, you can predict how a reaction responds to changes in reactant concentration without rerunning the experiment. When solving problems, always check whether a reaction is elementary before assuming the rate law mirrors the balanced equation; for multistep mechanisms, the rate law must instead come from experimental data or the identified rate-determining step. This same substitute-and-scale approach works regardless of how many reactants are involved or what their individual orders turn out to be.</p>
+<p>The <strong>law of mass action</strong> states that for a reversible reaction at equilibrium, a particular ratio of product to reactant concentrations has a constant value at a given temperature. For the general reaction</p>
+$$a\text{A} + b\text{B} \rightleftharpoons c\text{C} + d\text{D}$$
+<p>that ratio is</p>
+$$\frac{[\text{C}]^c[\text{D}]^d}{[\text{A}]^a[\text{B}]^b} = K \quad \text{(at equilibrium)}$$
+<p>where each exponent is the coefficient from the balanced equation. Pure solids and pure liquids are left out because their effective concentrations do not change. Using molar concentrations in this ratio is an approximation that works well for gases and dilute solutions.</p>
+<p>A large value of $K$ means the equilibrium mixture favors products, and a small value means it favors reactants. $K$ says nothing about how <em>fast</em> equilibrium is reached.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>For $\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)$, an equilibrium mixture contains $[\text{H}_2] = [\text{I}_2] = 0.20\ \text{M}$ and $[\text{HI}] = 1.40\ \text{M}$. Then</p>
+$$K = \frac{[\text{HI}]^2}{[\text{H}_2][\text{I}_2]} = \frac{(1.40)^2}{(0.20)(0.20)} = 49$$
+<p>Any other mixture of these gases at the same temperature will adjust until this ratio equals 49.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> At the same temperature, a flask initially holds $0.50\ \text{M}\ \text{H}_2$, $0.50\ \text{M}\ \text{I}_2$, and $2.00\ \text{M}\ \text{HI}$. Find the equilibrium concentrations.</p>
+<p><strong>Step 1: Predict the direction.</strong> Substitute the initial concentrations into the same ratio:</p>
+$$\frac{(2.00)^2}{(0.50)(0.50)} = 16$$
+<p>Since 16 is less than 49, the reaction proceeds forward, making more HI until the ratio reaches 49.</p>
+<p><strong>Step 2: Express the changes.</strong> Let $x$ be the decrease in $[\text{H}_2]$, in M. The balanced equation shows that $[\text{I}_2]$ also decreases by $x$, while $[\text{HI}]$ increases by $2x$. At equilibrium:</p>
+<li>$[\text{H}_2] = [\text{I}_2] = 0.50 - x$</li>
+<li>$[\text{HI}] = 2.00 + 2x$</li>
+<p><strong>Step 3: Solve.</strong></p>
+$$49 = \frac{(2.00+2x)^2}{(0.50-x)^2}$$
+<p>Both sides are perfect squares. All concentrations must be positive, so take the positive root:</p>
+$$7 = \frac{2.00+2x}{0.50-x} \quad\Rightarrow\quad x = 0.167$$
+<p>Therefore $[\text{H}_2] = [\text{I}_2] = 0.33\ \text{M}$ and $[\text{HI}] = 2.33\ \text{M}$.</p>
+<p><strong>Step 4: Check.</strong> Using unrounded values, $(2.333)^2/(0.333)^2 = 49$, as required.</p>
+<p>The general strategy is to compare the starting ratio with $K$, express all changes through one variable using stoichiometry, solve, and verify.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch13: Fundamental Equilibrium Concepts (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

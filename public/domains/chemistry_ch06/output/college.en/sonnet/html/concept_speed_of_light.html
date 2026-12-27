@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="speed-of-light">Speed Of Light</h2>
-<p>The speed of light in a vacuum, denoted $c$, is a universal physical constant equal to exactly $299{,}792{,}458$ meters per second — roughly $3 \times 10^8$ m/s, or about 186,000 miles per second. It is not simply the fastest speed light happens to travel; it is the fastest speed at which any signal, energy, or information can travel through space, according to Einstein's special relativity. This makes $c$ a conversion factor between space and time, appearing in nearly every equation that links mass, energy, and motion — most famously $E = mc^2$.</p>
-<p><strong>Worked example.</strong> Sunlight takes about 8 minutes and 20 seconds to reach Earth, a distance of roughly $1.5 \times 10^{11}$ meters. We can verify this using $t = d/c$:</p>
-$$t = \frac{1.5 \times 10^{11}\text{ m}}{3 \times 10^8\text{ m/s}} \approx 500\text{ s} \approx 8.3\text{ minutes}$$
-<p>This calculation illustrates a practical consequence: when you look at the Sun (never directly, of course), you see it as it was 8 minutes ago. Looking at distant galaxies means looking billions of years into the past — telescopes are, in a real sense, time machines built on this one constant.</p>
-<p><strong>Problem-solving application.</strong> The finite speed of light has direct engineering consequences. GPS satellites orbit at about $2 \times 10^7$ meters altitude and must timestamp signals to compute your location by measuring how long the signal took to arrive. Suppose a receiver measures a delay of $0.0723$ seconds for a signal from a distant satellite. The distance is:</p>
-$$d = c \times t = (3 \times 10^8\text{ m/s})(0.0723\text{ s}) \approx 2.17 \times 10^7\text{ m}$$
-<p>This is exactly how GPS trilateration works: multiple satellites' distances, each computed from light-speed delay, pin down your position to within meters. Because $c$ is so large, even nanosecond-level clock errors translate into meter-level position errors — which is why GPS satellite clocks must also correct for relativistic time dilation, itself a consequence of $c$ being a universal speed limit. The same principle underlies fiber-optic communication, radar ranging, and the delays engineers must account for when sending commands to spacecraft: a command sent to a Mars rover can take over 20 minutes to arrive, a limit no faster processor or better antenna can overcome.</p>
+<p><strong>Definition.</strong> The speed of light in vacuum, $c$, is the speed at which electromagnetic waves propagate through empty space. Its value is exactly $c = 299\,792\,458\ \text{m/s} \approx 3\times10^{8}\ \text{m/s}$. Maxwell's equations show that $c$ is not an arbitrary number. It follows from two constants that describe how vacuum responds to electric and magnetic fields: the permittivity $\varepsilon_0$ and the permeability $\mu_0$.</p>
+$$c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}}$$
+<p><strong>Where this comes from.</strong> In vacuum, Maxwell's equations combine into a wave equation for the electric field:</p>
+$$\nabla^2 \mathbf{E} = \mu_0 \varepsilon_0 \frac{\partial^2 \mathbf{E}}{\partial t^2}.$$
+<p>A general wave equation has the form $\nabla^2 \mathbf{E} = \frac{1}{v^2}\frac{\partial^2 \mathbf{E}}{\partial t^2}$, where $v$ is the wave speed. Matching the two forms gives $v^2 = 1/(\mu_0\varepsilon_0)$. Maxwell found that this speed equals the measured speed of light, which led him to conclude that light is an electromagnetic wave.</p>
+<p><strong>Worked example.</strong> Use $\varepsilon_0 = 8.854\times10^{-12}\ \text{C}^2/(\text{N·m}^2)$ and $\mu_0 = 4\pi\times10^{-7}\ \text{N/A}^2 \approx 1.257\times10^{-6}\ \text{N/A}^2$.</p>
+$$\mu_0\varepsilon_0 = (1.257\times10^{-6})(8.854\times10^{-12}) = 1.113\times10^{-17}\ \text{s}^2/\text{m}^2$$
+$$c = \frac{1}{\sqrt{1.113\times10^{-17}}} = \frac{1}{3.336\times10^{-9}} \approx 3.00\times10^{8}\ \text{m/s}$$
+<p>The result matches the measured value. Two constants measured with electric and magnetic apparatus predict the speed of light without any optical measurement.</p>
+<p><strong>Problem-solving application.</strong> <em>How long does sunlight take to reach Earth, and how long does a radar pulse take to make a round trip to an aircraft 60 km away?</em></p>
+<p><em>Sunlight.</em> The Earth–Sun distance is $d = 1.496\times10^{11}$ m. Since $t = d/c$,</p>
+$$t = \frac{1.496\times10^{11}}{3.00\times10^{8}} \approx 499\ \text{s} \approx 8.3\ \text{min}.$$
+<p><em>Radar.</em> Radar pulses are radio waves, so they travel at $c$. The pulse covers the distance twice:</p>
+$$t = \frac{2d}{c} = \frac{2(6.0\times10^{4})}{3.00\times10^{8}} = 4.0\times10^{-4}\ \text{s} = 0.40\ \text{ms}.$$
+<p>Reversing the calculation, a measured delay $t$ gives the distance $d = ct/2$. Radar ranging, lidar, and GPS timing all use this relation.</p>
+<p><strong>Key points.</strong></p>
+<li>$c$ is a property of vacuum. In a medium with refractive index $n$, light travels at $v = c/n$, which is slower.</li>
+<li>All electromagnetic waves travel at $c$ in vacuum. This includes radio waves, visible light, and X-rays, and their frequencies and wavelengths are related by $c = f\lambda$.</li>
+<li>Since 1983 the metre has been defined from $c$, which is why $c$ is exact. The second is fixed by atomic clocks, and the metre is the distance light travels in $1/299\,792\,458$ s.</li>
+<li>Special relativity treats $c$ as the same for all inertial observers, and no signal or object can exceed it.</li>
+<p><strong>Check yourself.</strong> Green light has wavelength $550$ nm. Use $f = c/\lambda$ to show that its frequency is about $5.5\times10^{14}$ Hz.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

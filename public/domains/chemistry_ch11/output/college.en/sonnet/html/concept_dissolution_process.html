@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="dissolution-process">Dissolution Process</h2>
-<p>Dissolution is the process by which a solute disperses uniformly throughout a solvent to form a homogeneous mixture called a solution. At the particle level, dissolution requires three energy events: breaking apart solute-solute attractions, breaking apart solvent-solvent attractions, and forming new solute-solvent attractions. Whether a substance dissolves readily, slowly, or not at all depends on the balance between the energy required to separate particles and the energy released when new attractions form — summarized by the rule "like dissolves like," since polar solvents (such as water) dissolve polar or ionic solutes, while nonpolar solvents dissolve nonpolar solutes.</p>
-<p><strong>Worked example.</strong> Consider table salt (NaCl) dissolving in water. Water molecules are polar, with a partial negative charge on oxygen and partial positive charges on hydrogen. When a salt crystal is added to water, the positive (sodium) ends of the ionic lattice attract the oxygen ends of water molecules, and the negative (chloride) ends attract the hydrogen ends. These attractions are strong enough to overcome the ionic bonds holding the crystal lattice together. Water molecules surround each $\text{Na}^+$ and $\text{Cl}^-$ ion individually — a process called hydration — pulling them away from the solid and into solution. This is why salt solutions conduct electricity: the ions are free to move independently, no longer locked in a fixed lattice.</p>
-<p><strong>Problem-solving application.</strong> Suppose you are asked to predict whether a spoonful of vegetable oil will dissolve in water, and how to speed up dissolution of sugar in iced tea versus hot tea. For the first question, oil is nonpolar and water is polar, so water molecules preferentially hydrogen-bond with each other rather than surround oil molecules — the oil remains a separate layer. For the second, dissolution rate depends on factors that increase collision frequency between solvent and solute: temperature (higher temperature gives molecules more kinetic energy, speeding hydration), surface area (crushed sugar dissolves faster than a cube, since more surface is exposed to solvent), and agitation (stirring continuously brings fresh solvent into contact with the solute). Applying these three factors together — using hot tea, granulated rather than cubed sugar, and stirring — explains why sugar dissolves almost instantly in hot tea but slowly, if at all, in unstirred iced tea.</p>
+<p><strong>Dissolution</strong> is the process in which a solute disperses uniformly among solvent particles to form a solution. It can be analyzed as three energy steps:</p>
+<li>Separating solute particles from one another (endothermic, $\Delta H_1 > 0$)</li>
+<li>Separating solvent molecules to make room (endothermic, $\Delta H_2 > 0$)</li>
+<li><strong>Solvation</strong>, in which solvent surrounds and attracts solute particles (exothermic, $\Delta H_3 < 0$; called <em>hydration</em> in water)</li>
+$$\Delta H_{\text{soln}} = \Delta H_1 + \Delta H_2 + \Delta H_3$$
+<p>Enthalpy alone does not decide whether dissolving is spontaneous. The sign of $\Delta G = \Delta H - T\Delta S$ does. Mixing spreads out solute and solvent, which favors dissolution. However, solvent molecules can become more ordered around solute particles, especially small, highly charged ions. The total $\Delta S_{\text{soln}}$ can therefore be negative even though the solute has dispersed.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Why does table salt dissolve in water at 298 K, even though the process absorbs a little heat?</p>
+<p>For NaCl, pulling apart the crystal costs about $+787$ kJ/mol. Hydration, here combined with the cost of separating water molecules $(\Delta H_2 + \Delta H_3)$, releases about $783$ kJ/mol. Thus $\Delta H_{\text{soln}} \approx +4$ kJ/mol.</p>
+<p>With $\Delta S_{\text{soln}} \approx +43$ J/(mol·K):</p>
+$$\Delta G = 4 - (298)(0.043) \approx -9 \text{ kJ/mol}$$
+<p>Since $\Delta G < 0$, dissolution is spontaneous. The entropy gain outweighs the small energy cost.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> An instant cold pack mixes 8.0 g of $\text{NH}_4\text{NO}_3$ ($\Delta H_{\text{soln}} = +25.7$ kJ/mol) with 100 g of water at 22.0 °C. Estimate the final temperature, assuming no heat enters from outside and the solution's specific heat is 4.18 J/(g·°C).</p>
+<p><strong>1. Find moles.</strong></p>
+$$n = \frac{8.0 \text{ g}}{80.05 \text{ g/mol}} = 0.100 \text{ mol}$$
+<p><strong>2. Find heat absorbed by dissolving.</strong></p>
+$$q = (0.100)(25.7) = 2.57 \text{ kJ}$$
+<p><strong>3. Find the temperature drop.</strong> This heat comes from the solution itself, whose mass is 108 g:</p>
+$$\Delta T = \frac{-2570 \text{ J}}{(108)(4.18)} = -5.7\ ^\circ\text{C}$$
+<p>The final temperature is about <strong>16.3 °C</strong>.</p>
+<p><strong>Interpret:</strong> The pack gets cold <em>and</em> dissolves spontaneously, so $T\Delta S$ must exceed $+25.7$ kJ/mol. When solving similar problems, keep two questions separate: $\Delta H_{\text{soln}}$ tells you whether the mixture warms or cools, while $\Delta G$ tells you whether dissolution is favorable under the stated conditions.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

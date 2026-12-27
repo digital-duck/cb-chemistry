@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heterogeneous Equilibrium | Chemistry Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="heterogeneous-equilibrium">Heterogeneous Equilibrium</h2>
+<p>A <strong>heterogeneous equilibrium</strong> is a dynamic equilibrium in which the reactants and products occupy two or more phases, such as a solid with a gas. Its equilibrium constant $K$ and reaction quotient $Q$ include only gases and dissolved species. <strong>Pure solids and pure liquids are omitted</strong>, as is the solvent in a dilute solution.</p>
+<p>The reason is that a pure solid or liquid has a fixed density. Its "concentration" does not change as the amount changes, so it contributes a constant factor of 1 to the expression.</p>
+<p>For the decomposition of limestone,</p>
+$$\text{CaCO}_3(s) \rightleftharpoons \text{CaO}(s) + \text{CO}_2(g)$$
+<p>the expression is simply $K_p = P_{\text{CO}_2}$. At a given temperature, the equilibrium $\text{CO}_2$ pressure is the same whether the container holds 1 g or 1 kg of each solid, provided <em>both solids are present</em>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Solid ammonium hydrogen sulfide is placed in an evacuated flask:</p>
+$$\text{NH}_4\text{HS}(s) \rightleftharpoons \text{NH}_3(g) + \text{H}_2\text{S}(g)$$
+<p>At equilibrium, the total pressure is 0.660 atm. Find $K_p$.</p>
+<p>The solid is omitted, so $K_p = P_{\text{NH}_3}P_{\text{H}_2\text{S}}$. The gases form in a 1:1 ratio and were the only gases produced, so each has a pressure of $0.660/2 = 0.330$ atm.</p>
+$$K_p = (0.330)(0.330) = 0.109$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Suppose an evacuated flask is filled with 0.500 atm of $\text{NH}_3$, and then excess solid $\text{NH}_4\text{HS}$ is added at the same temperature. What are the equilibrium pressures?</p>
+<p>Let $x$ be the pressure of $\text{H}_2\text{S}$ formed:</p>
+$$(0.500 + x)(x) = 0.109$$
+$$x^2 + 0.500x - 0.109 = 0$$
+<p>Taking the positive root gives $x = 0.164$ atm. Therefore $P_{\text{H}_2\text{S}} = 0.164$ atm and $P_{\text{NH}_3} = 0.664$ atm.</p>
+<p>Less solid decomposes than in the worked example, because one of the products was already present at the start.</p>
+<p><strong>Strategy check:</strong></p>
+<li>Label every phase before writing $K$.</li>
+<li>Omit pure solids and liquids from the expression, but not from the balanced equation.</li>
+<li>Confirm that enough solid exists to reach equilibrium. If it is used up first, $Q$ stays below $K$ and equilibrium is never established.</li>
+<p>Adding more solid to a system already at equilibrium causes no shift, because $Q$ does not change.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch13: Fundamental Equilibrium Concepts (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

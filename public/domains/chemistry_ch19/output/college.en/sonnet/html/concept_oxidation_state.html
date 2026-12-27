@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,20 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="oxidation-state">Oxidation State</h2>
-<p>Oxidation state (also called oxidation number) is a bookkeeping value assigned to an atom in a compound that represents the charge it would have if all bonds were treated as completely ionic. It is not necessarily a real, measurable charge — it is a formal accounting tool that tracks how electrons are distributed among atoms, which makes it indispensable for identifying and balancing oxidation-reduction (redox) reactions.</p>
-<p>To assign oxidation states, chemists follow a hierarchy of rules: free elements are 0; monatomic ions equal their charge; oxygen is usually $-2$ (except in peroxides, where it is $-1$); hydrogen is usually $+1$ (except with metals, where it is $-1$); fluorine is always $-1$; and the sum of oxidation states in a neutral compound must equal 0, or must equal the overall charge in a polyatomic ion.</p>
-<p><strong>Worked example.</strong> Find the oxidation state of manganese in permanganate, $\text{MnO}_4^-$. Oxygen contributes $4 \times (-2) = -8$. Since the ion's total charge is $-1$, manganese must satisfy:</p>
-$$
-x + (-8) = -1 \implies x = +7
-$$
-<p>So manganese is in the $+7$ oxidation state — its most oxidized common form.</p>
-<p><strong>Problem-solving application.</strong> Oxidation states let you spot redox reactions even when they're disguised in complex-looking equations, by tracking which atoms gain electrons (reduction, oxidation state decreases) and which lose them (oxidation, oxidation state increases). Consider the reaction:</p>
-$$
-\text{Fe}_2\text{O}_3 + 3\text{CO} \rightarrow 2\text{Fe} + 3\text{CO}_2
-$$
-<p>Assign oxidation states: iron goes from $+3$ (in $\text{Fe}_2\text{O}_3$) to $0$ (elemental iron), so it is reduced. Carbon goes from $+2$ (in CO) to $+4$ (in $\text{CO}_2$), so it is oxidized. This confirms the reaction is a redox process even though no ions or obvious "electron transfer" are visible in the formulas. This same technique — comparing an atom's oxidation state on each side of an equation — is exactly how chemists balance complex redox reactions using the half-reaction method, and how they predict whether a proposed reaction is even chemically plausible before running it in the lab.</p>
+<p><strong>Definition.</strong> The <strong>oxidation state</strong> (or oxidation number) of an atom is the charge it <em>would</em> have if every bond to a different element were completely ionic, with the shared electrons assigned to the more electronegative atom. It is a bookkeeping tool, not necessarily a real charge. It tracks where electrons go in a reaction: an increase in oxidation state is <strong>oxidation</strong> (loss of electrons), and a decrease is <strong>reduction</strong> (gain).</p>
+<p>Apply these rules, giving earlier ones priority when two conflict:</p>
+<li>An atom in a pure element (such as $\text{Fe}$ or $\text{O}_2$) is $0$.</li>
+<li>The oxidation states sum to the overall charge of the species.</li>
+<li>In compounds, Group 1 metals are $+1$, Group 2 metals are $+2$, and fluorine is $-1$.</li>
+<li>Hydrogen is usually $+1$ (but $-1$ in metal hydrides).</li>
+<li>Oxygen is usually $-2$ (but $-1$ in peroxides).</li>
+<p><strong>Worked example.</strong> Find the oxidation state of Cr in the dichromate ion, $\text{Cr}_2\text{O}_7^{2-}$.</p>
+<p>Let each Cr be $x$. Each oxygen is $-2$, and the total must equal the ion's charge:</p>
+$$2x + 7(-2) = -2 \quad\Rightarrow\quad x = +6$$
+<p><strong>Problem-solving application.</strong> In acidic solution, dichromate reacts with iron(II):</p>
+$$\text{Cr}_2\text{O}_7^{2-} + \text{Fe}^{2+} + \text{H}^+ \rightarrow \text{Cr}^{3+} + \text{Fe}^{3+} + \text{H}_2\text{O}$$
+<p><em>Which species is oxidized, and what are the balanced coefficients?</em></p>
+<p><strong>Step 1: Track changes.</strong> Cr goes from $+6$ to $+3$, so it is reduced. Fe goes from $+2$ to $+3$, so it is oxidized. That makes $\text{Fe}^{2+}$ the reducing agent and $\text{Cr}_2\text{O}_7^{2-}$ the oxidizing agent.</p>
+<p><strong>Step 2: Balance electrons.</strong> Each dichromate contains two Cr atoms, so it gains $2 \times 3 = 6$ electrons. Each $\text{Fe}^{2+}$ loses one. Therefore, six $\text{Fe}^{2+}$ are needed per dichromate.</p>
+<p><strong>Step 3: Balance O, then H.</strong> Seven oxygens require $7\,\text{H}_2\text{O}$, which requires $14\,\text{H}^+$:</p>
+$$\text{Cr}_2\text{O}_7^{2-} + 6\,\text{Fe}^{2+} + 14\,\text{H}^+ \rightarrow 2\,\text{Cr}^{3+} + 6\,\text{Fe}^{3+} + 7\,\text{H}_2\text{O}$$
+<p><strong>Step 4: Check charge.</strong> The left side is $-2 + 12 + 14 = +24$. The right side is $6 + 18 = +24$. The equation is balanced.</p>
+<p><strong>Watch for averages.</strong> In $\text{Fe}_3\text{O}_4$, the rules give Fe a value of $+\tfrac{8}{3}$. No atom carries a fractional electron; the solid contains one $\text{Fe}^{2+}$ for every two $\text{Fe}^{3+}$. When a fraction appears, check the structure for atoms of the same element in different environments.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

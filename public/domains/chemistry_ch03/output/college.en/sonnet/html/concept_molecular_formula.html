@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molecular Formula | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="molecular-formula">Molecular Formula</h2>
+<p>A <strong>molecular formula</strong> gives the exact number of atoms of each element in one molecule of a substance. Element symbols identify the atoms, and subscripts give their counts, with a subscript of 1 left unwritten. Water, $\mathrm{H_2O}$, contains two hydrogen atoms and one oxygen atom. In a formula such as $\mathrm{(CH_3)_3COH}$, a subscript outside parentheses multiplies everything inside, giving a total of $\mathrm{C_4H_{10}O}$.</p>
+<p>A molecular formula differs from an <strong>empirical formula</strong>, which shows only the simplest whole-number ratio of elements. Glucose has the molecular formula $\mathrm{C_6H_{12}O_6}$ but the empirical formula $\mathrm{CH_2O}$. The two are related by a whole number $n$:</p>
+$$n = \frac{\text{molar mass of the compound}}{\text{empirical formula mass}}$$
+<p>Ionic compounds such as $\mathrm{NaCl}$ do not consist of separate molecules, so their formulas describe a ratio of ions called a <em>formula unit</em>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A sugar has the empirical formula $\mathrm{CH_2O}$ and a molar mass of $180.16\ \mathrm{g/mol}$. Find its molecular formula.</p>
+<li>Empirical formula mass: $12.01 + 2(1.008) + 16.00 = 30.03\ \mathrm{g/mol}$</li>
+<li>Multiplier: $n = 180.16 / 30.03 \approx 6$</li>
+<li>Multiply <strong>every</strong> subscript by 6: $\mathrm{C_6H_{12}O_6}$</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A hydrocarbon is $85.63\%$ carbon and $14.37\%$ hydrogen by mass, with a molar mass of $56.11\ \mathrm{g/mol}$. What is its molecular formula?</p>
+<p><strong>Step 1: Assume a 100 g sample</strong>, so percentages become grams.</p>
+<p><strong>Step 2: Convert to moles.</strong></p>
+$$\mathrm{C}: \frac{85.63}{12.01} = 7.13\ \mathrm{mol} \qquad \mathrm{H}: \frac{14.37}{1.008} = 14.26\ \mathrm{mol}$$
+<p><strong>Step 3: Divide by the smaller value.</strong> The C : H ratio is $1 : 2$, so the empirical formula is $\mathrm{CH_2}$ (mass $14.03\ \mathrm{g/mol}$).</p>
+<p><strong>Step 4: Scale up.</strong> $n = 56.11 / 14.03 \approx 4$, so the molecular formula is $\mathrm{C_4H_8}$.</p>
+<p><strong>Interpret the result.</strong> A molecular formula tells you <em>what</em> is in a molecule, not <em>how</em> the atoms are connected. Both 1-butene and cyclobutane are $\mathrm{C_4H_8}$, yet they have different structures and properties. Such compounds are called <strong>isomers</strong>. To tell them apart, you need a structural formula or experimental evidence, such as a spectrum or a chemical test.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

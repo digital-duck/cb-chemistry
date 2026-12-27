@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microscopic Domain | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="microscopic-domain">Microscopic Domain</h2>
+<p>The <strong>microscopic domain</strong> is the realm of entities too small to sense directly, including atoms, ions, electrons, and molecules. An atom is roughly $10^{-10}$ m across, thousands of times smaller than the wavelength of visible light, so no ordinary optical microscope can show one. The name can therefore mislead: most of this domain is <em>submicroscopic</em>. We learn about it through evidence and models, and instruments such as the scanning tunneling microscope can map individual atoms only indirectly.</p>
+<p>Chemistry constantly connects this domain to things you can see and measure, such as mass, color, and temperature, and uses formulas and equations to describe the connection. A useful habit is to ask, "What are the particles doing to cause what I observe?"</p>
+<h3 id="worked-example-counting-molecules-in-a-drop">Worked Example: Counting Molecules in a Drop</h3>
+<p><strong>How many molecules are in a $0.050$ g drop of water?</strong></p>
+<p>The drop's mass is something you can measure, but the question is about particles. The link is the mass of a single water molecule, about $2.99 \times 10^{-23}$ g.</p>
+$$0.050\ \text{g} \times \frac{1\ \text{molecule}}{2.99 \times 10^{-23}\ \text{g}} = 1.7 \times 10^{21}\ \text{molecules}$$
+<p>A single small drop holds more than a sextillion molecules. This is why matter seems continuous even though it is made of separate particles.</p>
+<h3 id="problem-solving-application-explaining-conductivity">Problem-Solving Application: Explaining Conductivity</h3>
+<p><strong>Observation:</strong> Pure water barely conducts electricity, and neither does sugar water, but salt water conducts well. Why?</p>
+<li><strong>Identify what is needed.</strong> Electric current requires charged particles that can move.</li>
+<li><strong>Picture each sample.</strong> Sugar dissolves as whole, neutral molecules. Table salt, NaCl, separates into mobile $\text{Na}^+$ and $\text{Cl}^-$ ions.</li>
+<li><strong>Connect to the observation.</strong> The ions carry charge through the solution; neutral sugar molecules cannot.</li>
+<p>The same reasoning predicts that solid salt will <em>not</em> conduct: its ions are present but locked in place.</p>
+<p><strong>Try it:</strong> You dissolve $6.0 \times 10^{22}$ formula units of $\text{CaCl}_2$ in water. How many ions form?</p>
+<p><strong>Solution:</strong> Each formula unit separates as</p>
+$$\text{CaCl}_2(s) \rightarrow \text{Ca}^{2+}(aq) + 2\,\text{Cl}^-(aq)$$
+<p>Each formula unit of $\text{CaCl}_2$ yields three ions, so you get $3 \times 6.0 \times 10^{22} = 1.8 \times 10^{23}$ ions. The key step was to think about which particles actually exist in solution, not just the formula on the bottle.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

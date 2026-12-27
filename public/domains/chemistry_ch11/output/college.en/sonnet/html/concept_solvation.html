@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="solvation">Solvation</h2>
-<p>Solvation is the process by which solvent molecules surround and interact with the particles of a dissolved solute, stabilizing them in solution. When a solute — ionic, polar, or nonpolar — disperses into a solvent, it does not simply mix in passively; each solute particle becomes enveloped by a shell of solvent molecules oriented to maximize favorable electrostatic or intermolecular interactions. When the solvent is water, this specific case is called hydration. Solvation is the reason "like dissolves like": solvents dissolve solutes efficiently only when the intermolecular forces they can offer match the forces the solute needs replaced.</p>
-<p>Consider table salt, NaCl, dissolving in water. Sodium ions ($\text{Na}^+$) and chloride ions ($\text{Cl}^-$) are held together in the solid by strong ionic bonds. Water molecules, being polar, have a partial negative charge on oxygen and partial positive charges on the hydrogens. When NaCl is added to water, the oxygen ends of water molecules cluster around each $\text{Na}^+$ ion, while the hydrogen ends orient toward each $\text{Cl}^-$ ion. This shell of oriented water molecules stabilizes the separated ions well enough that the energy released compensates for breaking the ionic lattice, so the salt dissolves. The same principle explains why oil does not dissolve in water: water cannot form comparably favorable interactions with oil's nonpolar hydrocarbon chains, so the nonpolar molecules are excluded rather than solvated.</p>
-<p>Solvation also governs practical problem-solving in chemistry, biology, and engineering. Suppose you need to select a solvent to extract a nonpolar organic compound from an aqueous mixture. Applying the solvation principle, you would choose a nonpolar solvent, such as hexane or dichloromethane, because it can solvate the nonpolar compound through dispersion forces, while the polar water phase cannot. This is the working basis of liquid-liquid extraction, a standard laboratory separation technique. Similarly, in biology, the solvation of ions and polar side chains by water drives protein folding: nonpolar amino acid residues avoid unfavorable interactions with water and cluster in the protein's interior, while polar and charged residues remain solvated at the surface. Understanding solvation therefore lets you predict solubility, design separations, and reason about molecular structure across chemistry, materials science, and the life sciences.</p>
+<p><strong>Solvation</strong> is the process in which solvent molecules surround solute particles and attract them through intermolecular forces, stabilizing them in solution. When the solvent is water, it is called <strong>hydration</strong>. Forming these attractions is exothermic. Water molecules, for example, point their partially negative oxygen atoms toward cations and their partially positive hydrogen atoms toward anions, forming a <em>solvation shell</em> around each ion.</p>
+<p>Solvation is only part of dissolving. The solute particles must also be separated from one another, which costs energy. For an ionic solid,</p>
+$$\Delta H_{\text{soln}} = \Delta H_{\text{lattice}} + \Delta H_{\text{hyd}}$$
+<p>where $\Delta H_{\text{lattice}}$ (positive) is the energy needed to pull the crystal apart into gaseous ions, and $\Delta H_{\text{hyd}}$ (negative) is the energy released when water hydrates them. The latter includes the cost of disrupting water–water attractions. So although solvation is exothermic, dissolving may be exothermic <em>or</em> endothermic overall.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>For NaCl, $\Delta H_{\text{lattice}} = +787$ kJ/mol and $\Delta H_{\text{hyd}} = -783$ kJ/mol. Therefore:</p>
+$$\Delta H_{\text{soln}} = 787 + (-783) = +4 \text{ kJ/mol}$$
+<p>The two large terms nearly cancel, so dissolving table salt barely changes the water's temperature. It dissolves despite being slightly endothermic because dispersing the ions increases entropy.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> Estimate the temperature change when 11.1 g of $\text{CaCl}_2$ (0.100 mol) dissolves in 100.0 g of water. The lattice enthalpy is $+2258$ kJ/mol, and the hydration enthalpies are $-1577$ kJ/mol for $\text{Ca}^{2+}$ and $-381$ kJ/mol for $\text{Cl}^-$.</p>
+<p><strong>Step 1: Count every ion.</strong> Each formula unit gives one $\text{Ca}^{2+}$ and two $\text{Cl}^-$:</p>
+$$\Delta H_{\text{hyd}} = -1577 + 2(-381) = -2339 \text{ kJ/mol}$$
+<p><strong>Step 2: Combine the terms.</strong></p>
+$$\Delta H_{\text{soln}} = 2258 - 2339 = -81 \text{ kJ/mol}$$
+<p><strong>Step 3: Find the heat released.</strong> $0.100 \text{ mol} \times 81 \text{ kJ/mol} = 8.1$ kJ</p>
+<p><strong>Step 4: Find the temperature change.</strong> Assume no heat is lost and the solution's specific heat equals that of water:</p>
+$$\Delta T = \frac{q}{mc} = \frac{8100 \text{ J}}{(111.1 \text{ g})(4.18 \text{ J/g·°C})} \approx 17\,^\circ\text{C}$$
+<p>The solution warms noticeably, which is why $\text{CaCl}_2$ is used in some hot packs.</p>
+<p><strong>Check your reasoning:</strong> Small, highly charged ions such as $\text{Ca}^{2+}$ attract water strongly, but they also tend to form strong lattices. To predict the sign of $\Delta H_{\text{soln}}$, you must compare both terms.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

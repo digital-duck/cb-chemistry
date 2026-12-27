@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="solubility">Solubility</h2>
-<p>Solubility is the maximum amount of a substance (the solute) that will dissolve in a given quantity of solvent at a specified temperature to form a stable, saturated solution. It is typically expressed in grams of solute per 100 grams of solvent (g/100 g), or in molarity (mol/L) for chemistry applications. A solution holding less than this maximum is unsaturated; one that has somehow been pushed past it — usually by cooling a solution that was saturated at a higher temperature — is supersaturated, an unstable state where excess solute will crystallize out if disturbed.</p>
-<p>Solubility depends on the chemical nature of both solute and solvent, temperature, and, for gases, pressure. The rule of thumb "like dissolves like" explains much of this: polar solvents such as water dissolve polar or ionic compounds well (table salt, sugar), while nonpolar solvents dissolve nonpolar compounds (oil, wax). For most solids in liquids, solubility increases with temperature, which is why sugar dissolves faster and more completely in hot tea than in iced tea. Gases behave oppositely — their solubility in liquids decreases as temperature rises, which is why a warm soda goes flat faster than a cold one, and why warmer lake water holds less dissolved oxygen, stressing fish populations.</p>
-<p><strong>Worked example.</strong> The solubility of potassium nitrate ($\text{KNO}_3$) in water is about 32 g per 100 g of water at 20°C and 110 g per 100 g at 60°C. Suppose you dissolve 90 g of $\text{KNO}_3$ in 100 g of water at 60°C, then cool the solution to 20°C. At 60°C, 90 g is below the 110 g limit, so the solution is unsaturated and everything stays dissolved. At 20°C, the limit drops to 32 g, so only 32 g can remain in solution — the remaining $90 - 32 = 58$ g crystallizes out as solid precipitate. This is the basis of recrystallization, a standard technique for purifying compounds: dissolve a solid in hot solvent, then cool it slowly so pure crystals form while impurities (present in smaller amounts) stay dissolved.</p>
-<p><strong>Application.</strong> Solubility calculations let chemists and engineers predict precipitation, design separation processes, and control drug formulation — for instance, determining how much of a medication will dissolve in stomach fluid at body temperature versus room temperature, which directly affects dosing and shelf stability.</p>
+<p><strong>Solubility</strong> is the maximum amount of a solute that can dissolve in a given amount of solvent at a specified temperature (and, for gases, pressure). It is often reported in grams of solute per 100 g of water, or in mol/L (<strong>molar solubility</strong>).</p>
+<p>A solution holding exactly this maximum is <strong>saturated</strong>. One holding less is <strong>unsaturated</strong>. A <strong>supersaturated</strong> solution temporarily holds more, and a small disturbance or seed crystal can make the excess crystallize. In a saturated solution containing undissolved solid, dissolving and crystallizing continue at equal rates, a state of <em>dynamic equilibrium</em>.</p>
+<p>Three factors matter most:</p>
+<li><strong>Intermolecular forces:</strong> "Like dissolves like." Polar and ionic substances tend to dissolve in polar solvents such as water, and nonpolar substances in nonpolar solvents. Many ionic compounds are nevertheless only slightly soluble.</li>
+<li><strong>Temperature:</strong> Most solids become more soluble as water warms, though there are exceptions. Gases become less soluble.</li>
+<li><strong>Pressure:</strong> This mainly affects gases. Henry's law states $S = k_H P$, where $P$ is the gas's partial pressure.</li>
+<pre class="mermaid">flowchart TD
+    A["Add solute at fixed temperature"] --> B{"Amount compared with solubility?"}
+    B -->|Less| C["Unsaturated: all dissolves"]
+    B -->|Equal| D["Saturated: all just dissolves"]
+    B -->|More| E["Saturated, with undissolved solid left"]</pre>
+<p><em>Predicting the result of stirring a solute into a solvent until equilibrium.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p>The solubility of potassium nitrate, $\mathrm{KNO_3}$, is about $110\ \text{g}$ per $100\ \text{g}$ water at $60^\circ\text{C}$ and $32\ \text{g}$ per $100\ \text{g}$ water at $20^\circ\text{C}$.</p>
+<p>A saturated solution made with $250\ \text{g}$ of water at $60^\circ\text{C}$ is cooled to $20^\circ\text{C}$. What mass crystallizes?</p>
+<li>Dissolved at $60^\circ\text{C}$: $250 \times \dfrac{110}{100} = 275\ \text{g}$</li>
+<li>Capacity at $20^\circ\text{C}$: $250 \times \dfrac{32}{100} = 80\ \text{g}$</li>
+<li>Mass crystallized: $275 - 80 = 195\ \text{g}$</li>
+<p>This assumes the solution does not remain supersaturated. The process, called <strong>recrystallization</strong>, is widely used to purify solids.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A sealed soda bottle holds $\mathrm{CO_2}$ at $4.0\ \text{atm}$. Take $k_H = 0.034\ \text{mol L}^{-1}\text{atm}^{-1}$ at $25^\circ\text{C}$. How much gas can escape from $1.0\ \text{L}$ after opening, if the final $\mathrm{CO_2}$ partial pressure is $0.0004\ \text{atm}$?</p>
+<li>Sealed: $S = (0.034)(4.0) = 0.14\ \text{mol/L}$</li>
+<li>Open, at equilibrium: $S = (0.034)(0.0004) \approx 1.4 \times 10^{-5}\ \text{mol/L}$</li>
+<p>About $0.14\ \text{mol}$ of $\mathrm{CO_2}$, nearly all of it, can eventually leave. The drink goes flat gradually because solubility tells you <em>where</em> equilibrium lies, not <em>how fast</em> it is reached.</p>
+<p><strong>Strategy:</strong> identify the conditions, find the solubility under each, scale to the amount of solvent, and compare.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,20 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="mole">Mole</h2>
-<p>A mole is a counting unit, just like a "dozen" means 12 of anything. One mole represents exactly $6.02214076 \times 10^{23}$ particles — a number called Avogadro's number ($N_A$). Chemists need a unit this large because atoms and molecules are extraordinarily small; a single drop of water contains trillions of molecules, so counting them individually is impossible. Instead, chemists count in "chemist dozens" — moles.</p>
-<p>The mole connects two things that are otherwise hard to relate: the <strong>number of particles</strong> (atoms, molecules, or ions) and the <strong>mass</strong> you can actually weigh on a balance. This link works because each element has a molar mass, numerically equal to its atomic mass in grams per mole. For example, one mole of carbon-12 atoms has a mass of 12 grams. For a compound, you add the molar masses of its constituent atoms. Water, $\text{H}_2\text{O}$, has a molar mass of $2(1.008) + 16.00 = 18.02\ \text{g/mol}$.</p>
-<p><strong>Worked example.</strong> Suppose you want to know how many molecules are in 36.04 grams of water. First, convert mass to moles using molar mass as a conversion factor:</p>
-$$
-36.04\ \text{g} \times \frac{1\ \text{mol}}{18.02\ \text{g}} = 2.000\ \text{mol}
-$$
-<p>Then convert moles to number of molecules using Avogadro's number:</p>
-$$
-2.000\ \text{mol} \times 6.022 \times 10^{23}\ \frac{\text{molecules}}{\text{mol}} = 1.204 \times 10^{24}\ \text{molecules}
-$$
-<p>Notice the pattern: mass and particle count are never directly interconverted — moles act as the required intermediate step.</p>
-<p><strong>Problem-solving application.</strong> Moles are essential for predicting how much product a chemical reaction will yield, a skill called stoichiometry. Suppose a reaction consumes 2 moles of hydrogen gas for every 1 mole of oxygen gas to produce water ($2\text{H}_2 + \text{O}_2 \rightarrow 2\text{H}_2\text{O}$). If a chemist has 4 moles of $\text{H}_2$, the mole ratio tells them exactly 2 moles of $\text{O}_2$ are needed and 4 moles of $\text{H}_2\text{O}$ will form — without ever weighing a single atom directly. This is why the mole is often called the "chemist's dozen": it turns invisible particle counts into measurable, predictable quantities on a lab bench.</p>
+<p><strong>Definition.</strong> A <strong>mole</strong> (mol) is the SI unit for amount of substance. One mole contains exactly $6.02214076 \times 10^{23}$ specified entities: atoms, molecules, ions, formula units, or other particles. The number per mole is <strong>Avogadro's constant</strong>, $N_A \approx 6.022 \times 10^{23}\ \text{mol}^{-1}$.</p>
+<p>Like "a dozen," a mole is a counting unit, just a far larger one. It matters because atoms are too small and numerous to count directly, but they can be weighed. The <strong>molar mass</strong> $M$ (in g/mol) is the mass of one mole of a substance. Numerically, it is essentially equal to the atomic or formula mass found from the periodic table. This gives two conversions:</p>
+$$n = \frac{m}{M} \qquad\qquad N = n \times N_A$$
+<p>Here $n$ is the number of moles, $m$ is the sample mass in grams, and $N$ is the number of entities. The usual route is <strong>mass ↔ moles ↔ particles</strong>, with moles always in the middle.</p>
+<p><strong>Worked example.</strong> How many water molecules are in 9.00 g of water?</p>
+<li>Find the molar mass of $\text{H}_2\text{O}$: $2(1.008) + 16.00 = 18.02$ g/mol.</li>
+<li>Convert mass to moles: $n = 9.00 / 18.02 = 0.499$ mol.</li>
+<li>Convert moles to molecules: $N = 0.499 \times 6.022 \times 10^{23} = 3.01 \times 10^{23}$ molecules.</li>
+<p>Each molecule has two hydrogen atoms, so the sample holds $6.02 \times 10^{23}$ H atoms. Always check <em>which</em> entity the question asks you to count.</p>
+<p><strong>Problem-solving application.</strong> Balanced equations relate moles, not grams. What mass of oxygen is needed to burn 8.00 g of methane?</p>
+$$\text{CH}_4 + 2\,\text{O}_2 \rightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}$$
+<li><strong>Mass to moles:</strong> $n_{\text{CH}_4} = 8.00 / 16.04 = 0.499$ mol.</li>
+<li><strong>Mole ratio:</strong> the coefficients show 2 mol $\text{O}_2$ per 1 mol $\text{CH}_4$, so $n_{\text{O}_2} = 0.998$ mol.</li>
+<li><strong>Moles to mass:</strong> $m_{\text{O}_2} = 0.998 \times 32.00 = 31.9$ g.</li>
+<p>The oxygen mass is about four times the methane mass, even though the mole ratio is 2:1, because each $\text{O}_2$ molecule is about twice as heavy as a $\text{CH}_4$ molecule.</p>
+<pre class="mermaid">flowchart LR
+    A["Mass of A (g)"] -->|"divide by molar mass of A"| B["Moles of A"]
+    B -->|"multiply by mole ratio"| C["Moles of B"]
+    C -->|"multiply by molar mass of B"| D["Mass of B (g)"]
+    B -->|"multiply by Avogadro's constant"| E["Particles of A"]</pre>
+<p><em>Moles are the hub connecting mass, particle counts, and reaction ratios.</em></p>
+<p><strong>Strategy.</strong> Write units at every step and cancel them. If you find yourself applying a reaction coefficient directly to grams, stop and convert to moles first.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

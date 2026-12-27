@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="lewis-structure">Lewis Structure</h2>
-<p>A Lewis structure is a diagram that shows how atoms in a molecule share or hold electrons, using dots for unshared (lone-pair) electrons and lines for shared pairs (bonds). Only valence electrons — those in the outermost shell — appear in the diagram, because these are the electrons involved in bonding. The goal of most Lewis structures is to give each main-group atom a full outer shell, typically eight electrons (the octet rule), with hydrogen satisfied by just two.</p>
-<p><strong>Worked example.</strong> Consider carbon dioxide, $\text{CO}_2$. Carbon has 4 valence electrons, and each oxygen has 6, giving a total of $4 + 2(6) = 16$ valence electrons to place. Carbon is the central atom (it's the least electronegative and can form multiple bonds). Start with single bonds: $\text{O–C–O}$, using 4 electrons. Distribute the remaining 12 electrons as lone pairs on the oxygens first, filling each to an octet — that uses all 12, but carbon then has only 4 electrons around it, short of an octet. The fix is to convert one lone pair on each oxygen into a second bond to carbon, forming two double bonds: $\text{O=C=O}$. Now carbon has 8 electrons (from two double bonds), and each oxygen has 8 (one double bond plus two lone pairs). The total electron count is still 16, just rearranged — this adjustment step, moving lone pairs into bonding pairs until every atom reaches an octet, is the core problem-solving skill.</p>
-<p><strong>Problem-solving application.</strong> Lewis structures let you predict a molecule's shape, polarity, and reactivity before doing any experiment. For a new molecule, follow this procedure: (1) count total valence electrons; (2) arrange atoms with the least electronegative (non-hydrogen) atom central; (3) connect atoms with single bonds; (4) distribute remaining electrons as lone pairs, outer atoms first; (5) if the central atom lacks an octet, convert lone pairs into double or triple bonds. Try this on ammonia, $\text{NH}_3$ ($5 + 3(1) = 8$ electrons): three N–H bonds use 6 electrons, leaving one lone pair on nitrogen — no double bonds needed, and the resulting lone pair explains why ammonia is a base and has a bent (pyramidal) shape rather than a flat one. Mastering this stepwise electron-counting procedure is the foundation for later topics like molecular geometry (VSEPR theory) and predicting chemical reactivity.</p>
+<p>A <strong>Lewis structure</strong> is a diagram showing how the valence electrons are arranged in a molecule or polyatomic ion. A line represents a <strong>bonding pair</strong> shared between two atoms, and a pair of dots represents a <strong>lone pair</strong> belonging to one atom. Most main-group atoms are most stable with eight valence electrons around them (the <strong>octet rule</strong>). Hydrogen needs only two. Some atoms, such as boron, can have fewer than eight, and elements in period 3 and below can have more.</p>
+<p>To draw one:</p>
+<li>Count the total valence electrons. Add one for each negative charge and subtract one for each positive charge.</li>
+<li>Connect the atoms with single bonds, usually with the least electronegative non-hydrogen atom in the center.</li>
+<li>Place lone pairs on the outer atoms first, then on the central atom.</li>
+<li>If the central atom lacks an octet, convert lone pairs on neighboring atoms into double or triple bonds.</li>
+<h3 id="worked-example-carbon-dioxide">Worked Example: Carbon Dioxide</h3>
+<p><strong>Count:</strong> $4 + 2(6) = 16$ valence electrons.</p>
+<p><strong>Connect:</strong> $\text{O}-\text{C}-\text{O}$ uses 4 electrons, leaving 12.</p>
+<p><strong>Distribute:</strong> Each oxygen receives three lone pairs. Carbon now has only 4 electrons.</p>
+<p><strong>Fix the octet:</strong> Move one lone pair from each oxygen into a bond:</p>
+$$\ddot{\underset{\cdot\cdot}{\text{O}}}=\text{C}=\ddot{\underset{\cdot\cdot}{\text{O}}}$$
+<p>Every atom now has an octet, and all 16 electrons are accounted for.</p>
+<h3 id="problem-solving-choosing-the-best-structure">Problem Solving: Choosing the Best Structure</h3>
+<p>Sometimes several structures satisfy the octet rule. <strong>Formal charge</strong> helps you rank them:</p>
+$$\text{FC} = (\text{valence } e^-) - (\text{lone-pair } e^-) - \tfrac{1}{2}(\text{bonding } e^-)$$
+<p>The preferred structure has formal charges closest to zero, with any negative charge on the more electronegative atom.</p>
+<p><strong>Problem:</strong> Which structure best represents the cyanate ion, $\text{OCN}^-$, which has $6 + 4 + 5 + 1 = 16$ valence electrons?</p>
+<p>| Structure | FC on O | FC on C | FC on N | |---|---|---|---| | $[\text{O}=\text{C}=\text{N}]^-$ | 0 | 0 | −1 | | $[\text{O}-\text{C}\equiv\text{N}]^-$ | −1 | 0 | 0 | | $[\text{O}\equiv\text{C}-\text{N}]^-$ | +1 | 0 | −2 |</p>
+<p>(Lone pairs that complete each octet are omitted for clarity.)</p>
+<p><strong>Solution:</strong> Reject the third structure, since it has large charges and puts a positive charge on electronegative oxygen. The first two both have small charges, but the second places the $-1$ on oxygen, the most electronegative atom, so it is the best single representation. The actual ion is a <strong>resonance hybrid</strong>, a weighted blend in which the first two structures contribute most.</p>
+<p><strong>Check your work:</strong> The formal charges must always add up to the overall charge of the species, here $-1$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

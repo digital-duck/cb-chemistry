@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,34 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="partial-pressure">Partial Pressure</h2>
-<p>When several gases occupy the same container, each gas behaves as though it alone filled the entire volume. The pressure that a single gas contributes to the total is called its <strong>partial pressure</strong>. This idea is formalized in Dalton's Law of Partial Pressures, which states that the total pressure of a gas mixture equals the sum of the partial pressures of its individual components:</p>
-$$P_{total} = P_1 + P_2 + P_3 + \dots + P_n$$
-<p>Because pressure arises from the frequency and force of molecular collisions with the container walls, and because ideal gas molecules don't interact with one another, each gas's contribution to the total pressure depends only on how many of <em>its</em> molecules are present — not on what other gases are mixed in. The partial pressure of any component can be found from the ideal gas law, $P_i V = n_i R T$, or equivalently from the mole fraction: $P_i = x_i \cdot P_{total}$, where $x_i = n_i / n_{total}$.</p>
-<p><strong>Worked example</strong>: A rigid 10.0 L tank at 25°C contains 0.40 mol of nitrogen and 0.10 mol of oxygen. What is the partial pressure of each gas, and the total pressure?</p>
-<p>Using $P_i = n_i R T / V$ with $R = 0.0821 \text{ L·atm/(mol·K)}$ and $T = 298 \text{ K}$:</p>
-$$P_{N_2} = \frac{(0.40)(0.0821)(298)}{10.0} \approx 0.979 \text{ atm}$$
-$$P_{O_2} = \frac{(0.10)(0.0821)(298)}{10.0} \approx 0.245 \text{ atm}$$
-$$P_{total} = 0.979 + 0.245 = 1.224 \text{ atm}$$
-<p><strong>Problem-solving application</strong>: Partial pressure calculations matter whenever gases are collected or measured in mixed environments. A classic case is collecting a gas over water: the gas produced in a reaction bubbles up through water and collects in an inverted tube, but water itself evaporates, adding its own vapor pressure to the mixture. If a student collects hydrogen gas over water at 20°C where the total pressure is 1.00 atm and the known vapor pressure of water at that temperature is 0.023 atm, then the "dry" hydrogen pressure is found by subtraction: $P_{H_2} = 1.00 - 0.023 = 0.977 \text{ atm}$. This corrected value — not the total measured pressure — is what should be used in further stoichiometric calculations, since including water vapor would overstate the amount of hydrogen actually produced.</p>
+<p><strong>Partial pressure</strong> is the pressure that one gas in a mixture would exert if it alone occupied the whole container at the same temperature. For gases behaving ideally, each component $i$ obeys</p>
+$$P_i = \frac{n_iRT}{V} = c_iRT$$
+<p>so at a fixed temperature, partial pressure is proportional to molar concentration $c_i$.</p>
+<p>Partial pressures add to give the total pressure, a rule called <strong>Dalton's law</strong>:</p>
+$$P_{\text{total}} = \sum P_i$$
+<p>It also follows that each gas contributes in proportion to its share of the total moles. A gas making up 25% of the molecules supplies 25% of the pressure.</p>
+<p>These relationships work because ideal gas molecules have negligible volume and do not attract or repel one another. Each gas behaves as though the others were absent. Real gases deviate most at high pressure and low temperature.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A 10.0 L flask at 298 K holds 0.200 mol $\text{N}_2$ and 0.300 mol $\text{O}_2$. Find the partial and total pressures.</p>
+<p><strong>Partial pressures:</strong> Treat each gas as if it were alone in the flask:</p>
+$$P_{\text{N}_2} = \frac{(0.200)(0.08206)(298)}{10.0} = 0.489\ \text{atm}$$
+$$P_{\text{O}_2} = \frac{(0.300)(0.08206)(298)}{10.0} = 0.734\ \text{atm}$$
+<p><strong>Total pressure:</strong></p>
+$$P_{\text{total}} = 0.489 + 0.734 = 1.22\ \text{atm}$$
+<p>Notice that $\text{N}_2$ makes up 40% of the moles and supplies 40% of the total pressure.</p>
+<h3 id="problem-solving-application-collecting-a-gas-over-water">Problem-Solving Application: Collecting a Gas over Water</h3>
+<p>Zinc reacts with hydrochloric acid:</p>
+$$\text{Zn}(s) + 2\text{HCl}(aq) \rightarrow \text{ZnCl}_2(aq) + \text{H}_2(g)$$
+<p>You collect 0.250 L of $\text{H}_2$ over water at 25 °C and a total pressure of 758 torr. What mass of zinc reacted? At 25 °C, the water vapor mixed with the gas has a partial pressure of 23.8 torr.</p>
+<p><strong>1. Remove the water's contribution.</strong> The collected gas is a mixture of $\text{H}_2$ and $\text{H}_2\text{O}$:</p>
+$$P_{\text{H}_2} = 758 - 23.8 = 734\ \text{torr} = 0.966\ \text{atm}$$
+<p><strong>2. Find moles of hydrogen.</strong></p>
+$$n_{\text{H}_2} = \frac{PV}{RT} = \frac{(0.966)(0.250)}{(0.08206)(298)} = 9.88 \times 10^{-3}\ \text{mol}$$
+<p><strong>3. Apply stoichiometry.</strong> The Zn to $\text{H}_2$ ratio is 1:1:</p>
+$$m_{\text{Zn}} = (9.88 \times 10^{-3}\ \text{mol})(65.38\ \text{g/mol}) = 0.646\ \text{g}$$
+<p><strong>Check your reasoning:</strong> Using 758 torr directly would count water molecules as hydrogen and overestimate the zinc by about 3%. Whenever a gas is collected over water, subtract water's partial pressure first.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch13: Fundamental Equilibrium Concepts (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="interference">Interference</h2>
-<p>Interference is what happens when two or more waves overlap in the same region of space at the same time. Because waves are described by amplitudes that can be positive or negative, overlapping waves add algebraically rather than simply combining like physical objects. When crests align with crests (and troughs with troughs), the amplitudes reinforce each other — this is <strong>constructive interference</strong>. When a crest aligns with a trough, the amplitudes partially or fully cancel — this is <strong>destructive interference</strong>. The resulting pattern depends on how far out of step the waves are, which in turn depends on the path difference the waves have traveled.</p>
-<p>For two coherent waves (same frequency, constant phase relationship) meeting after traveling different distances $d_1$ and $d_2$, the path difference $\Delta d = d_2 - d_1$ determines the outcome. Constructive interference occurs when $\Delta d = m\lambda$, for integer $m = 0, \pm1, \pm2, \ldots$, where $\lambda$ is the wavelength. Destructive interference occurs when $\Delta d = (m + \tfrac{1}{2})\lambda$.</p>
-<p><strong>Worked example:</strong> Two speakers emit identical sound waves of wavelength $\lambda = 0.5\ \text{m}$. A listener stands 6.0 m from speaker A and 6.75 m from speaker B. The path difference is $\Delta d = 6.75 - 6.0 = 0.75\ \text{m}$. Dividing by $\lambda$: $0.75 / 0.5 = 1.5$, which is $m + \tfrac{1}{2}$ with $m=1$. The listener hears destructive interference — a noticeably quiet spot, even though both speakers are playing.</p>
-<p><strong>Problem-solving application:</strong> Interference underlies real design decisions. Architects and acoustic engineers position speakers in auditoriums to avoid dead zones caused by destructive interference. In optics, thin-film interference (soap bubbles, oil slicks, anti-reflective coatings on lenses) arises because light reflecting off the top and bottom of a thin film travels slightly different path lengths, producing color bands where certain wavelengths cancel and others reinforce. Engineers designing noise-canceling headphones exploit destructive interference deliberately: a microphone samples ambient noise, and the headphone generates a wave shifted by half a wavelength relative to it, canceling the incoming sound before it reaches your ear. In each case, the same principle — computing a path difference and comparing it to the wavelength — lets you predict and control where waves reinforce or cancel.</p>
+<p><strong>Interference</strong> is the combination of two or more waves in the same region of space. By the principle of superposition, the net displacement at any point and time is the sum of the individual displacements:</p>
+$$y_{\text{net}}(x,t) = y_1(x,t) + y_2(x,t)$$
+<p>Consider two waves of the same frequency $f$ and amplitude $A$, with a phase difference $\phi$:</p>
+$$y_1 = A\sin(kx - \omega t), \qquad y_2 = A\sin(kx - \omega t + \phi)$$
+<p>Using $\sin a + \sin b = 2\sin\frac{a+b}{2}\cos\frac{a-b}{2}$, the sum is</p>
+$$y_{\text{net}} = 2A\cos\!\left(\frac{\phi}{2}\right)\sin\!\left(kx - \omega t + \frac{\phi}{2}\right)$$
+<p>The resulting wave has the same frequency, but its amplitude is $2A\left|\cos(\phi/2)\right|$. This gives two limiting cases:</p>
+<li><strong>Constructive interference:</strong> $\phi = 2\pi n$ gives amplitude $2A$, the maximum.</li>
+<li><strong>Destructive interference:</strong> $\phi = (2n+1)\pi$ gives amplitude $0$, so the waves cancel.</li>
+<p>For two sources, phase difference comes from the path difference $\Delta L = |L_1 - L_2|$:</p>
+$$\phi = \frac{2\pi\,\Delta L}{\lambda}$$
+<p>So constructive interference occurs when $\Delta L = n\lambda$, and destructive interference occurs when $\Delta L = \left(n+\tfrac{1}{2}\right)\lambda$, for $n = 0, 1, 2, \dots$</p>
+<p>| Condition | Path difference | Phase difference | Result | |---|---|---|---| | Constructive | $n\lambda$ | $2\pi n$ | Amplitude $2A$ | | Destructive | $(n+\tfrac12)\lambda$ | $(2n+1)\pi$ | Amplitude $0$ |</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Two speakers, driven in phase, emit a 440 Hz tone. Take the speed of sound as $v = 343\ \text{m/s}$. A listener stands 4.00 m from one speaker and 5.75 m from the other. Is the sound loud or quiet?</p>
+<li>Wavelength: $\lambda = v/f = 343/440 = 0.780\ \text{m}$.</li>
+<li>Path difference: $\Delta L = 5.75 - 4.00 = 1.75\ \text{m}$.</li>
+<li>Ratio: $\Delta L/\lambda = 1.75/0.780 \approx 2.24$.</li>
+<p>This is neither an integer (constructive) nor a half-integer (destructive). The phase difference is $\phi = 2\pi(2.24) \approx 0.24 \cdot 2\pi \approx 1.5\ \text{rad}$ (mod $2\pi$). The amplitude factor is $|\cos(\phi/2)| = \cos(0.75) \approx 0.73$. The listener hears sound at about 73% of the maximum amplitude. Because intensity scales as amplitude squared, the intensity is about $0.73^2 \approx 53\%$ of the maximum.</p>
+<h3 id="problem-solving-application-timing-error-in-cancellation">Problem-solving application: timing error in cancellation</h3>
+<p>Noise-cancelling headphones rely on destructive interference: a speaker emits a copy of the noise shifted by $\phi = \pi$ (an inverted signal). Suppose the noise is a 200 Hz hum and the cancelling signal arrives late by a time $\tau$. The extra phase error is $\delta = 2\pi f\tau$. The inverted copy then differs from perfect cancellation by $\delta$, so the residual amplitude is</p>
+$$A_{\text{res}} = 2A\sin\!\left(\frac{\delta}{2}\right)$$
+<p>For $\tau = 1$ ms at 200 Hz: $\delta = 2\pi(200)(0.001) \approx 1.26$ rad, so $A_{\text{res}} = 2A\sin(0.63) \approx 1.18A$. This is larger than the original amplitude $A$, so the "cancellation" makes the noise worse.</p>
+<p>Now try a smaller error, $\tau = 0.1$ ms: $\delta \approx 0.126$ rad, so $A_{\text{res}} \approx 2A(0.063) \approx 0.13A$. The noise drops by about 87%.</p>
+<p>Because $\delta$ grows with $f$ for a fixed delay, these systems cancel best at low frequencies, where a small timing error causes only a small phase error.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

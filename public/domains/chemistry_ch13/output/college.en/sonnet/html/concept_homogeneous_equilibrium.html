@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homogeneous Equilibrium | Chemistry Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="homogeneous-equilibrium">Homogeneous Equilibrium</h2>
+<p><strong>Definition.</strong> A <strong>homogeneous equilibrium</strong> is a reversible reaction at equilibrium in which all reactants and products are in the same phase, usually all gases or all dissolved in one solution. Forward and reverse reactions continue at equal rates, so concentrations stay constant. For</p>
+$$aA + bB \rightleftharpoons cC + dD$$
+<p>the familiar equilibrium constant is</p>
+$$K_c = \frac{[C]^c[D]^d}{[A]^a[B]^b}$$
+<p>where brackets denote equilibrium molar concentrations. Because everything shares one phase, every species that changes during the reaction appears in $K_c$. The usual exception is a solvent in large excess, such as water in dilute solution, which is omitted because its concentration is essentially constant.</p>
+<p><strong>Worked example.</strong> Hydrogen and iodine react in a sealed flask at about 700 K:</p>
+$$H_2(g) + I_2(g) \rightleftharpoons 2HI(g)$$
+<p>All three substances are gases, so this is a homogeneous equilibrium. At equilibrium, $[H_2] = 0.22\ M$, $[I_2] = 0.22\ M$, and $[HI] = 1.56\ M$. Then</p>
+$$K_c = \frac{(1.56)^2}{(0.22)(0.22)} \approx 50$$
+<p>A value greater than 1 means products are favored.</p>
+<p><strong>Problem-solving application.</strong> Suppose a 1.00 L flask at the same temperature starts with 1.00 mol $H_2$ and 1.00 mol $I_2$, with no $HI$. What are the equilibrium concentrations?</p>
+<p>Let $x$ be the concentration of $H_2$, in mol/L, that reacts before equilibrium is reached. The balanced equation shows that $x$ mol/L of $I_2$ also reacts and $2x$ mol/L of $HI$ forms. At equilibrium:</p>
+<li>$[H_2] = 1.00 - x$</li>
+<li>$[I_2] = 1.00 - x$</li>
+<li>$[HI] = 2x$</li>
+<p>Substitute into the expression for $K_c$:</p>
+$$50 = \frac{(2x)^2}{(1.00-x)^2}$$
+<p>Both sides are perfect squares, so take the square root. Only the positive root gives physically possible concentrations:</p>
+$$7.07 = \frac{2x}{1.00-x}$$
+<p>Solving gives $x = 0.78$. Therefore $[H_2] = [I_2] = 0.22\ M$ and $[HI] = 1.56\ M$.</p>
+<p><strong>Check your answer.</strong> Confirm that $(1.56)^2/(0.22)^2 \approx 50$. Also verify that no concentration is negative.</p>
+<p><strong>Strategy.</strong> For a homogeneous equilibrium problem like this one: balance the equation, write $K_c$, express each equilibrium concentration in terms of one unknown, solve, and check.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch13: Fundamental Equilibrium Concepts (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

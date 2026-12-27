@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enthalpy Of Sublimation | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="enthalpy-of-sublimation">Enthalpy Of Sublimation</h2>
+<p>The <strong>enthalpy of sublimation</strong>, $\Delta H_{\text{sub}}$, is the energy required to convert one mole of a solid directly into a gas at constant pressure. Sublimation is always endothermic ($\Delta H_{\text{sub}} > 0$) because particles must overcome essentially all the attractions holding them in the solid. The reverse process, deposition, releases the same amount of energy.</p>
+<p>Because enthalpy is a state function, the total change depends only on the initial and final states, not the path. By Hess's law, solid → gas has the same enthalpy change as solid → liquid → gas:</p>
+$$\Delta H_{\text{sub}} = \Delta H_{\text{fus}} + \Delta H_{\text{vap}}$$
+<p>This relationship is exact when all three values refer to the same temperature. It is only approximate when using tabulated values, since $\Delta H_{\text{fus}}$ is usually listed at the melting point and $\Delta H_{\text{vap}}$ at the boiling point.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find $\Delta H_{\text{sub}}$ for ice at $0\,^\circ\text{C}$, then the energy needed to sublime 36.0 g of it.</strong> At this temperature, $\Delta H_{\text{fus}} = 6.01$ kJ/mol and $\Delta H_{\text{vap}} = 45.05$ kJ/mol.</p>
+$$\Delta H_{\text{sub}} = 6.01 + 45.05 = 51.06 \text{ kJ/mol}$$
+$$n = \frac{36.0 \text{ g}}{18.02 \text{ g/mol}} = 2.00 \text{ mol}$$
+$$q = n\,\Delta H_{\text{sub}} = (2.00)(51.06) = 102 \text{ kJ}$$
+<p>Note that using the familiar boiling-point value of $\Delta H_{\text{vap}}$ (40.7 kJ/mol) would underestimate the answer by about 9%.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Freeze-dryers preserve food and medicines by freezing them and then lowering the pressure so the ice sublimes. <strong>If a heater supplies 50.0 W to a sample, what is the minimum time needed to remove 9.00 g of ice?</strong> Use $\Delta H_{\text{sub}} \approx 51.1$ kJ/mol.</p>
+<p><strong>Strategy:</strong> convert mass → moles → energy → time.</p>
+<li>Moles: $n = 9.00 / 18.02 = 0.499$ mol</li>
+<li>Energy: $q = (0.499)(51.1) = 25.5$ kJ $= 25{,}500$ J</li>
+<li>Time: since $1 \text{ W} = 1 \text{ J/s}$,</li>
+$$t = \frac{25{,}500 \text{ J}}{50.0 \text{ J/s}} = 510 \text{ s} \approx 8.5 \text{ min}$$
+<p>A real freeze-dryer takes much longer, because heat transfer is imperfect and water vapor must travel out through the dried material.</p>
+<p><strong>Check your reasoning:</strong> if the heater shut off while sublimation continued, the energy would have to come from the sample and its surroundings, so the remaining ice would cool and sublime more slowly.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

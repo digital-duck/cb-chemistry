@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="photon-energy">Photon Energy</h2>
-<p>Light behaves as a stream of discrete energy packets called photons, and the energy of a single photon is determined entirely by its frequency (or, equivalently, its wavelength). This relationship, discovered by Max Planck and extended by Einstein, is one of the few places in this book where a compact equation is unavoidable, because the quantization of light energy is precisely what the equation expresses. The photon energy is given by</p>
-$$E = h\nu = \frac{hc}{\lambda}$$
-<p>where $h$ is Planck's constant ($6.626 \times 10^{-34}\ \text{J·s}$), $\nu$ is the frequency in hertz, $c$ is the speed of light ($3.00 \times 10^8\ \text{m/s}$), and $\lambda$ is the wavelength in meters. The key conceptual point is that energy comes in fixed units proportional to frequency — you cannot have "half a photon" of a given frequency, and higher-frequency light always delivers more energy per photon than lower-frequency light, regardless of intensity.</p>
-<p><strong>Worked example.</strong> Consider a photon of green light with wavelength $\lambda = 520\ \text{nm} = 5.20 \times 10^{-7}\ \text{m}$. Its energy is:</p>
-$$E = \frac{(6.626 \times 10^{-34}\ \text{J·s})(3.00 \times 10^8\ \text{m/s})}{5.20 \times 10^{-7}\ \text{m}} = 3.82 \times 10^{-19}\ \text{J}$$
-<p>This is a tiny amount of energy, which is why visible light interacts with individual atoms and electrons rather than with everyday-sized objects.</p>
-<p><strong>Problem-solving application.</strong> Photon energy calculations are essential in fields ranging from spectroscopy to solar cell design. Suppose a semiconductor requires at least $1.76 \times 10^{-19}\ \text{J}$ to knock an electron loose (a typical value for silicon), and you want to know whether a photon of wavelength 1000 nm carries enough energy to do so. Using the same equation:</p>
-$$E = \frac{(6.626 \times 10^{-34}\ \text{J·s})(3.00 \times 10^8\ \text{m/s})}{1.00 \times 10^{-6}\ \text{m}} \approx 1.99 \times 10^{-19}\ \text{J}$$
-<p>Since this exceeds $1.76 \times 10^{-19}\ \text{J}$, the photon carries enough energy to be absorbed and free an electron — the basic principle behind choosing materials for photovoltaic cells. Running the same calculation in reverse, by solving $E = hc/\lambda$ for $\lambda$ given a required energy, lets engineers find the longest wavelength of light a given material can still absorb.</p>
+<p>Light delivers energy in discrete packets called <strong>photons</strong>. A photon's energy is set by the light's <strong>wavelength</strong> $\lambda$, the distance from one wave crest to the next:</p>
+$$E = \frac{hc}{\lambda}$$
+<p>Here $h = 6.626\times10^{-34}\ \text{J·s}$ (Planck's constant) and $c = 2.998\times10^{8}\ \text{m/s}$ (the speed of light) never change.</p>
+<p>Energy is <strong>inversely proportional to wavelength</strong>: doubling the wavelength halves the photon energy. This is why ultraviolet light can damage DNA, while radio waves, with far longer wavelengths, carry very little energy per photon.</p>
+<p>Brightness is a different property. A brighter beam of one color delivers <em>more photons per second</em>, but each photon has the same energy.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A green laser pointer emits light at $532\ \text{nm}$ with a power of $5.0\ \text{mW}$. Find the energy per photon and the number of photons emitted each second.</p>
+<p>Convert the wavelength to meters and substitute:</p>
+$$E = \frac{(6.626\times10^{-34})(2.998\times10^{8})}{532\times10^{-9}} = 3.73\times10^{-19}\ \text{J}$$
+<p>The laser emits $5.0\times10^{-3}\ \text{J}$ each second, so</p>
+$$\frac{5.0\times10^{-3}\ \text{J/s}}{3.73\times10^{-19}\ \text{J/photon}} = 1.3\times10^{16}\ \text{photons/s}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>What is the longest wavelength of light that can break a $\text{Cl–Cl}$ bond, which has a bond energy of $243\ \text{kJ/mol}$?</strong></p>
+<p><strong>Step 1: Find the energy needed per bond.</strong> Bond energies are given per mole, but a photon normally interacts with one molecule, so divide by Avogadro's number:</p>
+$$E = \frac{243{,}000\ \text{J/mol}}{6.022\times10^{23}\ \text{mol}^{-1}} = 4.04\times10^{-19}\ \text{J}$$
+<p><strong>Step 2: Solve for wavelength.</strong></p>
+$$\lambda = \frac{hc}{E} = \frac{1.986\times10^{-25}\ \text{J·m}}{4.04\times10^{-19}\ \text{J}} = 4.92\times10^{-7}\ \text{m} = 492\ \text{nm}$$
+<p><strong>Step 3: Interpret.</strong> Photons with wavelengths of $492\ \text{nm}$ or shorter have enough energy to break the bond. A $600\ \text{nm}$ photon does not, and under ordinary light intensities, making the lamp brighter will not help.</p>
+<p><strong>Strategy to remember:</strong> first decide whether a question concerns <em>one photon</em> (use $E = hc/\lambda$), <em>a mole of photons</em> (multiply by $N_A$), or <em>a whole beam</em> (divide total energy by energy per photon).</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="wave-function">Wave Function</h2>
-<p>A wave function, denoted $\psi(x, t)$, is the mathematical object that encodes everything quantum mechanics allows us to know about a particle's state. Unlike a classical object, which has a definite position and momentum at every instant, a quantum particle is described by $\psi$, and the particle's position is genuinely indeterminate until measured. The connection between $\psi$ and physical prediction is the Born rule: the probability of finding the particle in a small interval $dx$ around position $x$ is $|\psi(x,t)|^2 \, dx$. Because $|\psi|^2$ is a probability density, $\psi$ must satisfy the normalization condition</p>
-$$\int_{-\infty}^{\infty} |\psi(x,t)|^2 \, dx = 1,$$
-<p>reflecting the certainty that the particle exists somewhere. This is not an optional formality — it is required for the probabilistic interpretation to make sense, and it is why $\psi$ is intrinsically mathematical: there is no plain-language substitute for "squared amplitude integrates to one."</p>
-<p><strong>Worked example.</strong> Consider a particle confined to a box of length $L$, in its ground state, with wave function $\psi(x) = \sqrt{2/L} \, \sin(\pi x / L)$ for $0 \le x \le L$. Check normalization:</p>
-$$\int_0^L \frac{2}{L}\sin^2\!\left(\frac{\pi x}{L}\right) dx = \frac{2}{L} \cdot \frac{L}{2} = 1.$$
-<p>The prefactor $\sqrt{2/L}$ was chosen precisely to make this integral equal 1 — a normalization constant, not an arbitrary choice.</p>
-<p><strong>Problem-solving application.</strong> Suppose you want the probability of finding this particle in the left quarter of the box, $0 \le x \le L/4$. You compute</p>
-$$P = \int_0^{L/4} \frac{2}{L}\sin^2\!\left(\frac{\pi x}{L}\right) dx.$$
-<p>Using $\sin^2\theta = \tfrac{1}{2}(1 - \cos 2\theta)$, this evaluates to $P = \tfrac{1}{4} - \tfrac{1}{2\pi} \approx 0.09$ — less than the classical (uniform-probability) expectation of $0.25$, because the ground-state wave function is suppressed near the walls. This illustrates the general method: given any normalized $\psi$, probabilities over a region are obtained by integrating $|\psi|^2$ over that region, turning an abstract state description into a concrete, checkable numerical prediction.</p>
+<p>A <strong>wave function</strong>, written $\psi$ (psi), is a mathematical expression that describes the wavelike behavior of an electron in an atom or molecule. It is a solution of the Schrödinger equation, and each allowed solution for an atom is called an <strong>atomic orbital</strong>, labeled by the quantum numbers $n$, $\ell$, and $m_\ell$.</p>
+<p>The value of $\psi$ is not directly observable, and it can be positive or negative. Its square has physical meaning: $|\psi|^2$ is the <strong>probability density</strong>, the probability per unit volume of finding the electron at a given point. The total probability over all space must equal 1.</p>
+<p>For a spherically symmetric ($s$) orbital, we often ask how likely the electron is to be at a distance $r$ from the nucleus, in any direction. This is the <strong>radial probability distribution</strong>, which multiplies the density by the area of a sphere:</p>
+$$P(r) = 4\pi r^2 |\psi|^2$$
+<p>A point or surface where $\psi = 0$ is a <strong>node</strong>. The probability density there is zero.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Where is a hydrogen $1s$ electron most likely to be found?</strong></p>
+<p>The wave function is</p>
+$$\psi_{1s} = \frac{1}{\sqrt{\pi a_0^3}}\,e^{-r/a_0}$$
+<p>where $a_0 = 52.9$ pm is the Bohr radius.</p>
+<p><strong>Step 1.</strong> Build the radial distribution:</p>
+$$P(r) = \frac{4r^2}{a_0^3}\,e^{-2r/a_0}$$
+<p><strong>Step 2.</strong> Find the maximum by setting the derivative to zero:</p>
+$$\frac{dP}{dr} = \frac{8r}{a_0^3}\left(1 - \frac{r}{a_0}\right)e^{-2r/a_0} = 0$$
+<p><strong>Step 3.</strong> The meaningful solution is $r = a_0 = 52.9$ pm.</p>
+<p>The density $|\psi|^2$ is highest at the nucleus, but there is very little volume there. The most probable <em>distance</em> balances high density against available volume.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Where is the node in a hydrogen $2s$ orbital?</strong></p>
+<p>The wave function has the form</p>
+$$\psi_{2s} = C\left(2 - \frac{r}{a_0}\right)e^{-r/2a_0}$$
+<p>where $C$ is a positive constant.</p>
+<p><strong>Strategy:</strong> A node requires $\psi = 0$. The exponential never reaches zero, so the factor in parentheses must:</p>
+$$2 - \frac{r}{a_0} = 0 \quad\Rightarrow\quad r = 2a_0 \approx 106 \text{ pm}$$
+<p><strong>Interpret:</strong> $\psi$ is positive inside this spherical surface and negative outside it. Both regions have positive probability density, because $\psi$ is squared. The sign, or <strong>phase</strong>, still matters in bonding: overlapping orbitals with matching phases reinforce each other, while opposite phases cancel.</p>
+<p><strong>Try it:</strong> For the $1s$ orbital, calculate $P(2a_0)/P(a_0)$. You should get $4e^{-2} \approx 0.54$, showing that the electron has a substantial chance of being well beyond the Bohr radius.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

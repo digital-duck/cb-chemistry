@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="lewis-symbol">Lewis Symbol</h2>
-<p>A Lewis symbol represents an atom using its elemental symbol surrounded by dots that indicate the number of valence electrons—the electrons in the outermost shell that participate in bonding. Only valence electrons appear; core electrons are omitted because they don't engage in chemical reactions. Dots are placed one at a time on the four sides of the symbol (top, right, bottom, left) and only begin pairing once each side has one dot, following Hund's rule of maximizing unpaired electrons before pairing.</p>
-<p>For main-group elements, the number of valence electrons equals the group number (using the 1–18 numbering convention) for groups 13–18, and matches the group number directly for groups 1–2. For example, sodium (Na, group 1) has one valence electron, so its Lewis symbol is Na with a single dot. Oxygen (O, group 16) has six valence electrons: two lone pairs and two unpaired dots, since $6 - 4 = 2$ dots remain single after two pairs are placed. Chlorine (Cl, group 17) has seven valence electrons—three lone pairs and one unpaired dot, leaving it one electron short of the stable octet.</p>
-<p><strong>Worked example.</strong> Draw the Lewis symbol for magnesium (Mg) and predict how it will bond with chlorine. Magnesium is in group 2, so it has two valence electrons, shown as two single dots on opposite sides of the symbol. Chlorine, as computed above, has seven valence electrons and needs one more to complete an octet. Because magnesium's two dots are easily lost (metals tend to lose electrons to achieve a noble-gas configuration) and chlorine's single unpaired dot is easily filled, one magnesium atom will transfer one electron to each of two chlorine atoms, forming $\text{MgCl}_2$. This matches the actual formula of magnesium chloride.</p>
-<p><strong>Problem-solving application.</strong> Lewis symbols let you predict bonding behavior before doing any calculation. Given an unknown main-group element with five valence electrons (three lone-electron dots and one lone pair), you can reason it needs three more electrons for an octet, predicting it will form compounds like $\text{NH}_3$ or $\text{PCl}_3$, where it gains three bonds. This dot-counting method is the fastest way to anticipate an atom's valence, charge in ionic compounds, and number of covalent bonds without consulting a full electron configuration.</p>
+<p>A <strong>Lewis symbol</strong> (electron-dot symbol) consists of an element's chemical symbol surrounded by one dot for each valence electron in the atom or monatomic ion. The symbol represents the nucleus and core electrons. The dots represent the outer-shell electrons, which take part in bonding.</p>
+<p>For a main-group element, the group number gives the dot count: Groups 1 and 2 have one and two valence electrons, and Groups 13–18 have the group number minus 10. Helium is the exception, with only two. By convention, dots are placed on the four sides of the symbol, one per side first, then paired. Which side gets which dot does not matter. (Atoms such as Be, Mg, and C are sometimes drawn with paired or unpaired dots depending on whether the free atom or its bonding behavior is being emphasized.)</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Draw Lewis symbols for nitrogen, oxygen, and chlorine.</p>
+<p>Nitrogen (Group 15), oxygen (Group 16), and chlorine (Group 17) have 5, 6, and 7 valence electrons:</p>
+$$\cdot\underset{\cdot}{\overset{\cdot\cdot}{\text{N}}}\cdot \qquad \cdot\underset{\cdot\cdot}{\overset{\cdot\cdot}{\text{O}}}\cdot \qquad :\underset{\cdot\cdot}{\overset{\cdot\cdot}{\text{Cl}}}\cdot$$
+<p>The unpaired dots suggest how many bonds each atom typically forms: three for N, two for O, and one for Cl.</p>
+<p>For ions, add dots for gained electrons or remove them for lost ones, then write the charge outside brackets:</p>
+$$[\text{Na}]^{+} \qquad \left[:\underset{\cdot\cdot}{\overset{\cdot\cdot}{\text{O}}}:\right]^{2-}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Use Lewis symbols to predict the formula of the ionic compound formed by magnesium and nitrogen.</p>
+<li><strong>Draw the atoms.</strong></li>
+$$\cdot\text{Mg}\cdot \qquad \cdot\underset{\cdot}{\overset{\cdot\cdot}{\text{N}}}\cdot$$
+<li><strong>Find each atom's target.</strong> Mg loses 2 electrons to form $\text{Mg}^{2+}$. N gains 3 electrons to complete an octet, forming $\text{N}^{3-}$.</li>
+<li><strong>Balance the transfer.</strong> Electrons lost must equal electrons gained. The least common multiple of 2 and 3 is 6, so three Mg atoms supply six electrons to two N atoms.</li>
+<li><strong>Write the result.</strong></li>
+$$3\,[\text{Mg}]^{2+} \quad 2\left[:\underset{\cdot\cdot}{\overset{\cdot\cdot}{\text{N}}}:\right]^{3-}$$
+<p>The formula is $\text{Mg}_3\text{N}_2$.</p>
+<p><strong>Check:</strong> The total charge is $3(+2) + 2(-3) = 0$, so the compound is electrically neutral.</p>
+<p><strong>Try it:</strong> Apply the same steps to aluminum and oxygen. You should obtain $\text{Al}_2\text{O}_3$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spectator Ion | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spectator-ion">Spectator Ion</h2>
+<p><strong>Definition.</strong> A <strong>spectator ion</strong> is an ion that is present in a reaction mixture but undergoes no chemical or physical change. It appears in the same form, with the same charge and state, on both sides of the complete ionic equation. Because it cancels, it is omitted from the <strong>net ionic equation</strong>, which shows only the species that actually change.</p>
+<p>Spectator ions still matter physically. They balance charge, so the solution stays electrically neutral.</p>
+<p><strong>Worked example.</strong> Aqueous silver nitrate is mixed with aqueous sodium chloride, and solid silver chloride precipitates.</p>
+<p><em>Step 1: Molecular equation</em></p>
+$$\text{AgNO}_3(aq) + \text{NaCl}(aq) \rightarrow \text{AgCl}(s) + \text{NaNO}_3(aq)$$
+<p><em>Step 2: Complete ionic equation.</em> Split every soluble strong electrolyte into its ions. Keep solids, liquids, gases, and weak electrolytes intact.</p>
+$$\text{Ag}^+(aq) + \text{NO}_3^-(aq) + \text{Na}^+(aq) + \text{Cl}^-(aq) \rightarrow \text{AgCl}(s) + \text{Na}^+(aq) + \text{NO}_3^-(aq)$$
+<p><em>Step 3: Cancel identical species.</em> $\text{Na}^+$ and $\text{NO}_3^-$ are the spectator ions.</p>
+$$\text{Ag}^+(aq) + \text{Cl}^-(aq) \rightarrow \text{AgCl}(s)$$
+<pre class="mermaid">flowchart LR
+    A["Ag+ (aq)"] --> P["AgCl (s) precipitate"]
+    C["Cl- (aq)"] --> P
+    N["Na+ (aq)"] --> S["Remain dissolved: spectators"]
+    O["NO3- (aq)"] --> S</pre>
+<p><em>Silver and chloride ions form the solid, while sodium and nitrate ions stay in solution unchanged.</em></p>
+<p><strong>Problem-solving application.</strong> You mix $50.0\ \text{mL}$ of $0.100\ M$ $\text{BaCl}_2$ with $50.0\ \text{mL}$ of $0.100\ M$ $\text{Na}_2\text{SO}_4$. What are the spectator ions, and what are their final concentrations?</p>
+<li><strong>Identify the change.</strong> $\text{BaSO}_4$ is insoluble, so the net ionic equation is $\text{Ba}^{2+}(aq) + \text{SO}_4^{2-}(aq) \rightarrow \text{BaSO}_4(s)$. The spectators are $\text{Na}^+$ and $\text{Cl}^-$.</li>
+<li><strong>Count moles.</strong> Each solution contains $0.00500\ \text{mol}$ of solute. Each formula unit of $\text{Na}_2\text{SO}_4$ gives two $\text{Na}^+$, and each unit of $\text{BaCl}_2$ gives two $\text{Cl}^-$. So there is $0.0100\ \text{mol}$ of each spectator.</li>
+<li><strong>Account for dilution.</strong> The total volume is $0.1000\ \text{L}$, so</li>
+$$[\text{Na}^+] = [\text{Cl}^-] = \frac{0.0100\ \text{mol}}{0.1000\ \text{L}} = 0.100\ M$$
+<p>The moles of a spectator ion never change, but its concentration can change when solutions are combined.</p>
+<p><strong>Common pitfall.</strong> "Spectator" is not a permanent property of an ion. It depends on the reaction. $\text{Cl}^-$ is a spectator in the barium sulfate precipitation but a reactant in the silver chloride precipitation. Always check what actually changes before canceling.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

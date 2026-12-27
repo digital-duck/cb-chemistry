@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="intermolecular-forces">Intermolecular Forces</h2>
-<p><strong>Definition.</strong> Intermolecular forces are the attractions that act <em>between</em> molecules, distinct from the covalent or ionic bonds that hold atoms together <em>within</em> a molecule. Three main types matter for most chemistry problems. London dispersion forces arise in all molecules from momentary, shifting imbalances in electron distribution, and grow stronger with more electrons and larger, more polarizable surface area. Dipole-dipole forces occur between molecules with a permanent unequal sharing of electrons (a dipole), where the partially positive end of one molecule attracts the partially negative end of another. Hydrogen bonding, the strongest of the three, occurs when a hydrogen atom bonded to a highly electronegative atom (N, O, or F) is attracted to a lone pair on a nearby electronegative atom. The strength ordering is generally hydrogen bonding > dipole-dipole > dispersion, though large enough molecules can have dispersion forces that outweigh dipole-dipole forces in smaller ones.</p>
-<p><strong>Worked example.</strong> Compare the boiling points of butane ($\text{C}_4\text{H}_{10}$, bp $-1\,^\circ\text{C}$) and diethyl ether ($\text{C}_2\text{H}_5\text{OC}_2\text{H}_5$, bp $35\,^\circ\text{C}$), two molecules of similar molar mass. Butane is nonpolar, so its molecules interact only through dispersion forces. Diethyl ether has a bent C–O–C arrangement with an oxygen atom that gives it a net dipole, adding dipole-dipole attraction on top of dispersion forces. Because boiling requires overcoming intermolecular attractions, the ether's additional dipole-dipole interaction demands more thermal energy, explaining its higher boiling point despite comparable size.</p>
-<p><strong>Problem-solving application.</strong> When ranking boiling or melting points, work through molecules in this order: first check for O–H or N–H bonds (hydrogen bonding present); if absent, check for a permanent dipole from unequal electronegativity and asymmetric shape (dipole-dipole present); if the molecule is symmetric and nonpolar, only dispersion forces apply, and size/surface area become the deciding factor. For example, predict which boils higher: methanol ($\text{CH}_3\text{OH}$) or ethane ($\text{C}_2\text{H}_6$), both with similar molar mass. Methanol has an O–H bond capable of hydrogen bonding; ethane has only dispersion forces. Methanol's boiling point ($65\,^\circ\text{C}$) is far higher than ethane's ($-89\,^\circ\text{C}$), confirming the rule. This stepwise check — hydrogen bonding, then dipole, then dispersion — is the reliable strategy for predicting relative physical properties from molecular structure alone.</p>
+<p><strong>Intermolecular forces</strong> are attractions <em>between</em> separate molecules. They are much weaker than the covalent bonds holding each molecule together. They take three main forms:</p>
+<li><strong>London dispersion forces:</strong> brief, uneven electron distributions create temporary dipoles. All molecules have these, and they generally strengthen as the number of electrons increases.</li>
+<li><strong>Dipole–dipole forces:</strong> the oppositely charged ends of polar molecules attract.</li>
+<li><strong>Hydrogen bonding:</strong> an especially strong dipole attraction involving H bonded to N, O, or F.</li>
+<p>The ideal gas law assumes these attractions do not exist. That works well when molecules are far apart and moving fast. At <strong>low temperature</strong>, molecules have less kinetic energy to overcome their attractions. At <strong>high pressure</strong>, they are crowded close together. A molecule about to hit the container wall is pulled back by its neighbors, so the measured pressure is lower than the ideal prediction.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $0.500\ \text{L}$ container holds $1.00\ \text{mol}$ of $\text{CO}_2$ at $300\ \text{K}$. The measured pressure is about $38\ \text{atm}$. How does this compare with the ideal gas prediction, and why?</p>
+<p><strong>Step 1: Calculate the ideal pressure.</strong></p>
+$$P = \frac{nRT}{V} = \frac{(1.00)(0.08206)(300)}{0.500} = 49.2\ \text{atm}$$
+<p><strong>Step 2: Compare.</strong> The measured pressure is lower by about $11\ \text{atm}$, or roughly 23%.</p>
+<p><strong>Step 3: Explain.</strong> $\text{CO}_2$ is nonpolar, so its molecules attract mainly through dispersion forces. At this fairly high concentration, neighbors are close enough to pull noticeably on molecules approaching the wall, weakening their impacts.</p>
+<p>The space occupied by the molecules themselves has the opposite effect, raising the pressure. Here attraction dominates, but at extremely high pressures the volume effect can take over and make the pressure higher than ideal.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Which gas deviates most from ideal behavior through attractions under the same moderate conditions: $\text{He}$, $\text{N}_2$, or $\text{NH}_3$?</p>
+<p><strong>Strategy:</strong> Identify each molecule's forces, then rank their strengths.</p>
+<li>$\text{He}$ has only very weak dispersion forces (2 electrons).</li>
+<li>$\text{N}_2$ is nonpolar, but its 14 electrons give stronger dispersion forces.</li>
+<li>$\text{NH}_3$ is polar and forms hydrogen bonds, in addition to having dispersion forces.</li>
+<p><strong>Answer:</strong> $\text{NH}_3 > \text{N}_2 > \text{He}$. Boiling points at $1\ \text{atm}$ support this ranking: about $240\ \text{K}$, $77\ \text{K}$, and $4\ \text{K}$, respectively.</p>
+<p>The same reasoning predicts ease of liquefaction: stronger attractions let a gas condense at a higher temperature. Thus ammonia liquefies far more easily than helium.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

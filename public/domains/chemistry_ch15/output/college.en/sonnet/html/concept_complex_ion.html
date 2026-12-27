@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="complex-ion">Complex Ion</h2>
-<p>A complex ion is a charged species formed when a central metal ion binds to one or more surrounding molecules or ions, called ligands, through coordinate covalent bonds. In these bonds, the ligand donates a lone pair of electrons to an empty orbital on the metal — the metal acts as a Lewis acid (electron pair acceptor) and the ligand as a Lewis base (electron pair donor). Common ligands include water, ammonia ($\text{NH}_3$), cyanide ($\text{CN}^-$), and chloride ($\text{Cl}^-$). The number of donor atoms attached to the metal is called the coordination number, most often 4 or 6. Because the ligands carry their own charge or are neutral, the overall charge of the complex ion equals the metal's charge plus the sum of the ligand charges.</p>
-<p><strong>Worked example.</strong> Consider $\text{Cu}^{2+}$ dissolved in water, which naturally forms the pale blue complex ion $[\text{Cu}(\text{H}_2\text{O})_4]^{2+}$: four water molecules coordinate to the copper ion, each donating a lone pair from oxygen. Since water is neutral, the complex retains the $2+$ charge of the copper ion. If ammonia is added in excess, it displaces the water ligands (because $\text{NH}_3$ is a stronger Lewis base toward $\text{Cu}^{2+}$), producing the deep blue $[\text{Cu}(\text{NH}_3)_4]^{2+}$ — a classic qualitative test for copper(II) in solution. Now consider $\text{Fe}^{3+}$ with cyanide: six $\text{CN}^-$ ligands coordinate to give $[\text{Fe}(\text{CN})_6]^{3-}$. Here the overall charge is $(+3) + 6(-1) = -3$, matching the six negative ligand charges outweighing the metal's positive charge.</p>
-<p><strong>Problem-solving application.</strong> Complex ion formation is a practical tool for determining unknown metal charges and for separating or identifying metals in analytical chemistry. Given a complex formula, you can work backward: if $[\text{Co}(\text{NH}_3)_6]^{3+}$ is known to have six neutral ammonia ligands, the entire $+3$ charge must belong to cobalt, so the metal is $\text{Co}^{3+}$. This charge-balancing approach is used routinely to interpret coordination compounds in lab settings, such as identifying transition-metal complexes from their measured overall charge and known ligand set, or predicting products when a solution of metal ions is treated with excess ammonia, cyanide, or chloride — each ligand competing to form the most stable complex ion, which underlies techniques like selective precipitation and electroplating solution chemistry.</p>
+<p>A <strong>complex ion</strong> consists of a central metal atom or ion bonded to surrounding molecules or ions called <strong>ligands</strong>. Each ligand donates a lone pair of electrons to the metal, forming a <strong>coordinate covalent bond</strong>. The metal is therefore a Lewis acid (electron-pair acceptor), and each ligand is a Lewis base (electron-pair donor).</p>
+<p>Three features describe a complex ion:</p>
+<li><strong>Coordination number:</strong> the number of donor atoms bonded to the metal, commonly 2, 4, or 6. A ligand such as ethylenediamine has two donor atoms, so it counts twice.</li>
+<li><strong>Overall charge:</strong> the sum of the metal's oxidation state and the ligand charges.</li>
+<li><strong>Formation constant, $K_f$:</strong> the equilibrium constant for assembling the complex from the metal ion and ligands in solution. A large $K_f$ means the complex is strongly favored.</li>
+<p>In formulas, square brackets enclose the metal and its directly bonded ligands. Ions written outside the brackets are <strong>counterions</strong>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>For the compound $[\text{Co(NH}_3)_4\text{Cl}_2]\text{Cl}$, find the coordination number and the oxidation state of cobalt. How many moles of AgCl should precipitate immediately when excess $\text{AgNO}_3$ is added to 1 mol of the compound?</p>
+<li><strong>Separate the parts.</strong> The complex ion is $[\text{Co(NH}_3)_4\text{Cl}_2]^+$, since it must balance one $\text{Cl}^-$ counterion.</li>
+<li><strong>Count donor atoms.</strong> Four N atoms and two Cl atoms give a coordination number of 6.</li>
+<li><strong>Find the oxidation state.</strong> $\text{NH}_3$ is neutral and each chloride ligand is $-1$. If cobalt's charge is $x$, then $x + 2(-1) = +1$, so $x = +3$.</li>
+<li><strong>Predict the precipitate.</strong> Only the counterion is free in solution, so <strong>1 mol</strong> of AgCl forms. The chlorides bonded to cobalt are held back.</li>
+<h3 id="problem-solving-application-dissolving-a-precipitate">Problem-Solving Application: Dissolving a Precipitate</h3>
+<p>Complex formation can pull an "insoluble" solid into solution. What is the molar solubility of AgCl in 1.0 M $\text{NH}_3$? Use $K_{sp} = 1.8\times10^{-10}$ and $K_f = 1.7\times10^{7}$.</p>
+<p><strong>Combine the equilibria.</strong> Adding dissolution to complex formation means multiplying their constants:</p>
+$$\text{AgCl}(s) + 2\,\text{NH}_3 \rightleftharpoons [\text{Ag(NH}_3)_2]^+ + \text{Cl}^-$$
+$$K = K_{sp}K_f = 3.1\times10^{-3}$$
+<p><strong>Set up the unknown.</strong> If $s$ mol/L of AgCl dissolves, nearly all the silver is complexed, so:</p>
+$$K = \frac{s^2}{(1.0-2s)^2}$$
+<p><strong>Solve.</strong> Taking the square root gives $s/(1.0-2s) = 0.055$, so $s \approx 0.050$ M.</p>
+<p><strong>Interpret.</strong> In pure water, $s = \sqrt{K_{sp}} = 1.3\times10^{-5}$ M. Ammonia increases the solubility nearly 4,000-fold by removing free $\text{Ag}^+$, which shifts the dissolution equilibrium to the right.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch15: Equilibria of Other Reaction Classes (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>
