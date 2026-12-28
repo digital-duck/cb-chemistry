@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Free Energy Of Formation | Chemistry Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="standard-free-energy-of-formation">Standard Free Energy Of Formation</h2>
+<p><strong>定义</strong></p>
+<p>标准生成自由能 $\Delta G_f^\circ$ 是指在标准状态下，由最稳定形态的单质生成 <strong>1 mol</strong> 某物质时的自由能变化，单位为 kJ/mol。标准状态指气体分压为 1 bar、溶液浓度为 1 mol/L、固体和液体为纯物质；数据表通常给出 298.15 K 下的值。</p>
+<p>按此定义，处于标准状态的最稳定单质，其 $\Delta G_f^\circ = 0$，例如 $\mathrm{O_2(g)}$ 和石墨。臭氧和金刚石虽然也是单质，但不是最稳定形态，所以数值不为零。</p>
+<p>它最主要的用途是计算任意反应的标准自由能变：</p>
+$$\Delta G^\circ_{\text{rxn}}=\sum \nu\,\Delta G_f^\circ(\text{产物})-\sum \nu\,\Delta G_f^\circ(\text{反应物})$$
+<p>其中 $\nu$ 为化学计量数。$\Delta G^\circ_{\text{rxn}}<0$ 表示反应在标准状态下正向自发，但这并不说明反应速率快慢。</p>
+<p><strong>例题</strong></p>
+<p>求甲烷燃烧反应在 298 K 时的 $\Delta G^\circ_{\text{rxn}}$：</p>
+$$\mathrm{CH_4(g)+2O_2(g)\rightarrow CO_2(g)+2H_2O(l)}$$
+<p>已知 $\Delta G_f^\circ$（kJ/mol）：$\mathrm{CH_4(g)}$ 为 $-50.7$，$\mathrm{CO_2(g)}$ 为 $-394.4$，$\mathrm{H_2O(l)}$ 为 $-237.1$。</p>
+$$\Delta G^\circ_{\text{rxn}}=[(-394.4)+2(-237.1)]-[(-50.7)+2(0)]=-817.9\ \text{kJ/mol}$$
+<p>结果为很大的负值，说明燃烧在热力学上非常有利。不过甲烷与氧气在室温下混合并不会自燃，因为反应还需要克服活化能。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 石灰石在室温下会自行分解吗？</p>
+$$\mathrm{CaCO_3(s)\rightarrow CaO(s)+CO_2(g)}$$
+<p>已知 $\Delta G_f^\circ$（kJ/mol）：$\mathrm{CaCO_3}$ 为 $-1128.8$，$\mathrm{CaO}$ 为 $-603.3$，$\mathrm{CO_2}$ 为 $-394.4$。</p>
+<p><strong>第一步：求自由能变。</strong></p>
+$$\Delta G^\circ_{\text{rxn}}=(-603.3-394.4)-(-1128.8)=+131.1\ \text{kJ/mol}$$
+<p><strong>第二步：判断并量化。</strong> 正值说明标准状态下分解不自发。由 $\Delta G^\circ=-RT\ln K$ 得：</p>
+$$K=e^{-131100/(8.314\times 298.15)}\approx 1\times10^{-23}$$
+<p>该反应中 $K=p_{\mathrm{CO_2}}/(1\ \text{bar})$，所以平衡时 $\mathrm{CO_2}$ 的分压极低，石灰石在室温下十分稳定。</p>
+<p><strong>第三步：注意适用范围。</strong> 表中的 $\Delta G_f^\circ$ 只适用于 298 K，不能直接用来判断高温煅烧。此时应改用 $\Delta G^\circ\approx\Delta H^\circ-T\Delta S^\circ$。取 $\Delta H^\circ=178.3$ kJ/mol、$\Delta S^\circ=160.5$ J/(mol·K)，令 $\Delta G^\circ=0$，得 $T\approx 1110$ K。高于此温度时，分解在标准状态下变为自发。</p>
+<p><strong>解题要点：</strong> 核对物质的状态（液态水与水蒸气的数值不同），乘上化学计量数，并按“产物减反应物”计算。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

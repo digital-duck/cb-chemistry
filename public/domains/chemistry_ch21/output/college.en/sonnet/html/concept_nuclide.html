@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,14 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="nuclide">Nuclide</h2>
-<p>A <strong>nuclide</strong> is a specific type of atomic nucleus, defined by an exact combination of protons and neutrons. Two numbers pin down every nuclide: the atomic number $Z$ (number of protons, which determines the element) and the mass number $A$ (total number of protons plus neutrons, $A = Z + N$). The standard notation is $^{A}_{Z}\text{X}$, where X is the element symbol. Because $Z$ already fixes the element, it is often written simply as $^{A}\text{X}$ — for example, carbon-12 is $^{12}_{6}\text{C}$, and carbon-14 is $^{14}_{6}\text{C}$.</p>
-<p>It's important to distinguish "nuclide" from "isotope." Isotopes are nuclides that share the same $Z$ but differ in $N$ — so carbon-12 and carbon-14 are isotopes of each other, but each individually is a nuclide. "Nuclide" is the general term for any distinct nuclear species; "isotope" only makes sense when comparing nuclides of the same element.</p>
-<p><strong>Worked example.</strong> Uranium-235, used in nuclear reactors, has $Z = 92$ (uranium's atomic number) and $A = 235$. This tells us $N = A - Z = 235 - 92 = 143$ neutrons. Its full symbol is $^{235}_{92}\text{U}$. Compare this to uranium-238, the more abundant isotope: same $Z = 92$, but $N = 238 - 92 = 146$. The three extra neutrons change U-238's nuclear stability and fission behavior dramatically, even though it's chemically identical to U-235.</p>
-<p><strong>Problem-solving application.</strong> Nuclide bookkeeping is essential for tracking nuclear reactions, since both mass number and atomic number must balance on each side of the equation (conservation of nucleons and charge). Consider alpha decay of $^{238}_{92}\text{U}$:</p>
-$$^{238}_{92}\text{U} \rightarrow \, ^{234}_{90}\text{Th} + \, ^{4}_{2}\text{He}$$
-<p>Here $^{4}_{2}\text{He}$ is the nucleus emitted in the decay — two protons and two neutrons, identified by the same $Z$ and $A$ bookkeeping introduced above. Check the balance: mass numbers $238 = 234 + 4$ ✓, and atomic numbers $92 = 90 + 2$ ✓. Given any two of the three nuclides in a decay equation, you can always solve for the third by matching $A$ and $Z$ separately — a technique used routinely in identifying decay products, calculating radioactive dating chains, and predicting reaction products in fission or fusion.</p>
+<p>A <strong>nuclide</strong> is a species of nucleus defined by its number of protons and its number of neutrons. It is written as</p>
+$$^{A}_{Z}\text{X}$$
+<p>where X is the element symbol, $Z$ is the atomic number (number of protons), and $A$ is the mass number (protons plus neutrons). The neutron number is therefore $N = A - Z$.</p>
+<p>Because $Z$ determines the element, the symbol and $Z$ carry the same information, so a nuclide is often written simply as $^{14}\text{C}$ or "carbon-14."</p>
+<p>Two atoms belong to the same nuclide only if they match in <em>both</em> proton number and neutron number. Carbon-12 and carbon-14 are isotopes of one element, but they are two different nuclides. Carbon-14 and nitrogen-14 have the same mass number, but they are also different nuclides.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>How many protons, neutrons, and electrons are in $^{37}_{17}\text{Cl}^-$, and which nuclide does it contain?</strong></p>
+<li>Protons: $Z = 17$.</li>
+<li>Neutrons: $N = A - Z = 37 - 17 = 20$.</li>
+<li>Electrons: a neutral atom would have 17, and the $1-$ charge means one extra, giving <strong>18</strong>.</li>
+<p>The charge changes only the electron count. The nuclide is still chlorine-37.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>A sample contains the four particles below. How many different nuclides are present?</strong></p>
+<p>| Particle | Protons | Neutrons | Electrons | |---|---|---|---| | P | 6 | 6 | 6 | | Q | 6 | 8 | 6 | | R | 7 | 7 | 7 | | S | 6 | 6 | 5 |</p>
+<li><strong>Set electrons aside.</strong> A nuclide describes only the nucleus.</li>
+<li><strong>Record each $(Z, N)$ pair.</strong> P is $(6, 6)$, Q is $(6, 8)$, R is $(7, 7)$, and S is $(6, 6)$.</li>
+<li><strong>Count the distinct pairs.</strong> P and S match, so there are <strong>three</strong> nuclides.</li>
+<li><strong>Name them.</strong> Use $Z$ to find the element and $A = Z + N$ for the mass number: carbon-12 (P and S), carbon-14 (Q), and nitrogen-14 (R).</li>
+<p>Notice that Q and R both have 14 nucleons (protons and neutrons), so mass number alone cannot identify a nuclide. S is simply a positive ion of the same nuclide as P.</p>
+<p><strong>Strategy for similar problems:</strong> ignore charge, compare proton and neutron numbers, then attach names.</p>
+<p><strong>Try it:</strong> A particle has 88 protons, 138 neutrons, and 86 electrons. Which nuclide does it contain, and what is the particle's charge? <em>(Answer: radium-226, with a charge of $2+$.)</em></p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

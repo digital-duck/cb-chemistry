@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parts Per Billion | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="十亿分率-ppb">十亿分率（ppb）</h2>
+<p><strong>十亿分率</strong>（parts per billion，ppb）是表示痕量组分含量的浓度单位，等于溶质质量与<strong>溶液</strong>总质量之比乘以 $10^9$：</p>
+$$
+\text{ppb}=\frac{m_{\text{溶质}}}{m_{\text{溶液}}}\times 10^{9}
+$$
+<p>两个质量必须使用相同单位。$1\ \text{ppm}=1000\ \text{ppb}$，因此当浓度远低于 $1\ \text{ppm}$ 时（如饮用水中的重金属），用 ppb 更方便。</p>
+<p>稀水溶液的密度约为 $1.00\ \text{g/mL}$，$1\ \text{L}$ 溶液的质量约为 $10^9\ \mu\text{g}$，所以：</p>
+$$
+1\ \text{ppb}\approx 1\ \mu\text{g/L}
+$$
+<p>这一近似不适用于密度明显偏离 $1.00\ \text{g/mL}$ 的溶液。另外，气体中的 ppb 通常指体积比或摩尔比，而不是质量比。</p>
+<h3 id="例题">例题</h3>
+<p>某 $250\ \text{g}$ 自来水样品中含铅 $3.0\ \mu\text{g}$。铅的浓度是多少？是否超过中国生活饮用水标准的限值 $0.01\ \text{mg/L}$？</p>
+<p><strong>解：</strong> 先把溶质质量换算为克：$3.0\ \mu\text{g}=3.0\times10^{-6}\ \text{g}$。</p>
+$$
+\text{ppb}=\frac{3.0\times10^{-6}\ \text{g}}{250\ \text{g}}\times10^{9}=12\ \text{ppb}
+$$
+<p>限值 $0.01\ \text{mg/L}=10\ \mu\text{g/L}\approx10\ \text{ppb}$，因此该样品<strong>超标</strong>。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：换算为物质的量浓度。</strong> 化学计算常需要 $\text{mol/L}$。上述水样含铅约 $12\ \mu\text{g/L}$，铅的摩尔质量为 $207.2\ \text{g/mol}$：</p>
+$$
+c=\frac{12\times10^{-6}\ \text{g/L}}{207.2\ \text{g/mol}}\approx5.8\times10^{-8}\ \text{mol/L}
+$$
+<p><strong>问题二：配制标准溶液。</strong> 仪器分析前，需用 $10.0\ \text{ppm}$ 的铅储备液配制 $500\ \text{mL}$、$20\ \text{ppb}$ 的标准溶液，应取储备液多少？</p>
+<p>先统一单位：$10.0\ \text{ppm}=1.00\times10^{4}\ \text{ppb}$。对稀水溶液，可直接使用稀释公式 $c_1V_1=c_2V_2$：</p>
+$$
+V_1=\frac{20\ \text{ppb}\times500\ \text{mL}}{1.00\times10^{4}\ \text{ppb}}=1.00\ \text{mL}
+$$
+<p>因此，准确移取 $1.00\ \text{mL}$ 储备液，置于 $500\ \text{mL}$ 容量瓶中，再加水定容。</p>
+<p><strong>解题要点：</strong> 先确认两个量的单位一致，再判断能否使用 $1\ \text{ppb}\approx1\ \mu\text{g/L}$。痕量分析中，容器残留的微量污染就可能显著改变结果，所以还应使用洁净器皿并做空白对照。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

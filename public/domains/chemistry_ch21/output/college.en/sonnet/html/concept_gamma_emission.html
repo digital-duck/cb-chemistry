@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamma Emission | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gamma-emission">Gamma Emission</h2>
+<p><strong>Gamma emission</strong> is the release of a high-energy photon, a <strong>gamma ray</strong> ($\gamma$), when a nucleus drops from an excited energy state to a lower one. A photon has no charge and no mass, so the mass number $A$ and atomic number $Z$ stay the same:</p>
+$$^{A}_{Z}\text{X}^{*} \rightarrow \, ^{A}_{Z}\text{X} + \gamma$$
+<p>The asterisk marks an excited nucleus. Excited nuclei are often produced by a preceding alpha or beta decay. Because nuclear energy levels are discrete, each nuclide emits gamma rays with characteristic energies that act as a fingerprint. Most excited states decay almost instantly, but some long-lived ones, called <strong>metastable isomers</strong> (marked "m"), last long enough to be separated and used.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Cobalt-60 undergoes beta decay to an excited nickel-60 nucleus, which then emits two gamma rays in succession, of 1.17 MeV and 1.33 MeV. Write the overall process and find the wavelength of the 1.33 MeV photon.</p>
+<p><strong>Step 1: Balance the nuclear equations.</strong></p>
+$$^{60}_{27}\text{Co} \rightarrow \, ^{60}_{28}\text{Ni}^{*} + \, ^{0}_{-1}e + \bar{\nu}_e$$
+$$^{60}_{28}\text{Ni}^{*} \rightarrow \, ^{60}_{28}\text{Ni} + 2\gamma$$
+<p>Beta decay changes $Z$ from 27 to 28. Gamma emission changes neither $Z$ nor $A$.</p>
+<p><strong>Step 2: Convert energy to wavelength</strong> using $E = hc/\lambda$, with $hc = 1240 \text{ eV·nm}$:</p>
+$$\lambda = \frac{1240 \text{ eV·nm}}{1.33 \times 10^{6} \text{ eV}} = 9.32 \times 10^{-4} \text{ nm}$$
+<p>This is hundreds of thousands of times shorter than the wavelength of visible light.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Technetium-99m is widely used in medical imaging. It emits a 140 keV gamma ray and has a half-life of 6.0 h. A clinic prepares an 800 MBq sample at 8:00 a.m. What is its activity at 5:00 p.m., and why is this isotope a good tracer?</p>
+<p><strong>Find the activity.</strong> The elapsed time is 9.0 h, or $9.0/6.0 = 1.5$ half-lives:</p>
+$$A = A_0\left(\tfrac{1}{2}\right)^{t/t_{1/2}} = 800 \times (0.5)^{1.5} \approx 283 \text{ MBq}$$
+<p><strong>Explain the choice.</strong></p>
+<li>Gamma rays are penetrating enough to escape the body and reach a detector.</li>
+<li>They ionize much less densely than alpha or beta particles, which limits tissue damage.</li>
+<li>A 6-hour half-life is long enough to complete a scan but short enough that activity fades quickly.</li>
+<p><strong>Strategy for similar problems:</strong> First, check that $A$ and $Z$ are unchanged across the gamma step. Then use $E = hc/\lambda$ for questions about individual photons, and the half-life equation for questions about how many decays occur over time.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Net Ionic Equation | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="net-ionic-equation">Net Ionic Equation</h2>
+<p><strong>净离子方程式</strong>（net ionic equation）是从完全离子方程式中删去<strong>旁观离子</strong>（反应前后形式完全不变的离子）后得到的方程式，只保留真正发生化学变化的物种。</p>
+<p>书写步骤如下：</p>
+<li>写出配平的分子方程式，并标明状态。</li>
+<li>将水溶液中的强电解质（强酸、强碱、可溶性盐）拆成离子。沉淀、气体、水和弱电解质保持化学式不拆。</li>
+<li>消去两边相同的旁观离子。</li>
+<li>检查<strong>原子数</strong>和<strong>总电荷</strong>是否都守恒。</li>
+<h3 id="例题">例题</h3>
+<p>写出硝酸银溶液与氯化钠溶液反应的净离子方程式。</p>
+<p>分子方程式：</p>
+$$\mathrm{AgNO_3(aq) + NaCl(aq) \rightarrow AgCl(s) + NaNO_3(aq)}$$
+<p>完全离子方程式：</p>
+$$\mathrm{Ag^+(aq) + NO_3^-(aq) + Na^+(aq) + Cl^-(aq) \rightarrow AgCl(s) + Na^+(aq) + NO_3^-(aq)}$$
+<p>消去旁观离子 $\mathrm{Na^+}$ 和 $\mathrm{NO_3^-}$：</p>
+$$\mathrm{Ag^+(aq) + Cl^-(aq) \rightarrow AgCl(s)}$$
+<p>这说明任何可溶性银盐与可溶性氯化物混合，本质上都是同一个反应。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 将 25.0 mL 0.200 mol/L 的 $\mathrm{Pb(NO_3)_2}$ 溶液与 35.0 mL 0.300 mol/L 的 KI 溶液混合。假设沉淀完全，求 $\mathrm{PbI_2}$ 的质量和剩余 $\mathrm{I^-}$ 的浓度。</p>
+<p><strong>第一步：写净离子方程式。</strong></p>
+$$\mathrm{Pb^{2+}(aq) + 2I^-(aq) \rightarrow PbI_2(s)}$$
+<p><strong>第二步：找限量反应物。</strong></p>
+$$n(\mathrm{Pb^{2+}}) = 25.0 \times 0.200 = 5.00\ \mathrm{mmol}$$
+$$n(\mathrm{I^-}) = 35.0 \times 0.300 = 10.5\ \mathrm{mmol}$$
+<p>完全沉淀 $\mathrm{Pb^{2+}}$ 需要 10.0 mmol $\mathrm{I^-}$，因此 $\mathrm{Pb^{2+}}$ 是限量反应物。</p>
+<p><strong>第三步：计算结果。</strong></p>
+$$m(\mathrm{PbI_2}) = 5.00 \times 10^{-3}\ \mathrm{mol} \times 461.0\ \mathrm{g/mol} \approx 2.31\ \mathrm{g}$$
+$$c(\mathrm{I^-}) = \frac{(10.5 - 10.0)\ \mathrm{mmol}}{60.0\ \mathrm{mL}} \approx 8.3 \times 10^{-3}\ \mathrm{mol/L}$$
+<p>注意计算浓度时要用混合后的<strong>总体积</strong>。</p>
+<p><strong>易错提醒：</strong> 弱酸不能拆开。例如醋酸与氢氧化钠反应应写作：</p>
+$$\mathrm{CH_3COOH(aq) + OH^-(aq) \rightarrow CH_3COO^-(aq) + H_2O(l)}$$
+<p>而不是 $\mathrm{H^+ + OH^- \rightarrow H_2O}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

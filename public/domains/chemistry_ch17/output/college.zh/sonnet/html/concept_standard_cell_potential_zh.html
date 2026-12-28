@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Cell Potential | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="standard-cell-potential">Standard Cell Potential</h2>
+<p><strong>标准电池电势</strong>（$E^\circ_{\text{cell}}$）是所有反应物和生成物都处于标准态时原电池的电势差。标准态指溶液中溶质浓度为 $1\ \text{mol/L}$、气体分压为 $1\ \text{bar}$、固体和液体为纯物质。数据表通常给出 $298\ \text{K}$ 下的值。计算公式为：</p>
+$$E^\circ_{\text{cell}} = E^\circ_{\text{阴极}} - E^\circ_{\text{阳极}}$$
+<p>两个 $E^\circ$ 都直接使用<strong>标准还原电势</strong>。阴极发生还原反应，阳极发生氧化反应；公式中的减号已经考虑了阳极反应方向相反，因此不要再手动改变阳极数值的符号。</p>
+<p>$E^\circ_{\text{cell}}>0$ 表示反应在标准条件下自发，这一点也可由 $\Delta G^\circ=-nFE^\circ_{\text{cell}}$ 看出，其中 $n$ 是转移电子的物质的量，$F\approx 96485\ \text{C/mol}$。</p>
+<h3 id="例题">例题</h3>
+<p>求锌铜电池 $\text{Zn}+\text{Cu}^{2+}\rightarrow\text{Zn}^{2+}+\text{Cu}$ 的 $E^\circ_{\text{cell}}$。已知 $E^\circ(\text{Cu}^{2+}/\text{Cu})=+0.34\ \text{V}$，$E^\circ(\text{Zn}^{2+}/\text{Zn})=-0.76\ \text{V}$。</p>
+<li>判断电极：$\text{Cu}^{2+}$ 得电子，铜电极是阴极；$\text{Zn}$ 失电子，锌电极是阳极。</li>
+<li>代入公式：$E^\circ_{\text{cell}}=0.34-(-0.76)=+1.10\ \text{V}$。</li>
+<li>得出结论：数值为正，反应在标准条件下自发。</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：</strong> 铜丝浸入 $\text{AgNO}_3$ 标准溶液中会发生反应吗？求 $\Delta G^\circ$。已知 $E^\circ(\text{Ag}^+/\text{Ag})=+0.80\ \text{V}$。</p>
+<p>反应为 $\text{Cu}+2\text{Ag}^+\rightarrow\text{Cu}^{2+}+2\text{Ag}$，所以</p>
+$$E^\circ_{\text{cell}}=0.80-0.34=+0.46\ \text{V}$$
+<p>注意：虽然银的半反应要乘以 2 来配平电子，但 $E^\circ$ <strong>不乘以 2</strong>，因为电势是强度性质，表示每单位电荷的能量。化学计量数的影响体现在 $n=2$ 上：</p>
+$$\Delta G^\circ=-(2)(96485)(0.46)\ \text{J/mol}\approx -89\ \text{kJ/mol}$$
+<p>反应自发，铜丝表面会析出银。</p>
+<p><strong>问题二：</strong> 铜能否从 $1\ \text{mol/L}$ 盐酸中置换出氢气？</p>
+<p>假设反应发生，则 $\text{H}^+$ 在阴极被还原（$E^\circ=0.00\ \text{V}$），铜在阳极被氧化：</p>
+$$E^\circ_{\text{cell}}=0.00-0.34=-0.34\ \text{V}$$
+<p>结果为负，所以在标准条件下反应不自发。</p>
+<p><strong>解题提示：</strong> 先写出假设的反应，再确定谁被还原、谁被氧化，最后代入公式并检查符号。还要记住，$E^\circ_{\text{cell}}$ 只判断热力学趋势，不能说明反应快慢；浓度或分压偏离标准态时，应改用能斯特方程。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

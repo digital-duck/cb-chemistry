@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,24 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="functional-group">Functional Group</h2>
-<p>A functional group is a specific arrangement of atoms within a molecule that behaves as a predictable unit, giving the molecule characteristic chemical reactivity regardless of the rest of the structure it's attached to. Instead of memorizing the behavior of every individual organic molecule — an impossible task given there are millions — chemists organize molecules by their functional groups, because the group, not the overall molecule, largely determines how a compound reacts. A hydroxyl group ($-OH$), for example, confers similar reactivity whether it's attached to a two-carbon molecule (ethanol) or a twenty-carbon one: both undergo oxidation, esterification, and dehydration in analogous ways.</p>
-<p><strong>Worked example.</strong> Consider three molecules: ethane ($CH_3CH_3$), ethanol ($CH_3CH_2OH$), and acetic acid ($CH_3COOH$). Ethane has no functional group beyond its carbon-hydrogen backbone and is largely unreactive. Ethanol contains a hydroxyl group, making it capable of hydrogen bonding (hence its higher boiling point and water solubility compared to ethane) and reactive toward oxidation. Oxidizing the hydroxyl group's carbon further converts ethanol into acetic acid, which contains a carboxyl group ($-COOH$). The carboxyl group is acidic — it readily donates a proton in water — a property neither ethane nor ethanol possesses. Moving from $-H$ to $-OH$ to $-COOH$ on the same two-carbon skeleton systematically increases polarity, water solubility, and reactivity, illustrating how functional groups — not carbon count — drive chemical behavior.</p>
-<p><strong>Problem-solving application.</strong> Functional groups let you predict reaction outcomes and design synthesis pathways without knowing a molecule's full identity. Suppose you're given an unlabeled compound that turns a solution of chromic acid from orange to green (an oxidation test) but does not react with sodium bicarbonate (a test for acidity). You can infer it likely contains a hydroxyl group (oxidizable) rather than a carboxyl group (which would react with bicarbonate) or an ether (which resists oxidation and testing). In biochemistry, this same logic explains why amino acids — bearing both amine ($-NH_2$) and carboxyl groups — can act as both bases and acids, a property essential to their role as buffers and to protein folding. Recognizing functional groups converts organic chemistry from rote memorization into a system of transferable reaction rules.</p>
+<p><strong>Definition.</strong> A <em>functional group</em> is a specific atom or bonded group of atoms within an organic molecule that gives it characteristic, predictable chemical reactivity. The rest of the molecule, usually a carbon–hydrogen framework often written as $R$, is comparatively unreactive. Molecules sharing a functional group therefore belong to the same family and tend to undergo the same kinds of reactions.</p>
+<p>| Family | Group | Typical behavior | |---|---|---| | Alkene | $C=C$ | Addition reactions | | Alcohol | $R{-}OH$ | Hydrogen bonding, oxidation (some types) | | Aldehyde | $R{-}CHO$ | Easily oxidized | | Ketone | $R{-}CO{-}R'$ | Resists mild oxidation | | Carboxylic acid | $R{-}COOH$ | Weakly acidic | | Amine | $R{-}NH_2$ (primary) | Basic | | Ester | $R{-}COO{-}R'$ | Hydrolysis |</p>
+<p>Context matters. An $-OH$ attached to a saturated carbon makes an alcohol, but an $-OH$ attached to a carbonyl carbon ($C=O$) is part of a carboxylic acid, which is far more acidic. Always read the neighboring atoms before naming a group.</p>
+<p><strong>Worked example.</strong> Identify the functional groups in lactic acid, $CH_3{-}CH(OH){-}COOH$.</p>
+<li>Set aside the plain $C{-}C$ and $C{-}H$ framework.</li>
+<li>The end carbon carries both $=O$ and $-OH$: this is one <strong>carboxylic acid</strong>, not a separate ketone and alcohol.</li>
+<li>The middle carbon is saturated and carries $-OH$: this is an <strong>alcohol</strong>. It is secondary, because that carbon is bonded to two other carbons.</li>
+<p>So we predict that lactic acid is acidic, can form esters through either group, and can be oxidized at the alcohol carbon.</p>
+<p><strong>Problem-solving application.</strong> Three unlabeled liquids are propan-1-ol, propanal, and propanoic acid. How can you tell them apart?</p>
+<p><em>Strategy:</em> choose tests that respond to one group at a time.</p>
+<li>Add aqueous sodium hydrogen carbonate to a sample of each. Only the carboxylic acid fizzes:</li>
+$$CH_3CH_2COOH + NaHCO_3 \rightarrow CH_3CH_2COONa + H_2O + CO_2$$
+<li>Warm fresh samples of the other two with Tollens' reagent. The aldehyde is oxidized and deposits a silver mirror.</li>
+<li>The liquid that gives neither result is the alcohol. Confirm this with a positive test, since negative results alone can mislead: warming it with acidified potassium dichromate changes the solution from orange to green.</li>
+<p>Order matters here. Dichromate oxidizes both the alcohol and the aldehyde, so using it first would not separate them.</p>
+<p><strong>Your turn:</strong> Which groups does $H_2N{-}CH_2{-}COOH$ contain, and why can it react with both acids and bases? (<em>Answer:</em> an amine, which accepts $H^+$, and a carboxylic acid, which donates $H^+$.)</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

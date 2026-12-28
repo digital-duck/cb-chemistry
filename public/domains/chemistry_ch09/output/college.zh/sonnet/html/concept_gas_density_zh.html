@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gas Density | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gas-density">Gas Density</h2>
+<p><strong>定义</strong></p>
+<p>气体密度是指单位体积气体样品的质量：$d = m/V$。固体和液体的密度随条件变化很小，气体密度则强烈依赖压强和温度。将 $n = m/M$ 代入理想气体状态方程 $PV = nRT$，得 $PV = \dfrac{m}{M}RT$，整理后：</p>
+$$d = \frac{m}{V} = \frac{PM}{RT}$$
+<p>其中 $P$ 为压强，$M$ 为摩尔质量（g/mol），$R = 0.08206\ \mathrm{L\cdot atm\cdot mol^{-1}\cdot K^{-1}}$，$T$ 必须使用开尔文温度。按这些单位，$d$ 的单位是 g/L。</p>
+<p>由公式可知：</p>
+<li>压强越大，分子排得越密，密度越大；</li>
+<li>温度越高，气体膨胀，密度越小；</li>
+<li>同温同压下，摩尔质量越大的气体密度越大。</li>
+<p>该式基于理想气体模型，在高压或低温（接近液化）时偏差会变得明显。</p>
+<p><strong>例题</strong></p>
+<p>求 $25\,^\circ\mathrm{C}$、$1.00\ \mathrm{atm}$ 下二氧化碳（$M = 44.01$ g/mol）的密度。</p>
+<li>换算温度：$T = 25 + 273.15 = 298.15\ \mathrm{K}$</li>
+<li>代入公式：</li>
+$$d = \frac{(1.00)(44.01)}{(0.08206)(298.15)} = 1.80\ \mathrm{g/L}$$
+<p>空气的平均摩尔质量约为 29 g/mol，同条件下密度约为 1.19 g/L。因此 CO₂ 比空气重，容易在通风不良的低洼处积聚。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题一：由密度鉴定气体。</strong> 某未知气体在 $100\,^\circ\mathrm{C}$、$0.970\ \mathrm{atm}$ 下的密度为 $2.23$ g/L。它可能是什么？</p>
+<p>思路：已知 $d$、$P$、$T$，反解摩尔质量：</p>
+$$M = \frac{dRT}{P} = \frac{(2.23)(0.08206)(373.15)}{0.970} = 70.4\ \mathrm{g/mol}$$
+<p>结果接近 Cl₂（70.90 g/mol），故该气体很可能是氯气。注意，摩尔质量只能缩小范围，确认身份还需结合其他性质。</p>
+<p><strong>问题二：热气球为什么能升起？</strong> 在 $1.00$ atm 下，外界空气为 $15\,^\circ\mathrm{C}$（288 K），球内空气加热到 $100\,^\circ\mathrm{C}$（373 K）。球囊体积为 $2500\ \mathrm{m^3}$，最多能提起多少质量？</p>
+<p>思路：$P$、$M$ 相同时，$d \propto 1/T$。</p>
+$$d_\text{外} = \frac{(1.00)(29.0)}{(0.08206)(288)} = 1.227\ \mathrm{g/L},\quad d_\text{内} = 1.227 \times \frac{288}{373} = 0.947\ \mathrm{g/L}$$
+<p>由于 $1\ \mathrm{g/L} = 1\ \mathrm{kg/m^3}$，可提升的总质量为：</p>
+$$(1.227 - 0.947) \times 2500 \approx 7.0 \times 10^2\ \mathrm{kg}$$
+<p>这一数值包括球囊、吊篮、燃料和乘客。</p>
+<p><strong>解题要点：</strong> 先确认温度已换成开尔文、压强单位与 $R$ 匹配；比较两种状态时，优先使用比例关系 $d \propto PM/T$，可以减少计算量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

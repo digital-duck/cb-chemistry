@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solubility Rules | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="solubility-rules">Solubility Rules</h2>
+<p><strong>溶解性规则</strong>是一组由实验总结出的经验准则，用来判断离子化合物能否溶于水，以及两种电解质溶液混合后是否会产生沉淀。常用规则如下（25 °C），判断时<strong>靠前的规则优先</strong>：</p>
+<p>| 顺序 | 离子 | 溶解性 | 主要例外 | |---|---|---|---| | 1 | 碱金属离子、$\mathrm{NH_4^+}$ | 可溶 | 极少 | | 2 | $\mathrm{NO_3^-}$、$\mathrm{CH_3COO^-}$、$\mathrm{ClO_4^-}$ | 可溶 | 极少（$\mathrm{CH_3COOAg}$ 微溶） | | 3 | $\mathrm{Cl^-}$、$\mathrm{Br^-}$、$\mathrm{I^-}$ | 可溶 | $\mathrm{Ag^+}$、$\mathrm{Pb^{2+}}$、$\mathrm{Hg_2^{2+}}$ | | 4 | $\mathrm{SO_4^{2-}}$ | 可溶 | $\mathrm{Ba^{2+}}$、$\mathrm{Sr^{2+}}$、$\mathrm{Pb^{2+}}$ 难溶；$\mathrm{Ca^{2+}}$、$\mathrm{Ag^+}$ 微溶 | | 5 | $\mathrm{OH^-}$ | 难溶 | 规则 1 的阳离子、$\mathrm{Ba^{2+}}$ 可溶；$\mathrm{Ca^{2+}}$、$\mathrm{Sr^{2+}}$ 溶解度较小 | | 6 | $\mathrm{CO_3^{2-}}$、$\mathrm{PO_4^{3-}}$、$\mathrm{S^{2-}}$ | 难溶 | 规则 1 的阳离子（另外，第 2 族硫化物不按难溶处理） |</p>
+<p>“难溶”并非完全不溶，只是溶解的量很少。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 将 50.0 mL 0.100 mol/L $\mathrm{Pb(NO_3)_2}$ 与 50.0 mL 0.300 mol/L $\mathrm{KI}$ 混合，会生成什么沉淀？质量是多少？</p>
+<p><strong>第一步：交换离子，判断产物。</strong> 可能的新组合是 $\mathrm{PbI_2}$ 和 $\mathrm{KNO_3}$。由规则 3，$\mathrm{PbI_2}$ 难溶；由规则 1，$\mathrm{KNO_3}$ 可溶。</p>
+<p><strong>第二步：写净离子方程式。</strong> $\mathrm{K^+}$ 和 $\mathrm{NO_3^-}$ 是旁观离子：</p>
+$$\mathrm{Pb^{2+}(aq) + 2I^-(aq) \longrightarrow PbI_2(s)}$$
+<p><strong>第三步：找限量反应物。</strong> $n(\mathrm{Pb^{2+}})=5.00$ mmol，$n(\mathrm{I^-})=15.0$ mmol。完全沉淀铅离子只需 10.0 mmol $\mathrm{I^-}$，故 $\mathrm{Pb^{2+}}$ 为限量反应物。</p>
+<p><strong>第四步：计算质量。</strong></p>
+$$m=5.00\times10^{-3}\ \mathrm{mol}\times 461\ \mathrm{g/mol}\approx 2.31\ \mathrm{g}$$
+<p>剩余的 $\mathrm{I^-}$ 浓度为 $5.0\ \mathrm{mmol}/100.0\ \mathrm{mL}=0.050$ mol/L。</p>
+<h3 id="解题应用-分离混合离子">解题应用：分离混合离子</h3>
+<p><strong>问题：</strong> 某溶液含有 $\mathrm{Ag^+}$、$\mathrm{Ba^{2+}}$ 和 $\mathrm{Cu^{2+}}$ 的硝酸盐，如何逐一分离？</p>
+<p><strong>思路：</strong> 每一步选择一种只沉淀<strong>一种</strong>目标离子的试剂，加至稍过量后过滤。</p>
+<li>加 $\mathrm{NaCl}$：只有 $\mathrm{Ag^+}$ 沉淀为 $\mathrm{AgCl}$。</li>
+<li>向滤液中加 $\mathrm{Na_2SO_4}$：$\mathrm{Ba^{2+}}$ 沉淀为 $\mathrm{BaSO_4}$。</li>
+<li>再向滤液中加 $\mathrm{NaOH}$：$\mathrm{Cu^{2+}}$ 沉淀为 $\mathrm{Cu(OH)_2}$。</li>
+<p>顺序很重要：若一开始就加 $\mathrm{NaOH}$，$\mathrm{Ag^+}$ 和 $\mathrm{Cu^{2+}}$ 会同时沉淀，无法分开。</p>
+<p><strong>自测：</strong> 能否用 $\mathrm{KNO_3}$ 代替第一步的 $\mathrm{NaCl}$？不能，因为硝酸盐均可溶，不会产生沉淀。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

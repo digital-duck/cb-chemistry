@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>States Of Matter | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="states-of-matter">States Of Matter</h2>
+<p><strong>物态</strong>是物质呈现的不同物理形式。最常见的三种是固态、液态和气态，区别在于能否保持自身的形状和体积。从微观上看，这取决于粒子间吸引力与粒子热运动的相对强弱。</p>
+<p>| 物态 | 形状 | 体积 | 粒子行为 | 可压缩性 | |---|---|---|---|---| | 固态 | 固定 | 固定 | 紧密排列，在固定位置附近振动 | 极小 | | 液态 | 随容器改变 | 固定 | 紧密接触，但可相互滑动 | 很小 | | 气态 | 随容器改变 | 充满整个容器 | 间距大，自由运动 | 显著 |</p>
+<p>物态变化（如熔化、汽化）属于物理变化：分子本身不变，改变的是分子的排列、间距和运动方式。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 比较 18.0 g（1.00 mol）水在三种状态下的体积。已知冰（0 °C）的密度为 $0.917\ \text{g/mL}$，液态水（100 °C）的密度为 $0.958\ \text{g/mL}$，水蒸气处于 100 °C、1.00 atm，可视为理想气体。</p>
+<p><strong>解：</strong> 固体和液体用 $V=m/\rho$：</p>
+$$V_{\text{冰}}=\frac{18.0}{0.917}=19.6\ \text{mL},\qquad V_{\text{水}}=\frac{18.0}{0.958}=18.8\ \text{mL}$$
+<p>气体用理想气体状态方程：</p>
+$$V_{\text{汽}}=\frac{nRT}{P}=\frac{(1.00)(0.08206)(373)}{1.00}=30.6\ \text{L}$$
+<p><strong>解读：</strong> 水汽化后体积扩大约 $1.6\times10^{3}$ 倍，说明气体内部大部分是空隙。另外，冰的体积比液态水大，所以冰能浮在水面上。这是水的特殊性质，多数物质的固态比液态更致密。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 三支密封注射器分别装有铁屑、水和空气，初始读数均为 60 mL。在温度不变的条件下，将压强从 1 atm 增至 2 atm，读数如何变化？</p>
+<p><strong>分析思路：</strong></p>
+<li><strong>判断物态：</strong> 铁屑是固体，水是液体，空气是气体。</li>
+<li><strong>判断粒子间距：</strong> 只有气体粒子间有大量可压缩的空隙。</li>
+<li><strong>选择模型：</strong> 固体和液体的体积近似不变；气体遵循玻意耳定律 $P_1V_1=P_2V_2$。</li>
+$$V_2=\frac{(1)(60)}{2}=30\ \text{mL}$$
+<p><strong>结论：</strong> 空气读数降至约 30 mL；水仍约为 60 mL；铁屑本身的体积也几乎不变。注意，铁屑颗粒之间夹有空气，颗粒堆可能被压得更紧，但这不代表固体铁被明显压缩。解题时要区分“一堆颗粒”的形状、体积与“固体物质”本身的性质。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

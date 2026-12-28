@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weak Base | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="weak-base">Weak Base</h2>
+<p><strong>定义</strong>：弱碱是指在水中只有一部分分子与水反应生成 $\mathrm{OH^-}$ 的碱，大部分分子仍以原来的形式存在。以氨为代表，通式为：</p>
+$$\mathrm{B(aq) + H_2O(l) \rightleftharpoons BH^+(aq) + OH^-(aq)}$$
+<p>双箭头表示这是一个动态平衡。平衡常数称为碱解离常数：</p>
+$$K_b=\frac{[\mathrm{BH^+}][\mathrm{OH^-}]}{[\mathrm{B}]}$$
+<p>水是溶剂，不写入表达式。$K_b$ 越小，碱越弱。注意“弱”与“稀”不同：“弱”描述电离程度，“稀”描述浓度。</p>
+<p><strong>例题</strong>：求 25 °C 下 $0.10\ \mathrm{mol/L}$ 氨水的 pH（$K_b=1.8\times10^{-5}$）。</p>
+<p>设生成的 $[\mathrm{OH^-}]=x$，列出平衡浓度：</p>
+<p>| | $\mathrm{NH_3}$ | $\mathrm{NH_4^+}$ | $\mathrm{OH^-}$ | |---|---|---|---| | 初始 | 0.10 | 0 | 约 0 | | 变化 | $-x$ | $+x$ | $+x$ | | 平衡 | $0.10-x$ | $x$ | $x$ |</p>
+$$\frac{x^2}{0.10-x}=1.8\times10^{-5}$$
+<p>因为 $K_b$ 很小，可近似 $0.10-x\approx0.10$，得 $x\approx1.3\times10^{-3}\ \mathrm{mol/L}$。检验：$x/0.10=1.3\%<5\%$，近似成立。</p>
+<p>于是 $\mathrm{pOH}\approx2.87$，$\mathrm{pH}=14.00-2.87=11.13$。</p>
+<p>这说明约 98.7% 的氨分子并未反应。作为对比，同浓度的强碱 NaOH 的 pH 为 13.00。</p>
+<p><strong>解题应用</strong>：某未知一元弱碱溶液浓度为 $0.20\ \mathrm{mol/L}$，测得 25 °C 时 pH = 11.00。求它的 $K_b$ 和电离百分率。</p>
+<p>思路是从测量值反推平衡浓度：</p>
+<li>$\mathrm{pOH}=14.00-11.00=3.00$，所以 $[\mathrm{OH^-}]=1.0\times10^{-3}\ \mathrm{mol/L}$。</li>
+<li>由化学计量关系，$[\mathrm{BH^+}]=[\mathrm{OH^-}]=1.0\times10^{-3}\ \mathrm{mol/L}$。</li>
+<li>$[\mathrm{B}]=0.20-0.0010=0.199\ \mathrm{mol/L}$。</li>
+<li>$K_b=\dfrac{(1.0\times10^{-3})^2}{0.199}\approx5.0\times10^{-6}$。</li>
+<li>电离百分率 $=\dfrac{1.0\times10^{-3}}{0.20}\times100\%=0.50\%$。</li>
+<p><strong>解题要点</strong>：先判断碱的强弱。强碱可直接由浓度求 $[\mathrm{OH^-}]$；弱碱必须用 $K_b$ 建立平衡关系。使用近似后，务必用 5% 规则检验。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

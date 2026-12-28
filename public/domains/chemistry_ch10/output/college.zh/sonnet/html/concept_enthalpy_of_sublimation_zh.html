@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enthalpy Of Sublimation | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="enthalpy-of-sublimation">Enthalpy Of Sublimation</h2>
+<p><strong>升华焓</strong>（$\Delta H_{\text{sub}}$）是指在恒压下，1 mol 固体不经过液态、直接变为气体时吸收的热量：</p>
+$$\text{X(s)} \rightarrow \text{X(g)}, \qquad \Delta H_{\text{sub}} > 0$$
+<p>升华时，粒子要几乎完全摆脱固体中的分子间作用力（或离子键、金属键等），所以升华总是吸热的。逆过程叫<strong>凝华</strong>，放出等量的热。</p>
+<p>焓是状态函数，只取决于始态和终态。因此由赫斯定律，“固 → 气”可以拆成“固 → 液 → 气”两步：</p>
+$$\Delta H_{\text{sub}} \approx \Delta H_{\text{fus}} + \Delta H_{\text{vap}}$$
+<p>其中 $\Delta H_{\text{fus}}$ 为熔化焓，$\Delta H_{\text{vap}}$ 为汽化焓。三者取同一温度时等式严格成立；若数据来自不同温度，结果只是近似值。</p>
+<h3 id="例题">例题</h3>
+<p>已知 $0\,^\circ\text{C}$ 时，冰的 $\Delta H_{\text{fus}} = 6.01\ \text{kJ/mol}$，水的 $\Delta H_{\text{vap}} = 45.05\ \text{kJ/mol}$。求该温度下冰的升华焓。</p>
+<p><strong>解：</strong></p>
+$$\Delta H_{\text{sub}} = 6.01 + 45.05 = 51.06\ \text{kJ/mol}$$
+<p>注意：不能直接套用常见的 $40.7\ \text{kJ/mol}$，那是水在 $100\,^\circ\text{C}$ 时的汽化焓。</p>
+<h3 id="解题应用-冷冻干燥">解题应用：冷冻干燥</h3>
+<p>冷冻干燥是在低压下让食品中的冰直接升华。某批草莓含冰 $90.0\ \text{g}$，加热板有效供热功率为 $50.0\ \text{W}$。除去全部冰至少需要多长时间？（近似取 $\Delta H_{\text{sub}} = 51.06\ \text{kJ/mol}$）</p>
+<p><strong>第一步：质量换算为物质的量。</strong></p>
+$$n = \frac{90.0\ \text{g}}{18.02\ \text{g/mol}} = 4.99\ \text{mol}$$
+<p><strong>第二步：计算所需热量。</strong></p>
+$$q = n\,\Delta H_{\text{sub}} = 4.99\ \text{mol} \times 51.06\ \text{kJ/mol} \approx 255\ \text{kJ}$$
+<p><strong>第三步：由功率求时间。</strong></p>
+$$t = \frac{q}{P} = \frac{2.55 \times 10^5\ \text{J}}{50.0\ \text{J/s}} = 5.10 \times 10^3\ \text{s} \approx 1.42\ \text{h}$$
+<p>实际耗时通常更长，因为传热和水蒸气逸出都会限制速率。</p>
+<p><strong>自测：</strong> 碘的 $\Delta H_{\text{sub}} = 62.4\ \text{kJ/mol}$，$\Delta H_{\text{fus}} = 15.5\ \text{kJ/mol}$，试估算其汽化焓。（答案：约 $62.4 - 15.5 = 46.9\ \text{kJ/mol}$；两个数据对应的温度不同，故仅为估算。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Theory | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="scientific-theory">Scientific Theory</h2>
+<p><strong>科学理论</strong>（scientific theory）是对自然界某一方面的解释，它有充分证据支持、覆盖面广且可以检验，由许多经过反复验证的假说整合发展而成。日常口语中的"理论"常指猜测，科学中的"理论"则是可信度很高的解释框架。判断时可看四点：</p>
+<li><strong>解释力</strong>：说明现象"为什么"发生、"如何"发生。</li>
+<li><strong>证据充分</strong>：得到多条相互独立的证据支持。</li>
+<li><strong>可检验</strong>：能做出具体预测，且预测有可能被观察推翻（可证伪）。</li>
+<li><strong>可修正</strong>：出现新证据时，可以修改、扩展，甚至被取代。</li>
+<p>理论也不同于定律：<strong>定律</strong>概括"会发生什么"（如孟德尔分离定律），<strong>理论</strong>解释"为什么"（如遗传的染色体学说）。理论不会因证据增多而"升级"为定律。</p>
+<h3 id="例题-细菌致病理论是如何建立的">例题：细菌致病理论是如何建立的</h3>
+<p><strong>现象</strong>：某些疾病能在个体之间传播。</p>
+<li><strong>假说</strong>：特定的微生物引起特定的疾病。</li>
+<li><strong>预测</strong>：若假说成立，患病个体体内应能找到该微生物；将它分离培养后接种到健康的易感宿主，应引起同样的疾病。</li>
+<li><strong>检验</strong>：科赫（Robert Koch）对炭疽杆菌的研究证实了这一预测；巴斯德（Louis Pasteur）等人的实验也提供了独立证据。</li>
+<li><strong>整合</strong>：多种疾病的研究结果相互印证，逐步形成<strong>细菌致病理论</strong>。</li>
+<li><strong>应用与修正</strong>：该理论指导了消毒、疫苗接种和抗生素治疗。后来人们认识到，病毒、朊病毒等也可致病，有些感染者并无症状，理论的内容因此得到扩展和细化。</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：有人说："进化只是一个理论，还没有被证明。"请评价这一说法。</p>
+<p><strong>解题思路</strong>：</p>
+<li><strong>辨析词义</strong>：说话者把"理论"当成了"猜测"，混淆了日常用法与科学用法。</li>
+<li><strong>检查证据</strong>：进化论得到化石记录、比较解剖学、DNA序列比对和细菌耐药性观察等多方面支持。</li>
+<li><strong>检查可检验性</strong>：进化论预测化石应按一定的时间顺序出现。若在寒武纪地层中发现确凿的兔子化石，就会对现有理论构成严重挑战。</li>
+<li><strong>理解"证明"</strong>：自然科学依靠证据不断检验解释，不追求数学式的绝对证明。</li>
+<p><strong>结论</strong>：这一说法不成立。进化论是经过大量检验的科学理论；"可以修正"并不等于"缺乏依据"。</p>
+<p><strong>自测</strong>："这株植物长得慢，可能是因为缺氮。"这是理论还是假说？</p>
+<p><strong>答案</strong>：是假说。它针对一个具体现象提出可检验的解释，尚未经过验证，涉及范围也很窄。可以设置施氮组与不施氮组，在其他条件相同的情况下比较生长量。即使结果支持该假说，它也只是一条经过检验的结论，还不足以称为理论。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

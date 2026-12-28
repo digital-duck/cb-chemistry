@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acid | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="acid">Acid</h2>
+<p><strong>酸</strong>是指溶于水后能产生<strong>水合氢离子</strong>（$\mathrm{H_3O^+}$）的物质。其本质是酸把一个质子（$\mathrm{H^+}$）交给了水分子：</p>
+$$\mathrm{HA(aq) + H_2O(l) \rightleftharpoons H_3O^+(aq) + A^-(aq)}$$
+<p>按电离程度，酸分为两类：</p>
+<li><strong>强酸</strong>在水中几乎完全电离，如 $\mathrm{HCl}$、$\mathrm{HNO_3}$、$\mathrm{HBr}$。</li>
+<li><strong>弱酸</strong>只有一部分电离，存在电离平衡，如醋酸 $\mathrm{CH_3COOH}$。其强弱用酸电离常数 $K_a$ 衡量，$K_a$ 越大，酸性越强。</li>
+<p>溶液的酸性通常用 $\mathrm{pH} = -\log[\mathrm{H_3O^+}]$ 表示，其中浓度单位为 mol/L。25 °C 时，pH 小于 7 的溶液呈酸性。注意，“强弱”描述电离程度，“浓稀”描述溶质的多少，两者不可混淆。</p>
+<h3 id="例题">例题</h3>
+<p><strong>求 $0.010\ \mathrm{mol/L}$ 盐酸的 pH。</strong></p>
+<p>盐酸是强酸，完全电离：</p>
+$$\mathrm{HCl + H_2O \rightarrow H_3O^+ + Cl^-}$$
+<p>因此 $[\mathrm{H_3O^+}] = 0.010\ \mathrm{mol/L}$，$\mathrm{pH} = -\log(0.010) = 2.00$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>求 $0.10\ \mathrm{mol/L}$ 醋酸的 pH（$K_a = 1.8\times10^{-5}$）。</strong></p>
+<p><strong>第一步：判断类型。</strong> 醋酸是弱酸，不能直接把 0.10 当作 $[\mathrm{H_3O^+}]$。</p>
+<p><strong>第二步：列平衡关系。</strong> 设电离出的 $[\mathrm{H_3O^+}] = x$，则 $[\mathrm{CH_3COO^-}] = x$，$[\mathrm{CH_3COOH}] = 0.10 - x$：</p>
+$$K_a = \frac{x^2}{0.10 - x}$$
+<p><strong>第三步：合理近似。</strong> 由于 $K_a$ 很小，可认为 $0.10 - x \approx 0.10$，于是</p>
+$$x \approx \sqrt{(1.8\times10^{-5})(0.10)} = 1.3\times10^{-3}\ \mathrm{mol/L}$$
+<p><strong>第四步：检验并求解。</strong> $x/0.10 = 1.3\%$，小于 5%，近似成立。所以 $\mathrm{pH} \approx 2.87$。</p>
+<p><strong>结果解读：</strong> 同为 $0.10\ \mathrm{mol/L}$，盐酸的 pH 为 1.00，醋酸约为 2.87。pH 每相差 1，$[\mathrm{H_3O^+}]$ 相差 10 倍，可见醋酸溶液中的水合氢离子浓度远低于盐酸。因此，解酸的计算题时，应先判断酸的强弱，再选择方法。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

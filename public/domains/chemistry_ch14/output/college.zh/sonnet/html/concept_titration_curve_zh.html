@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titration Curve | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="titration-curve">Titration Curve</h2>
+<p><strong>滴定曲线</strong>是以溶液 pH 为纵坐标、滴定剂加入体积为横坐标的图像。以强碱滴定弱酸为例，曲线分为四个阶段，解题时应先判断体系处于哪一阶段，再选择算法：</p>
+<li><strong>滴定前</strong>：只有弱酸，按电离平衡计算。</li>
+<li><strong>缓冲区</strong>：弱酸与共轭碱共存，$\mathrm{pH}=\mathrm{p}K_a+\log\dfrac{[\mathrm{A^-}]}{[\mathrm{HA}]}$，曲线平缓。</li>
+<li><strong>化学计量点</strong>：酸恰好被中和，$\mathrm{A^-}$ 水解使 $\mathrm{pH}>7$，其附近曲线陡升（突跃）。</li>
+<li><strong>过量区</strong>：pH 主要由剩余的 $\mathrm{OH^-}$ 决定。</li>
+<h3 id="例题">例题</h3>
+<p>用 0.1000 M NaOH 滴定 25.00 mL 0.1000 M 醋酸（$K_a=1.8\times10^{-5}$，$\mathrm{p}K_a=4.74$）。</p>
+<p>| NaOH 体积 | 计算要点 | pH | |---|---|---| | 0 mL | $[\mathrm{H^+}]\approx\sqrt{K_ac}$ | 2.87 | | 12.50 mL（半计量点） | $[\mathrm{A^-}]=[\mathrm{HA}]$ | 4.74 | | 25.00 mL（计量点） | $[\mathrm{A^-}]=0.0500$ M，$[\mathrm{OH^-}]\approx\sqrt{K_bc}$ | 8.72 | | 26.00 mL | $[\mathrm{OH^-}]=\dfrac{0.100\ \mathrm{mmol}}{51.00\ \mathrm{mL}}$ | 11.29 |</p>
+<p><strong>指示剂选择</strong>：变色范围应落在突跃区内。酚酞（pH 8.2–10.0）合适；甲基橙（pH 3.1–4.4）在加入约 8 mL 时就已基本变色完毕，会严重低估酸量。</p>
+<h3 id="解题应用-鉴定未知酸">解题应用：鉴定未知酸</h3>
+<p><strong>问题</strong>：0.2500 g 某一元弱酸溶于水，用 0.1000 M NaOH 滴定。曲线显示计量点在 20.47 mL，加入 10.24 mL 时 pH = 4.20。求该酸的摩尔质量和 $K_a$。</p>
+<p><strong>思路与解答</strong>：</p>
+<li>计量点给出<strong>物质的量</strong>：$n=0.1000\times0.02047=2.047\times10^{-3}$ mol，故 $M=0.2500/n\approx122.1$ g/mol。</li>
+<li>半计量点给出<strong>酸的强度</strong>：$\mathrm{p}K_a=4.20$，故 $K_a=6.3\times10^{-5}$。</li>
+<li>两项数据均与苯甲酸吻合。</li>
+<p><strong>自测</strong>：若改用 0.1000 M 盐酸（强酸）代替上述醋酸，曲线有何不同？起点更低（pH = 1.00），没有以 $\mathrm{p}K_a$ 为中心的缓冲区，计量点 pH = 7.00（25 °C），突跃范围更宽。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

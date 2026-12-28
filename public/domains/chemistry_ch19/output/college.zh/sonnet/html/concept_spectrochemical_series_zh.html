@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spectrochemical Series | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spectrochemical-series">Spectrochemical Series</h2>
+<p><strong>光谱化学序列</strong>（spectrochemical series）是按配体引起的晶体场分裂能大小排列的顺序。在八面体配合物中，金属的五个 d 轨道分裂为能量较低的 $t_{2g}$ 和能量较高的 $e_g$ 两组，能量差记为 $\Delta_{oct}$。常见配体的顺序为：</p>
+$$\mathrm{I^- < Br^- < Cl^- < F^- < OH^- < H_2O < NH_3 < en < NO_2^- < CN^- \lesssim CO}$$
+<p>左端是<strong>弱场配体</strong>（$\Delta_{oct}$ 小），右端是<strong>强场配体</strong>（$\Delta_{oct}$ 大）。这一序列由光谱实验总结得出。单纯的点电荷模型无法解释它（例如中性的 CO 强于带负电的卤离子），需要考虑 π 成键：π 给体（如卤离子）使 $\Delta_{oct}$ 减小，π 受体（如 CO、CN⁻）使 $\Delta_{oct}$ 增大。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问：</strong> $[\mathrm{Fe(H_2O)_6}]^{2+}$ 和 $[\mathrm{Fe(CN)_6}]^{4-}$ 各有几个未成对电子？</p>
+<p><strong>解：</strong> 两者的中心离子都是 $\mathrm{Fe^{2+}}$（$d^6$）。需要比较 $\Delta_{oct}$ 与电子成对能 $P$（此处约 $17{,}600\ \mathrm{cm^{-1}}$）。</p>
+<li>H₂O 场较弱，$\Delta_{oct}\approx 10{,}400\ \mathrm{cm^{-1}} < P$。电子宁可进入 $e_g$ 也不成对，构型为 $t_{2g}^4e_g^2$，是<strong>高自旋</strong>，有 4 个未成对电子，顺磁性。</li>
+<li>CN⁻ 场很强，$\Delta_{oct}\approx 33{,}000\ \mathrm{cm^{-1}} > P$。构型为 $t_{2g}^6e_g^0$，是<strong>低自旋</strong>，没有未成对电子，抗磁性。</li>
+<h3 id="解题应用-预测吸收波长">解题应用：预测吸收波长</h3>
+<p><strong>问：</strong> 将 $[\mathrm{Cr(NH_3)_6}]^{3+}$、$[\mathrm{CrCl_6}]^{3-}$、$[\mathrm{Cr(CN)_6}]^{3-}$ 按最低能量 d–d 吸收带的波长从长到短排列。</p>
+<p><strong>思路：</strong></p>
+<li>确认金属和氧化态相同（均为 $\mathrm{Cr^{3+}}$），这样才能只比较配体。</li>
+<li>查序列得 $\Delta_{oct}$：Cl⁻ < NH₃ < CN⁻。</li>
+<li>由 $\Delta_{oct}=hc/\lambda$ 可知，波长与分裂能成反比。</li>
+<p><strong>答案：</strong> $[\mathrm{CrCl_6}]^{3-} > [\mathrm{Cr(NH_3)_6}]^{3+} > [\mathrm{Cr(CN)_6}]^{3-}$</p>
+<p><strong>检验：</strong> 三者的 $\Delta_{oct}$ 约为 13,200、21,600、26,600 cm⁻¹，对应 $\lambda=1/\tilde{\nu}$ 约为 758、463、376 nm，与预测一致。</p>
+<p><strong>注意：</strong> 该序列只决定配体的相对强弱。金属氧化态越高，$\Delta_{oct}$ 通常越大；同族中由 3d 到 4d、5d 金属，$\Delta_{oct}$ 也增大。因此比较不同金属的配合物时，不能只看配体。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

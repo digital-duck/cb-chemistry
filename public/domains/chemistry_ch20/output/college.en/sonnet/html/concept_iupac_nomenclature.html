@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iupac Nomenclature | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="iupac-nomenclature">Iupac Nomenclature</h2>
+<p><strong>IUPAC nomenclature</strong> is the naming system of the International Union of Pure and Applied Chemistry. It gives an organic compound a name from which you can draw its structure. For branched alkanes, a name has three parts: <strong>substituents</strong> (side groups, with position numbers), a <strong>parent chain</strong> root, and a <strong>suffix</strong> (<em>-ane</em>).</p>
+<p>Apply these rules in order:</p>
+<li><strong>Find the parent chain</strong>, the longest continuous carbon chain, even if it bends on the page. If two chains tie, choose the one with more substituents.</li>
+<li><strong>Number the chain</strong> from the end that gives the lower position number (<strong>locant</strong>) at the first point of difference.</li>
+<li><strong>Name the substituents</strong>, such as methyl ($\text{–CH}_3$) and ethyl ($\text{–CH}_2\text{CH}_3$).</li>
+<li><strong>Assemble the name</strong>, listing substituents alphabetically. Prefixes such as <em>di-</em> and <em>tri-</em> show repeats but are ignored when alphabetizing. Use commas between numbers and hyphens between numbers and words.</li>
+<h3 id="worked-example">Worked example</h3>
+<p>Name $\text{CH}_3\text{CH(CH}_3)\text{CH}_2\text{CH(CH}_2\text{CH}_3)\text{CH}_2\text{CH}_3$.</p>
+<li><strong>Parent chain:</strong> The longest chain has six carbons, so the parent is <em>hexane</em>.</li>
+<li><strong>Numbering:</strong> From the left, the substituents are at carbons 2 and 4. From the right, they are at 3 and 5. Number from the left.</li>
+<li><strong>Substituents:</strong> There is a methyl group at C2 and an ethyl group at C4.</li>
+<li><strong>Name:</strong> <em>Ethyl</em> comes before <em>methyl</em> alphabetically, giving <strong>4-ethyl-2-methylhexane</strong>.</li>
+<p>As a check, the name accounts for $6 + 2 + 1 = 9$ carbons, matching the formula $\text{C}_9\text{H}_{20}$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A student names a compound "2-ethyl-4-methylpentane." Is this correct?</p>
+<p><strong>Strategy:</strong> Draw exactly what the name says, then name the structure again from scratch.</p>
+<p>The drawing is $\text{CH}_3\text{CH(CH}_2\text{CH}_3)\text{CH}_2\text{CH(CH}_3)\text{CH}_3$. Starting at the end of the ethyl branch and continuing through the backbone gives <strong>six</strong> carbons, not five. The parent is therefore hexane, and the former "ethyl" group is partly in the main chain. Two methyl groups remain, at C2 and C4, so the correct name is <strong>2,4-dimethylhexane</strong>.</p>
+<p><strong>Try it:</strong> Should $(\text{CH}_3)_3\text{CCH}_2\text{CH(CH}_3)_2$ be numbered to give 2,2,4- or 2,4,4-trimethylpentane?</p>
+<p><strong>Solution:</strong> Compare the locants one at a time. Both begin with 2, but the second numbers are 2 and 4. The lower one wins, so the name is <strong>2,2,4-trimethylpentane</strong>, the "isooctane" used as a reference for gasoline octane ratings.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

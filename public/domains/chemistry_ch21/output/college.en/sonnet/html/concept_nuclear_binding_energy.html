@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,24 +43,24 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="nuclear-binding-energy">Nuclear Binding Energy</h2>
-<p>An atomic nucleus weighs slightly less than the sum of its individual protons and neutrons. This missing mass, called the <strong>mass defect</strong> $\Delta m$, is not an accounting error — it has been converted into the energy that holds the nucleus together, via Einstein's relation $E = \Delta m \, c^2$. That energy, the <strong>nuclear binding energy</strong> $E_b$, is the amount you would need to supply to tear the nucleus apart into separate, unbound nucleons.</p>
-<p>For a nucleus with $Z$ protons and $N$ neutrons (mass number $A = Z + N$), the mass defect is:</p>
-$$
-\Delta m = \left[ Z m_p + N m_n \right] - M_{\text{nucleus}}
-$$
-<p>and $E_b = \Delta m \, c^2$.</p>
-<p><strong>Worked example.</strong> Consider helium-4 ($^4\text{He}$), with $Z=2$, $N=2$. Using $m_p = 1.007276$ u, $m_n = 1.008665$ u, and the measured nuclear mass $M = 4.001506$ u:</p>
-$$
-\Delta m = 2(1.007276) + 2(1.008665) - 4.001506 = 0.030376 \text{ u}
-$$
-<p>Since $1$ u corresponds to $931.5$ MeV, the binding energy is:</p>
-$$
-E_b = 0.030376 \times 931.5 \text{ MeV} \approx 28.3 \text{ MeV}
-$$
-<p><strong>Problem-solving application.</strong> The same calculation lets you predict whether a nuclear reaction releases or absorbs energy: find the total binding energy of the reactants, find the total binding energy of the products, and take the difference. If the products are more tightly bound (larger total $E_b$), the reaction releases energy — the "missing" mass has been converted into that energy.</p>
-<p>Take the fusion reaction $^2\text{H} + {}^3\text{H} \rightarrow {}^4\text{He} + n$ (deuterium plus tritium fusing into helium-4 plus a neutron), the reaction that powers the sun and experimental fusion reactors. Using known nuclear masses, the mass defect between reactants and products works out to about $0.0189$ u, corresponding to a released energy of $0.0189 \times 931.5 \approx 17.6$ MeV. That single reaction is why fusion is pursued as a power source: a tiny amount of mass converts into a large amount of energy, following exactly the same $\Delta m \to E_b$ bookkeeping as the helium-4 example above — just applied to a full reaction rather than a single nucleus.</p>
+<p><strong>Nuclear binding energy</strong> ($E_b$) is the energy released when free protons and neutrons combine into a nucleus. Equivalently, it is the energy you must supply to pull that nucleus completely apart. It exists because neighboring protons and neutrons attract each other strongly at very short range, and in stable nuclei this attraction outweighs the electrical repulsion between protons.</p>
+<p>You can find $E_b$ by weighing. A nucleus has <em>less</em> mass than its separated parts, and by Einstein's $E = mc^2$, that missing mass corresponds to the released energy:</p>
+$$E_b = (Z\,m_{\mathrm H} + N\,m_n - m_{\text{atom}})\,c^2$$
+<p>Here $Z$ is the number of protons and $N$ the number of neutrons. Using the hydrogen-atom mass $m_{\mathrm H}$ with the measured atomic mass makes the electron masses cancel. A convenient conversion is $1\ \text{u} \cdot c^2 = 931.5\ \text{MeV}$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the binding energy of helium-4 ($Z=2$, $N=2$), given $m_{\mathrm H} = 1.007825$ u, $m_n = 1.008665$ u, and $m_{\text{He}} = 4.002602$ u.</p>
+<li>Mass of the parts: $2(1.007825) + 2(1.008665) = 4.032980$ u</li>
+<li>Missing mass: $4.032980 - 4.002602 = 0.030378$ u</li>
+<li>Binding energy: $E_b = 0.030378 \times 931.5 = 28.30$ MeV</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Does joining two deuterium (hydrogen-2) nuclei into helium-4 release energy? Each deuterium nucleus has $E_b = 2.22$ MeV.</p>
+<p><strong>Strategy:</strong> The numbers of protons and neutrons are unchanged, so the energy released equals the <em>gain</em> in total binding energy:</p>
+$$28.30 - 2(2.22) = 23.86\ \text{MeV}$$
+<p>The gain is positive, so energy is released. The product is more tightly bound than the starting nuclei.</p>
+<p><strong>Generalizing:</strong> To compare stability, divide $E_b$ by the total number of protons and neutrons. For helium-4, this gives $28.30 / 4 = 7.07$ MeV per particle. This value rises steeply among light nuclei (with local peaks such as helium-4), reaches a maximum of about 8.8 MeV near iron and nickel, then slowly declines. Uranium-235, at about 7.6 MeV per particle, has far more total binding energy than iron-56 but is less tightly bound per particle. Thus joining light nuclei (<strong>fusion</strong>) and splitting very heavy ones (<strong>fission</strong>) can both release energy, because each moves protons and neutrons toward the peak.</p>
+<p><strong>Common pitfall:</strong> Binding energy is not energy stored inside the nucleus and waiting to escape. It is energy the nucleus has already given up, so a <em>larger</em> binding energy per particle means a <em>lower-energy</em>, more stable arrangement.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

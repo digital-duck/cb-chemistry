@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="radiometric-dating">Radiometric Dating</h2>
-<p>Radiometric dating determines the age of a material by measuring the ratio of a radioactive "parent" isotope to its stable "daughter" isotope. Radioactive decay is a random process at the level of individual atoms, but for a large sample it follows a precise exponential law: the number of parent atoms remaining after time $t$ is</p>
-$$N(t) = N_0 e^{-\lambda t}$$
-<p>where $N_0$ is the initial quantity, and $\lambda$ is the decay constant specific to the isotope. This exponential behavior is not an approximation chosen for convenience — it follows from the fact that each atom has the same constant probability of decaying per unit time, independent of the atom's age or its neighbors. The half-life, $t_{1/2} = \ln 2 / \lambda$, is the time for half of the parent atoms to decay, and is the quantity usually reported for a given isotope (e.g., $5{,}730$ years for carbon-14).</p>
-<p><strong>Worked example.</strong> Suppose a fossil contains 12.5% of the carbon-14 found in living tissue. Since $12.5\% = (1/2)^3$, three half-lives have elapsed: $t = 3 \times 5{,}730 = 17{,}190$ years. More generally, solving $N/N_0 = e^{-\lambda t}$ for $t$ gives</p>
-$$t = \frac{\ln(N_0/N)}{\lambda} = \frac{t_{1/2}}{\ln 2}\ln\!\left(\frac{N_0}{N}\right).$$
-<p>For a remaining fraction of 30%, $t = \dfrac{5{,}730}{\ln 2}\ln(1/0.30) \approx 9{,}950$ years.</p>
-<p><strong>Problem-solving application.</strong> In practice, scientists rarely know $N_0$ directly; instead they measure the present ratio of parent to daughter isotope, since every decayed parent atom becomes one daughter atom. If $P$ is the parent count and $D$ is the accumulated daughter count today, then $N_0 = P + D$ and $N = P$, so</p>
-$$t = \frac{t_{1/2}}{\ln 2}\ln\!\left(\frac{P+D}{P}\right) = \frac{t_{1/2}}{\ln 2}\ln\!\left(1+\frac{D}{P}\right).$$
-<p>This form is what geologists actually use in the field: measure the parent-to-daughter ratio in a rock sample, plug in the known half-life for that isotope pair (e.g., uranium-238 to lead-206, half-life 4.5 billion years), and solve for $t$. Choosing the right isotope pair for the timescale in question — carbon-14 for organic material under ~50,000 years old, uranium-lead for rocks billions of years old — is itself a key problem-solving skill, since a pair with too short a half-life will show essentially zero parent atoms remaining, while one with too long a half-life will show no measurable decay at all.</p>
+<p><strong>Radiometric dating</strong> determines the age of a material from the decay of a radioactive <strong>parent</strong> nuclide into a <strong>daughter</strong> product. Each radioactive nuclide has a characteristic <strong>half-life</strong>, $t_{1/2}$, the time for half of the parent atoms in a sample to decay. For geological dating, this rate is effectively unaffected by temperature, pressure, or chemical bonding.</p>
+<p>The number of parent atoms remaining after time $t$ is</p>
+$$N = N_0\left(\tfrac{1}{2}\right)^{t/t_{1/2}} = N_0e^{-\lambda t}, \qquad \lambda = \frac{\ln 2}{t_{1/2}}$$
+<p>If there was no daughter at the start, and no parent or daughter has since entered or left the sample, then $N_0 = N + D$, where $D$ is the number of daughter atoms. Solving for age gives</p>
+$$t = \frac{1}{\lambda}\ln\left(1 + \frac{D}{N}\right)$$
+<p>The "clock" starts when the system closes, for example when a mineral crystallizes and cools enough to trap its atoms.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Zircon crystals take in uranium but very little lead when they form. A zircon has 0.500 atoms of $^{206}\text{Pb}$ for every atom of $^{238}\text{U}$. The half-life of $^{238}\text{U}$, which decays through a series of intermediates to $^{206}\text{Pb}$, is $4.47 \times 10^9$ years. How old is the crystal?</p>
+<li><strong>Find the decay constant:</strong> $\lambda = 0.693 / (4.47 \times 10^9) = 1.55 \times 10^{-10}\ \text{yr}^{-1}$</li>
+<li><strong>Substitute:</strong> $t = \ln(1.500) / \lambda$</li>
+<li><strong>Solve:</strong> $t \approx 2.61 \times 10^9$ years</li>
+<p><strong>Check:</strong> At one half-life, $D/N$ would equal 1. Our ratio is less than 1, so the age should be less than 4.47 billion years, as it is.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Charcoal from an ancient hearth retains 30.0% of the $^{14}\text{C}$ level of living wood. How long ago did the wood die?</p>
+<p><strong>Choose the method.</strong> Carbon-14 decays to nitrogen gas, which is not retained in a measurable, distinguishable way. Instead of $D/N$, we compare the remaining parent with its assumed starting level. With $t_{1/2} = 5730$ years:</p>
+$$t = \frac{5730}{\ln 2}\ln\left(\frac{1}{0.300}\right) \approx 9950 \text{ years}$$
+<p>Professional labs then calibrate this value against tree rings and other records, because atmospheric $^{14}\text{C}$ has varied over time.</p>
+<p><strong>Match the clock to the question.</strong> Could you use $^{14}\text{C}$ on a 66-million-year-old dinosaur fossil? No: more than 11,000 half-lives have passed, leaving no detectable original $^{14}\text{C}$. Geologists instead date volcanic layers above and below the fossil using longer-lived systems such as uranium–lead.</p>
+<p><strong>Test your assumptions.</strong> If the zircon above had lost some lead during later heating, would 2.61 billion years be too old or too young? Lost lead lowers $D/N$, so the calculated age would be <strong>too young</strong>.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

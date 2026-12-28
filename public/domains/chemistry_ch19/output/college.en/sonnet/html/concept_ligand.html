@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="ligand">Ligand</h2>
-<p>A ligand is an ion or molecule that binds to a central metal atom or ion by donating a pair of electrons, forming a coordination complex. The metal acts as an electron-pair acceptor (a Lewis acid), and the ligand acts as an electron-pair donor (a Lewis base). Ligands range from simple ions like chloride ($\text{Cl}^-$) and small molecules like water and ammonia to large organic structures. A ligand's "denticity" describes how many donor atoms it uses to bind a single metal center: a monodentate ligand (e.g., $\text{NH}_3$) binds through one atom, while a polydentate ligand binds through several, wrapping around the metal like a claw — hence the term "chelate" (from the Greek for claw).</p>
-<p><strong>Worked example.</strong> Consider the complex $[\text{Cu}(\text{NH}_3)_4]^{2+}$. Here, $\text{Cu}^{2+}$ is the central metal ion, and four $\text{NH}_3$ molecules are monodentate ligands, each donating a lone pair from nitrogen to the copper ion. The overall charge of the complex is the sum of the metal's charge and the ligands' charges: $+2 + 4(0) = +2$, consistent with the bracketed charge. Now compare this to $[\text{Cu}(\text{EDTA})]^{2-}$, where EDTA (ethylenediaminetetraacetate) is a hexadentate ligand — it wraps around the same copper ion using six donor atoms instead of four separate molecules. This single-ligand, multi-point attachment is the chelate effect, and it makes EDTA far more effective at sequestering metal ions than four separate ammonia molecules, because releasing the metal would require breaking all six bonds simultaneously rather than one at a time.</p>
-<p><strong>Problem-solving application.</strong> Chelating ligands like EDTA are used industrially and medically to remove toxic metals from solution — for example, treating lead poisoning by administering a chelator that binds $\text{Pb}^{2+}$ more strongly than the body's own biomolecules do, allowing the complex to be excreted safely. When designing or evaluating a chelation therapy, the key questions are: how many donor atoms does the ligand offer, do their spatial arrangement match the metal's preferred geometry, and is the resulting complex thermodynamically stable enough to outcompete the metal's other binding partners in the body.</p>
+<p>A <strong>ligand</strong> is an ion or molecule that acts as a Lewis base, donating an electron pair to a central metal atom or ion to form a <strong>coordinate covalent bond</strong>. The metal acts as the Lewis acid. The metal together with its attached ligands is a <strong>complex ion</strong> (if charged), written inside square brackets, as in $[\text{Cu(NH}_3)_4]^{2+}$.</p>
+<p>To serve as a ligand, a species needs at least one lone pair to donate. Ligands may be neutral ($\text{H}_2\text{O}$, $\text{NH}_3$, $\text{CO}$) or anionic ($\text{Cl}^-$, $\text{CN}^-$, $\text{OH}^-$). They are classified by <strong>denticity</strong>, the number of donor atoms one ligand uses to bind the same metal:</p>
+<li><strong>Monodentate:</strong> one donor atom ($\text{NH}_3$, $\text{Cl}^-$)</li>
+<li><strong>Bidentate:</strong> two donor atoms (ethylenediamine, "en"; oxalate, $\text{C}_2\text{O}_4^{2-}$)</li>
+<li><strong>Polydentate:</strong> several donor atoms (EDTA$^{4-}$ can use six)</li>
+<p>Ligands with two or more donor atoms are called <strong>chelating agents</strong>. The <strong>coordination number</strong> of the metal is the number of donor atoms bonded to it, which is not necessarily the number of ligands.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>For $[\text{Co(en)}_2\text{Cl}_2]^+$, find the coordination number and the oxidation state of cobalt.</strong></p>
+<li><strong>Identify the ligands.</strong> There are two neutral en ligands and two $\text{Cl}^-$ ligands.</li>
+<li><strong>Count donor atoms.</strong> Each en is bidentate, so $(2 \times 2) + (2 \times 1) = 6$. The coordination number is 6, even though there are only four ligands.</li>
+<li><strong>Balance the charge.</strong> Let $x$ be cobalt's oxidation state: $x + 2(0) + 2(-1) = +1$, so $x = +3$.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Silver chloride is nearly insoluble in water, yet it dissolves in aqueous ammonia. Why?</strong></p>
+<p>A small amount of solid is always in equilibrium with its ions:</p>
+$$\text{AgCl}(s) \rightleftharpoons \text{Ag}^+(aq) + \text{Cl}^-(aq)$$
+<p>Ammonia has a lone pair on nitrogen, so it can act as a ligand toward $\text{Ag}^+$:</p>
+$$\text{Ag}^+(aq) + 2\,\text{NH}_3(aq) \rightleftharpoons [\text{Ag(NH}_3)_2]^+(aq)$$
+<p>This complex is very stable (formation constant $K_f \approx 1.7 \times 10^7$), so it removes most free $\text{Ag}^+$. By Le Châtelier's principle, more $\text{AgCl}$ dissolves to replace it. The net reaction is:</p>
+$$\text{AgCl}(s) + 2\,\text{NH}_3(aq) \rightleftharpoons [\text{Ag(NH}_3)_2]^+(aq) + \text{Cl}^-(aq)$$
+<p><strong>Strategy to reuse:</strong> when a metal compound behaves unexpectedly, look for potential ligands, write the complex-formation equilibrium, and ask how it changes the concentration of free metal ion.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

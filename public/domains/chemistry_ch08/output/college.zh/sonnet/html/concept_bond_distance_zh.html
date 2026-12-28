@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bond Distance | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="bond-distance">Bond Distance</h2>
+<p><strong>定义</strong>：键长（bond distance，也称键距）是成键两原子的势能达到最低时的核间距 $r_0$。两原子靠近时，原子核与对方电子之间的吸引使体系能量降低；距离过近时，核与核之间的排斥以及内层电子云重叠引起的排斥使能量急剧升高。两种作用平衡处即为势能曲线的谷底，此处原子所受净力为零。例如 $\mathrm{H_2}$ 的键长约为 74 pm，键能约为 436 kJ/mol。实际分子在不停振动，因此实验测得的键长是核间距的某种平均值。</p>
+<p>判断键长大小主要看两点：</p>
+<li><strong>原子半径</strong>：半径越大，键越长。</li>
+<li><strong>键级</strong>：同样两种元素之间，键级越高，共用电子越多，键越短（单键 > 双键 > 三键）。</li>
+<p><strong>例题</strong>：用共价半径估算 $\mathrm{H{-}Cl}$ 键长。已知 $r_\mathrm{H}=31$ pm，$r_\mathrm{Cl}=102$ pm。</p>
+<p><strong>解</strong>：</p>
+$$d_{\mathrm{H-Cl}} \approx r_\mathrm{H}+r_\mathrm{Cl}=31+102=133\ \text{pm}$$
+<p>实验值约为 127 pm。估算值偏大，一个重要原因是 H 与 Cl 电负性不同，键的极性带来额外吸引，使键缩短。可见半径加和法适合快速估计，但不能代替实测数据。</p>
+<p><strong>解题应用</strong>：将 $\mathrm{CO}$、$\mathrm{CO_2}$、$\mathrm{CO_3^{2-}}$ 中的碳氧键按键长从短到长排序。</p>
+<p><strong>思路</strong>：三者都是 C 与 O 成键，原子半径因素相同，只需比较键级。</p>
+<li>$\mathrm{CO}$：路易斯结构为三键，键级为 3。</li>
+<li>$\mathrm{CO_2}$：两个双键，键级为 2。</li>
+<li>$\mathrm{CO_3^{2-}}$：三个共振式中，4 对成键电子平均分配到 3 个碳氧位置，键级为 $4/3$。</li>
+<p>因此键长顺序为 $\mathrm{CO} < \mathrm{CO_2} < \mathrm{CO_3^{2-}}$，与实验值（约 113、116、129 pm）一致。注意，碳酸根的三个碳氧键<strong>长度完全相等</strong>，而不是“一短两长”，这正是电子离域的实验证据。</p>
+<p><strong>自测</strong>：比较 $\mathrm{HF}$、$\mathrm{HCl}$、$\mathrm{HBr}$ 的键长并说明理由。（答案：$\mathrm{HF}<\mathrm{HCl}<\mathrm{HBr}$，因为卤素原子半径依次增大。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

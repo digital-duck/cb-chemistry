@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electron Capture | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electron-capture">Electron Capture</h2>
+<p><strong>电子俘获</strong>（electron capture, EC）是一种放射性衰变：原子核俘获一个自身原子的内层电子（最常见的是K层），使一个质子转变为中子，并放出一个电子中微子：</p>
+$$p + e^- \rightarrow n + \nu_e$$
+$$^{A}_{Z}\text{X} + e^- \rightarrow {}^{A}_{Z-1}\text{Y} + \nu_e$$
+<p>因此<strong>原子序数减1，质量数不变</strong>。俘获后内层留下空位，外层电子跃入填补，释放出子体元素的特征X射线，或将能量交给另一个电子使其射出（俄歇电子）。注意，X射线来自电子层的重排，而不是直接来自原子核。</p>
+<p>电子俘获常见于质子相对过多的核素，它与正电子（$\beta^+$）衰变的产物核相同。区别在于能量要求：设母体与子体的<strong>原子</strong>质量差对应能量 $\Delta E$，电子俘获要求 $\Delta E$ 大于被俘电子的结合能，而 $\beta^+$ 衰变要求 $\Delta E > 2m_ec^2 = 1.022\ \text{MeV}$。</p>
+<h3 id="例题">例题</h3>
+<p>写出 $^{7}\text{Be}$ 的衰变方程，并判断它能否发生 $\beta^+$ 衰变。已知原子质量：$^{7}\text{Be}$ 为 $7.016929\ \text{u}$，$^{7}\text{Li}$ 为 $7.016003\ \text{u}$。</p>
+<p><strong>解：</strong> 铍的 $Z=4$，俘获电子后 $Z=3$，即锂：</p>
+$$^{7}_{4}\text{Be} + e^- \rightarrow {}^{7}_{3}\text{Li} + \nu_e$$
+<p>能量差为</p>
+$$\Delta E = (7.016929 - 7.016003)\times 931.5\ \text{MeV} \approx 0.863\ \text{MeV}$$
+<p>它远大于铍的电子结合能（约百电子伏量级），但小于 $1.022\ \text{MeV}$。所以 $^{7}\text{Be}$ <strong>只能通过电子俘获衰变</strong>，不能发射正电子。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> $^{55}\text{Fe}$（半衰期约 $2.74$ 年）经电子俘获衰变，常用作X射线源。（1）探测到的特征X射线属于哪种元素？（2）经过 $8.22$ 年，源的活度还剩多少？</p>
+<p><strong>分析与解答：</strong></p>
+<li>铁的 $Z=26$，俘获后 $Z=25$，子体是 $^{55}\text{Mn}$。空位在衰变后的原子中被填补，所以X射线是<strong>锰</strong>的特征X射线（K$\alpha$ 约 $5.9\ \text{keV}$），而不是铁的。</li>
+<li>经过的半衰期数为 $n = 8.22/2.74 = 3$，故</li>
+$$\frac{A}{A_0} = \left(\frac{1}{2}\right)^3 = \frac{1}{8}$$
+<p>即活度降为初始值的 $12.5\%$。</p>
+<p><strong>解题要点：</strong> 先用电荷数和质量数守恒确定子核，再用子体元素判断X射线来源；比较衰变方式时，用原子质量差对照 $1.022\ \text{MeV}$ 这一门槛。</p>
+<p><strong>进一步思考：</strong> 由于电子俘获依赖原子核处的电子密度，化学环境能使 $^{7}\text{Be}$ 的半衰期发生微小变化。如果 $^{7}\text{Be}$ 原子的电子被全部剥离，它还能按这种方式衰变吗？（不能，因为没有可俘获的束缚电子。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

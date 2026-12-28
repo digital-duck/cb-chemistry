@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metal Extraction | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="metal-extraction">Metal Extraction</h2>
+<p><strong>金属提取</strong>（冶金）是从矿石中分离并纯化金属的过程，通常分为三个阶段：</p>
+<li><strong>预处理</strong>：先将矿石粉碎，再通过浮选等方法除去脉石（无用的岩石杂质），必要时经焙烧把硫化物转为氧化物。</li>
+<li><strong>冶炼</strong>：在高温下用还原剂把化合态金属还原为单质。从电子角度看，即 $\mathrm{M}^{n+} + n\,e^- \rightarrow \mathrm{M}$。</li>
+<li><strong>精炼</strong>：除去粗金属中的残余杂质，常用氧化法或电解法。</li>
+<p>具体路线取决于金属的活泼性和矿石类型：</p>
+<p>| 金属 | 常见矿石 | 预处理 | 冶炼 | 精炼 | |---|---|---|---|---| | 铁 | 赤铁矿 $\mathrm{Fe_2O_3}$ | 粉碎、富集 | 高炉中用 CO 还原 | 吹氧炼钢 | | 铜 | 黄铜矿 $\mathrm{CuFeS_2}$ | 浮选、焙烧 | 造锍后吹炼 | 电解精炼 | | 银 | 辉银矿 $\mathrm{Ag_2S}$ | 粉碎、浮选 | 氰化浸出、锌置换（湿法，代替高温冶炼） | 电解精炼 |</p>
+<pre class="mermaid">flowchart LR
+    A["矿石"] --> B["预处理：粉碎、浮选、焙烧"]
+    B --> C["冶炼：还原得到粗金属"]
+    C --> D["精炼：除去杂质"]
+    D --> E["纯金属"]</pre>
+<p><em>金属提取的三阶段流程。</em></p>
+<h3 id="例题">例题</h3>
+<p><strong>问题</strong>：某赤铁矿石含 $\mathrm{Fe_2O_3}$ 80.0%（质量分数）。1.00 吨该矿石理论上可炼出多少铁？</p>
+<p><strong>解</strong>：高炉中的主要反应为</p>
+$$\mathrm{Fe_2O_3 + 3CO \rightarrow 2Fe + 3CO_2}$$
+<p>矿石中 $\mathrm{Fe_2O_3}$ 的质量为 $1000 \times 0.800 = 800\ \mathrm{kg}$。其摩尔质量为 $159.7\ \mathrm{g/mol}$，铁为 $55.85\ \mathrm{g/mol}$，故</p>
+$$m(\mathrm{Fe}) = 800 \times \frac{2 \times 55.85}{159.7} \approx 560\ \mathrm{kg}$$
+<p>实际产量会因还原不完全和炉渣带走铁而偏低。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>情境</strong>：用电解法精炼粗铜，粗铜含锌、铁、银、金杂质。以 $10.0\ \mathrm{A}$ 电流通电 $2.00$ 小时，阴极最多析出多少铜？杂质去向如何？</p>
+<p><strong>思路</strong>：粗铜作阳极，纯铜作阴极，电解液为酸化的 $\mathrm{CuSO_4}$ 溶液。</p>
+<p><strong>第一步：计算电子的物质的量。</strong></p>
+$$n(e^-) = \frac{It}{F} = \frac{10.0 \times 7200}{96485} \approx 0.746\ \mathrm{mol}$$
+<p><strong>第二步：由 $\mathrm{Cu^{2+}} + 2e^- \rightarrow \mathrm{Cu}$ 求质量。</strong></p>
+$$m = \frac{0.746}{2} \times 63.55 \approx 23.7\ \mathrm{g}$$
+<p><strong>第三步：按活泼性判断杂质去向。</strong> 锌、铁比铜易氧化，会溶入溶液，但在受控电压下不易在阴极析出；银、金比铜难氧化，不溶解，沉为<strong>阳极泥</strong>，可进一步回收。</p>
+<p><strong>迁移要点</strong>：遇到提取问题，先问“金属以什么形态存在”，再问“用什么提供电子”，最后问“杂质比目标金属更活泼还是更不活泼”。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

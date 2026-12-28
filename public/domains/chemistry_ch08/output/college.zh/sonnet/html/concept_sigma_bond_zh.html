@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sigma Bond | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sigma-bond">Sigma Bond</h2>
+<p><strong>σ键</strong>（sigma键）是原子轨道沿两原子核连线（键轴）方向“头碰头”重叠形成的共价键，电子密度集中在键轴上。常见的重叠方式有 s–s（如 $\mathrm{H_2}$）、s–p（如 $\mathrm{HCl}$）和 p–p（如 $\mathrm{Cl_2}$），杂化轨道（$sp$、$sp^2$、$sp^3$）也可以形成σ键。</p>
+<p>σ键有两个重要性质：</p>
+<li><strong>轴对称</strong>：电子云绕键轴旋转后形状不变，因此单键两端的基团通常可以相对旋转。</li>
+<li><strong>通常较强</strong>：头碰头重叠程度大。相同两原子间的σ键一般强于侧面重叠形成的π键。</li>
+<p>判断规则很简单：单键是 1 个σ键；双键是 1 个σ键加 1 个π键；三键是 1 个σ键加 2 个π键。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题</strong>：丙烯 $\mathrm{CH_2{=}CH{-}CH_3}$ 中有多少个σ键和π键？</p>
+<p><strong>解</strong>：</p>
+<li>C–H 键共 6 个，全部是σ键。</li>
+<li>C–C 单键有 1 个σ键。</li>
+<li>C=C 双键有 1 个σ键和 1 个π键。</li>
+<p>所以共有 <strong>8 个σ键、1 个π键</strong>。</p>
+<p><strong>检验技巧</strong>：不含环的分子中，σ键数等于原子总数减 1。丙烯有 9 个原子，$9-1=8$，结果一致。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1</strong>：丙烯腈 $\mathrm{CH_2{=}CH{-}C{\equiv}N}$ 是合成腈纶的原料。求σ键和π键数目。</p>
+<p><strong>分析</strong>：分子无环，共有 7 个原子（3 个 C、3 个 H、1 个 N），故σ键为 $7-1=6$ 个。π键来自双键（1 个）和三键（2 个），共 <strong>3 个</strong>。</p>
+<p><strong>问题 2</strong>：为什么 1,2-二氯乙烯（$\mathrm{ClCH{=}CHCl}$）有顺反异构体，而 1,2-二氯乙烷（$\mathrm{ClCH_2{-}CH_2Cl}$）没有？</p>
+<p><strong>分析</strong>：</p>
+<li>二氯乙烷的两个碳只由σ键相连。旋转不会明显破坏轨道重叠，室温下不同空间取向快速互变，无法分离成两种物质。</li>
+<li>二氯乙烯的两个碳之间还有π键。旋转 $90^\circ$ 会使两个 p 轨道互相垂直，π键断裂，需要很高的能量。因此顺式和反式结构能够稳定存在。</li>
+<p><strong>解题要点</strong>：遇到结构问题时，先用“每个成键原子对之间有且仅有一个σ键”来计数，再检查多重键中的π键是否限制了旋转。注意环状结构也会限制σ键的旋转。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

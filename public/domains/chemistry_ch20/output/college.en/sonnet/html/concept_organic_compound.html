@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="organic-compound">Organic Compound</h2>
-<p>An organic compound is any molecule built primarily from carbon atoms covalently bonded to hydrogen, along with common partners such as oxygen, nitrogen, sulfur, or halogens. Carbon's defining feature is its ability to form four stable covalent bonds and link to other carbon atoms in chains, branches, and rings, producing an enormous diversity of structures from a small set of elements. This is why over 20 million organic compounds are known, compared to a much smaller number of inorganic ones. Compounds lacking carbon-hydrogen bonds — like carbon dioxide, carbonates, or diamond — are classified as inorganic even though they contain carbon.</p>
-<p><strong>Worked example.</strong> Consider ethanol, $\mathrm{C_2H_6O}$, versus dimethyl ether, also $\mathrm{C_2H_6O}$. Both share the identical molecular formula, yet they behave completely differently: ethanol is a liquid that mixes with water and burns as fuel, while dimethyl ether is a gas used as a refrigerant and aerosol propellant. The difference lies in structure — ethanol has an -OH group attached to a carbon chain ($\mathrm{CH_3CH_2OH}$), while dimethyl ether has an oxygen bridging two methyl groups ($\mathrm{CH_3OCH_3}$). This illustrates a core principle of organic chemistry: molecular formula alone does not determine identity or properties — the arrangement of atoms (the structural formula) does. Compounds with the same formula but different structures are called isomers, and predicting or distinguishing them is a routine task in identifying unknown organic samples.</p>
-<p><strong>Problem-solving application.</strong> Suppose a chemist isolates an unknown compound with formula $\mathrm{C_3H_8O}$ and needs to determine which of three possible isomers it is: 1-propanol, 2-propanol, or methyl ethyl ether. Rather than guessing, they apply functional group tests: adding sodium metal produces bubbling hydrogen gas if an -OH group is present (both propanol isomers react; the ether does not), while oxidation with a mild oxidizer converts 1-propanol to an aldehyde but 2-propanol to a ketone — distinguishable by further chemical tests or spectroscopy. This process of narrowing down structure from formula, functional groups, and reactivity is the practical skill organic chemists use daily, whether identifying a natural product, verifying a synthesis, or characterizing an unknown environmental sample.</p>
+<p>An <strong>organic compound</strong> is a natural or synthetic compound built on carbon, typically with carbon bonded to hydrogen and often to other carbon atoms. Oxygen, nitrogen, sulfur, phosphorus, and halogens frequently appear too.</p>
+<p>Carbon's importance comes from its four valence electrons, which let it form four covalent bonds. It can link into chains, branches, and rings, with single, double, or triple bonds.</p>
+<p>"Contains carbon" is not enough to make a compound organic. Carbon dioxide ($\mathrm{CO_2}$), carbonates such as $\mathrm{CaCO_3}$, and cyanides such as $\mathrm{NaCN}$ are conventionally classed as inorganic. Nor does "organic" mean "from a living thing": in 1828, Friedrich Wöhler made urea, a component of urine, from inorganic starting materials.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Which of these are organic: methane ($\mathrm{CH_4}$), limestone ($\mathrm{CaCO_3}$), glucose ($\mathrm{C_6H_{12}O_6}$), and carbon monoxide ($\mathrm{CO}$)?</strong></p>
+<li><strong>Methane:</strong> organic. It has four C–H bonds and is the simplest hydrocarbon.</li>
+<li><strong>Limestone:</strong> inorganic. Its carbon is part of a carbonate ion.</li>
+<li><strong>Glucose:</strong> organic. It has a carbon chain carrying H and OH groups.</li>
+<li><strong>Carbon monoxide:</strong> inorganic. It is a simple carbon oxide.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Burning 0.500 g of a compound containing only C, H, and O produces 0.955 g of $\mathrm{CO_2}$ and 0.587 g of $\mathrm{H_2O}$. Its molar mass is 46 g/mol. Identify it.</strong></p>
+<p><strong>1. Find carbon and hydrogen.</strong> All the carbon ends up in $\mathrm{CO_2}$, and all the hydrogen in $\mathrm{H_2O}$.</p>
+$$n_{\mathrm{C}} = \frac{0.955}{44.01} = 0.0217\ \text{mol} \quad (0.261\ \text{g})$$
+$$n_{\mathrm{H}} = 2 \times \frac{0.587}{18.02} = 0.0651\ \text{mol} \quad (0.066\ \text{g})$$
+<p><strong>2. Find oxygen by difference</strong>, since some oxygen in the products came from the air.</p>
+$$m_{\mathrm{O}} = 0.500 - 0.261 - 0.066 = 0.173\ \text{g} \quad (0.0108\ \text{mol})$$
+<p><strong>3. Take the mole ratio.</strong> Dividing by the smallest value gives C : H : O ≈ 2 : 6 : 1. The empirical formula $\mathrm{C_2H_6O}$ has a mass of about 46 g/mol, so it is also the molecular formula.</p>
+<p><strong>4. Consider structure.</strong> Two compounds fit this formula:</p>
+<li>Ethanol, $\mathrm{CH_3CH_2OH}$, which boils at 78 °C</li>
+<li>Dimethyl ether, $\mathrm{CH_3OCH_3}$, which boils at −24 °C</li>
+<p>These are <strong>isomers</strong>: same atoms, different connections. Combustion data cannot distinguish them, but if the sample is a liquid at room temperature, it is ethanol. Its OH group allows hydrogen bonding between molecules, raising the boiling point.</p>
+<p>The key lesson: in organic chemistry, a molecular formula tells you <em>what</em> is present, but structure determines <em>how it behaves</em>.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

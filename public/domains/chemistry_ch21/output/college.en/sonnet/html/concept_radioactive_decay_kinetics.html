@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="radioactive-decay-kinetics">Radioactive Decay Kinetics</h2>
-<p>Radioactive decay is a random process at the level of any single nucleus, but at the scale of a real sample — billions of atoms — it obeys a precise, predictable law. Each unstable nucleus has a fixed probability per unit time of decaying, called the decay constant $\lambda$, independent of the sample's age, temperature, or chemical environment. Because every atom decays independently with the same probability, the population as a whole shrinks in a way that mirrors continuous exponential decrease elsewhere in nature (drug elimination, capacitor discharge, cooling). The number of undecayed nuclei $N(t)$ satisfies the differential equation $\frac{dN}{dt} = -\lambda N$, whose solution is $N(t) = N_0 e^{-\lambda t}$. This is the one place in the section where a genuine mathematical law is unavoidable: the exponential form is not a modeling choice, it is the direct consequence of a constant per-nucleus decay probability.</p>
-<p><strong>Worked example.</strong> Iodine-131, used in thyroid treatment, has a half-life of 8.0 days. Half-life $t_{1/2}$ relates to $\lambda$ by $\lambda = \frac{\ln 2}{t_{1/2}}$, giving $\lambda \approx 0.0866\ \text{day}^{-1}$. Suppose a hospital receives a 100 mg dose. After 24 days (three half-lives), the remaining amount is $100 \times (1/2)^3 = 12.5$ mg — or equivalently, $100\,e^{-0.0866 \times 24} \approx 12.5$ mg. Both routes agree because half-life and $\lambda$ encode the same physical constant.</p>
-<p><strong>Problem-solving application.</strong> The practical skill is inverting the exponential to find elapsed time — the basis of radiometric dating and medical dosimetry. Solving $N(t) = N_0 e^{-\lambda t}$ for $t$ gives $t = \frac{1}{\lambda}\ln\left(\frac{N_0}{N}\right)$. Carbon-14 dating uses this directly: if a bone sample retains 30% of its original $^{14}\text{C}$ (half-life 5730 years), then $\lambda \approx 1.21\times10^{-4}\ \text{yr}^{-1}$, and $t = \frac{1}{1.21\times10^{-4}}\ln(1/0.30) \approx 9950$ years. The same equation, run forward, tells a hospital physicist how long to store radioactive waste before it drops below a safety threshold, or how much of a tracer isotope remains active at the moment of a scan. The recurring problem-solving move is always the same: identify $N_0$, $N$, and either $\lambda$ or $t_{1/2}$, then solve the exponential relationship for whichever quantity is unknown.</p>
+<p><strong>Definition.</strong> Radioactive decay is a <strong>first-order process</strong>: each unstable nucleus has a constant probability per unit time, $\lambda$ (the decay constant), of decaying. The rate of decay, called the <strong>activity</strong> $A$, is therefore proportional to the number of undecayed nuclei $N$:</p>
+$$A = -\frac{dN}{dt} = \lambda N$$
+<p>Integrating gives</p>
+$$N_t = N_0 e^{-\lambda t} \qquad \text{and} \qquad A_t = A_0 e^{-\lambda t}$$
+<p>The <strong>half-life</strong>, $t_{1/2}$, is the time needed for half of the nuclei to decay. Setting $N_t = N_0/2$ gives</p>
+$$t_{1/2} = \frac{\ln 2}{\lambda} \approx \frac{0.693}{\lambda}$$
+<p>The half-life does not depend on the sample size, and ordinary changes in temperature, pressure, or chemical bonding have little or no measurable effect on it for most nuclides. Activity is measured in becquerels (1 Bq = 1 decay per second).</p>
+<p><strong>Worked example.</strong> Iodine-131, used to treat thyroid disease, has a half-life of 8.02 days. A sample has an initial activity of 400 MBq. What is its activity after 20.0 days?</p>
+<li>Find the decay constant: $\lambda = \dfrac{0.693}{8.02\ \text{d}} = 0.0864\ \text{d}^{-1}$</li>
+<li>Apply the decay law: $A_t = (400\ \text{MBq})\,e^{-(0.0864)(20.0)} = (400)(0.178) = 71\ \text{MBq}$</li>
+<li>Check for reasonableness: 20 days is about 2.5 half-lives. The activity should fall between $400/4 = 100$ MBq and $400/8 = 50$ MBq, and it does.</li>
+<p><strong>Problem-solving application.</strong> The same equation can be solved for time, which is the basis of radiometric dating. Rearranging,</p>
+$$t = \frac{1}{\lambda}\ln\frac{N_0}{N_t}$$
+<p><em>Problem:</em> Wood from an ancient hearth has 30.0% of the carbon-14 activity of living wood. The half-life of carbon-14 is 5730 years. How old is the wood?</p>
+<p><em>Solution:</em> First, $\lambda = 0.693/5730 = 1.21 \times 10^{-4}\ \text{yr}^{-1}$. Because activity is proportional to $N$, the ratio $N_0/N_t$ equals $A_0/A_t = 1/0.300$. Then</p>
+$$t = \frac{\ln(3.33)}{1.21 \times 10^{-4}\ \text{yr}^{-1}} \approx 9.95 \times 10^{3}\ \text{yr}$$
+<p>The wood is about 10,000 years old. This assumes that atmospheric carbon-14 levels matched today's reference value when the tree was alive. They have varied, so archaeologists correct raw ages using calibration curves built from tree rings and other records.</p>
+<p><strong>Strategy.</strong> Identify the unknown ($A_t$, $t$, or $\lambda$), convert the half-life to $\lambda$, keep time units consistent, and estimate the number of half-lives to check your answer. Remember that decay is random: the law accurately predicts the behavior of large populations, not when any particular nucleus will decay.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

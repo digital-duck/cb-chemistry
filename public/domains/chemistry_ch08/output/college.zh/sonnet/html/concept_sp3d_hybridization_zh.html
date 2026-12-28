@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sp3D Hybridization | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sp3d-hybridization">Sp3D Hybridization</h2>
+<p><strong>定义</strong></p>
+<p>$sp^3d$ 杂化是价键理论中的一个模型：中心原子的 1 个 $s$、3 个 $p$ 和 1 个 $d$ 轨道混合，形成 5 个杂化轨道，指向<strong>三角双锥</strong>的 5 个顶点。这 5 个轨道<strong>并不完全等价</strong>：</p>
+<li><strong>平伏位</strong>（3 个）：位于同一平面，彼此夹角 $120^\circ$。</li>
+<li><strong>轴向位</strong>（2 个）：垂直于该平面，与平伏位夹角 $90^\circ$。</li>
+<p>中心原子须有 5 个电子域（成键原子数 + 孤对电子数），通常是第三周期及以后的元素。需要注意，现代量子化学计算表明 $d$ 轨道实际参与很少，这类分子更适合用"三中心四电子键"解释。但 $sp^3d$ 模型仍是记忆和预测几何构型的实用工具。</p>
+<p><strong>例题：$\mathrm{PCl_5}$ 的结构</strong></p>
+<li>价电子总数：$5 + 5\times7 = 40$。</li>
+<li>P 与 5 个 Cl 各成一个单键，无孤对电子，电子域数为 5，故为 $sp^3d$ 杂化。</li>
+<li>轨道变化：基态 $3s^2 3p^3$ → 激发态 $3s^1 3p^3 3d^1$ → 5 个单占杂化轨道，分别与 Cl 的 $3p$ 轨道重叠形成 $\sigma$ 键。</li>
+<li>构型为三角双锥。轴向键（约 214 pm）比平伏键（约 202 pm）长，因为轴向电子对在 $90^\circ$ 方向受到 3 个排斥，而平伏电子对只受到 2 个。</li>
+<p><strong>解题应用：有孤对电子时怎么办？</strong></p>
+<p>关键规则：<strong>孤对电子优先占据平伏位</strong>，因为那里 $90^\circ$ 的近距离排斥更少。</p>
+<p>解题步骤：</p>
+$$\text{孤对数}=\frac{\text{中心原子价电子数}-\text{成键用去的电子数}}{2}$$
+<p>然后把孤对放入平伏位，只根据<strong>原子</strong>的位置命名构型。</p>
+<p>| 分子 | 成键数 | 孤对数 | 分子构型 | |---|---|---|---| | $\mathrm{PCl_5}$ | 5 | 0 | 三角双锥 | | $\mathrm{SF_4}$ | 4 | 1 | 跷跷板形 | | $\mathrm{ClF_3}$ | 3 | 2 | T 形 | | $\mathrm{XeF_2}$ | 2 | 3 | 直线形 |</p>
+<p><strong>练习</strong>：判断 $\mathrm{I_3^-}$ 的形状。</p>
+<p><strong>解答</strong>：中心 I 有 7 个价电子，加上 1 个负电荷共 8 个；成 2 个单键用去 2 个，剩余 6 个，即 3 对孤对电子。电子域数为 $2+3=5$，对应 $sp^3d$。3 对孤对占满平伏位，两个端基 I 位于轴向，所以离子呈<strong>直线形</strong>，键角 $180^\circ$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

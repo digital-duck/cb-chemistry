@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Enthalpy Of Combustion | Chemistry Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="standard-enthalpy-of-combustion">Standard Enthalpy Of Combustion</h2>
+<p><strong>标准燃烧焓</strong>（$\Delta_c H^\circ$）是指在标准状态下，<strong>1 mol</strong> 物质与氧气发生<strong>完全燃烧</strong>时的焓变。标准状态指压强为 $100\ \text{kPa}$，各物质处于纯态；温度需另外注明，数据表通常取 $298\ \text{K}$。</p>
+<p>理解这一定义要抓住三点：</p>
+<li><strong>以 1 mol 燃料为基准</strong>，因此配平时燃料的系数必须为 1，氧气系数可以是分数。</li>
+<li><strong>完全燃烧</strong>：C 生成 $\mathrm{CO_2(g)}$，H 生成 $\mathrm{H_2O(l)}$（不是水蒸气）。</li>
+<li>燃烧放热，故 $\Delta_c H^\circ$ 为<strong>负值</strong>。</li>
+<p>例如甲烷：</p>
+$$\mathrm{CH_4(g) + 2O_2(g) \rightarrow CO_2(g) + 2H_2O(l)} \qquad \Delta_c H^\circ = -890\ \text{kJ·mol}^{-1}$$
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 完全燃烧 $4.6\ \text{g}$ 乙醇（$M = 46\ \text{g·mol}^{-1}$，$\Delta_c H^\circ = -1367\ \text{kJ·mol}^{-1}$），放出多少热量？</p>
+<p><strong>解：</strong></p>
+<li>写出方程式：$\mathrm{C_2H_5OH(l) + 3O_2(g) \rightarrow 2CO_2(g) + 3H_2O(l)}$</li>
+<li>求物质的量：$n = \dfrac{4.6}{46} = 0.10\ \text{mol}$</li>
+<li>求热量：$q = n \times |\Delta_c H^\circ| = 0.10 \times 1367 = 136.7\ \text{kJ}$，约 $1.4 \times 10^2\ \text{kJ}$。</li>
+<h3 id="解题应用-用燃烧焓求难以直接测量的反应焓">解题应用：用燃烧焓求难以直接测量的反应焓</h3>
+<p>碳与氢气直接化合很难只生成甲烷，但各物质的燃烧焓容易测定。根据赫斯定律：</p>
+$$\Delta_r H^\circ = \sum \nu\,\Delta_c H^\circ(\text{反应物}) - \sum \nu\,\Delta_c H^\circ(\text{生成物})$$
+<p>其中 $\nu$ 为化学计量数。</p>
+<p><strong>问题：</strong> 求 $\mathrm{C(石墨) + 2H_2(g) \rightarrow CH_4(g)}$ 的 $\Delta_r H^\circ$。已知石墨、$\mathrm{H_2}$、$\mathrm{CH_4}$ 的燃烧焓依次为 $-394$、$-286$、$-890\ \text{kJ·mol}^{-1}$。</p>
+<p><strong>解：</strong></p>
+$$\Delta_r H^\circ = [(-394) + 2(-286)] - (-890) = -76\ \text{kJ·mol}^{-1}$$
+<p>注意顺序是“反应物减生成物”，与用生成焓计算时恰好相反。</p>
+<p><strong>常见错误检查：</strong> 是否按 1 mol 燃料配平？水是否写成液态？是否乘了化学计量数？符号是否正确？题目问“放出的热量”时答正值，问“焓变”时须带负号。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

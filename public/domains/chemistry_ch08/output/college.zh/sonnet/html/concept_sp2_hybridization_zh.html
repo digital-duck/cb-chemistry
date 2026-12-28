@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sp2 Hybridization | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sp2-hybridization-sp²-杂化">Sp2 Hybridization（sp² 杂化）</h2>
+<p><strong>定义</strong></p>
+<p>sp² 杂化是指中心原子的一个 $s$ 轨道与两个 $p$ 轨道混合，形成三个能量相同、形状相同的 sp² 杂化轨道。三个轨道位于同一平面，彼此夹角约 $120^\circ$，呈<strong>平面三角形</strong>。剩下一个未参与杂化的 $p$ 轨道垂直于该平面。</p>
+<li>sp² 轨道用于形成 $\sigma$ 键或容纳孤对电子。</li>
+<li>未杂化的 $p$ 轨道可与相邻原子的平行 $p$ 轨道侧面重叠，形成 $\pi$ 键。</li>
+<p>判断方法：数中心原子的<strong>电子域</strong>（每个单键、双键、三键或孤对电子各算一个）。电子域为 3 时，通常是 sp² 杂化。</p>
+<pre class="mermaid">flowchart LR
+    A["一个 s 轨道"] --> C["杂化"]
+    B["两个 p 轨道"] --> C
+    C --> D["三个 sp² 轨道：平面三角形，120°"]
+    E["一个未杂化 p 轨道"] --> F["垂直于平面，可形成 π 键"]</pre>
+<p><em>图：碳原子的 sp² 杂化轨道与未杂化 p 轨道的来源和用途。</em></p>
+<p><strong>例题：乙烯 $\mathrm{C_2H_4}$ 的成键</strong></p>
+<li>每个碳原子连接两个 H 和一个 C，共 3 个电子域，因此是 sp² 杂化。</li>
+<li>碳的 4 个价电子分别填入三个 sp² 轨道和一个 $p$ 轨道，每个轨道 1 个。</li>
+<li>$\sigma$ 键：4 个 C–H 键（sp²–$s$）和 1 个 C–C 键（sp²–sp²）。</li>
+<li>$\pi$ 键：两个碳的 $p$ 轨道侧面重叠，形成 1 个。</li>
+<p>所以乙烯共有 5 个 $\sigma$ 键和 1 个 $\pi$ 键。旋转 C=C 键会破坏 $p$ 轨道的平行重叠，因此旋转受阻，六个原子保持共平面。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 在丙烯醛 $\mathrm{CH_2{=}CH{-}CHO}$ 中，哪些原子是 sp² 杂化？分子中有多少个 $\sigma$ 键和 $\pi$ 键？整个分子能否共平面？</p>
+<p><strong>分析：</strong></p>
+<li>三个碳各有 3 个电子域，均为 sp² 杂化。</li>
+<li>氧有 1 个双键和 2 对孤对电子，也是 3 个电子域，通常视为 sp² 杂化。</li>
+<li>$\sigma$ 键：C–H 键 4 个，C–C 键 2 个，C–O 键 1 个，共 7 个。</li>
+<li>$\pi$ 键：C=C 和 C=O 各 1 个，共 2 个。</li>
+<li>四个 $p$ 轨道相互平行时可形成连续的共轭体系，因此分子倾向于全部原子共平面。中间的 C–C 单键仍可旋转，但平面构象更稳定。</li>
+<p><strong>易错提醒：</strong> 不要只数相连原子数。例如 $\mathrm{SO_2}$ 中的硫只连两个原子，但还有一对孤对电子，电子域仍为 3。此外，孤对电子排斥较强，会使键角略小于 $120^\circ$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

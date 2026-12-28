@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,30 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="mass-defect">Mass Defect</h2>
-<p>When protons and neutrons bind together to form a nucleus, the resulting nucleus has slightly less mass than the sum of its separate, unbound parts. This missing mass is called the <strong>mass defect</strong>, $\Delta m$:</p>
-$$
-\Delta m = \left[ Zm_p + (A-Z)m_n \right] - m_{\text{nucleus}}
-$$
-<p>where $Z$ is the number of protons, $A-Z$ is the number of neutrons, $m_p$ and $m_n$ are the proton and neutron masses, and $m_{\text{nucleus}}$ is the measured mass of the bound nucleus. The mass defect is intrinsically a relativistic result — it only makes sense once you accept Einstein's mass-energy equivalence, $E = mc^2$ — so it does require this piece of formalism to be understood correctly. The "missing" mass has not vanished; it has been converted into the energy that holds the nucleus together, called the <strong>binding energy</strong>:</p>
-$$
-E_b = \Delta m \, c^2
-$$
-<p><strong>Worked example.</strong> Consider helium-4 ($^4\text{He}$), with $Z=2$ protons and $2$ neutrons.</p>
-<li>Mass of 2 free protons: $2 \times 1.007276\ \text{u} = 2.014552\ \text{u}$</li>
-<li>Mass of 2 free neutrons: $2 \times 1.008665\ \text{u} = 2.017330\ \text{u}$</li>
-<li>Sum of separate parts: $4.031882\ \text{u}$</li>
-<li>Measured mass of $^4\text{He}$ nucleus: $4.002602\ \text{u}$</li>
-$$
-\Delta m = 4.031882\ \text{u} - 4.002602\ \text{u} = 0.029280\ \text{u}
-$$
-<p>Converting to energy using $1\ \text{u} = 931.5\ \text{MeV}/c^2$:</p>
-$$
-E_b = 0.029280 \times 931.5\ \text{MeV} \approx 27.3\ \text{MeV}
-$$
-<p>That 27.3 MeV is the energy you would need to supply to tear the helium-4 nucleus apart into two separate protons and two separate neutrons — and it is also the energy released when those four particles first fused together.</p>
-<p><strong>Problem-solving application.</strong> Mass defect is the key to comparing nuclear stability across elements. Because larger nuclei simply contain more nucleons, raw binding energy isn't a fair comparison — you need the <strong>binding energy per nucleon</strong>, $E_b/A$. Iron-56 has the highest binding energy per nucleon of any nucleus (about 8.8 MeV/nucleon), which is why fusing light elements toward iron (as in stars) or splitting heavy elements toward iron (as in fission reactors) both release energy: in each case, the products end up with a larger mass defect per nucleon than the reactants, and that increase in binding energy is released, typically as kinetic energy and radiation.</p>
+<p><strong>Definition.</strong> The <strong>mass defect</strong> ($\Delta m$) of a nucleus is the difference between the total mass of its separate protons and neutrons and the measured mass of the assembled nucleus:</p>
+$$\Delta m = Z m_p + (A - Z)m_n - m_{\text{nucleus}}$$
+<p>Here $Z$ is the number of protons and $A$ is the total number of protons and neutrons (nucleons). The assembled nucleus always has <em>less</em> mass than its separate parts. When nucleons come together under the strong nuclear force, energy is released, and that energy carries mass with it, according to $E = \Delta m c^2$. The same quantity of energy must be supplied to pull the nucleus completely apart. A convenient conversion is that $1\ \text{u}$ of mass is equivalent to $931.5\ \text{MeV}$ of energy.</p>
+<p>Tables usually list <em>atomic</em> masses, which include electrons. In that case, use the mass of a hydrogen atom ($m_H = 1.007825$ u) in place of $m_p$ so that the electron masses cancel.</p>
+<p><strong>Worked example.</strong> Find the mass defect of helium-4 (atomic mass $4.002602$ u) and the energy needed to separate its nucleons, using $m_n = 1.008665$ u.</p>
+<li>Count the particles: $Z = 2$ and $A - Z = 2$.</li>
+<li>Add the separate masses: $2(1.007825) + 2(1.008665) = 4.032980$ u.</li>
+<li>Subtract the measured mass: $\Delta m = 4.032980 - 4.002602 = 0.030378$ u.</li>
+<li>Convert to energy: $E = (0.030378)(931.5) = 28.30$ MeV.</li>
+<p>Dividing by the four nucleons gives about $7.07$ MeV per nucleon.</p>
+<p><strong>Problem-solving application.</strong> Which nucleus is harder to take apart, nucleon for nucleon: helium-4 or iron-56 (atomic mass $55.934936$ u)?</p>
+<p>Comparing total energies is not fair, because larger nuclei have more nucleons. Divide each total by $A$ instead.</p>
+<p>For iron-56, $Z = 26$ and there are 30 neutrons:</p>
+$$\Delta m = 26(1.007825) + 30(1.008665) - 55.934936 = 0.528464\ \text{u}$$
+$$\frac{E}{A} = \frac{(0.528464)(931.5)\ \text{MeV}}{56} \approx 8.79\ \text{MeV}$$
+<p>Iron-56 requires more energy per nucleon to pull apart than helium-4, so its nucleons are held more tightly. This reflects a broad pattern: fusing light nuclei can release energy, and so can splitting very heavy ones, because both processes move products toward the tightly held region near iron and nickel.</p>
+<p><strong>Problem-solving tips.</strong> Keep at least six decimal places until after subtracting, since $\Delta m$ is a small difference between nearly equal numbers. Also check the sign: for a stable nucleus containing two or more nucleons, $\Delta m$ should be positive.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

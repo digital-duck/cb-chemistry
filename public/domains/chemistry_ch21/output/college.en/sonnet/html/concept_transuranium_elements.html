@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transuranium Elements | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="transuranium-elements">Transuranium Elements</h2>
+<p><strong>Transuranium elements</strong> are the elements with atomic numbers greater than 92, the atomic number of uranium. All are radioactive. They are considered synthetic because usable quantities must be made by <strong>nuclear transmutation</strong>, the conversion of one element into another through a change in its nucleus. (Trace amounts of neptunium and plutonium do form naturally in uranium ores.)</p>
+<p>Transmutation is used in two main ways to produce these elements:</p>
+<li><strong>Neutron capture followed by beta decay.</strong> A nucleus gains a neutron. Beta decay then converts a neutron into a proton, raising the atomic number by one. This is how nuclear reactors make plutonium:</li>
+$$^{238}_{92}\text{U} + {}^{1}_{0}n \rightarrow {}^{239}_{92}\text{U} \xrightarrow{\beta^-} {}^{239}_{93}\text{Np} \xrightarrow{\beta^-} {}^{239}_{94}\text{Pu}$$
+<li><strong>Charged-particle bombardment.</strong> Accelerators fire nuclei at heavy targets with enough energy to overcome the electrical repulsion between them. The heaviest elements are made this way, often only a few atoms at a time, and many of their isotopes last less than a second.</li>
+<h3 id="worked-example">Worked Example</h3>
+<p>Curium was first made by bombarding plutonium-239 with alpha particles, releasing one neutron. Identify the product.</p>
+<p>In a balanced nuclear equation, both the total mass number (top) and the total atomic number (bottom) are conserved:</p>
+$$^{239}_{94}\text{Pu} + {}^{4}_{2}\text{He} \rightarrow {}^{A}_{Z}\text{X} + {}^{1}_{0}n$$
+<li>Atomic number: $94 + 2 = Z + 0$, so $Z = 96$, which is curium.</li>
+<li>Mass number: $239 + 4 = A + 1$, so $A = 242$.</li>
+<p>The product is $^{242}_{96}\text{Cm}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1: Predicting the product.</strong> A lab fires zinc-70 ($Z = 30$) at lead-208 ($Z = 82$), and the fused nucleus emits one neutron. What forms?</p>
+<p>Add the atomic numbers: $Z = 82 + 30 = 112$, which is copernicium. Then balance mass: $A = 208 + 70 - 1 = 277$. The product is $^{277}_{112}\text{Cn}$.</p>
+<p><strong>Problem 2: Designing a synthesis.</strong> A research team wants to make oganesson-294 ($Z = 118$) from a californium-249 ($Z = 98$) target, with three neutrons released. What projectile is needed?</p>
+<p>Work backward from the product. The projectile's atomic number must be $118 - 98 = 20$, so it is calcium. Its mass number must satisfy $249 + A = 294 + 3(1)$, so $A = 48$. The team needs a beam of $^{48}_{20}\text{Ca}$.</p>
+<p><strong>Strategy:</strong> Conserve $Z$ first to identify the unknown element, then conserve $A$ to find the isotope. Count every emitted neutron in the mass balance.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

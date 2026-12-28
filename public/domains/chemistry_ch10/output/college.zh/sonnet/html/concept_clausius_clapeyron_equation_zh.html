@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clausius Clapeyron Equation | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="clausius-clapeyron-equation">Clausius Clapeyron Equation</h2>
+<p><strong>克劳修斯–克拉佩龙方程</strong>描述液体的饱和蒸气压如何随温度变化。温度越高，能挣脱液面的分子越多，蒸气压也越大。其常用的两点式为：</p>
+$$\ln\frac{P_2}{P_1}=-\frac{\Delta H_{\text{vap}}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)$$
+<p>其中 $\Delta H_{\text{vap}}$ 为摩尔汽化焓，$R=8.314\ \text{J·mol}^{-1}\text{·K}^{-1}$，$T$ 必须用开尔文温度。该式假设蒸气是理想气体、液体体积可忽略，且 $\Delta H_{\text{vap}}$ 在所考虑的温度范围内恒定，因此温度跨度越大，误差通常越大。</p>
+<p>它的单点形式 $\ln P=-\dfrac{\Delta H_{\text{vap}}}{R}\cdot\dfrac{1}{T}+C$ 表明：以 $\ln P$ 对 $1/T$ 作图应近似为直线，斜率等于 $-\Delta H_{\text{vap}}/R$。</p>
+<h3 id="例题-求某温度下的蒸气压">例题：求某温度下的蒸气压</h3>
+<p>水的正常沸点为 373.15 K（此时 $P=101.3$ kPa），$\Delta H_{\text{vap}}=40.7$ kJ/mol。求 80 °C 时水的蒸气压。</p>
+<li>统一单位：$T_2=353.15$ K，$\Delta H_{\text{vap}}=40700$ J/mol。</li>
+<li>代入公式：</li>
+$$\ln\frac{P_2}{101.3}=-\frac{40700}{8.314}\left(\frac{1}{353.15}-\frac{1}{373.15}\right)=-0.743$$
+<li>解得 $P_2=101.3\,e^{-0.743}\approx 48.2$ kPa。</li>
+<p>实验值约为 47.4 kPa，可见近似效果很好。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>应用一：高原上的沸点。</strong> 液体在蒸气压等于外压时沸腾。若某高原气压为 70.0 kPa，则</p>
+$$\frac{1}{T_2}=\frac{1}{373.15}-\frac{8.314}{40700}\ln\frac{70.0}{101.3}$$
+<p>解得 $T_2\approx 363$ K，即约 90 °C。水温较低，食物熟得更慢，这正是高原上常用高压锅的原因。</p>
+<p><strong>应用二：由实验数据求汽化焓。</strong> 乙醇在 20.0 °C 时蒸气压为 5.87 kPa，正常沸点为 78.4 °C。整理两点式得：</p>
+$$\Delta H_{\text{vap}}=\frac{R\ln(P_2/P_1)}{1/T_1-1/T_2}=\frac{8.314\times\ln(101.3/5.87)}{1/293.15-1/351.55}\approx 4.18\times10^{4}\ \text{J/mol}$$
+<p>即约 41.8 kJ/mol。</p>
+<p><strong>解题检查清单：</strong> 温度是否换成了开尔文？$\Delta H_{\text{vap}}$ 与 $R$ 的能量单位是否一致？两个压强单位是否相同？最后判断方向：温度升高，蒸气压必须增大；外压降低，沸点必须下降。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

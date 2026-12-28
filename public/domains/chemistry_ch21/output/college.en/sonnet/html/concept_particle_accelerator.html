@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Particle Accelerator | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="particle-accelerator">Particle Accelerator</h2>
+<p>A <strong>particle accelerator</strong> is a device that gives charged particles, such as protons, deuterons, or alpha particles, enough kinetic energy to initiate nuclear transmutation. The energy is needed because a positive projectile is repelled by the positive target nucleus and must get close enough for the short-range strong force to act.</p>
+<p>The central idea is <strong>energy gain across a voltage</strong>. A particle of charge $q$ crossing a potential difference $V$ in the accelerating direction gains</p>
+$$\Delta KE = qV$$
+<p>To reach high energies, a common design called a <em>cyclotron</em> sends particles across the same voltage gap many times. A magnet bends their path back toward the gap but does not change their speed. All of the energy gain comes from the voltage. Neutrons have no charge and cannot be accelerated this way.</p>
+<pre class="mermaid">flowchart LR
+    A[Ion source] --> B[Voltage across gap: speed increases]
+    B --> C[Magnet: path bends back]
+    C -->|repeat many orbits| B
+    B --> D[Extracted high-energy beam]
+    D --> E[Target nucleus]
+    E --> F[Transmutation products]</pre>
+<p><em>Particle path in a cyclotron, from ion source to nuclear reaction.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p>An alpha particle $\left(^{4}_{2}\text{He}^{2+}\right)$ is accelerated through a total of $5.0$ million volts. What is its kinetic energy gain?</p>
+<p>Its charge is $+2e$. Measuring charge in units of $e$ gives energy directly in electronvolts (eV):</p>
+$$\Delta KE = (2e)(5.0 \times 10^{6}\ \text{V}) = 1.0 \times 10^{7}\ \text{eV} = 10\ \text{MeV}$$
+<p>In joules, $(1.0 \times 10^{7})(1.60 \times 10^{-19}) = 1.6 \times 10^{-12}\ \text{J}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A cyclotron accelerates protons across two gaps per revolution, with $40\ \text{kV}$ across each gap. To make a medical isotope, protons at $16\ \text{MeV}$ strike oxygen-18. How many revolutions are needed, and what is the product?</p>
+$$^{18}_{8}\text{O} + {}^{1}_{1}\text{H} \rightarrow {}^{A}_{Z}\text{X} + {}^{1}_{0}\text{n}$$
+<p><strong>Step 1: Energy per revolution.</strong> A proton has charge $+e$, so it gains $2 \times 40\ \text{keV} = 80\ \text{keV}$.</p>
+<p><strong>Step 2: Count revolutions.</strong> Starting from nearly zero kinetic energy,</p>
+$$\frac{16{,}000\ \text{keV}}{80\ \text{keV}} = 200$$
+<p><strong>Step 3: Balance the reaction.</strong> Mass numbers give $18 + 1 = A + 1$, so $A = 18$. Atomic numbers give $8 + 1 = Z + 0$, so $Z = 9$. The product is <strong>fluorine-18</strong>, a radioactive tracer used in PET scans.</p>
+<p><strong>Check your strategy:</strong> Use $qV$ for energy, then conserve mass number and atomic number to identify the product.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

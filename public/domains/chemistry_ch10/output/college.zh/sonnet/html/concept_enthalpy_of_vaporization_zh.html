@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enthalpy Of Vaporization | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="enthalpy-of-vaporization">Enthalpy Of Vaporization</h2>
+<p><strong>汽化焓</strong>（$\Delta H_{\text{vap}}$，又称汽化热）是指在恒定温度和压强下，使 1 mol 液体变为气体所需吸收的热量，单位为 kJ/mol。汽化时分子必须挣脱分子间作用力（IMF），因此 $\Delta H_{\text{vap}}$ 恒为正值，且作用力越强，数值通常越大。例如在各自的正常沸点下，甲烷（只有色散力）约为 8.2 kJ/mol，水（氢键网络）则高达 40.7 kJ/mol。</p>
+<p>计算汽化（温度不变）所需热量：</p>
+$$q = n\,\Delta H_{\text{vap}}$$
+<p>冷凝是汽化的逆过程，放出等量的热，即 $\Delta H_{\text{cond}} = -\Delta H_{\text{vap}}$。</p>
+<h3 id="例题">例题</h3>
+<p><strong>将 36.0 g、25 °C 的液态水完全变为 100 °C 的水蒸气，需要多少热量？</strong>（水的比热容为 $4.18\ \text{J·g}^{-1}\text{·K}^{-1}$）</p>
+<p>解题关键是区分“升温”和“相变”两个阶段。</p>
+<li>升温至沸点：$q_1 = mc\Delta T = 36.0 \times 4.18 \times 75 = 1.13\times10^{4}\ \text{J} = 11.3\ \text{kJ}$</li>
+<li>在 100 °C 汽化：$n = 36.0/18.02 = 2.00\ \text{mol}$，故 $q_2 = 2.00 \times 40.7 = 81.4\ \text{kJ}$</li>
+<li>总热量：$q = q_1 + q_2 = 92.7\ \text{kJ}$</li>
+<p>汽化所需热量约为升温的 7 倍。这也说明了为什么水蒸气烫伤往往比同温度的开水更严重：水蒸气在皮肤上冷凝时会额外放出大量热。</p>
+<h3 id="解题应用-由蒸气压求汽化焓">解题应用：由蒸气压求汽化焓</h3>
+<p>液体的蒸气压随温度升高而增大，二者关系可用克劳修斯–克拉佩龙方程描述（假设 $\Delta H_{\text{vap}}$ 在该温度范围内不变，且蒸气为理想气体）：</p>
+$$\ln\frac{P_2}{P_1} = -\frac{\Delta H_{\text{vap}}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)$$
+<p><strong>问题：</strong> 乙醇在 34.9 °C 时蒸气压为 13.3 kPa，正常沸点为 78.4 °C。求其 $\Delta H_{\text{vap}}$。</p>
+<p><strong>分析：</strong> “正常沸点”隐含了第二个数据点：$P_2 = 101.3\ \text{kPa}$。温度须换算为开尔文：$T_1 = 308.1\ \text{K}$，$T_2 = 351.6\ \text{K}$。</p>
+$$\Delta H_{\text{vap}} = \frac{R\ln(P_2/P_1)}{1/T_1 - 1/T_2} = \frac{8.314 \times \ln(101.3/13.3)}{1/308.1 - 1/351.6} \approx 4.20\times10^{4}\ \text{J/mol}$$
+<p>即约 <strong>42.0 kJ/mol</strong>。它略高于乙醇在沸点时的实测值（约 38.6 kJ/mol），原因之一是 $\Delta H_{\text{vap}}$ 实际上随温度升高而减小。</p>
+<p><strong>易错提醒：</strong> $R$ 取 $8.314\ \text{J·mol}^{-1}\text{·K}^{-1}$ 时，算出的结果单位是 J/mol，别忘了换算为 kJ/mol。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

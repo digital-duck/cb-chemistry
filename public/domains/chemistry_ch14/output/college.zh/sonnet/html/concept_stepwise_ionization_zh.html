@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stepwise Ionization | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="stepwise-ionization">Stepwise Ionization</h2>
+<p><strong>定义</strong>：多元酸（或多元碱）含有多个可电离的质子（或可接受质子的位点）。它们不会同时解离，而是<strong>一次一个质子、分步进行</strong>。以二元酸 $\mathrm{H_2A}$ 为例：</p>
+$$\mathrm{H_2A \rightleftharpoons H^+ + HA^-},\qquad K_{a1}=\frac{[\mathrm{H^+}][\mathrm{HA^-}]}{[\mathrm{H_2A}]}$$
+$$\mathrm{HA^- \rightleftharpoons H^+ + A^{2-}},\qquad K_{a2}=\frac{[\mathrm{H^+}][\mathrm{A^{2-}}]}{[\mathrm{HA^-}]}$$
+<p>通常 $K_{a1}\gg K_{a2}$（常相差 $10^3$ 倍以上），因为从带负电的离子上再移走一个 $\mathrm{H^+}$ 要克服更强的静电吸引。因此可以把各步当作相对独立的平衡：$[\mathrm{H^+}]$ 主要由第一步决定。多元碱（如 $\mathrm{CO_3^{2-}}$）分步接受质子，处理方法相同。</p>
+<pre class="mermaid">flowchart LR
+    A["H₂A"] -->|"第一步 Ka1（较大）"| B["HA⁻ + H⁺"]
+    B -->|"第二步 Ka2（小得多）"| C["A²⁻ + 2H⁺"]</pre>
+<p><em>二元酸分两步依次失去质子。</em></p>
+<p><strong>例题</strong>：求 $0.10\ \mathrm{M}$ $\mathrm{H_2S}$ 溶液的 $[\mathrm{H^+}]$、$[\mathrm{HS^-}]$ 和 $[\mathrm{S^{2-}}]$。取 $K_{a1}=1.0\times10^{-7}$，$K_{a2}=1.0\times10^{-19}$。</p>
+<p><strong>第一步</strong>：设电离量为 $x$，则</p>
+$$\frac{x^2}{0.10-x}=1.0\times10^{-7}$$
+<p>因 $x\ll0.10$，得 $x\approx1.0\times10^{-4}\ \mathrm{M}$，即 $[\mathrm{H^+}]\approx[\mathrm{HS^-}]=1.0\times10^{-4}\ \mathrm{M}$，$\mathrm{pH}=4.00$。</p>
+<p><strong>第二步</strong>：以第一步的结果为起点。由于 $[\mathrm{H^+}]\approx[\mathrm{HS^-}]$，两者在 $K_{a2}$ 表达式中约去：</p>
+$$[\mathrm{S^{2-}}]\approx K_{a2}=1.0\times10^{-19}\ \mathrm{M}$$
+<p>第二步产生的 $\mathrm{H^+}$ 极少，可以忽略，近似成立。</p>
+<p><strong>解题应用</strong>：向上述溶液中加入强酸，使 $[\mathrm{H^+}]=0.10\ \mathrm{M}$，此时 $[\mathrm{S^{2-}}]$ 是多少？</p>
+<p><strong>思路</strong>：$[\mathrm{H^+}]$ 已由强酸控制，"$[\mathrm{S^{2-}}]\approx K_{a2}$"不再适用。将两步相加，平衡常数相乘：</p>
+$$K_{a1}K_{a2}=\frac{[\mathrm{H^+}]^2[\mathrm{S^{2-}}]}{[\mathrm{H_2S}]}$$
+$$[\mathrm{S^{2-}}]=\frac{(1.0\times10^{-26})(0.10)}{(0.10)^2}=1.0\times10^{-25}\ \mathrm{M}$$
+<p>酸化使 $[\mathrm{S^{2-}}]$ 降低了六个数量级。分析化学正是利用这一点，通过调节 pH 使金属硫化物<strong>选择性沉淀</strong>：溶解度极小的硫化物在酸性条件下即可析出，较易溶的则留在溶液中。</p>
+<p><strong>解题要点</strong>：先用 $K_{a1}$ 求主要物种和 pH，再用 $K_{a2}$ 求次级物种；若 pH 由外加酸或缓冲液固定，则使用总反应式。注意硫酸是例外：第一步完全电离，第二步（$K_{a2}\approx1.2\times10^{-2}$）的贡献往往不可忽略。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Element Classification | Chemistry Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="element-classification">Element Classification</h2>
+<p><strong>元素分类</strong>是根据物理和化学性质的相似性，把元素分为金属、非金属和类金属三类。</p>
+<p>| 类别 | 典型物理性质 | 典型化学倾向 | 周期表位置 | |---|---|---|---| | 金属 | 有光泽，导电、导热性好，有延展性 | 易失电子，形成阳离子 | 左侧和中部 | | 非金属 | 固体多无光泽且脆，导电性一般很差 | 与金属反应时易得电子（稀有气体很不活泼） | 右上方，以及氢 | | 类金属 | 性质介于两者之间，常为半导体 | 随反应对象而变 | 阶梯形分界线附近 |</p>
+<p>常见的类金属有 $\mathrm{B}$、$\mathrm{Si}$、$\mathrm{Ge}$、$\mathrm{As}$、$\mathrm{Sb}$、$\mathrm{Te}$。分类依据的是<strong>多项性质的综合表现</strong>，单凭一项容易误判。例如石墨（碳的一种形态）能导电，但碳仍是非金属；铝紧邻分界线，却是典型金属。</p>
+<h3 id="例题">例题</h3>
+<p>三种固体样品的测试结果如下，请判断类别。</p>
+<p>| 样品 | 外观 | 导电性 | 锤击结果 | |---|---|---|---| | X | 黄色，无光泽 | 几乎不导电 | 碎裂 | | Y | 红棕色，有光泽 | 很强 | 压扁成薄片 | | Z | 银灰色，有光泽 | 较弱 | 碎裂 |</p>
+<p><strong>分析：</strong></p>
+<li>X 无光泽、不导电、性脆，是<strong>非金属</strong>（如硫）。</li>
+<li>Y 导电性强且有延展性，是<strong>金属</strong>（如铜）。颜色不是银白色并不影响判断。</li>
+<li>Z 虽有金属光泽，但性脆且导电性较弱，是<strong>类金属</strong>（如硅）。</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 某元素原子序数为 $32$。它的固体有金属光泽但易碎；温度适度升高时，纯样品的导电能力增强。它属于哪一类？可能有什么用途？</p>
+<p><strong>解题步骤：</strong></p>
+<li><strong>定位：</strong> $32$ 号元素是锗（$\mathrm{Ge}$），位于第 4 周期第 14 族，在阶梯线附近。</li>
+<li><strong>核对性质：</strong> 有光泽像金属，易碎则不像典型金属。</li>
+<li><strong>利用关键证据：</strong> 金属的导电能力通常随温度升高而<em>下降</em>，纯半导体则因可移动的载流子增多而<em>上升</em>。</li>
+<li><strong>结论：</strong> 锗是类金属，可用于制造半导体器件、红外光学元件等。</li>
+<p><strong>解题策略：</strong> 先用周期表位置提出假设，再用至少两项性质验证。遇到相互矛盾的现象时（如“有光泽但很脆”），应优先考虑类金属，并检查导电性随温度的变化。</p>
+<p><strong>自测：</strong> 某元素能导电、有光泽，可拉成细丝，并在反应中形成 $+2$ 价离子。它最可能属于哪一类？（答案：金属。延展性和形成阳离子的倾向是有力证据。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

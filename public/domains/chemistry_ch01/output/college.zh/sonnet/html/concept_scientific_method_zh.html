@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Method | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="scientific-method">Scientific Method</h2>
+<p><strong>科学方法</strong>是一套用证据检验解释的探究程序：从<strong>观察</strong>出发提出<strong>问题</strong>，给出<strong>假说</strong>（一种可检验的暂时解释），由假说推出<strong>预测</strong>，再用实验或系统观察加以验证。关键在于假说必须<strong>可证伪</strong>，即能说清“出现什么结果就表明我错了”。预测成真只能<em>支持</em>假说，不能一劳永逸地“证明”它。<strong>理论</strong>则是经大量独立证据反复检验、能解释广泛现象的知识体系，如细胞学说，它并不是“还没证实的猜想”。实际研究也很少严格按直线进行，结果常让人回头修改问题或假说。</p>
+<h3 id="实例分析-产褥热之谜">实例分析：产褥热之谜</h3>
+<p>19世纪40年代，维也纳总医院的医生塞麦尔维斯（Semmelweis）注意到两个产科病房的差异：</p>
+<li><strong>观察</strong>：由医生和医学生接生的第一病房，产妇死亡率约 $10\%$；由助产士接生的第二病房约 $4\%$。</li>
+<li><strong>线索</strong>：一位同事被解剖刀划伤后死亡，症状与产褥热相似。</li>
+<li><strong>假说</strong>：医生把尸体上的“腐败物质”经双手带给了产妇。</li>
+<li><strong>预测</strong>：如果假说正确，接生前清除这些物质，死亡率应当下降。</li>
+<li><strong>检验</strong>：1847年起要求用氯化石灰溶液洗手，第一病房的死亡率降至约 $1\%$–$2\%$。</li>
+<p>结果有力地支持了假说。但这是前后对照，而非随机对照实验，仍需排除同期其他变化的影响。后来巴斯德、科赫等人的研究建立了病菌学说，才从机制上解释了这一现象。</p>
+<h3 id="解题应用-设计一个公平的检验">解题应用：设计一个公平的检验</h3>
+<p><strong>问题</strong>：小林给一盆豆苗施肥并放在窗边，另一盆不施肥并放在墙角。两周后前者更高，他断定“肥料促进生长”。结论可靠吗？应如何改进？</p>
+<p><strong>分析步骤</strong>：</p>
+<li><strong>找混杂变量</strong>：两盆的施肥和光照同时不同，无法判断是哪个因素起作用。</li>
+<li><strong>确定变量</strong>：自变量是施肥量，因变量是株高增量，控制变量包括光照、水量、土壤、温度和豆种。</li>
+<li><strong>设置对照与重复</strong>：取40株大小相近的幼苗，随机分为两组，每组20株，只让施肥与否不同。</li>
+<li><strong>预先规定判据</strong>：比较两组的平均株高增量 $\Delta h$。若差异明显大于组内个体波动，则支持假说；否则现有数据不足以支持它。</li>
+<p><strong>自测</strong>：如果施肥组反而更矮，能否说“肥料对植物有害”？不能。结论只适用于本次的植物种类、肥料和剂量。合理的下一步是提出“施肥过量抑制生长”的新假说，并设置多个浓度梯度继续检验。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

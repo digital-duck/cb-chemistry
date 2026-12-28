@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empirical Formula Mass | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="empirical-formula-mass">Empirical Formula Mass</h2>
+<p><strong>定义</strong></p>
+<p><strong>经验式质量</strong>（empirical formula mass，记作 $M_{\text{EF}}$）是经验式中所有原子的平均原子质量之和。经验式只给出各元素原子数的最简整数比。例如，葡萄糖的分子式为 $\mathrm{C_6H_{12}O_6}$，经验式为 $\mathrm{CH_2O}$，因此：</p>
+$$M_{\text{EF}} = 12.01 + 2(1.008) + 16.00 = 30.03\ \text{g/mol}$$
+<p>分子式一定是经验式的整数倍，所以经验式质量是由经验式推出分子式的“换算尺”：</p>
+$$n = \frac{M_{\text{分子}}}{M_{\text{EF}}}$$
+<p>其中 $M_{\text{分子}}$ 是实验测得的摩尔质量，$n$ 是正整数。将经验式中的每个下标乘以 $n$，即得分子式。</p>
+<p><strong>例题</strong></p>
+<p>某化合物的经验式为 $\mathrm{CH_2O}$，实验测得摩尔质量为 $180.2\ \text{g/mol}$。求其分子式。</p>
+<li>计算经验式质量：$M_{\text{EF}} = 30.03\ \text{g/mol}$</li>
+<li>求倍数：$n = 180.2 / 30.03 \approx 6.00$</li>
+<li>下标乘以 $6$：分子式为 $\mathrm{C_6H_{12}O_6}$</li>
+<p>注意：仅凭分子式无法确定具体物质，葡萄糖和果糖的分子式都是 $\mathrm{C_6H_{12}O_6}$。</p>
+<p><strong>解题应用</strong></p>
+<p>某种只含氮和氧的气体，含氮 $30.4\%$、含氧 $69.6\%$（质量分数），摩尔质量约为 $92\ \text{g/mol}$。求分子式。</p>
+<p><strong>第一步：求经验式。</strong> 假设样品为 $100\ \text{g}$：</p>
+$$n_{\mathrm{N}} = \frac{30.4}{14.01} = 2.17\ \text{mol},\qquad n_{\mathrm{O}} = \frac{69.6}{16.00} = 4.35\ \text{mol}$$
+<p>两者同除以 $2.17$，得 $\mathrm{N:O} \approx 1:2$，经验式为 $\mathrm{NO_2}$。</p>
+<p><strong>第二步：计算经验式质量。</strong></p>
+$$M_{\text{EF}} = 14.01 + 2(16.00) = 46.01\ \text{g/mol}$$
+<p><strong>第三步：放大。</strong> $n = 92 / 46.01 \approx 2$，故分子式为 $\mathrm{N_2O_4}$。</p>
+<p><strong>检查与常见错误</strong></p>
+<li>$n$ 应非常接近整数。若得到 $1.5$ 或 $2.4$，应检查经验式、原子质量和测量数据，不可随意舍入。</li>
+<li>不要把比值颠倒：应为分子摩尔质量除以经验式质量。</li>
+<li>应将<strong>所有</strong>下标乘以 $n$，而不只是第一个。</li>
+<li>若 $n = 1$，分子式与经验式相同，如水 $\mathrm{H_2O}$。</li>
+<p><strong>自测：</strong> 某烃的经验式为 $\mathrm{CH}$，摩尔质量为 $78.1\ \text{g/mol}$。（答案：$M_{\text{EF}} = 13.02\ \text{g/mol}$，$n = 6$，分子式为 $\mathrm{C_6H_6}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

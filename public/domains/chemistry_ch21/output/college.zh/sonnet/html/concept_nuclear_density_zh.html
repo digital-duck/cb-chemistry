@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuclear Density | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nuclear-density">Nuclear Density</h2>
+<p><strong>定义</strong></p>
+<p>核密度（nuclear density）指原子核单位体积内的质量。原子几乎全部质量集中在半径仅约 $10^{-15}$ m 量级的原子核中，因此核密度极高，平均约为 $1.8\times10^{14}\ \text{g/cm}^3$。一茶匙（约 5 cm³）核物质的质量接近 $10^{15}$ g，即约 10 亿吨。</p>
+<p>原子核可近似看作球体，实验表明其半径随质量数 $A$（质子数与中子数之和）按下式变化：</p>
+$$r \approx r_0 A^{1/3},\qquad r_0 \approx 1.3\times10^{-13}\ \text{cm}$$
+<p>体积 $V=\frac{4}{3}\pi r^3$ 因而与 $A$ 成正比，质量也近似与 $A$ 成正比。两者相除时 $A$ 约去，所以<strong>各种原子核的密度几乎相同</strong>。这说明核子像紧密堆积的小球：核子越多，原子核越大，但并不会压得更紧。</p>
+<p><strong>例题</strong></p>
+<p>估算 $^{56}\text{Fe}$ 原子核的密度。（1 u $=1.66\times10^{-24}$ g）</p>
+<li>质量：$m \approx 56 \times 1.66\times10^{-24} = 9.30\times10^{-23}$ g</li>
+<li>半径：$r = 1.3\times10^{-13}\times 56^{1/3} = 1.3\times10^{-13}\times 3.83 = 4.97\times10^{-13}$ cm</li>
+<li>体积：$V = \frac{4}{3}\pi (4.97\times10^{-13})^3 = 5.15\times10^{-37}\ \text{cm}^3$</li>
+<li>密度：$\rho = \dfrac{m}{V} = \dfrac{9.30\times10^{-23}}{5.15\times10^{-37}} \approx 1.8\times10^{14}\ \text{g/cm}^3$</li>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 铁的宏观密度为 $7.87\ \text{g/cm}^3$。原子核大约占铁原子体积的几分之几？</p>
+<p><strong>思路：</strong> 原子质量几乎全在核内（电子质量可忽略）。同一份质量下，体积与密度成反比：</p>
+$$\frac{V_{\text{核}}}{V_{\text{原子}}} \approx \frac{\rho_{\text{整体}}}{\rho_{\text{核}}} = \frac{7.87}{1.8\times10^{14}} \approx 4.4\times10^{-14}$$
+<p>这里的 $V_{\text{原子}}$ 是固体中每个原子平均占据的空间。开立方可得线度之比约为 $3.5\times10^{-5}$，即原子直径约为核直径的 3 万倍。由此可见，原子内部绝大部分区域没有核物质，只有电子云分布。</p>
+<p><strong>迁移练习：</strong> 中子星的密度与核密度同一量级。若某中子星质量为 $2.8\times10^{33}$ g，按 $\rho=1.8\times10^{14}\ \text{g/cm}^3$ 估算其半径。</p>
+<p><strong>提示与答案：</strong> 由 $V=m/\rho\approx1.6\times10^{19}\ \text{cm}^3$，再由 $r=(3V/4\pi)^{1/3}$ 得 $r\approx1.5\times10^{6}$ cm，即约 15 km。这相当于把超过一个太阳的质量压进一座城市大小的球体内。（实际中子星内部密度随深度变化，此处仅为数量级估算。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

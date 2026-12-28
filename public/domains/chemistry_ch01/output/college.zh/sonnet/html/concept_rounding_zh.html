@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rounding | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rounding">Rounding</h2>
+<p><strong>修约</strong>（rounding）是指按照测量的不确定度，舍去计算结果中没有实际意义的数字。计算器可以显示十位数字，但计算不会让测量变得更精确，结果的精度受限于最不精确的测量值。</p>
+<p><strong>基本规则</strong></p>
+<p>| 运算类型 | 结果应保留 | |---|---| | 乘、除 | 与<strong>有效数字最少</strong>的数据相同的有效数字位数 | | 加、减 | 与<strong>小数位数最少</strong>的数据相同的小数位数 |</p>
+<p>舍弃部分的首位小于 5 则舍去，大于 5 则进位。恰好为 5（其后无数字或全为 0）时，许多实验课程采用“四舍六入五成双”，例如 $2.345 \to 2.34$，$2.355 \to 2.36$。</p>
+<p>另外，计数值和定义值（如 $1\ \text{m} = 100\ \text{cm}$）是精确数，不限制有效数字位数。</p>
+<p><strong>例题</strong></p>
+<p>用排水法测金属密度：金属质量为 $25.36\ \text{g}$，放入金属前后量筒读数分别为 $20.2\ \text{mL}$ 和 $28.4\ \text{mL}$。</p>
+<p>第一步（减法，看小数位数）：</p>
+$$V = 28.4 - 20.2 = 8.2\ \text{mL}$$
+<p>第二步（除法，看有效数字）：</p>
+$$\rho = \frac{25.36\ \text{g}}{8.2\ \text{mL}} = 3.0927\ldots\ \text{g/mL} \approx 3.1\ \text{g/mL}$$
+<p>质量虽有 4 位有效数字，体积却只有 2 位，因此密度只能报告 2 位。若想提高精度，应改进体积测量，而不是换更精密的天平。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> $50.00\ \text{g}$ 水从 $21.3\,^\circ\text{C}$ 升温至 $27.8\,^\circ\text{C}$，比热容 $c = 4.184\ \text{J/(g·°C)}$，求吸收的热量。</p>
+<p><strong>分析：</strong> 混合运算要逐步追踪有效数字。</p>
+<li>$\Delta T = 27.8 - 21.3 = 6.5\,^\circ\text{C}$（2 位有效数字）</li>
+<li>$q = mc\Delta T = 50.00 \times 4.184 \times 6.5 = 1359.8\ \text{J}$</li>
+<li>保留 2 位：$q \approx 1.4 \times 10^{3}\ \text{J}$</li>
+<p>这里用科学记数法，是因为写成“1400 J”无法清楚表明有几位有效数字。</p>
+<p><strong>常见陷阱：过早修约。</strong> 计算 $2.35 \times 1.45 \times 2.75$ 时，若先把 $2.35 \times 1.45 = 3.4075$ 修约为 $3.41$，最终得 $9.38$；保留全部数字再修约，则得 $9.37$。因此，中间步骤应至少多保留一两位数字，<strong>只在最后修约</strong>，同时记下每一步本应保留的位数。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mixture | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mixture-混合物">Mixture(混合物)</h2>
+<h3 id="定义">定义</h3>
+<p><strong>混合物</strong>是由两种或两种以上物质组成的物质体系。它有三个关键特征:</p>
+<li><strong>比例可变</strong>:各组分的含量可以在一定范围内改变,例如糖水可浓可淡。</li>
+<li><strong>保持原有化学性质</strong>:组分之间没有因混合而生成新物质。</li>
+<li><strong>可用物理方法分离</strong>:如过滤、蒸发、蒸馏、磁选、色谱等,利用的是各组分物理性质的差异。</li>
+<p>混合物分为两类:<strong>均匀混合物</strong>(溶液)各处组成相同,如盐水、空气;<strong>非均匀混合物</strong>各处组成不同,如沙水、花岗岩。</p>
+<p>与之相对,<strong>化合物</strong>(如水 $\mathrm{H_2O}$)中元素以固定比例化学结合,只能通过化学变化分解。</p>
+<h3 id="示例">示例</h3>
+<p><strong>问题:</strong> 一份样品含有铁粉、食盐和细沙,总质量 $10.0\ \mathrm{g}$。如何分离三者并求各自的质量分数?</p>
+<p><strong>思路:</strong> 找出每种组分独有的物理性质:铁能被磁铁吸引,食盐溶于水,沙子不溶于水。</p>
+<li><strong>磁选</strong>:用包有纸的磁铁吸出铁粉,称得 $2.5\ \mathrm{g}$。</li>
+<li><strong>溶解与过滤</strong>:向剩余固体加水搅拌后过滤,沙子留在滤纸上。洗涤、烘干后称得 $4.0\ \mathrm{g}$。</li>
+<li><strong>蒸发</strong>:将滤液和洗涤液蒸干,得到食盐 $3.4\ \mathrm{g}$。</li>
+<p>质量分数按下式计算:</p>
+$$w=\frac{m_{\text{组分}}}{m_{\text{样品}}}\times 100\%$$
+<p>因此铁为 $25\%$,沙为 $40\%$,食盐为 $34\%$。回收总质量为 $9.9\ \mathrm{g}$,回收率 $99\%$。缺少的 $0.1\ \mathrm{g}$ 可能来自转移时的损失。</p>
+<pre class="mermaid">flowchart TD
+    A["铁粉、食盐、细沙"] -->|磁选| B["铁粉"]
+    A --> C["食盐和细沙"]
+    C -->|加水、过滤| D["滤渣:细沙"]
+    C -->|加水、过滤| E["滤液:盐水"]
+    E -->|蒸发| F["食盐"]</pre>
+<p><em>图:依据磁性和溶解性的差异,逐步分离三组分混合物。</em></p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>情境:</strong> 实验室有一瓶乙醇与水的混合液,另有一杯食盐水。若想从中分别回收乙醇和纯水,应选什么方法?</p>
+<p><strong>分析步骤:</strong></p>
+<li><strong>先判断类型</strong>:两者都是均匀混合物,过滤无法分离。</li>
+<li><strong>再比较性质</strong>:乙醇沸点约 $78\ ^\circ\mathrm{C}$,水为 $100\ ^\circ\mathrm{C}$,可用<strong>分馏</strong>。但受共沸现象限制,普通分馏得到的乙醇质量分数最高约为 $95.6\%$。</li>
+<li><strong>明确目标产物</strong>:从食盐水中回收水,不能只做蒸发(水蒸气会散失),应使用<strong>蒸馏</strong>,让水蒸气冷凝后收集。</li>
+<p><strong>通用策略:</strong> 判断均匀性 → 列出组分的性质差异 → 确认要回收哪种组分 → 选择分离方法并安排顺序。</p>
+<p><strong>自测:</strong> 如何分离碎冰糖与玻璃珠?请说明依据的性质,并设计步骤使两者都能回收。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

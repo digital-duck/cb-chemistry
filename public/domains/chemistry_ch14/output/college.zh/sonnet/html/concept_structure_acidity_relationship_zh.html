@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structure Acidity Relationship | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="structure-acidity-relationship">Structure Acidity Relationship</h2>
+<p><strong>结构与酸性的关系</strong>是指根据分子结构判断酸的相对强弱。酸 $\mathrm{HA}$ 越容易给出 $\mathrm{H^+}$，酸性越强，$K_a$ 越大，$\mathrm{p}K_a$ 越小。分析时主要看三点：H–A 键是否容易断裂、键的极性大小，以及共轭碱 $\mathrm{A^-}$ 能否稳定地容纳负电荷。</p>
+<li><strong>二元酸，同族从上到下</strong>：原子半径增大，H–A 键变弱，酸性增强：$\mathrm{HF < HCl < HBr < HI}$。此时键强的影响超过电负性。</li>
+<li><strong>二元氢化物，同周期从左到右</strong>：A 的电负性增大，键极性增强，共轭碱更稳定：$\mathrm{CH_4 < NH_3 < H_2O < HF}$。</li>
+<li><strong>含氧酸，中心原子相同</strong>：氧原子越多（氧化态越高），吸电子作用越强，负电荷也能分散到更多氧上，酸性越强。</li>
+<li><strong>含氧酸，结构和氧化态相同</strong>：中心原子电负性越大，酸性越强。</li>
+<h3 id="例题">例题</h3>
+<p><strong>将 $\mathrm{HClO_3}$、$\mathrm{HBrO}$、$\mathrm{HClO}$ 按酸性由强到弱排列。</strong></p>
+<li>$\mathrm{HClO_3}$ 与 $\mathrm{HClO}$ 的中心原子相同，Cl 的氧化态分别为 $+5$ 和 $+1$，故 $\mathrm{HClO_3 > HClO}$。</li>
+<li>$\mathrm{HClO}$ 与 $\mathrm{HBrO}$ 结构相同，Cl 的电负性大于 Br，故 $\mathrm{HClO > HBrO}$。</li>
+<p>结论：$\mathrm{HClO_3 > HClO > HBrO}$。实验值也支持这一顺序：$\mathrm{p}K_a$ 依次约为 $-1$、$7.5$、$8.6$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>解题时可按以下步骤进行：</p>
+<li><strong>分类</strong>：是二元酸还是含氧酸？</li>
+<li><strong>找差异</strong>：比较的原子是同族还是同周期？氧原子数是否不同？</li>
+<li><strong>画结构</strong>：确认可电离的 H 连在哪个原子上。</li>
+<li><strong>检验共轭碱</strong>：负电荷分散得越广，通常酸性越强。</li>
+<p><strong>易错题</strong>：$\mathrm{H_3PO_4}$ 中 P 的氧化态（$+5$）高于 $\mathrm{H_3PO_3}$（$+3$），前者是否一定更强？</p>
+<p>并非如此。$\mathrm{H_3PO_3}$ 的结构是 $\mathrm{HPO(OH)_2}$，其中一个 H 直接连在 P 上，通常不电离。两种酸都只有<strong>一个</strong>不带 H 的端基氧，因此第一步电离强度相近。实际上 $\mathrm{H_3PO_3}$（$\mathrm{p}K_{a1}\approx1.3$）还略强于 $\mathrm{H_3PO_4}$（$\mathrm{p}K_{a1}\approx2.1$）。可见，比较不同含氧酸时，应先画结构、数端基氧，不能只看分子式或氧化态。</p>
+<p>另需注意：$\mathrm{HCl}$、$\mathrm{HBr}$、$\mathrm{HI}$ 在水中几乎完全电离，表现出的强度相近（<strong>拉平效应</strong>），需在酸性较强、碱性很弱的溶剂（如冰醋酸）中才能区分。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

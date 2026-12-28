@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beta Decay | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="beta-衰变">Beta 衰变</h2>
+<p><strong>Beta 衰变</strong>(此处指 $\beta^-$ 衰变)是一种放射性衰变:原子核内的一个中子转变为质子,同时放出一个电子(称为 β 粒子)和一个反中微子:</p>
+$$n \rightarrow p + e^- + \bar{\nu}_e$$
+<p>对整个原子核而言:</p>
+$$^{A}_{Z}\text{X} \rightarrow {}^{A}_{Z+1}\text{Y} + {}^{0}_{-1}e + \bar{\nu}_e$$
+<p>质量数 $A$(质子数与中子数之和)不变,原子序数 $Z$ 增加 1,因此元素种类发生改变。放出的电子并非来自核外电子层,也不是原本就藏在核内,而是在衰变瞬间产生的。这一过程由弱相互作用引起,常见于中子相对过多的核素。(另有放出正电子的 $\beta^+$ 衰变,它使 $Z$ 减少 1。)</p>
+<h3 id="例题-碳-14-的衰变">例题:碳-14 的衰变</h3>
+<p><strong>问题:</strong> 写出 $^{14}_{6}\text{C}$ 的 $\beta^-$ 衰变方程,并计算释放的能量。已知原子质量:碳-14 为 $14.003242\ \text{u}$,氮-14 为 $14.003074\ \text{u}$。</p>
+<p><strong>解:</strong> 原子序数由 6 变为 7,即生成氮:</p>
+$$^{14}_{6}\text{C} \rightarrow {}^{14}_{7}\text{N} + {}^{0}_{-1}e + \bar{\nu}_e$$
+<p>质量亏损 $\Delta m = 0.000168\ \text{u}$,释放能量为</p>
+$$Q = 0.000168 \times 931.5\ \text{MeV} \approx 0.156\ \text{MeV}$$
+<p>计算中使用的是原子质量,所放出电子的质量已自动计入,不要重复扣除。这份能量主要由电子和反中微子分享,所以 β 粒子的动能是从 0 到约 0.156 MeV 的连续分布。</p>
+<h3 id="解题应用-衰变链计数">解题应用:衰变链计数</h3>
+<p><strong>问题:</strong> $^{238}_{92}\text{U}$ 经一系列 α 衰变和 β⁻ 衰变,最终变为稳定的 $^{206}_{82}\text{Pb}$。两种衰变各发生几次?</p>
+<p><strong>思路:</strong> 只有 α 衰变改变质量数,所以先由 $A$ 求 α 次数,再用 $Z$ 求 β 次数。</p>
+<li>设 α 衰变 $a$ 次,β⁻ 衰变 $b$ 次。</li>
+<li>质量数守恒:$238 = 206 + 4a$,得 $a = 8$。</li>
+<li>电荷数守恒:$92 = 82 + 2a - b$,得 $b = 6$。</li>
+<p><strong>答:</strong> 8 次 α 衰变,6 次 β⁻ 衰变。</p>
+<p><strong>自测:</strong> $^{232}_{90}\text{Th}$ 最终衰变为 $^{208}_{82}\text{Pb}$,两种衰变各几次?(答案:6 次 α,4 次 β⁻。)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

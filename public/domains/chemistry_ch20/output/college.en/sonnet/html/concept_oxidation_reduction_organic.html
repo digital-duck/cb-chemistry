@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="oxidation-reduction-organic">Oxidation Reduction Organic</h2>
-<p><strong>Definition.</strong> In organic chemistry, oxidation and reduction are tracked not by electron transfer (as in ionic redox) but by changes in bonds to oxygen and hydrogen. A carbon atom is oxidized when it forms more bonds to oxygen (or other electronegative atoms like N, halogens) or fewer bonds to hydrogen. It is reduced when the reverse happens: more bonds to hydrogen, fewer to oxygen. This gives a practical ranking of common functional groups by oxidation state at a given carbon, from most reduced to most oxidized: alkane $\to$ alcohol $\to$ aldehyde/ketone $\to$ carboxylic acid $\to$ CO$_2$. Each arrow represents a one-step oxidation; reading backward is a reduction.</p>
-<p><strong>Worked example.</strong> Consider ethanol, CH$_3$CH$_2$OH. Its oxidation removes two hydrogens from the carbon bearing the OH group, producing acetaldehyde, CH$_3$CHO. This is the reaction your liver performs (via alcohol dehydrogenase) and the one at the heart of a breathalyzer test, where a chromium(VI) reagent turns from orange to green as it oxidizes ethanol vapor and is itself reduced. A second oxidation of acetaldehyde adds an oxygen to give acetic acid, CH$_3$COOH — the reaction that turns wine into vinegar. Notice the pattern: each oxidation step either adds a C–O bond or removes a C–H bond, never changes both loosely — this is the diagnostic to use when scanning an unfamiliar transformation.</p>
-<p><strong>Problem-solving application.</strong> Suppose you're given a reaction scheme and asked to identify which reagent is the oxidizing agent and predict the product. First, classify the starting functional group (alcohol, aldehyde, etc.) using the ranking above. Then check the reagent: strong oxidants like KMnO$_4$ or CrO$_3$ push a primary alcohol all the way to a carboxylic acid, while a milder, controlled oxidant (e.g., pyridinium chlorochromate, PCC) stops at the aldehyde stage by avoiding the water needed for further oxidation. Conversely, reducing agents like NaBH$_4$ or LiAlH$_4$ convert carbonyls back toward alcohols, with LiAlH$_4$ being strong enough to reduce even carboxylic acids and esters, while NaBH$_4$ only handles aldehydes and ketones. This reagent-strength distinction — not just "oxidizer vs. reducer" — is usually the deciding factor in real synthesis problems, since choosing too strong a reagent overshoots the intended product.</p>
+<p>In organic chemistry, <strong>oxidation</strong> increases a carbon atom's oxidation state, typically by replacing a C–H bond with a C–O bond. <strong>Reduction</strong> is the reverse. To find a carbon's oxidation state, examine each of its bonds:</p>
+<li>Each bond to H counts $-1$.</li>
+<li>Each bond to a more electronegative atom (O, N, halogen) counts $+1$.</li>
+<li>Each bond to another carbon counts $0$.</li>
+<p>A double bond counts twice and a triple bond three times. This gives a ladder for a carbon at the end of a chain:</p>
+$$\text{alkane} \rightleftharpoons \text{primary alcohol} \rightleftharpoons \text{aldehyde} \rightleftharpoons \text{carboxylic acid}$$
+<p>Each step to the right is a two-electron oxidation.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Track carbon 1 (the oxygen-bearing carbon) from ethane to acetic acid.</p>
+<p>| Compound | Bonds on C1 (besides C–C) | Oxidation state | |---|---|---| | Ethane, $\text{CH}_3\text{CH}_3$ | three C–H | $-3$ | | Ethanol, $\text{CH}_3\text{CH}_2\text{OH}$ | two C–H, one C–O | $-1$ | | Acetaldehyde, $\text{CH}_3\text{CHO}$ | one C–H, two C–O | $+1$ | | Acetic acid, $\text{CH}_3\text{COOH}$ | three C–O | $+3$ |</p>
+<p>The state rises by 2 at every step. Your liver carries out the last two steps when it metabolizes ethanol, using $\text{NAD}^+$ as the electron acceptor.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>To choose a reagent, first identify the starting and target rungs.</p>
+<p><strong>Problem 1: Convert propan-1-ol to propanal.</strong> This is a one-step oxidation. Use a mild oxidant such as PCC in anhydrous $\text{CH}_2\text{Cl}_2$. Aqueous chromic acid would continue to propanoic acid, because water converts the aldehyde to a hydrate that can be oxidized again.</p>
+<p><strong>Problem 2: Can propan-2-ol and 2-methylpropan-2-ol be oxidized?</strong> Check for a hydrogen on the carbon bearing the OH. Propan-2-ol, a secondary alcohol, has one, so it oxidizes to propanone (a ketone). It stops there because further oxidation would require breaking a C–C bond. The tertiary alcohol has no such hydrogen, so it resists oxidation under ordinary conditions.</p>
+<p><strong>Problem 3: Reduce propanoic acid to propan-1-ol.</strong> Use $\text{LiAlH}_4$, followed by aqueous acid. The milder $\text{NaBH}_4$ reduces aldehydes and ketones but not carboxylic acids.</p>
+<p><strong>Problem 4: Is hydrating ethene to ethanol a redox reaction?</strong> One carbon goes from $-2$ to $-1$, while the other goes from $-2$ to $-3$. The net change is zero, so the molecule is neither oxidized nor reduced overall. Gaining an oxygen atom alone does not prove oxidation; always total the changes.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

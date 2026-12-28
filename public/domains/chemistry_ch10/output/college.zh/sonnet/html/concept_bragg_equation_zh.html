@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bragg Equation | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="bragg-equation">Bragg Equation</h2>
+<p><strong>布拉格方程</strong>描述晶体对 X 射线产生衍射加强的条件：</p>
+$$n\lambda = 2d\sin\theta$$
+<p>其中 $\lambda$ 是 X 射线波长，$d$ 是相邻平行晶面的间距，$\theta$ 是入射线与<strong>晶面</strong>（不是法线）的夹角，$n$ 是正整数，称为衍射级数。</p>
+<p>其物理图像是：X 射线被相邻两层晶面“反射”时，下层的射线要多走 $2d\sin\theta$ 的路程。只有当这段光程差恰好等于波长的整数倍时，两束波才同相叠加，形成衍射峰。由于 $\sin\theta \le 1$，一级衍射要求 $\lambda \le 2d$。原子间距约为 0.1 nm 量级，因此需要用波长相近的 X 射线，而不能用可见光。</p>
+<h3 id="例题">例题</h3>
+<p>用 Cu Kα 射线（$\lambda = 0.15406$ nm）照射 NaCl 晶体，在 $2\theta = 31.7^\circ$ 处观察到一级衍射峰。求晶面间距。</p>
+<p><strong>解：</strong> 衍射仪通常给出的是 $2\theta$，应先取一半：$\theta = 15.85^\circ$。</p>
+$$d=\frac{n\lambda}{2\sin\theta}=\frac{1\times 0.15406}{2\sin 15.85^\circ}\approx 0.282\ \text{nm}$$
+<p>该峰来自 (200) 晶面，因此晶胞边长 $a = 2d \approx 0.564$ nm。</p>
+<h3 id="解题应用-鉴定未知金属">解题应用：鉴定未知金属</h3>
+<p>某面心立方金属用同一射线测得第一个衍射峰在 $2\theta = 38.47^\circ$，对应 (111) 晶面。它可能是什么金属？</p>
+<p><strong>第一步：求间距。</strong></p>
+$$d_{111}=\frac{0.15406}{2\sin 19.235^\circ}\approx 0.2338\ \text{nm}$$
+<p><strong>第二步：求晶胞边长。</strong> 立方晶系满足</p>
+$$d_{hkl}=\frac{a}{\sqrt{h^2+k^2+l^2}}$$
+<p>故 $a = 0.2338\times\sqrt{3}\approx 0.405$ nm，与铝的文献值吻合。</p>
+<p><strong>第三步：用另一个峰验证。</strong> 铝的 (200) 面间距为 $d = a/2 \approx 0.2025$ nm，代入布拉格方程得 $2\theta \approx 44.7^\circ$。若实验谱图在此处确实出现衍射峰，鉴定结果就更可靠。</p>
+<p><strong>解题提示：</strong></p>
+<li>分清 $\theta$ 与 $2\theta$，这是最常见的错误。</li>
+<li>$\lambda$ 与 $d$ 的单位要一致（1 Å = 0.1 nm）。</li>
+<li>晶体学中常取 $n=1$，把高级衍射记入晶面指数。例如 (100) 面的二级衍射等同于 (200) 面的一级衍射。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

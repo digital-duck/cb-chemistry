@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acid Base Indicator | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="acid-base-indicator">Acid Base Indicator</h2>
+<h3 id="定义">定义</h3>
+<p><strong>酸碱指示剂</strong>是一种弱酸或弱碱，其质子化形式与去质子化形式颜色不同。以弱酸型指示剂 HIn 为例：</p>
+$$\mathrm{HIn \rightleftharpoons H^+ + In^-}$$
+$$\mathrm{pH} = \mathrm{p}K_a + \log\frac{[\mathrm{In^-}]}{[\mathrm{HIn}]}$$
+<p>通常当一种形式的浓度达到另一种的约 10 倍时，肉眼只能看到前者的颜色，因此变色范围约为 $\mathrm{p}K_a \pm 1$。指示剂本身也会消耗酸或碱，所以只应加入几滴。</p>
+<h3 id="例题">例题</h3>
+<p>溴百里酚蓝的 $\mathrm{p}K_a \approx 7.1$，HIn 呈黄色，$\mathrm{In^-}$ 呈蓝色。在 pH = 6.5 的溶液中，它是什么颜色？</p>
+$$\frac{[\mathrm{In^-}]}{[\mathrm{HIn}]} = 10^{6.5-7.1} \approx 0.25$$
+<p>即约 20% 为 $\mathrm{In^-}$，80% 为 HIn。两种颜色混合，溶液呈<strong>黄绿色</strong>。</p>
+<h3 id="解题应用-如何选择指示剂">解题应用：如何选择指示剂</h3>
+<p><strong>问题：</strong> 用 0.100 M NaOH 滴定 0.100 M 醋酸（$K_a = 1.8\times10^{-5}$），应选甲基橙（变色范围 3.1–4.4）还是酚酞（8.2–10.0）？</p>
+<p><strong>第一步：找出化学计量点的主要物种。</strong> 此时醋酸全部转化为 $\mathrm{CH_3COO^-}$。因溶液体积加倍，其浓度为 0.0500 M。</p>
+<p><strong>第二步：计算该点的 pH。</strong></p>
+$$K_b = \frac{1.0\times10^{-14}}{1.8\times10^{-5}} = 5.6\times10^{-10}$$
+$$[\mathrm{OH^-}] \approx \sqrt{K_b c} = 5.3\times10^{-6}\ \mathrm{M}$$
+<p>因此 pH ≈ 8.72。</p>
+<p><strong>第三步：匹配变色范围。</strong> 应选<strong>酚酞</strong>，溶液出现淡粉色且约 30 秒不褪去时，即为滴定终点。</p>
+<p><strong>第四步：检验错误选择的后果。</strong> 甲基橙在 pH 4.4 时已完全变为碱式色（黄色），而此时</p>
+$$\frac{[\mathrm{CH_3COO^-}]}{[\mathrm{CH_3COOH}]} = 10^{4.4-4.74} \approx 0.46$$
+<p>只有约 31% 的醋酸被中和，会造成严重的负误差。</p>
+<p><strong>要点：</strong> <strong>终点</strong>是观察到变色的时刻，<strong>化学计量点</strong>是酸碱恰好按化学计量反应完全的时刻。好的指示剂应使两者尽量接近：其变色范围应落在滴定曲线的突跃区间内。选择时应先估算化学计量点的 pH，不能默认它等于 7。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

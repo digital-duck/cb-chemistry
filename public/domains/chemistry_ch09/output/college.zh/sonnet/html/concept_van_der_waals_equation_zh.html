@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van Der Waals Equation | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="van-der-waals-equation-范德华方程">Van Der Waals Equation（范德华方程）</h2>
+<h3 id="定义">定义</h3>
+<p>理想气体定律 $PV=nRT$ 假设气体分子没有体积，彼此之间也没有作用力。在<strong>高压</strong>或<strong>低温</strong>下，分子靠得很近，这两个假设便不再成立。范德华方程对此作了两项修正：</p>
+$$\left(P+a\frac{n^2}{V^2}\right)(V-nb)=nRT$$
+<li><strong>引力修正</strong> $a\,n^2/V^2$：撞向器壁的分子受到内部分子的吸引，因此实测压强 $P$ 偏低，需要补回。分子间作用力越强，$a$ 越大（单位：$\mathrm{L^2\,atm\,mol^{-2}}$）。</li>
+<li><strong>体积修正</strong> $nb$：分子本身占据空间，可自由活动的体积小于容器体积。分子越大，$b$ 通常越大（单位：$\mathrm{L\,mol^{-1}}$）。</li>
+<h3 id="例题">例题</h3>
+<p>将 $1.00\ \mathrm{mol}$ CO₂ 置于 $0.500\ \mathrm{L}$ 容器中，温度为 $300\ \mathrm{K}$。已知 $a=3.59$，$b=0.0427$，$R=0.08206\ \mathrm{L\,atm\,mol^{-1}\,K^{-1}}$。求压强。</p>
+<p>解出 $P$：</p>
+$$P=\frac{nRT}{V-nb}-a\frac{n^2}{V^2}$$
+<p>代入数值：</p>
+$$P=\frac{(1.00)(0.08206)(300)}{0.500-0.0427}-\frac{3.59(1.00)^2}{(0.500)^2}=53.8-14.4=39.5\ \mathrm{atm}$$
+<p>理想气体定律给出 $49.2\ \mathrm{atm}$，比范德华结果高约 25%。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 在相同条件下，改用 He（$a=0.034$，$b=0.0237$），实际压强比理想值高还是低？</p>
+<p><strong>思路：</strong> 分别估算两项修正，再比较哪一项占主导。</p>
+<li>体积项：$\dfrac{24.62}{0.500-0.0237}=51.7\ \mathrm{atm}$</li>
+<li>引力项：$\dfrac{0.034}{0.250}=0.14\ \mathrm{atm}$</li>
+<li>结果：$P\approx 51.6\ \mathrm{atm}$，<strong>高于</strong>理想值 $49.2\ \mathrm{atm}$。</li>
+<p><strong>结论：</strong> 可用压缩因子 $Z=PV/nRT$ 判断偏差方向：</p>
+<p>| 气体 | $Z$ | 主导效应 | |---|---|---| | CO₂ | $39.5/49.2\approx0.80$ | 分子间引力（$Z<1$） | | He | $51.6/49.2\approx1.05$ | 分子体积（$Z>1$） |</p>
+<p><strong>解题提示：</strong> 求 $P$ 或 $T$ 可直接移项；求 $V$ 时方程是关于 $V$ 的三次方程，通常以理想气体体积为初值进行迭代：</p>
+$$V_{新}=nb+\frac{nRT}{P+a\,n^2/V_{旧}^2}$$
+<p>还需注意，范德华方程本身仍是近似模型，在临界点和气液共存区附近误差较大。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

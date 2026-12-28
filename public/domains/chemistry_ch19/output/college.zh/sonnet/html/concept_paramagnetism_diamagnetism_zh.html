@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paramagnetism Diamagnetism | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="paramagnetism-diamagnetism">Paramagnetism Diamagnetism</h2>
+<p><strong>顺磁性</strong>（paramagnetism）指物质含有未成对电子，会被外加磁场吸引；<strong>抗磁性</strong>（diamagnetism）指物质中的电子全部成对，会被磁场轻微排斥。</p>
+<p>原因在于电子自旋会产生磁矩。同一轨道中的两个电子自旋相反，自旋磁矩相互抵消；未成对电子的磁矩无法抵消，会在磁场中趋向于顺着磁场排列。抗磁性其实存在于所有物质中，但它很弱，在有未成对电子时通常被顺磁性掩盖。</p>
+<p>对许多第一过渡系离子，磁性强弱可用“纯自旋”公式估算，其中 $n$ 为未成对电子数，$\mu_B$ 为玻尔磁子：</p>
+$$\mu \approx \sqrt{n(n+2)}\,\mu_B$$
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 判断 $\mathrm{Fe^{3+}}$ 和 $\mathrm{Zn^{2+}}$ 的磁性。</p>
+<p><strong>步骤 1：写出原子的电子排布。</strong> Fe 为 $[\mathrm{Ar}]\,3d^6 4s^2$，Zn 为 $[\mathrm{Ar}]\,3d^{10}4s^2$。</p>
+<p><strong>步骤 2：形成阳离子时，先失去 $4s$ 电子，再失去 $3d$ 电子。</strong> 因此 $\mathrm{Fe^{3+}}$ 为 $[\mathrm{Ar}]\,3d^5$，$\mathrm{Zn^{2+}}$ 为 $[\mathrm{Ar}]\,3d^{10}$。</p>
+<p><strong>步骤 3：按洪特规则填充轨道。</strong> $3d^5$ 的五个电子分占五个轨道，$n=5$；$3d^{10}$ 全部成对，$n=0$。</p>
+<p><strong>结论：</strong> $\mathrm{Fe^{3+}}$ 是顺磁性的，$\mu \approx \sqrt{35} = 5.92\,\mu_B$；$\mathrm{Zn^{2+}}$ 是抗磁性的。</p>
+<h3 id="解题应用-由磁性推断结构">解题应用：由磁性推断结构</h3>
+<p><strong>问题：</strong> 实验测得 $[\mathrm{Fe(H_2O)_6}]^{2+}$ 的磁矩约为 $5.3\,\mu_B$，而 $[\mathrm{Fe(CN)_6}]^{4-}$ 呈抗磁性。两者的中心离子都是 $\mathrm{Fe^{2+}}$（$3d^6$），为什么磁性不同？</p>
+<p><strong>分析：</strong> 在八面体配合物中，$d$ 轨道分裂为能量较低的 $t_{2g}$（3 个）和能量较高的 $e_g$（2 个）。</p>
+<li><strong>水配合物：</strong> 令 $n=4$，得 $\mu \approx \sqrt{24} = 4.90\,\mu_B$，与实测值最接近。其排布为 $t_{2g}^4 e_g^2$（高自旋），说明 $\mathrm{H_2O}$ 造成的分裂能小于电子成对能。</li>
+<li><strong>氰配合物：</strong> 抗磁性意味着 $n=0$，排布为 $t_{2g}^6$（低自旋），说明 $\mathrm{CN^-}$ 是强场配体，分裂能大于成对能。</li>
+<p><strong>解题要点：</strong> 按“磁性数据 → 未成对电子数 → 电子排布”的顺序反推。注意，分子的磁性不能只看电子总数是否为偶数。例如 $\mathrm{O_2}$ 有 16 个电子，但分子轨道理论表明，它的两个 $\pi^*$ 轨道各有一个未成对电子，所以 $\mathrm{O_2}$ 是顺磁性的。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

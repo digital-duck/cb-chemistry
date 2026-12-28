@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resonance Structure | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="resonance-structure">Resonance Structure</h2>
+<p><strong>共振结构</strong>(resonance structure)是指:当单个路易斯结构无法正确描述某分子或离子时,用来共同表示它的两个或多个路易斯结构之一。这些结构的原子位置完全相同,只有 π 电子和孤对电子的排布不同。真实分子是所有贡献结构的<strong>共振杂化体</strong>(hybrid),并不在各结构之间来回跳变。结构之间用双头箭头 $\leftrightarrow$ 连接,它不同于表示化学平衡的 $\rightleftharpoons$。</p>
+<p>各贡献结构可以等价,也可以不等价。等价结构贡献相同;不等价时,满足八隅体、形式电荷较小、负电荷位于电负性较大原子上的结构贡献更大。</p>
+<h3 id="例题-苯-mathrm-c_6h_6">例题:苯 $\mathrm{C_6H_6}$</h3>
+<p>苯的六个碳连成环,可以画出两个等价结构(凯库勒式):三个双键分别位于 C1=C2、C3=C4、C5=C6,或位于 C2=C3、C4=C5、C6=C1。</p>
+<p>任取一根碳碳键,它在一个结构中是单键,在另一个中是双键,因此平均键级为</p>
+$$\text{键级}=\frac{1+2}{2}=1.5$$
+<p>实验结果与此一致:苯的六根碳碳键长度都约为 139 pm,介于典型单键(154 pm)和双键(134 pm)之间。这说明六个 π 电子<strong>离域</strong>在整个环上。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1:</strong> $\mathrm{CO_3^{2-}}$ 中碳氧键的键级和每个氧的平均形式电荷是多少?</p>
+<p><strong>思路:</strong></p>
+<li>价电子总数为 $4+3\times6+2=24$。</li>
+<li>满足八隅体的结构含一个 C=O 和两个 C–O⁻。双键可指向三个氧中的任意一个,故有三个等价结构。</li>
+<li>键级 $=\dfrac{2+1+1}{3}=\dfrac{4}{3}$。</li>
+<li>每个氧的平均形式电荷 $=\dfrac{0+(-1)+(-1)}{3}=-\dfrac{2}{3}$。</li>
+<p>由此可预测:三根键完全等长。</p>
+<p><strong>问题 2:</strong> 离域使苯稳定了多少?</p>
+<p>环己烯(一个双键)的氢化焓约为 $-120\ \mathrm{kJ/mol}$。若苯只是含三个孤立双键的"环己三烯",预期值应为 $-360\ \mathrm{kJ/mol}$,而实测值约为 $-208\ \mathrm{kJ/mol}$。两者相差</p>
+$$360-208=152\ \mathrm{kJ/mol}$$
+<p>这就是苯的<strong>共振能</strong>。它解释了为什么苯倾向于发生保留芳香环的取代反应,而不像普通烯烃那样容易发生加成反应。</p>
+<p><strong>解题提示:</strong> 画共振结构时只移动电子,不移动原子;每个结构的总电荷必须相同;第二周期元素的价电子不能超过 8 个。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

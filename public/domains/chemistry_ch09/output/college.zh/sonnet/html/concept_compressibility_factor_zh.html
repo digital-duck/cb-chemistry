@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compressibility Factor | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="compressibility-factor">Compressibility Factor</h2>
+<p><strong>压缩因子</strong>（compressibility factor，记作 $Z$）是实际气体的摩尔体积与同温同压下理想气体摩尔体积之比：</p>
+$$Z=\frac{V_m}{V_{m,\text{理想}}}=\frac{PV_m}{RT}$$
+<p>它衡量气体偏离理想行为的程度：</p>
+<li>$Z=1$：表现如理想气体。</li>
+<li>$Z<1$：实际体积比理想值小，分子间<strong>吸引力</strong>占主导，常见于中等压力和较低温度。</li>
+<li>$Z>1$：实际体积比理想值大，分子自身体积造成的<strong>排斥作用</strong>占主导，常见于高压。</li>
+<p>压力趋近于零时，分子相距很远，所有气体的 $Z$ 都趋近于 1。需要注意，$Z$ 不是气体的固定常数，它随温度和压力而变化，通常由实验数据、图表或状态方程得到。</p>
+<h3 id="例题">例题</h3>
+<p>在 $300\ \text{K}$、$100\ \text{bar}$ 下，甲烷的摩尔体积约为 $0.212\ \text{L/mol}$。求 $Z$ 并解释其含义。（$R=0.083145\ \text{L·bar·mol}^{-1}\text{·K}^{-1}$）</p>
+<p><strong>第一步</strong>，计算理想摩尔体积：</p>
+$$V_{m,\text{理想}}=\frac{RT}{P}=\frac{0.083145\times300}{100}=0.249\ \text{L/mol}$$
+<p><strong>第二步</strong>，求比值：</p>
+$$Z=\frac{0.212}{0.249}\approx0.85$$
+<p><strong>结论</strong>：$Z<1$，甲烷比理想气体更容易被压缩，实际体积小约 15%，说明此条件下吸引力占主导。</p>
+<h3 id="解题应用-储气瓶能装多少气体">解题应用：储气瓶能装多少气体？</h3>
+<p>一个 $50.0\ \text{L}$ 的钢瓶在 $300\ \text{K}$ 下充入甲烷至 $100\ \text{bar}$。瓶内实际有多少气体？</p>
+<p><strong>思路</strong>：将状态方程修正为 $PV=ZnRT$，解出 $n$：</p>
+$$n=\frac{PV}{ZRT}=\frac{100\times50.0}{0.85\times0.083145\times300}\approx236\ \text{mol}$$
+<p>若误用理想气体定律（即取 $Z=1$）：</p>
+$$n_{\text{理想}}=\frac{100\times50.0}{0.083145\times300}\approx200\ \text{mol}$$
+<p>两者相差约 $36\ \text{mol}$，相当于约 $0.58\ \text{kg}$ 甲烷。理想模型少算了约 15% 的储气量，这在燃料计量和工业结算中不可忽略。</p>
+<p><strong>解题要点</strong></p>
+<li>先确认 $R$ 的单位与 $P$、$V$ 一致，温度用开尔文。</li>
+<li>查得或算出当前 $T$、$P$ 下的 $Z$，不可沿用其他条件下的数值。</li>
+<li>用 $PV=ZnRT$ 求未知量。</li>
+<li>检查方向：同样的 $T$、$P$、$V$ 下，$Z<1$ 意味着实际气体量多于理想预测，$Z>1$ 则更少。</li>
+<p><strong>自测</strong>：若某气体在某条件下 $Z=1.20$，用理想气体定律估算的物质的量是偏高还是偏低？（答案：偏高，理想值是实际值的 1.20 倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

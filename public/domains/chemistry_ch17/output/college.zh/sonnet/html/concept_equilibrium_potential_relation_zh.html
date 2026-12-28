@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equilibrium Potential Relation | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="equilibrium-potential-relation">Equilibrium Potential Relation</h2>
+<p><strong>平衡电势关系</strong>是指标准电池电势 $E^\circ_{\text{cell}}$ 与平衡常数 $K$ 之间的对数关系。它来自标准吉布斯自由能变的两种表达式：</p>
+$$\Delta G^\circ=-nFE^\circ_{\text{cell}},\qquad \Delta G^\circ=-RT\ln K$$
+<p>令两式相等，得</p>
+$$E^\circ_{\text{cell}}=\frac{RT}{nF}\ln K \quad\xrightarrow{\;298\ \text{K}\;}\quad \log K=\frac{nE^\circ_{\text{cell}}}{0.0592\ \text{V}}$$
+<p>其中 $n$ 是配平后总反应转移的电子数，$F\approx 96485\ \text{C/mol}$。$E^\circ_{\text{cell}}>0$ 时 $K>1$，平衡偏向产物；$E^\circ_{\text{cell}}<0$ 时 $K<1$，平衡偏向反应物。由于是对数关系，不大的电势就对应极大的 $K$：当 $n=2$ 时，$E^\circ$ 每增加约 $0.059\ \text{V}$，$K$ 增大 100 倍。</p>
+<h3 id="例题">例题</h3>
+<p>求 298 K 时反应 $\text{Zn}(s)+\text{Cu}^{2+}(aq)\rightarrow \text{Zn}^{2+}(aq)+\text{Cu}(s)$ 的 $K$，已知 $E^\circ_{\text{cell}}=1.10\ \text{V}$。</p>
+<p><strong>解：</strong> 锌失去 2 个电子，故 $n=2$。</p>
+$$\log K=\frac{2\times1.10}{0.0592}\approx 37.2,\qquad K\approx 1\times10^{37}$$
+<p>$K=[\text{Zn}^{2+}]/[\text{Cu}^{2+}]$ 极大，说明达到平衡时 $\text{Cu}^{2+}$ 几乎耗尽，反应基本进行完全。</p>
+<h3 id="解题应用-用电势求溶度积">解题应用：用电势求溶度积</h3>
+<p>有些 $K$ 太小，难以直接测定，却可以用电势算出。求 $\text{AgCl}(s)\rightleftharpoons \text{Ag}^+(aq)+\text{Cl}^-(aq)$ 的 $K_{sp}$。</p>
+<p><strong>第一步：</strong> 把目标反应拆成两个半反应。</p>
+<li>阴极（还原）：$\text{AgCl}+e^-\rightarrow \text{Ag}+\text{Cl}^-$，$E^\circ=0.222\ \text{V}$</li>
+<li>阳极（氧化）：$\text{Ag}\rightarrow \text{Ag}^++e^-$，对应的还原电势为 $0.799\ \text{V}$</li>
+<p><strong>第二步：</strong> 计算电池电势。</p>
+$$E^\circ_{\text{cell}}=E^\circ_{\text{阴}}-E^\circ_{\text{阳}}=0.222-0.799=-0.577\ \text{V}$$
+<p><strong>第三步：</strong> 代入关系式，$n=1$。</p>
+$$\log K_{sp}=\frac{-0.577}{0.0592}\approx-9.75,\qquad K_{sp}\approx1.8\times10^{-10}$$
+<p>负电势表示溶解过程在标准状态下不自发，这与 AgCl 难溶一致。</p>
+<p><strong>易错提醒：</strong> 若将反应方程式整体乘以 2，$E^\circ$ 不变，但 $n$ 加倍，因此 $K$ 变为原来的平方。另外，$K$ 很大只说明反应在热力学上趋于完全，并不说明反应速率快。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

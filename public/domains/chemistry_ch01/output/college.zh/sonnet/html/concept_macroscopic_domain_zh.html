@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macroscopic Domain | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="macroscopic-domain">Macroscopic Domain</h2>
+<p><strong>宏观领域</strong>（macroscopic domain）是指大到可以凭视觉或触觉直接感知的日常事物所构成的范围，例如一杯水、一枚铁钉、一团火焰。在这一领域中，我们通过观察和测量来认识物质的性质，如颜色、状态、质量、体积、温度、密度和可燃性。</p>
+<p>化学中常把它与另外两个层面对照：<strong>微观领域</strong>讨论原子、分子等无法直接看到的粒子；<strong>符号领域</strong>则用化学式和方程式来表示物质及其变化。以水为例，看到冰融化是宏观现象，水分子运动方式的改变是微观解释，$\mathrm{H_2O(s) \rightarrow H_2O(l)}$ 是符号表达。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 一块银白色金属的质量为 $54.0\ \mathrm{g}$。把它完全浸入量筒后，水面读数从 $30.0\ \mathrm{mL}$ 升至 $50.0\ \mathrm{mL}$。它可能是铝（$2.70\ \mathrm{g/cm^3}$）还是铁（$7.87\ \mathrm{g/cm^3}$）？</p>
+<p><strong>解：</strong></p>
+<li>用排水法求体积：$V = 50.0 - 30.0 = 20.0\ \mathrm{mL} = 20.0\ \mathrm{cm^3}$</li>
+<li>计算密度：</li>
+$$\rho = \frac{m}{V} = \frac{54.0\ \mathrm{g}}{20.0\ \mathrm{cm^3}} = 2.70\ \mathrm{g/cm^3}$$
+<li>结果与铝的密度相符，因此这块金属很可能是铝。</li>
+<p>注意推理过程：颜色、质量和体积都是宏观观测值；“它由铝原子组成”则是依据这些证据对微观组成作出的推断。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>情境：</strong> 某摆件被声称是纯金制品。测得其质量为 $210\ \mathrm{g}$，浸没后水面从 $50.0\ \mathrm{mL}$ 升至 $70.0\ \mathrm{mL}$。已知金的密度为 $19.3\ \mathrm{g/cm^3}$。这个说法可信吗？</p>
+<p><strong>思路：</strong></p>
+<li><strong>确定可测量的量：</strong> 质量可用天平测量，体积可用排水法测量。</li>
+<li><strong>计算：</strong> $\rho = 210\ \mathrm{g} / 20.0\ \mathrm{cm^3} = 10.5\ \mathrm{g/cm^3}$</li>
+<li><strong>比较：</strong> 该值远小于金的密度，所以摆件不是实心纯金。</li>
+<li><strong>评估结论的界限：</strong> $10.5\ \mathrm{g/cm^3}$ 与银的密度相近，但不能据此断定它就是银。合金或内部有空腔的物体也可能给出这一数值，还需要进一步检验。</li>
+<p><strong>自我检测：</strong> 判断下列描述属于哪个层面：(a) 铁钉表面出现红棕色锈迹；(b) 铁原子失去电子；(c) $\mathrm{Fe^{3+}}$。</p>
+<p><strong>答案：</strong> (a) 宏观；(b) 微观；(c) 符号。判断时可以先问：“这是直接看到或测到的现象，是对粒子行为的描述，还是一种书写记号？”</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

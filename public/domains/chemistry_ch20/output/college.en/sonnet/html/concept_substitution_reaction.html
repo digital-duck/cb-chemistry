@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Substitution Reaction | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="substitution-reaction">Substitution Reaction</h2>
+<p>A <strong>substitution reaction</strong> is a reaction in which one atom or group in a molecule is replaced by another. In the alkane version studied here, a halogen atom takes the place of a hydrogen atom:</p>
+$$\text{R–H} + \text{X}_2 \xrightarrow{h\nu \text{ or heat}} \text{R–X} + \text{HX}$$
+<p>The carbon skeleton stays intact: no C–C bonds break, and each carbon is $sp^3$-hybridized in both reactant and product. Other kinds of substitution occur in other classes of compounds, but alkanes typically react with $\text{Cl}_2$ or $\text{Br}_2$ through a <strong>free-radical chain mechanism</strong>.</p>
+<h3 id="worked-example-chlorination-of-methane">Worked Example: Chlorination of Methane</h3>
+<p>The overall reaction is</p>
+$$\text{CH}_4 + \text{Cl}_2 \xrightarrow{h\nu} \text{CH}_3\text{Cl} + \text{HCl}$$
+<p>It proceeds in three stages:</p>
+<li><strong>Initiation:</strong> Light splits chlorine into two radicals, each with an unpaired electron: $\text{Cl}_2 \rightarrow 2\,\text{Cl}\cdot$</li>
+<li><strong>Propagation:</strong> A chlorine radical removes a hydrogen, and the resulting methyl radical attacks another chlorine molecule:</li>
+$$\text{Cl}\cdot + \text{CH}_4 \rightarrow \text{HCl} + \cdot\text{CH}_3$$
+$$\cdot\text{CH}_3 + \text{Cl}_2 \rightarrow \text{CH}_3\text{Cl} + \text{Cl}\cdot$$
+<li><strong>Termination:</strong> Two radicals combine, such as $\cdot\text{CH}_3 + \text{Cl}\cdot \rightarrow \text{CH}_3\text{Cl}$.</li>
+<p>Because propagation regenerates $\text{Cl}\cdot$, one initiation event can produce thousands of product molecules. Excess $\text{Cl}_2$ encourages further substitution, giving $\text{CH}_2\text{Cl}_2$, $\text{CHCl}_3$, and $\text{CCl}_4$. To favor $\text{CH}_3\text{Cl}$, use excess methane.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Predict the percentages of monochlorinated products from 2-methylbutane. At room temperature, the relative reactivities per hydrogen are approximately $1^\circ : 2^\circ : 3^\circ = 1 : 3.8 : 5$.</p>
+<p><strong>Strategy:</strong> Identify each set of equivalent hydrogens, then multiply the number of hydrogens by their reactivity.</p>
+<p>| Product | H atoms replaced | Weighted value | Percent | |---|---|---|---| | 1-chloro-2-methylbutane | six $1^\circ$ | $6 \times 1 = 6.0$ | 28% | | 2-chloro-2-methylbutane | one $3^\circ$ | $1 \times 5 = 5.0$ | 23% | | 2-chloro-3-methylbutane | two $2^\circ$ | $2 \times 3.8 = 7.6$ | 35% | | 1-chloro-3-methylbutane | three $1^\circ$ | $3 \times 1 = 3.0$ | 14% |</p>
+<p>Each percentage is the weighted value divided by the total, $21.6$.</p>
+<p><strong>Interpret:</strong> The tertiary hydrogen is the most reactive individually, yet its product is not the most abundant because there is only one such hydrogen. Always consider both <strong>reactivity</strong> and <strong>number of hydrogens</strong>. Bromination is much more selective than chlorination and would strongly favor the tertiary product.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extensive Property | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="广延性质">广延性质</h2>
+<p><strong>广延性质</strong>（extensive property）是数值取决于体系中物质多少的性质。质量、体积、物质的量、能量和热容都属于此类。与之相对，<strong>强度性质</strong>（intensive property）与物质的多少无关，例如温度、密度和熔点。</p>
+<p><strong>判断方法</strong>：设想把两份完全相同的样品合为一份。数值加倍的是广延性质，保持不变的是强度性质。</p>
+<p>广延性质通常可以相加：总质量等于各部分质量之和。但体积要小心，不同液体混合后，总体积未必等于原体积之和，例如乙醇与水混合后体积会略微缩小。</p>
+<h3 id="例题">例题</h3>
+<p>将 100 g 水和 300 g 水分别从 25 °C 加热到 35 °C，各需多少热量？水的比热容为 $c = 4.18\ \mathrm{J\,g^{-1}\,{}^\circ C^{-1}}$。</p>
+<p>利用 $q = mc\Delta T$：</p>
+$$q_1 = 100 \times 4.18 \times 10 = 4.18 \times 10^3\ \mathrm{J}$$
+$$q_2 = 300 \times 4.18 \times 10 = 1.25 \times 10^4\ \mathrm{J}$$
+<p><strong>分析</strong>：质量变为 3 倍，所需热量也变为 3 倍，所以热量取决于物质的量（热量是过程量，这里对应的广延性质是热容 $C = mc$ 和焓变）。两份水的温度变化相同，比热容也相同，因为温度和比热容是强度性质。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：鉴别金属。</strong> 某金属块质量为 54.0 g，体积为 20.0 cm³。它可能是什么？</p>
+<p>质量和体积都是广延性质，单独一个无法鉴别物质。但两者之比是强度性质：</p>
+$$\rho = \frac{m}{V} = \frac{54.0\ \mathrm{g}}{20.0\ \mathrm{cm^3}} = 2.70\ \mathrm{g/cm^3}$$
+<p>该值与铝的密度吻合，因此它很可能是铝。</p>
+<p><strong>问题二：按比例换算反应热。</strong> 已知</p>
+$$\mathrm{CH_4(g) + 2O_2(g) \rightarrow CO_2(g) + 2H_2O(l)}, \quad \Delta H = -890\ \mathrm{kJ/mol}$$
+<p>燃烧 8.0 g 甲烷放出多少热量？</p>
+<p>焓变是广延性质，与反应的物质的量成正比：</p>
+$$n = \frac{8.0\ \mathrm{g}}{16.0\ \mathrm{g/mol}} = 0.50\ \mathrm{mol}$$
+$$\text{放热量} = 0.50\ \mathrm{mol} \times 890\ \mathrm{kJ/mol} \approx 4.5 \times 10^2\ \mathrm{kJ}$$
+<p><strong>解题要点</strong>：遇到广延性质，可按物质的量成比例缩放；需要鉴别物质时，应改用强度性质，常见做法是将两个广延性质相除，如密度（质量/体积）和摩尔质量（质量/物质的量）。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

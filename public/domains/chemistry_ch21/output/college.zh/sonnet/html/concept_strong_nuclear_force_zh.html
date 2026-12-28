@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Nuclear Force | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="strong-nuclear-force">Strong Nuclear Force</h2>
+<p><strong>强核力</strong>（这里指核子之间的核力）是将质子和中子（统称核子）束缚在原子核内的短程相互作用。从更基本的层面看，强相互作用通过胶子把夸克结合成核子；核子之间的核力是它的“剩余效应”，常用交换 π 介子来描述。</p>
+<p>它有四个关键特征：</p>
+<li><strong>很强</strong>：在约 $1\ \text{fm}$（$10^{-15}\ \text{m}$）处，远强于质子间的静电斥力。</li>
+<li><strong>短程</strong>：超过约 $3\ \text{fm}$ 后几乎可以忽略；距离小于约 $0.5\ \text{fm}$ 时则变为强烈排斥，使原子核不会坍缩。</li>
+<li><strong>几乎与电荷无关</strong>：质子–质子、质子–中子、中子–中子之间的核力近似相同。</li>
+<li><strong>饱和性</strong>：每个核子只与近邻的少数核子明显作用。</li>
+<h3 id="例题">例题</h3>
+<p><strong>问题</strong>：两个质子中心相距 $2.0\ \text{fm}$，它们之间的静电斥力有多大？万有引力能否抵消它？</p>
+<p><strong>解</strong>：</p>
+$$F_E=k\frac{e^2}{r^2}=\frac{(8.99\times10^9)(1.60\times10^{-19})^2}{(2.0\times10^{-15})^2}\approx 58\ \text{N}$$
+$$F_G=G\frac{m_p^2}{r^2}=\frac{(6.67\times10^{-11})(1.67\times10^{-27})^2}{(2.0\times10^{-15})^2}\approx 4.7\times10^{-35}\ \text{N}$$
+<p>约 $58\ \text{N}$ 的力作用在质量极小的质子上是非常巨大的，而引力只有它的约 $10^{-36}$ 倍。因此，原子核要保持稳定，必须依靠另一种更强的吸引力，即强核力。</p>
+<h3 id="解题应用-为什么重核需要更多中子">解题应用：为什么重核需要更多中子？</h3>
+<p><strong>问题</strong>：比较 $^{4}\text{He}$ 与 $^{238}\text{U}$，解释为什么铀核不稳定。</p>
+<p><strong>思路</strong>：分别考察两种力如何随原子核增大而增长。</p>
+<li>静电力是长程力，每一对质子都互相排斥，质子对数为 $Z(Z-1)/2$。氦（$Z=2$）只有 1 对，铀（$Z=92$）有 4186 对。</li>
+<li>核力具有饱和性，总吸引作用大致只与核子数 $A$ 成正比。从氦到铀，$A$ 仅增大约 60 倍。</li>
+<li>中子能提供核力吸引，却不增加静电斥力，所以重核需要更高的中子比例。$^{4}\text{He}$ 的中子数与质子数之比为 $1.0$，$^{238}\text{U}$ 则约为 $1.59$。</li>
+<p><strong>结论</strong>：中子能缓解斥力的影响，但无法无限弥补；中子过多本身也会引起 $\beta$ 衰变。铀核最终仍不稳定，可通过 $\alpha$ 衰变减少质子和中子。</p>
+<p><strong>解题要点</strong>：判断原子核稳定性时，要同时考虑“短程、会饱和的吸引”和“长程、不断累积的排斥”，而不能只比较两个质子之间力的大小。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

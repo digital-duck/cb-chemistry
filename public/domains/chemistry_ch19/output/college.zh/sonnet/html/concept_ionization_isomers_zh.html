@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ionization Isomers | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ionization-isomers">Ionization Isomers</h2>
+<p><strong>电离异构体</strong>（ionization isomers）是指化学式相同，但配位内界的阴离子配体与外界的抗衡离子互换了位置的配合物。它属于结构异构（构造异构）。方括号内是内界，配体以配位键与金属结合，在水溶液中通常不易解离；方括号外的离子则会自由电离。因此，两种异构体溶于水后释放出<strong>不同的离子</strong>，可以用化学方法区分。</p>
+<h3 id="例题-区分两种钴配合物">例题：区分两种钴配合物</h3>
+<p>$[\mathrm{Co(NH_3)_5Br}]\mathrm{SO_4}$（紫色）与 $[\mathrm{Co(NH_3)_5(SO_4)}]\mathrm{Br}$（红色）互为电离异构体。它们的电离方式为：</p>
+$$[\mathrm{Co(NH_3)_5Br}]\mathrm{SO_4} \rightarrow [\mathrm{Co(NH_3)_5Br}]^{2+} + \mathrm{SO_4^{2-}}$$
+$$[\mathrm{Co(NH_3)_5(SO_4)}]\mathrm{Br} \rightarrow [\mathrm{Co(NH_3)_5(SO_4)}]^{+} + \mathrm{Br^-}$$
+<p>分别取两种溶液进行检验：</p>
+<li>加入 $\mathrm{BaCl_2}$：只有第一种产生白色沉淀 $\mathrm{BaSO_4}$。</li>
+<li>加入 $\mathrm{AgNO_3}$：只有第二种产生淡黄色沉淀 $\mathrm{AgBr}$。</li>
+<p>注意，两种情况下钴都是 $+3$ 价，但配离子的电荷不同，因为进入内界的阴离子电荷不同。</p>
+<h3 id="解题应用-由沉淀质量推断结构">解题应用：由沉淀质量推断结构</h3>
+<p><strong>问题：</strong> 某八面体配合物的组成为 $\mathrm{Pt(NH_3)_4Cl_2Br_2}$。取 $0.010\ \mathrm{mol}$ 溶于水，加入过量 $\mathrm{AgNO_3}$，得到 $3.76\ \mathrm{g}$ 沉淀。试确定其结构。（假设内界配体不解离。）</p>
+<p><strong>第一步：列出可能的结构。</strong> $\mathrm{Pt(IV)}$ 的配位数为 6，4 个 $\mathrm{NH_3}$ 之外还需 2 个卤素配体，另外 2 个卤离子位于外界。</p>
+<p><strong>第二步：计算各结构的预期沉淀质量。</strong> $M(\mathrm{AgCl}) = 143.3\ \mathrm{g/mol}$，$M(\mathrm{AgBr}) = 187.8\ \mathrm{g/mol}$。</p>
+<p>| 可能结构 | 沉淀 | 预期质量 | |---|---|---| | $[\mathrm{Pt(NH_3)_4Cl_2}]\mathrm{Br_2}$ | $0.020\ \mathrm{mol\ AgBr}$ | $3.76\ \mathrm{g}$ | | $[\mathrm{Pt(NH_3)_4ClBr}]\mathrm{ClBr}$ | $\mathrm{AgCl}$、$\mathrm{AgBr}$ 各 $0.010\ \mathrm{mol}$ | $3.31\ \mathrm{g}$ | | $[\mathrm{Pt(NH_3)_4Br_2}]\mathrm{Cl_2}$ | $0.020\ \mathrm{mol\ AgCl}$ | $2.87\ \mathrm{g}$ |</p>
+<p><strong>第三步：比较得出结论。</strong> 实验值与第一种结构吻合，故该配合物为 $[\mathrm{Pt(NH_3)_4Cl_2}]\mathrm{Br_2}$。</p>
+<p><strong>解题要诀：</strong> 只有外界离子能立即参与沉淀反应。先按配位数划分内、外界，再用沉淀的种类和物质的量进行验证。还要注意区分<strong>配位异构</strong>：它指配阳离子与配阴离子之间交换配体，与这里的内外界交换不同。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

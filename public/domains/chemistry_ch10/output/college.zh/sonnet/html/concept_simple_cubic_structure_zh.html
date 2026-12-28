@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Cubic Structure | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="simple-cubic-structure-简单立方结构">Simple Cubic Structure（简单立方结构）</h2>
+<p><strong>定义</strong>：简单立方结构是一种晶格，晶胞为立方体，原子只位于立方体的八个顶角。相邻原子沿棱边相互接触，因此棱长 $a$ 与原子半径 $r$ 满足 $a = 2r$。</p>
+<li><strong>每个晶胞的原子数</strong>：每个顶角原子被 8 个晶胞共享，故 $8 \times \tfrac{1}{8} = 1$。</li>
+<li><strong>配位数</strong>：每个原子与上下、左右、前后共 6 个原子直接接触，配位数为 6。</li>
+<li><strong>堆积效率</strong>：原子体积占晶胞体积的比例为</li>
+$$\text{堆积效率}=\frac{\tfrac{4}{3}\pi r^3}{(2r)^3}=\frac{\pi}{6}\approx 52\%$$
+<p>约 48% 的空间是空隙，堆积松散，所以金属中很少采用这种结构。常压下的典型例子是钋（α-Po）。</p>
+<pre class="mermaid">graph TD
+    A["简单立方晶胞"] --> B["8个顶角原子，各贡献八分之一"]
+    B --> C["每个晶胞含1个原子"]
+    A --> D["原子沿棱接触：a = 2r"]
+    D --> E["堆积效率约52%"]
+    A --> F["配位数为6"]</pre>
+<p><em>图示：由简单立方晶胞的几何特征推出原子数、堆积效率和配位数。</em></p>
+<p><strong>例题</strong>：α-Po 为简单立方结构，棱长 $a = 336\ \text{pm}$，摩尔质量 $M = 209\ \text{g/mol}$。求原子半径和密度。</p>
+<p><strong>解</strong>：</p>
+<li>原子半径：$r = a/2 = 168\ \text{pm}$。</li>
+<li>晶胞质量：$m = \dfrac{1 \times 209}{6.022\times10^{23}} = 3.47\times10^{-22}\ \text{g}$。</li>
+<li>晶胞体积：$V = (3.36\times10^{-8}\ \text{cm})^3 = 3.79\times10^{-23}\ \text{cm}^3$。</li>
+<li>密度：$\rho = m/V \approx 9.15\ \text{g/cm}^3$。</li>
+<p><strong>解题应用</strong>：某金属的摩尔质量为 $100\ \text{g/mol}$，密度为 $6.00\ \text{g/cm}^3$，棱长为 $300\ \text{pm}$。它可能是简单立方结构吗？</p>
+<p><strong>思路</strong>：由密度反推每个晶胞的原子数 $Z$：</p>
+$$Z=\frac{\rho a^3 N_A}{M}=\frac{6.00\times(3.00\times10^{-8})^3\times6.022\times10^{23}}{100}\approx 0.98$$
+<p>$Z \approx 1$，与简单立方结构相符。若算得 $Z \approx 2$，应考虑体心立方；若 $Z \approx 4$，应考虑面心立方。</p>
+<p><strong>易错提醒</strong>：计算前须把 pm 换算为 cm（$1\ \text{pm} = 10^{-10}\ \text{cm}$）；关系式 $a=2r$ 只适用于简单立方，不能套用到其他立方晶格。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

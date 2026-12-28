@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Dependence Of Spontaneity | Chemistry Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="temperature-dependence-of-spontaneity">Temperature Dependence Of Spontaneity</h2>
+<p><strong>定义</strong></p>
+<p>在恒温恒压下，过程能否自发进行取决于吉布斯自由能变：</p>
+$$\Delta G = \Delta H - T\Delta S$$
+<p>$\Delta G<0$ 时正向自发，$\Delta G>0$ 时正向非自发（逆向自发），$\Delta G=0$ 时处于平衡。由于热力学温度 $T$ 恒为正，温度改变的是熵项 $-T\Delta S$ 的权重，因此 $\Delta H$ 与 $\Delta S$ 的符号组合决定了四种情形：</p>
+<p>| $\Delta H$ | $\Delta S$ | 自发条件 | 例子 | |---|---|---|---| | $-$ | $+$ | 任何温度 | $2\mathrm{H_2O_2(l)} \to 2\mathrm{H_2O(l)} + \mathrm{O_2(g)}$ | | $+$ | $-$ | 任何温度都不自发 | $3\mathrm{O_2(g)} \to 2\mathrm{O_3(g)}$ | | $-$ | $-$ | 低温 | 水结冰 | | $+$ | $+$ | 高温 | 冰融化 |</p>
+<p>当 $\Delta H$ 与 $\Delta S$ 同号时，存在一个转变温度。令 $\Delta G=0$，得</p>
+$$T^{*}=\frac{\Delta H}{\Delta S}$$
+<p>此式假设 $\Delta H$ 和 $\Delta S$ 随温度变化很小。若使用标准态数据，$T^{*}$ 表示 $\Delta G^\circ$ 变号的温度。</p>
+<p><strong>例题</strong></p>
+<p>石灰石分解反应 $\mathrm{CaCO_3(s)} \to \mathrm{CaO(s)} + \mathrm{CO_2(g)}$ 的 $\Delta H^\circ = +178.3\ \mathrm{kJ/mol}$，$\Delta S^\circ = +160.5\ \mathrm{J/(mol\cdot K)}$。在什么温度以上，该反应在标准态下自发？</p>
+<p><strong>解：</strong> 两者均为正，属于“高温自发”。先统一单位，$\Delta S^\circ = 0.1605\ \mathrm{kJ/(mol\cdot K)}$，则</p>
+$$T^{*}=\frac{178.3}{0.1605}\approx 1111\ \mathrm{K}$$
+<p>因此温度高于约 $1111\ \mathrm{K}$（约 $838^\circ\mathrm{C}$）时反应自发。这说明了石灰窑为何必须在高温下运行。</p>
+<p><strong>解题应用</strong></p>
+<p>合成氨反应 $\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \to 2\mathrm{NH_3(g)}$ 的 $\Delta H^\circ=-92.2\ \mathrm{kJ/mol}$，$\Delta S^\circ=-198.7\ \mathrm{J/(mol\cdot K)}$。比较 $298\ \mathrm{K}$ 与 $700\ \mathrm{K}$ 时的自发性。</p>
+<li><strong>判断类型：</strong> 两者均为负，低温有利。</li>
+<li><strong>代入计算：</strong></li>
+<p>   - $298\ \mathrm{K}$：$\Delta G^\circ = -92.2 - 298(-0.1987) \approx -33.0\ \mathrm{kJ/mol}$，自发。    - $700\ \mathrm{K}$：$\Delta G^\circ = -92.2 - 700(-0.1987) \approx +46.9\ \mathrm{kJ/mol}$，标准态下非自发。</p>
+<li><strong>求转变温度：</strong> $T^{*}=92.2/0.1987\approx 464\ \mathrm{K}$。</li>
+<li><strong>联系实际：</strong> 工业上仍常在约 $700\ \mathrm{K}$ 下合成氨，因为低温下反应太慢。工厂用催化剂提高速率，用高压提高平衡产率，并不断移走产物氨。</li>
+<p><strong>易错提醒：</strong> 计算前务必将 $\Delta S$ 从 J 换算为 kJ；温度必须用开尔文；“自发”只说明热力学上可行，并不代表反应速率快。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

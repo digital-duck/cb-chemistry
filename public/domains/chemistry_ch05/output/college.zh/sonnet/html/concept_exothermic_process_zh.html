@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exothermic Process | Chemistry Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="exothermic-process-放热过程">Exothermic Process（放热过程）</h2>
+<p><strong>放热过程</strong>是指体系向环境释放热量的化学反应或物理变化。按照热力学的符号约定，以体系为研究对象，放出热量时 $q<0$。在恒压条件下，$q_p=\Delta H$，因此放热过程的焓变 $\Delta H<0$。</p>
+<p>从能量角度看，断开化学键需要吸收能量，形成化学键会释放能量。如果形成新键放出的能量大于断开旧键吸收的能量，反应整体就放热。燃烧、酸碱中和是常见的放热反应；水蒸气凝结、水结冰则是放热的物理变化。</p>
+<p>注意：放热不等于"不需要启动"。甲烷燃烧放出大量热，但仍需火花提供活化能。</p>
+<h3 id="例题">例题</h3>
+<p>甲烷燃烧的热化学方程式为：</p>
+$$\mathrm{CH_4(g) + 2O_2(g) \rightarrow CO_2(g) + 2H_2O(l)} \qquad \Delta H = -890\ \mathrm{kJ/mol}$$
+<p>完全燃烧 $8.0\ \mathrm{g}$ 甲烷会放出多少热量？</p>
+<p><strong>解：</strong> 甲烷的摩尔质量为 $16.0\ \mathrm{g/mol}$，因此</p>
+$$n=\frac{8.0}{16.0}=0.50\ \mathrm{mol}$$
+$$q = 0.50\ \mathrm{mol}\times(-890\ \mathrm{kJ/mol}) \approx -4.5\times10^{2}\ \mathrm{kJ}$$
+<p>负号表示热量离开体系，即放出约 $450\ \mathrm{kJ}$ 热量。</p>
+<h3 id="解题应用-用量热法测中和热">解题应用：用量热法测中和热</h3>
+<p>在绝热性良好的量热杯中，将 $50.0\ \mathrm{mL}$ $1.0\ \mathrm{mol/L}$ 盐酸与等体积、等浓度的 NaOH 溶液混合，温度由 $22.0\,^\circ\mathrm{C}$ 升至 $28.7\,^\circ\mathrm{C}$。求每生成 $1\ \mathrm{mol}$ 水的焓变。设溶液密度为 $1.00\ \mathrm{g/mL}$，比热容为 $4.18\ \mathrm{J/(g\cdot{}^\circ C)}$，忽略量热杯吸收的热量。</p>
+<p><strong>第一步：计算溶液吸收的热量。</strong></p>
+$$q_{\text{溶液}}=mc\Delta T=100.0\times4.18\times6.7\approx 2.8\times10^{3}\ \mathrm{J}$$
+<p><strong>第二步：转换视角。</strong> 反应中的离子和分子是体系，水溶液充当环境。环境得到的热量等于体系失去的热量：</p>
+$$q_{\text{反应}}=-q_{\text{溶液}}=-2.8\ \mathrm{kJ}$$
+<p><strong>第三步：换算为每摩尔。</strong> 生成水的物质的量为 $0.050\ \mathrm{mol}$，故</p>
+$$\Delta H=\frac{-2.8\ \mathrm{kJ}}{0.050\ \mathrm{mol}}=-56\ \mathrm{kJ/mol}$$
+<p><strong>解题要点：</strong> 温度计读数上升，说明环境吸热、反应放热。最常见的错误是看到"温度升高"就把 $\Delta H$ 写成正值。计算后务必检查：放热过程的 $q_{\text{反应}}$ 和 $\Delta H$ 都应为负。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

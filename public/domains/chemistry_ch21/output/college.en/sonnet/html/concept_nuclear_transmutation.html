@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuclear Transmutation | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nuclear-transmutation">Nuclear Transmutation</h2>
+<p><strong>Nuclear transmutation</strong> is the conversion of one nuclide into another by bombarding a target nucleus with a nucleus, a neutron, or another high-energy particle. Unlike radioactive decay, which happens spontaneously, this kind of transmutation is induced. Positively charged projectiles such as protons and alpha particles are repelled by the positive target nucleus, so particle accelerators are often used to give them enough energy to get close enough to react. Neutrons carry no charge and can be captured even when moving slowly.</p>
+<p>Every nuclear equation must balance in two ways:</p>
+<li>The total <strong>mass number</strong> (superscript) is the same on both sides.</li>
+<li>The total <strong>charge</strong>, or atomic number for nuclei (subscript), is the same on both sides.</li>
+<p>In the first artificial transmutation to be identified (1919), Ernest Rutherford bombarded nitrogen with alpha particles:</p>
+$$^{14}_{7}\text{N} + {}^{4}_{2}\text{He} \rightarrow {}^{17}_{8}\text{O} + {}^{1}_{1}\text{H}$$
+<p>The nitrogen is the target, the alpha particle is the projectile, and a proton is ejected as oxygen-17 forms.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Fluorine-18, used in PET scans, is made by firing protons at oxygen-18, which ejects a neutron. Identify the product from the reaction itself.</p>
+$$^{18}_{8}\text{O} + {}^{1}_{1}\text{H} \rightarrow {}^{A}_{Z}\text{X} + {}^{1}_{0}\text{n}$$
+<li><strong>Balance mass number:</strong> $18 + 1 = A + 1$, so $A = 18$.</li>
+<li><strong>Balance atomic number:</strong> $8 + 1 = Z + 0$, so $Z = 9$.</li>
+<li><strong>Identify the element:</strong> $Z = 9$ is fluorine, so the product is $^{18}_{9}\text{F}$.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1:</strong> Oganesson-294 is produced by bombarding californium-249 with calcium-48. How many neutrons are released?</p>
+<p>The atomic numbers give $98 + 20 = 118$, which matches oganesson. The mass numbers give $249 + 48 = 294 + x$, so $x = 3$ neutrons.</p>
+<p><strong>Problem 2:</strong> In 1934, Irène Joliot-Curie and Frédéric Joliot bombarded aluminum-27 and obtained phosphorus-30 and a neutron. What was the projectile?</p>
+$$^{27}_{13}\text{Al} + {}^{A}_{Z}\text{X} \rightarrow {}^{30}_{15}\text{P} + {}^{1}_{0}\text{n}$$
+<p>The mass numbers give $27 + A = 30 + 1$, so $A = 4$. The atomic numbers give $13 + Z = 15 + 0$, so $Z = 2$. The projectile was an alpha particle, $^{4}_{2}\text{He}$.</p>
+<p>The same two balances can therefore reveal any single missing particle, whether it is the product, the projectile, or an ejected particle.</p>
+<p><strong>Try it:</strong> Plutonium-239 is bombarded with alpha particles, and one neutron is ejected. What nuclide forms? (Answer: $^{242}_{96}\text{Cm}$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

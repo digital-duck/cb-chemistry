@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantitative Analysis | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="定量分析">定量分析</h2>
+<p><strong>定量分析</strong>（quantitative analysis）是测定样品中某种物质的<strong>量或浓度</strong>的各类方法的总称。定性分析回答“有什么”，定量分析回答“有多少”。常见方法包括滴定分析（测量反应所耗溶液的体积）、重量分析（称量反应产物的质量）和仪器分析（如用吸光度推算浓度）。前两类直接依靠反应的化学计量关系，基本思路是：</p>
+$$\text{测量值} \rightarrow \text{已知物质的物质的量} \xrightarrow{\text{化学计量比}} \text{待测物的物质的量} \rightarrow \text{浓度或质量分数}$$
+<h3 id="例题-酸碱滴定">例题：酸碱滴定</h3>
+<p>取 $25.00\ \text{mL}$ 未知浓度的盐酸，用 $0.1000\ \text{mol/L}$ NaOH 溶液滴定，到达终点时消耗 $22.40\ \text{mL}$。求盐酸浓度。</p>
+<p>反应式为 $\text{HCl} + \text{NaOH} \rightarrow \text{NaCl} + \text{H}_2\text{O}$，计量比为 $1:1$。</p>
+$$n(\text{HCl}) = n(\text{NaOH}) = 0.1000 \times 22.40 = 2.240\ \text{mmol}$$
+$$c(\text{HCl}) = \frac{2.240\ \text{mmol}}{25.00\ \text{mL}} = 0.08960\ \text{mol/L}$$
+<h3 id="解题应用-返滴定">解题应用：返滴定</h3>
+<p>当待测物难溶或反应较慢时，可先加入<strong>过量</strong>的标准试剂，再滴定剩余部分。</p>
+<p><strong>问题：</strong> 称取 $0.5000\ \text{g}$ 蛋壳粉，加入 $50.00\ \text{mL}$ $0.2000\ \text{mol/L}$ HCl。反应完全并煮沸除去 $\text{CO}_2$ 后，用 $0.1000\ \text{mol/L}$ NaOH 滴定剩余的酸，消耗 $24.00\ \text{mL}$。假设只有 $\text{CaCO}_3$ 与酸反应，求其质量分数。</p>
+<p><strong>第一步：求实际消耗的酸。</strong></p>
+$$n_{\text{反应}} = 50.00 \times 0.2000 - 24.00 \times 0.1000 = 7.600\ \text{mmol}$$
+<p><strong>第二步：应用计量比。</strong> 由 $\text{CaCO}_3 + 2\text{HCl} \rightarrow \text{CaCl}_2 + \text{H}_2\text{O} + \text{CO}_2\uparrow$ 得</p>
+$$n(\text{CaCO}_3) = \frac{7.600}{2} = 3.800\ \text{mmol}$$
+<p><strong>第三步：换算为质量分数</strong>（$M = 100.09\ \text{g/mol}$）。</p>
+$$w = \frac{3.800 \times 10^{-3} \times 100.09}{0.5000} \times 100\% = 76.07\%$$
+<p><strong>误差判断：</strong> 若 $\text{CO}_2$ 未除尽，残留的碳酸会多消耗 NaOH，使算出的剩余酸偏多，$\text{CaCO}_3$ 含量因而<strong>偏低</strong>。分析这类问题时，应沿计算链追问：该操作改变了哪个测量值？它又把最终结果推向哪个方向？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

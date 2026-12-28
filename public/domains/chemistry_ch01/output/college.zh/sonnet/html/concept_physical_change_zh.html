@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical Change | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="physical-change">Physical Change</h2>
+<p><strong>物理变化</strong>是指物质的状态或性质发生改变，而所含各物质的<strong>化学本性保持不变</strong>。熔化、沸腾、升华、凝固、研磨、切割、溶解（指不发生化学反应的溶解，如蔗糖溶于水）都是常见例子。判断的关键不是"外观变化大不大"，而是<strong>变化前后组成物质的粒子是否仍是同一种物质</strong>。</p>
+<p>在分子物质的相变中，改变的是分子间的距离、排列与运动方式，分子内部的共价键不断裂。例如：</p>
+$$\mathrm{H_2O(s)} \rightarrow \mathrm{H_2O(l)} \rightarrow \mathrm{H_2O(g)}$$
+<p>三种状态的化学式都是 $\mathrm{H_2O}$。物理变化常常可以通过物理方法逆转，但"可逆"并不是判断标准：撕碎的纸很难复原，却仍属物理变化。</p>
+<pre class="mermaid">flowchart TD
+    A["观察到某种变化"] --> B{"是否生成了新物质？"}
+    B -->|否| C["物理变化"]
+    B -->|是| D["化学变化"]
+    C --> E["例：熔化、研磨、蒸发"]
+    D --> F["例：燃烧、生锈"]</pre>
+<p><em>图：以"是否生成新物质"区分物理变化与化学变化的判断流程。</em></p>
+<h3 id="例题">例题</h3>
+<p><strong>题目：</strong> 将 $18.0\ \mathrm{g}$ 冰完全熔化并蒸发为水蒸气（体系封闭，无物质逸出）。水蒸气的质量和物质的量各是多少？这是何种变化？</p>
+<p><strong>解：</strong> 相变不改变分子种类和数目，故质量守恒，水蒸气仍为 $18.0\ \mathrm{g}$。水的摩尔质量约为 $18.0\ \mathrm{g/mol}$，因此</p>
+$$n = \frac{18.0\ \mathrm{g}}{18.0\ \mathrm{g/mol}} = 1.00\ \mathrm{mol}$$
+<p>过程中没有生成新物质，属于物理变化。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>情境：</strong> 实验室有一份食盐与沙子的混合物，如何分离？过程中涉及化学变化吗？</p>
+<p><strong>思路：</strong></p>
+<li><strong>找性质差异：</strong> 食盐易溶于水，沙子几乎不溶。</li>
+<li><strong>设计步骤：</strong> 加水溶解 → 过滤（沙子留在滤纸上）→ 蒸发滤液（食盐结晶析出）。洗涤并干燥沙子。</li>
+<li><strong>检验本性：</strong> 食盐溶解时解离为 $\mathrm{Na^+}$ 和 $\mathrm{Cl^-}$，离子间的吸引被破坏，但蒸干后重新得到 $\mathrm{NaCl}$。化学上通常将此归为物理变化。</li>
+<li><strong>结论：</strong> 整个分离利用的是物理性质，没有生成新物质。</li>
+<p><strong>易错提醒：</strong> 产生气泡、颜色改变或温度变化只是线索，不是定论。沸水冒泡是物理变化；小苏打遇醋冒泡则生成了 $\mathrm{CO_2}$，是化学变化。遇到新情境时，应追问：<strong>气泡或新颜色来自原有物质，还是来自新生成的物质？</strong></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

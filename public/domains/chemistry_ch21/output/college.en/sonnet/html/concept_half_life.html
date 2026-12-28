@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,19 +43,23 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="half-life">Half Life</h2>
-<p>Radioactive decay is a random process at the level of individual atoms — there is no way to predict when a specific unstable nucleus will decay — but at the scale of trillions of atoms, this randomness produces remarkably reliable statistical behavior. The half-life $t_{1/2}$ of a radioactive isotope is the time required for half of the nuclei in a sample to decay. This constancy makes decay one of the few natural processes that follows a strict exponential law: the amount of remaining substance $N(t)$ after time $t$ is</p>
-$$
-N(t) = N_0 \left(\frac{1}{2}\right)^{t / t_{1/2}}
-$$
-<p>where $N_0$ is the initial quantity. Equivalently, $N(t) = N_0 e^{-\lambda t}$, where the decay constant $\lambda = \ln 2 / t_{1/2}$ gives the probability per unit time that any given nucleus decays.</p>
-<p><strong>Worked example.</strong> Carbon-14 has a half-life of about 5,730 years. Suppose an ancient wooden artifact contains 22% of the carbon-14 found in living wood. To find its age, solve for $t$:</p>
-$$
-0.22 = \left(\frac{1}{2}\right)^{t/5730} \implies t = 5730 \cdot \frac{\ln(0.22)}{\ln(0.5)} \approx 12{,}500 \text{ years}
-$$
-<p>This is exactly how radiocarbon dating works: the ratio of remaining carbon-14 to stable carbon-12 tells archaeologists how long ago an organism died.</p>
-<p><strong>Problem-solving application.</strong> Half-life reasoning generalizes far beyond nuclear physics — any process with a constant <em>proportional</em> rate of decrease follows the same math. Drug elimination in the body, radioactive tracer clearance in medical imaging, and even the decay of a technology's market relevance can be modeled this way, using an effective half-life for the process. For instance, if a medication has a half-life of 6 hours and a patient takes 400 mg, the amount remaining after 18 hours is $400 \cdot (1/2)^{18/6} = 50$ mg — useful for determining safe redosing intervals. A practical skill worth mastering: given any two of $\{N_0, N(t), t, t_{1/2}\}$, you can always solve for the fourth by taking logarithms, since the exponential relationship is monotonic and invertible. This is the same technique used to compute a "half-life" for population decline, pollutant breakdown, or capacitor discharge — recognizing the underlying pattern lets you transfer one mathematical tool across many disciplines.</p>
+<p><strong>Definition.</strong> The half-life, $t_{1/2}$, of a radioisotope is the time required for half of the radioactive nuclei in a sample to decay. Decay is a first-order process: each undecayed nucleus has the same constant probability of decaying per unit time, whatever its age or surroundings. The more nuclei present, the more decays occur each second:</p>
+$$N(t) = N_0 e^{-kt} = N_0\left(\tfrac{1}{2}\right)^{t/t_{1/2}}, \qquad t_{1/2} = \frac{\ln 2}{k}$$
+<p>Here $N_0$ is the initial number of nuclei, $N(t)$ is the number remaining, and $k$ is the decay constant. Because $t_{1/2}$ does not depend on $N_0$, each successive half-life removes half of <em>what is left</em>: the remaining fraction goes $1 \to \tfrac12 \to \tfrac14 \to \tfrac18$. Half-life is statistical. It cannot tell you when a particular nucleus will decay, but it predicts the behavior of large samples very precisely.</p>
+<p><strong>Worked example.</strong> Iodine-131, used to treat thyroid disease, has a half-life of about 8.0 days. How much of a 200 mg sample remains after 24 days?</p>
+<p>The number of half-lives is $24/8.0 = 3$, so</p>
+$$m = 200\ \text{mg} \times \left(\tfrac12\right)^3 = 25\ \text{mg}$$
+<p>The other 175 mg has not vanished. It has decayed, mostly into stable xenon-131.</p>
+<p><strong>Problem-solving application.</strong> Radiocarbon dating runs the calculation backward. Living organisms keep a roughly steady level of carbon-14 by exchanging carbon with their environment. At death, intake stops and the carbon-14 decays with $t_{1/2} = 5730$ years.</p>
+<p><em>Problem:</em> A wooden tool retains 35% of the carbon-14 activity of living wood. How old is it?</p>
+<li><strong>Set up the relationship.</strong> Activity is proportional to $N$, so $0.35 = \left(\tfrac12\right)^{t/5730}$.</li>
+<li><strong>Take logarithms.</strong> $\ln 0.35 = \dfrac{t}{5730}\ln\tfrac12$</li>
+<li><strong>Solve.</strong> $t = 5730 \times \dfrac{\ln 0.35}{\ln 0.5} \approx 8700$ years</li>
+<li><strong>Check.</strong> 35% lies between 50% (one half-life) and 25% (two), so the age should fall between 5730 and 11,460 years. It does.</li>
+<p>This age assumes the atmosphere's carbon-14 level was the same when the tree was alive as the reference value. It has varied, so researchers calibrate raw radiocarbon ages against records such as tree rings.</p>
+<p><strong>Strategy.</strong> For whole numbers of half-lives, halve repeatedly. Otherwise, use logarithms. In either case, keep track of whether a problem gives the fraction <em>remaining</em> or <em>decayed</em>: a sample that is 80% decayed has $N/N_0 = 0.20$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structural Isomer | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="structural-isomer-结构异构体">Structural Isomer（结构异构体）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>结构异构体</strong>（也称构造异构体）是指<strong>分子式相同</strong>、但<strong>原子连接顺序不同</strong>的化合物。由于连接方式不同，它们是不同的物质，沸点、熔点乃至化学性质都可能不同。</p>
+<p>常见类型有三种：</p>
+<li><strong>碳链异构</strong>：碳骨架不同，如正丁烷与2-甲基丙烷。</li>
+<li><strong>位置异构</strong>：官能团位置不同，如1-丙醇与2-丙醇。</li>
+<li><strong>官能团异构</strong>：官能团种类不同，如乙醇与二甲醚（均为 $\mathrm{C_2H_6O}$）。</li>
+<p>判断关键是比较“谁与谁相连”。单键旋转造成的形状变化，或把碳链画成弯折状，都<strong>不会</strong>产生新的异构体。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 写出 $\mathrm{C_5H_{12}}$ 的全部结构异构体。</p>
+<p><strong>思路：</strong> 从最长主链开始，逐步缩短，再安排支链。</p>
+<li>主链5个碳：$\mathrm{CH_3CH_2CH_2CH_2CH_3}$（正戊烷）</li>
+<li>主链4个碳，1个甲基支链：$\mathrm{(CH_3)_2CHCH_2CH_3}$（2-甲基丁烷）</li>
+<li>主链3个碳，2个甲基支链：$\mathrm{C(CH_3)_4}$（2,2-二甲基丙烷）</li>
+<p>因此共有 <strong>3种</strong>。注意“3-甲基丁烷”只是从另一端编号的2-甲基丁烷，不能重复计数。</p>
+<p>三者沸点依次约为 36 °C、28 °C、9.5 °C。支链越多，分子越接近球形，分子间接触面积越小，色散力越弱，沸点越低。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 某化合物分子式为 $\mathrm{C_3H_8O}$，能与金属钠反应放出氢气；经温和氧化并及时蒸出产物，得到一种醛。确定其结构。</p>
+<p><strong>分析步骤：</strong></p>
+<li><strong>检查不饱和度：</strong> $\Omega = \dfrac{2(3)+2-8}{2} = 0$，说明没有双键或环。</li>
+<li><strong>列出候选结构：</strong></li>
+<p>   - 1-丙醇 $\mathrm{CH_3CH_2CH_2OH}$    - 2-丙醇 $\mathrm{CH_3CH(OH)CH_3}$    - 甲乙醚 $\mathrm{CH_3OCH_2CH_3}$</p>
+<li><strong>利用钠反应：</strong> 醇含 $\mathrm{O{-}H}$ 键，可放出 $\mathrm{H_2}$；醚不能，故排除甲乙醚。</li>
+<li><strong>利用氧化产物：</strong> 伯醇氧化可得醛，仲醇氧化得酮，故排除2-丙醇。</li>
+<p><strong>结论：</strong> 该化合物是 <strong>1-丙醇</strong>。</p>
+<p><strong>解题策略：</strong> 先由分子式算不饱和度，再系统列出所有连接方式，最后用实验证据逐一排除。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arrhenius Equation | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="arrhenius-equation">Arrhenius Equation</h2>
+<p><strong>定义</strong></p>
+<p>阿伦尼乌斯方程描述速率常数 $k$ 如何随温度变化：</p>
+$$k = Ae^{-E_a/RT}$$
+<li>$E_a$：活化能（J/mol），即反应必须跨越的能量门槛</li>
+<li>$T$：热力学温度（K）</li>
+<li>$R = 8.314\ \mathrm{J\,mol^{-1}\,K^{-1}}$</li>
+<li>$A$：指前因子（频率因子），反映分子碰撞频率及取向是否合适，单位与 $k$ 相同</li>
+<p>指数项 $e^{-E_a/RT}$ 可理解为能量足以越过门槛的碰撞所占的比例。因此，升高温度或降低活化能都会使 $k$ 增大。</p>
+<p>取自然对数可得直线形式：</p>
+$$\ln k = -\frac{E_a}{R}\cdot\frac{1}{T} + \ln A$$
+<p>以 $\ln k$ 对 $1/T$ 作图，斜率为 $-E_a/R$，截距为 $\ln A$。若只有两组数据，且 $A$ 和 $E_a$ 在该温度范围内视为常数，则有：</p>
+$$\ln\frac{k_2}{k_1} = \frac{E_a}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right)$$
+<p><strong>例题</strong></p>
+<p>某反应的温度从 25 °C 升至 35 °C 时，速率常数变为原来的 2 倍。求活化能。</p>
+<p><strong>解：</strong> 先换算温度：$T_1 = 298\ \mathrm{K}$，$T_2 = 308\ \mathrm{K}$。代入两点式：</p>
+$$E_a = \frac{R\ln 2}{\dfrac{1}{298}-\dfrac{1}{308}} \approx \frac{8.314\times 0.693}{1.09\times10^{-4}} \approx 5.29\times10^{4}\ \mathrm{J/mol}$$
+<p>即约 $53\ \mathrm{kJ/mol}$。常见的经验规则“温度每升高 10 °C，速率约加倍”只在活化能和温度处于类似范围时才较为可靠。</p>
+<p><strong>解题应用：催化剂的效果</strong></p>
+<p>在 298 K 下，催化剂将某反应的活化能从 75 kJ/mol 降到 50 kJ/mol。假设 $A$ 不变，反应加快多少倍？</p>
+<p><strong>思路：</strong> 温度相同、$A$ 相同，两式相除后 $A$ 消去：</p>
+$$\frac{k_{\text{催}}}{k_{\text{无}}} = e^{(75000-50000)/(8.314\times298)} = e^{10.09} \approx 2.4\times10^{4}$$
+<p>活化能仅降低三分之一，速率却提高了约两万倍，这正是指数关系的威力。</p>
+<p><strong>解题检查清单</strong></p>
+<li>温度必须用开尔文。</li>
+<li>$E_a$ 与 $R$ 的能量单位要一致（kJ 需换成 J）。</li>
+<li>检查结果方向：$E_a>0$ 时，升温后 $k$ 必须增大。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

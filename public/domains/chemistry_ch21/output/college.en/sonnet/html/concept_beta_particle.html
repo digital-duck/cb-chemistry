@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,20 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="beta-particle">Beta Particle</h2>
-<p>A beta particle is a high-speed electron (or, less commonly, a positron) emitted from an atomic nucleus during radioactive decay. It arises when a neutron converts into a proton, releasing an electron and an antineutrino ($\beta^-$ decay), or when a proton converts into a neutron, releasing a positron and a neutrino ($\beta^+$ decay). The defining nuclear equation for $\beta^-$ decay is:</p>
-$$
-{}^A_Z X \rightarrow {}^A_{Z+1} Y + {}^0_{-1}e^- + \bar{\nu}_e
-$$
-<p>Notice that the mass number $A$ stays the same while the atomic number $Z$ increases by one — the element identity changes, but the total number of nucleons is conserved. This conservation of mass number and charge is what makes nuclear equations solvable: whatever numbers go in on the left must balance on the right.</p>
-<p><strong>Worked example</strong>: Carbon-14, used in radiocarbon dating, undergoes $\beta^-$ decay. Starting with ${}^{14}_6\text{C}$, a neutron converts to a proton, so $Z$ increases from 6 to 7 while $A$ remains 14. The product is nitrogen-14:</p>
-$$
-{}^{14}_6\text{C} \rightarrow {}^{14}_7\text{N} + {}^0_{-1}e^- + \bar{\nu}_e
-$$
-<p>You can verify this balance the same way you'd balance a chemical equation: sum the superscripts (14 = 14 + 0) and sum the subscripts (6 = 7 + (–1)).</p>
-<p><strong>Problem-solving application</strong>: Suppose a nuclide ${}^{40}_{19}\text{K}$ (potassium-40) undergoes $\beta^-$ decay. To find the daughter product, apply the same conservation rules: $A$ stays at 40, and $Z$ increases from 19 to 20, giving calcium-40 (${}^{40}_{20}\text{Ca}$). This technique — holding $A$ fixed and incrementing $Z$ by one — lets you predict decay products for any $\beta^-$ emitter without memorizing decay chains individually. (For $\beta^+$ decay, the same logic applies with $Z$ decreasing by one instead.)</p>
-<p>Beta particles also matter practically because of their penetrating power: unlike alpha particles, which are stopped by paper or skin, beta particles require a few millimeters of aluminum or plastic shielding to block, a distinction that governs radiation safety protocols in medical imaging, nuclear power plants, and industrial gauging equipment.</p>
+<p>A <strong>beta particle</strong> ($\beta^-$) is a high-energy electron emitted from an unstable nucleus when a neutron converts into a proton:</p>
+$$^{1}_{0}\text{n} \rightarrow {}^{1}_{1}\text{p} + {}^{0}_{-1}\text{e} + \bar{\nu}_e$$
+<p>The electron is created at the moment of decay; it does not come from the atom's electron shells. The last symbol, $\bar{\nu}_e$, is an uncharged by-product with almost no mass. It shares the decay energy, so beta particles from a given isotope have a range of energies up to a fixed maximum.</p>
+<p>Because the nucleus gains a proton, the atomic number $Z$ rises by 1, producing a new element. The mass number $A$ stays the same, since the total count of protons and neutrons is unchanged. Beta decay is typical of nuclei with too many neutrons to be stable.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Write the beta decay equation for carbon-14.</strong></p>
+<li>Carbon has $Z = 6$, so the parent is $^{14}_{6}\text{C}$.</li>
+<li>Beta decay keeps $A = 14$ and raises $Z$ to 7, which is nitrogen.</li>
+<li>The equation is:</li>
+$$^{14}_{6}\text{C} \rightarrow {}^{14}_{7}\text{N} + {}^{0}_{-1}\text{e} + \bar{\nu}_e$$
+<li>Check the balance: mass numbers give $14 = 14 + 0$, and charges give $6 = 7 + (-1)$.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A lab receives phosphorus-32, a beta emitter with a half-life of 14.3 days. What does it decay into, what fraction remains after 42.9 days, and how should it be shielded?</strong></p>
+<p><em>Identify the product.</em> Phosphorus has $Z = 15$. Adding one proton gives sulfur:</p>
+$$^{32}_{15}\text{P} \rightarrow {}^{32}_{16}\text{S} + {}^{0}_{-1}\text{e} + \bar{\nu}_e$$
+<p><em>Find the fraction remaining.</em> Recall that each half-life cuts the remaining amount in half. The elapsed time is $42.9 / 14.3 = 3$ half-lives, so</p>
+$$\frac{N}{N_0} = \left(\frac{1}{2}\right)^3 = \frac{1}{8}$$
+<p>Only 12.5% of the original phosphorus-32 remains.</p>
+<p><em>Choose shielding.</em> Beta particles penetrate farther than alpha particles but much less than gamma rays. About 1 cm of acrylic plastic stops even the most energetic betas from P-32 (1.71 MeV). Lead may seem safer, but electrons that slow down rapidly in a high-$Z$ material produce X-rays, which penetrate farther than the betas themselves. Use acrylic first, adding thin lead <em>outside</em> it if needed to absorb any X-rays.</p>
+<p><strong>Strategy:</strong> For any beta decay problem, keep $A$ fixed, increase $Z$ by 1, identify the new element from $Z$, and then apply half-life or shielding reasoning as required.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

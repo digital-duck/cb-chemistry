@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Method Of Initial Rates | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="method-of-initial-rates">Method Of Initial Rates</h2>
+<p><strong>初始速率法</strong>是一种用实验确定速率定律的方法。对反应 $a\text{A}+b\text{B}\to\text{产物}$，设速率定律为</p>
+$$\text{速率}=k[\text{A}]^m[\text{B}]^n$$
+<p>在相同温度下做多组实验，系统地改变初始浓度，并测量反应刚开始时的速率。此时反应物消耗很少，浓度近似等于初始值，产物引起的逆反应等干扰也可忽略。</p>
+<p>核心技巧是<strong>控制变量</strong>：选两组只有一种反应物浓度不同的实验，将速率相除，$k$ 和其他浓度项便会约去。例如只改变 $[\text{A}]$ 时：</p>
+$$\frac{\text{速率}_2}{\text{速率}_1}=\left(\frac{[\text{A}]_2}{[\text{A}]_1}\right)^m$$
+<p>注意：反应级数 $m$、$n$ 必须由实验测定，一般不能直接照抄化学方程式的计量系数。</p>
+<h3 id="例题">例题</h3>
+<p>反应 $2\text{NO}+2\text{H}_2\to\text{N}_2+2\text{H}_2\text{O}$ 的实验数据如下：</p>
+<p>| 实验 | $[\text{NO}]_0$ (M) | $[\text{H}_2]_0$ (M) | 初始速率 (M/s) | |---|---|---|---| | 1 | 0.10 | 0.10 | $1.23\times10^{-3}$ | | 2 | 0.20 | 0.10 | $4.92\times10^{-3}$ | | 3 | 0.20 | 0.20 | $9.84\times10^{-3}$ |</p>
+<p><strong>求 NO 的级数：</strong> 比较实验 1、2，$[\text{NO}]$ 加倍，速率变为 4 倍。由 $2^m=4$ 得 $m=2$。</p>
+<p><strong>求 H₂ 的级数：</strong> 比较实验 2、3，$[\text{H}_2]$ 加倍，速率也加倍，故 $n=1$。</p>
+<p><strong>求速率常数：</strong> 代入实验 1：</p>
+$$k=\frac{1.23\times10^{-3}}{(0.10)^2(0.10)}=1.23\ \text{M}^{-2}\text{s}^{-1}$$
+<p>因此速率 $=k[\text{NO}]^2[\text{H}_2]$，总级数为 3。H₂ 的计量系数是 2，级数却是 1。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>有时找不到某一反应物单独变化的两组数据。设某反应有如下结果：</p>
+<p>| 实验 | $[\text{A}]_0$ (M) | $[\text{B}]_0$ (M) | 初始速率 (M/s) | |---|---|---|---| | 1 | 0.10 | 0.10 | $2.0\times10^{-3}$ | | 2 | 0.20 | 0.10 | $4.0\times10^{-3}$ | | 3 | 0.30 | 0.20 | $2.4\times10^{-2}$ |</p>
+<p>由实验 1、2 得 $m=1$。实验 3 与实验 1 相比，两种浓度都变了，但可以把已知的 $m$ 代入：</p>
+$$\frac{2.4\times10^{-2}}{2.0\times10^{-3}}=12=3^1\times 2^n$$
+<p>所以 $2^n=4$，$n=2$，进而求得 $k=2.0\ \text{M}^{-2}\text{s}^{-1}$。</p>
+<p>现在即可预测新条件下的速率。当 $[\text{A}]=0.15$ M、$[\text{B}]=0.30$ M 时：</p>
+$$\text{速率}=2.0\times0.15\times(0.30)^2=2.7\times10^{-2}\ \text{M/s}$$
+<p><strong>解题清单：</strong> ① 先找只有一个变量改变的实验对；② 若比值不是整齐的幂，用 $m=\dfrac{\ln(\text{速率比})}{\ln(\text{浓度比})}$；③ 求出 $k$ 后用另一组数据验算；④ 按总级数检查 $k$ 的单位。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

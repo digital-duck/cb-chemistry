@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,36 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="positron">Positron</h2>
-<p>A positron is the antiparticle of the electron: it carries the same mass and spin as an electron but an opposite charge, $+e$ instead of $-e$. It was predicted mathematically before it was ever observed. In 1928, Paul Dirac wrote down a relativistic wave equation for the electron that, when solved, admitted two families of energy solutions — one positive, one negative. Rather than discard the negative-energy branch as unphysical, Dirac interpreted it as evidence for a new particle with the electron's mass but positive charge. Carl Anderson confirmed this experimentally in 1932, observing tracks in a cloud chamber that curved the "wrong" way for an electron in a magnetic field, revealing the positron.</p>
-<p>Positrons matter because when a positron meets an electron, the two annihilate, converting their combined rest mass entirely into energy, released as two gamma-ray photons. This is a direct, testable consequence of Einstein's mass-energy relation, $E = mc^2$. For a single electron-positron pair, each particle has rest mass $m_e \approx 9.11 \times 10^{-31}\ \text{kg}$, so the total energy released is</p>
-$$
-E = 2 m_e c^2 \approx 2(9.11 \times 10^{-31}\ \text{kg})(3.00 \times 10^8\ \text{m/s})^2 \approx 1.64 \times 10^{-13}\ \text{J} \approx 1.02\ \text{MeV}.
-$$
-<p>By conservation of momentum, if the pair annihilates at rest, the two resulting photons must travel in exactly opposite directions, each carrying about 0.511 MeV.</p>
-<p>This principle underlies Positron Emission Tomography (PET), a medical imaging technique. A patient is injected with a radioactive tracer that undergoes positron emission (a form of beta-plus decay). Each emitted positron travels a short distance, annihilates with a nearby electron, and produces two oppositely directed 0.511 MeV photons. Detectors arranged in a ring around the patient register these paired photons arriving in near-simultaneous "coincidence." Because the two photons travel in opposite directions along a straight line, the detector pair that registers them defines a line along which the annihilation occurred. Combining thousands of such lines lets a computer reconstruct a 3D map of where the tracer concentrated — revealing, for example, regions of high metabolic activity such as tumors. The problem-solving skill here is working backward from a conservation law (momentum, energy) to infer an unobservable event's location from observable byproducts.</p>
+<p>A <strong>positron</strong> ($e^+$ or $\beta^+$) is the positively charged counterpart of the familiar electron. It has the same mass ($9.11 \times 10^{-31}$ kg, or 0.511 MeV/$c^2$) and the same spin, but a charge of $+1$ instead of $-1$. This mirror-image relationship is why it is called the electron's <em>antiparticle</em>.</p>
+<p>A proton-rich nucleus can release a positron when one of its protons changes into a neutron:</p>
+$$p \rightarrow n + e^+ + \nu_e$$
+<p>(The neutrino, $\nu_e$, also leaves the nucleus but plays no part in the problems below.) The mass number $A$ stays the same, while the atomic number $Z$ drops by one, producing a different element. The positron is created during this decay; it was not stored inside the nucleus beforehand.</p>
+<p>A positron does not last long in ordinary matter. It slows through collisions, typically within a few millimeters in tissue or water, then meets an electron. The two particles destroy each other, and their mass becomes energy, usually as two 511 keV gamma photons traveling in nearly opposite directions.</p>
+<pre class="mermaid">flowchart LR
+    A["Proton-rich nucleus"] --> B["Daughter nucleus (Z - 1)"]
+    A --> N["Neutrino"]
+    A --> C["Positron"]
+    C --> D["Slows in matter"]
+    D --> E["Meets an electron; both vanish"]
+    E --> F["511 keV photon"]
+    E --> G["511 keV photon, opposite direction"]</pre>
+<p><em>The path from positron release to the two photons.</em></p>
+<h3 id="worked-example">Worked example</h3>
+<p>Write the equation for positron release by fluorine-18.</p>
+<li>Fluorine has $Z = 9$.</li>
+<li>Releasing a positron lowers $Z$ to 8, which is oxygen.</li>
+<li>The mass number remains 18.</li>
+$$^{18}_{9}\text{F} \rightarrow {}^{18}_{8}\text{O} + {}^{0}_{+1}e + \nu_e$$
+<p>Check the balance: mass numbers give $18 = 18 + 0$, and charges give $9 = 8 + 1$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A hospital's PET (positron emission tomography) scanner uses a tracer labeled with fluorine-18. Recall that its half-life is about 110 minutes. A 400 MBq dose is injected 220 minutes late. What activity remains, and how does the scanner locate the tracer?</p>
+<p><strong>Solution:</strong> The delay equals $220 / 110 = 2$ half-lives, so</p>
+$$\text{activity} = 400 \text{ MBq} \times \left(\tfrac{1}{2}\right)^2 = 100 \text{ MBq}$$
+<p>Only one quarter remains, so the clinic must account for decay when scheduling.</p>
+<p>The scanner's detector ring records pairs of 511 keV photons arriving at nearly the same instant. Each pair defines a line along which the positron met an electron. Combining many lines maps where the tracer accumulated, such as in tissues taking up large amounts of glucose.</p>
+<p>The scanner pinpoints where the photons originated, not where the nucleus decayed. The positron's short journey between these points therefore limits image sharpness.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

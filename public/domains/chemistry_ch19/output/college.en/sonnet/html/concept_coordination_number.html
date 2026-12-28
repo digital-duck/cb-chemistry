@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="coordination-number">Coordination Number</h2>
-<p>The coordination number of an atom or ion in a crystal is the number of nearest-neighbor atoms or ions directly surrounding it — the count of particles it touches (or bonds to) in the repeating lattice. This number depends on the relative sizes of the particles and the geometry of the packing arrangement, and it directly determines how densely a structure can pack and how strong the resulting bonding network is.</p>
-<p><strong>Worked example.</strong> Consider two common structures. In a simple cubic lattice, each atom sits at the corner of a cube and touches six neighbors — one along each face direction (up, down, left, right, front, back) — giving a coordination number of 6. In a body-centered cubic (BCC) lattice, an atom at the cube's center touches all eight corner atoms, giving a coordination number of 8. In a face-centered cubic (FCC) or hexagonal close-packed (HCP) structure, each atom touches 12 neighbors, the maximum possible for spheres of equal size — this is why FCC and HCP are called close-packed structures.</p>
-<p>For ionic crystals, coordination number is governed by the radius ratio, $r_{+}/r_{-}$, between cation and anion. A larger cation relative to the anion can accommodate more neighbors around it without those neighbors touching each other. Rough geometric thresholds give: coordination number 4 (tetrahedral) for $r_{+}/r_{-} \approx 0.225$–$0.414$, coordination number 6 (octahedral) for $\approx 0.414$–$0.732$, and coordination number 8 (cubic) for $\approx 0.732$–$1.0$. Sodium chloride, with $r_{\text{Na}^+}/r_{\text{Cl}^-} \approx 0.55$, falls in the octahedral range and indeed adopts a rock-salt structure with coordination number 6 for both ions.</p>
-<p><strong>Problem-solving application.</strong> Given an ionic radius ratio, you can predict — and check — a compound's likely coordination geometry before consulting tables. For example, cesium chloride has $r_{\text{Cs}^+}/r_{\text{Cl}^-} \approx 0.93$, which falls in the 8-coordinate range; experimentally, CsCl does form a cubic structure with coordination number 8, confirming the prediction. This kind of reasoning is useful in materials science and chemistry courses for anticipating density, melting point trends, and structural stability without memorizing every crystal type individually — a compound with a higher coordination number generally packs more efficiently and often has a higher melting point due to increased overall bonding interactions per ion.</p>
+<p>The <strong>coordination number</strong> (CN) of a particle in a crystal is the number of nearest neighbors surrounding it, meaning the particles at the shortest center-to-center distance. In ionic crystals, we count the nearest ions of <em>opposite</em> charge.</p>
+<p>Coordination number reflects how particles are packed:</p>
+<p>| Structure | Coordination number | |---|---| | Simple cubic | 6 | | Body-centered cubic (BCC) | 8 | | Face-centered cubic (FCC) or hexagonal close-packed | 12 | | Zinc blende, $\text{ZnS}$ | 4 for each ion | | Rock salt, $\text{NaCl}$ | 6 for each ion | | Cesium chloride, $\text{CsCl}$ | 8 for each ion |</p>
+<p>For identical spheres, 12 is the maximum. In ionic solids, relative ion size matters: a larger cation can usually fit more anions around it.</p>
+<h3 id="worked-example-counting-neighbors-in-fcc">Worked Example: Counting Neighbors in FCC</h3>
+<p>Copper has an FCC structure with cube edge length $a = 361\ \text{pm}$. Find its coordination number and nearest-neighbor distance.</p>
+<p>Place one copper atom at a corner and call that point $(0,0,0)$. The closest atoms sit at the centers of the adjacent cube faces. Consider all the unit cells sharing this corner:</p>
+<li>4 neighbors lie in the $xy$-plane, at $(\pm a/2, \pm a/2, 0)$</li>
+<li>4 lie in the $xz$-plane, at $(\pm a/2, 0, \pm a/2)$</li>
+<li>4 lie in the $yz$-plane, at $(0, \pm a/2, \pm a/2)$</li>
+<p>The coordination number is therefore $4+4+4 = 12$. Each neighbor is at distance</p>
+$$d = \frac{a}{\sqrt{2}} = \frac{361\ \text{pm}}{1.414} \approx 255\ \text{pm}$$
+<p>Notice that a single unit cell does not show all the neighbors. You must picture the surrounding cells too.</p>
+<h3 id="problem-solving-application-using-stoichiometry">Problem-Solving Application: Using Stoichiometry</h3>
+<p>In an ionic crystal, the total number of cation–anion contacts must be the same whether you count from the cations or the anions:</p>
+$$(\text{number of cations}) \times \text{CN}_{\text{cation}} = (\text{number of anions}) \times \text{CN}_{\text{anion}}$$
+<p><strong>Problem:</strong> In lithium oxide, $\text{Li}_2\text{O}$, oxide ions form an FCC arrangement, and lithium ions fill all the tetrahedral holes. What is the coordination number of each ion?</p>
+<p><strong>Solution:</strong></p>
+<li>A tetrahedral hole is surrounded by four particles, so $\text{CN}_{\text{Li}^+} = 4$.</li>
+<li>The formula gives 2 lithium ions for every 1 oxide ion.</li>
+<li>Substitute: $2 \times 4 = 1 \times \text{CN}_{\text{O}^{2-}}$</li>
+<li>So $\text{CN}_{\text{O}^{2-}} = 8$.</li>
+<p>Each $\text{Li}^+$ touches 4 oxide ions, while each $\text{O}^{2-}$ is surrounded by 8 lithium ions.</p>
+<p><strong>Check your reasoning:</strong> The ion that is scarcer in the formula must have the higher coordination number. If your answer says otherwise, you have probably inverted the ratio.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

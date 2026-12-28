@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D Orbital Splitting | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="d-orbital-splitting">D Orbital Splitting</h2>
+<p><strong>d 轨道分裂</strong>（d orbital splitting）指金属离子的五个 d 轨道在配体作用下分成能量不同的几组。自由离子中这五个轨道能量相同（简并）。晶体场理论把配体看作负电荷：在八面体配合物中，六个配体沿 $\pm x, \pm y, \pm z$ 轴靠近金属。$d_{z^2}$ 和 $d_{x^2-y^2}$ 的电子云正对配体，排斥较强，能量升高，称为 $e_g$ 组；$d_{xy}$、$d_{xz}$、$d_{yz}$ 指向坐标轴之间，排斥较弱，称为 $t_{2g}$ 组。</p>
+<p>两组的能量差记为 $\Delta_o$。以分裂前的平均能量为零点，$e_g$ 位于 $+0.6\Delta_o$，$t_{2g}$ 位于 $-0.4\Delta_o$。$\Delta_o$ 的大小与配体有关，常见顺序（光谱化学序列）为：</p>
+$$\mathrm{I^- < Br^- < Cl^- < F^- < H_2O < NH_3 < CN^- < CO}$$
+<h3 id="例题">例题</h3>
+<p><strong>问：</strong> $[\mathrm{Fe(H_2O)_6}]^{2+}$ 和 $[\mathrm{Fe(CN)_6}]^{4-}$ 各有几个未成对电子？</p>
+<p><strong>解：</strong></p>
+<li>两者的中心离子都是 $\mathrm{Fe^{2+}}$，电子构型为 $d^6$。</li>
+<li>比较 $\Delta_o$ 与电子成对能 $P$（两个电子挤进同一轨道需付出的能量）。</li>
+<li>$\mathrm{H_2O}$ 是较弱场配体，$\Delta_o < P$，电子宁可进入 $e_g$ 也不先成对：$t_{2g}^4e_g^2$，有 <strong>4 个</strong>未成对电子（高自旋，顺磁性）。</li>
+<li>$\mathrm{CN^-}$ 是强场配体，$\Delta_o > P$，电子先填满 $t_{2g}$：$t_{2g}^6e_g^0$，有 <strong>0 个</strong>未成对电子（低自旋，抗磁性）。</li>
+<h3 id="解题应用-由颜色推算分裂能">解题应用：由颜色推算分裂能</h3>
+<p>$[\mathrm{Ti(H_2O)_6}]^{3+}$（$d^1$）在约 $500\ \mathrm{nm}$ 处吸收最强，这一能量使电子从 $t_{2g}$ 跃迁到 $e_g$。因此每摩尔离子的分裂能为：</p>
+$$\Delta_o=\frac{N_Ahc}{\lambda}=\frac{(6.022\times10^{23})(6.626\times10^{-34})(3.00\times10^{8})}{500\times10^{-9}}\approx 2.39\times10^{5}\ \mathrm{J/mol}$$
+<p>即约 $239\ \mathrm{kJ/mol}$。该离子吸收绿黄光，透过红光和蓝紫光，所以溶液呈紫色。</p>
+<p><strong>解题步骤小结：</strong> 先确定金属的氧化态和 d 电子数，再根据配体判断场的强弱，然后填充 $t_{2g}$ 与 $e_g$，最后推断磁性或颜色。注意，对八面体配合物，只有 $d^4$ 至 $d^7$ 需要区分高自旋和低自旋。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

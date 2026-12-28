@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ether | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ether">Ether</h2>
+<p><strong>Definition.</strong> An <strong>ether</strong> is an organic compound in which an oxygen atom is single-bonded to two carbon groups, written $\mathrm{R{-}O{-}R'}$. The groups may be identical (a symmetrical ether, such as diethyl ether, $\mathrm{CH_3CH_2OCH_2CH_3}$) or different (an unsymmetrical ether, such as ethyl methyl ether, $\mathrm{CH_3OCH_2CH_3}$).</p>
+<p>The C–O–C unit is bent and polar, but ethers have no O–H bond, so they cannot hydrogen-bond <em>to one another</em>. Their boiling points are therefore much lower than those of isomeric alcohols. They can still accept hydrogen bonds from water, so small ethers are moderately water-soluble. Their low reactivity also makes them useful solvents.</p>
+<p>One route to symmetrical ethers is acid-catalyzed dehydration, which joins two alcohol molecules and releases water:</p>
+$$2\,\mathrm{R{-}OH} \xrightarrow{\mathrm{H_2SO_4},\ \text{heat}} \mathrm{R{-}O{-}R} + \mathrm{H_2O}$$
+<p>This works best with primary alcohols. Temperature matters: ethanol gives mainly diethyl ether near $140\ ^\circ\mathrm{C}$ but mainly ethene near $180\ ^\circ\mathrm{C}$.</p>
+<p><strong>Worked example.</strong> <em>What mass of diethyl ether can form from 23.0 g of ethanol, assuming complete conversion?</em></p>
+$$2\,\mathrm{C_2H_5OH} \rightarrow \mathrm{C_2H_5OC_2H_5} + \mathrm{H_2O}$$
+<li>Moles of ethanol: $23.0\ \mathrm{g} \div 46.07\ \mathrm{g/mol} = 0.499\ \mathrm{mol}$</li>
+<li>The mole ratio of ethanol to ether is $2:1$, giving $0.250\ \mathrm{mol}$ of ether.</li>
+<li>Mass of ether: $0.250\ \mathrm{mol} \times 74.12\ \mathrm{g/mol} = 18.5\ \mathrm{g}$</li>
+<p>If a lab isolated 12.0 g, the percent yield would be $12.0/18.5 \times 100\% = 64.9\%$.</p>
+<p><strong>Problem-solving application.</strong> <em>You need ethyl methyl ether. Should you heat methanol and ethanol together with acid?</em></p>
+<p>Acid does not control which molecules pair up, so this produces a mixture of dimethyl ether, ethyl methyl ether, and diethyl ether. A better choice is the <strong>Williamson ether synthesis</strong>, in which an alkoxide ion displaces a halide from an alkyl halide:</p>
+$$\mathrm{CH_3CH_2O^-Na^+ + CH_3I \rightarrow CH_3CH_2OCH_3 + NaI}$$
+<p>Each partner now has a distinct role, so one ether is targeted. Because this is an $S_N2$ reaction, the alkyl halide should be methyl or primary. To make <em>tert</em>-butyl methyl ether, use <em>tert</em>-butoxide with iodomethane. The reverse pairing, methoxide with <em>tert</em>-butyl bromide, mainly gives an alkene by elimination.</p>
+<p><strong>Safety note.</strong> Diethyl ether is highly flammable, and many ethers slowly form explosive peroxides when exposed to air and light. Date containers and never distill an untested, aged sample to dryness.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

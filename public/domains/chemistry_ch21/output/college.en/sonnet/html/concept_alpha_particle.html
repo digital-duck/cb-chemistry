@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="alpha-particle">Alpha Particle</h2>
-<p>An alpha particle is a cluster of two protons and two neutrons bound together and emitted from the nucleus of a heavy, unstable atom during radioactive decay. It is identical in composition to a helium-4 nucleus ($^4_2\text{He}$), carrying a charge of $+2e$ and a mass of about 4 atomic mass units. Alpha emission is one way an unstable nucleus sheds excess mass and energy to move toward a more stable configuration, decreasing its atomic number by 2 and its mass number by 4.</p>
-<p><strong>Worked example.</strong> Consider uranium-238 decaying by alpha emission:</p>
-$$^{238}_{92}\text{U} \rightarrow \,^{234}_{90}\text{Th} + \,^{4}_{2}\text{He}$$
-<p>Notice that both mass number (238 = 234 + 4) and atomic number (92 = 90 + 2) are conserved — this bookkeeping is the core problem-solving tool for any nuclear decay equation. Given a parent isotope and the type of decay, you can always determine the daughter product by conserving these two quantities. If a student is told that polonium-210 undergoes alpha decay, they can predict the product without memorizing it: subtract 4 from the mass number (210 → 206) and 2 from the atomic number (84 → 82), giving lead-206, $^{206}_{82}\text{Pb}$.</p>
-<p><strong>Problem-solving application.</strong> Alpha particles are large and doubly charged, which makes them interact strongly with matter — they can be stopped by a sheet of paper or a few centimeters of air, losing their energy quickly through collisions with electrons in the material they pass through. This property has practical consequences: alpha emitters are dangerous if inhaled or ingested, where the particle deposits all its energy directly into tissue, but pose little external hazard, since skin or clothing blocks them. This same short range is exploited in smoke detectors, where an alpha source (typically americium-241) knocks electrons off air molecules in a chamber to generate a small steady current; smoke particles disrupt this current, triggering the alarm. When solving problems involving radiation shielding or dose calculations, always start by identifying the particle type, since alpha, beta, and gamma radiation differ enormously in penetration and biological effect despite sometimes carrying comparable energy.</p>
+<p>An <strong>alpha particle</strong> ($\alpha$) is a fast-moving helium-4 nucleus, made of two protons and two neutrons, that is ejected from an unstable nucleus. It is written ${}^{4}_{2}\text{He}$ or ${}^{4}_{2}\alpha$ and carries a charge of $+2e$. Emission is called <strong>alpha decay</strong> and is most common in heavy nuclei such as uranium, radium, and polonium:</p>
+$${}^{A}_{Z}X \rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}\text{He}$$
+<p>The mass number drops by 4 and the atomic number by 2, so a new element forms. The products have slightly less mass than the parent, and that difference appears as kinetic energy, mostly carried by the light alpha particle (typically 4–9 MeV).</p>
+<p>Because alpha particles are relatively massive and doubly charged, they strip electrons from many atoms along their path and lose energy quickly. A few centimeters of air, a sheet of paper, or the dead outer layer of skin stops them. They are therefore a minor external hazard but a serious one if an alpha emitter is inhaled or swallowed.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Radium-226 ($Z = 88$) undergoes alpha decay. Identify the daughter nucleus.</strong></p>
+<li>Mass number: $226 - 4 = 222$</li>
+<li>Atomic number: $88 - 2 = 86$</li>
+<li>Element 86 is radon.</li>
+$${}^{226}_{88}\text{Ra} \rightarrow {}^{222}_{86}\text{Rn} + {}^{4}_{2}\text{He}$$
+<p>Check: mass numbers ($226 = 222 + 4$) and atomic numbers ($88 = 86 + 2$) both balance.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Radium-226 undergoes a series of successive alpha decays, ending at a nucleus with mass number 214. How many alpha particles are emitted, and what is that nucleus?</strong></p>
+<p><em>Strategy:</em> Each alpha decay removes exactly 4 from the mass number, so use the total change in mass number to count the decays. Then use that count to find the atomic number.</p>
+<p>Let $n$ be the number of alpha decays.</p>
+<li>Mass number: $226 - 4n = 214$, so $n = 3$.</li>
+<li>Atomic number: $88 - 2(3) = 82$, which is lead.</li>
+<p>The series emits <strong>3 alpha particles</strong> and reaches <strong>lead-214</strong>.</p>
+<p><em>Interpret the result:</em> The nucleus passes through radon-222 and polonium-218 on the way. Radon is a gas, so it can escape from radium-bearing rock and soil into buildings. Once inhaled, radon and its decay products can emit alpha particles directly into lung tissue, without the protection that skin provides.</p>
+<p><strong>Try it:</strong> Thorium-228 ($Z = 90$) undergoes successive alpha decays until its mass number is 212. Using the same method, confirm that 4 alpha particles are emitted and that the resulting nucleus is lead-212.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

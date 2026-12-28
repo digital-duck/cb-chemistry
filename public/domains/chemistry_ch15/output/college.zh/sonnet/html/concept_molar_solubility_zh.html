@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molar Solubility | Chemistry Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="molar-solubility">Molar Solubility</h2>
+<p><strong>定义</strong>　摩尔溶解度（molar solubility，记作 $s$）是指在一定温度下，每升<strong>饱和溶液</strong>中溶解的难溶化合物的物质的量，单位为 $\text{mol/L}$。它与溶度积 $K_{sp}$ 相关但并不相同：$K_{sp}$ 是平衡常数，在给定温度下为定值；$s$ 则还会随溶液中已有的离子而改变。由 $K_{sp}$ 求 $s$ 的步骤是：写出溶解平衡式，列 ICE 表（初始、变化、平衡），再代入 $K_{sp}$ 表达式。纯固体不写入表达式。</p>
+<p><strong>例题</strong>　求 25 °C 时 $\text{CaF}_2$ 在纯水中的摩尔溶解度（$K_{sp}=3.9\times10^{-11}$）。</p>
+$$\text{CaF}_2(s)\rightleftharpoons \text{Ca}^{2+}(aq)+2\text{F}^-(aq)$$
+<p>| 浓度 (mol/L) | $[\text{Ca}^{2+}]$ | $[\text{F}^-]$ | |---|---|---| | 初始 I | $0$ | $0$ | | 变化 C | $+s$ | $+2s$ | | 平衡 E | $s$ | $2s$ |</p>
+$$K_{sp}=[\text{Ca}^{2+}][\text{F}^-]^2=(s)(2s)^2=4s^3$$
+$$s=\sqrt[3]{\frac{3.9\times10^{-11}}{4}}\approx 2.1\times10^{-4}\ \text{mol/L}$$
+<p>乘以摩尔质量 $78.07\ \text{g/mol}$，可得质量溶解度约为 $0.017\ \text{g/L}$。注意：系数 2 既使 $[\text{F}^-]=2s$，又要作为指数进行平方，两者缺一不可。</p>
+<p><strong>解题应用一：比较溶解度</strong>　$\text{AgCl}$（$K_{sp}=1.8\times10^{-10}$）与 $\text{Ag}_2\text{CrO}_4$（$K_{sp}=1.1\times10^{-12}$），哪个更易溶？</p>
+<li>$\text{AgCl}$：$K_{sp}=s^2$，故 $s\approx1.3\times10^{-5}\ \text{mol/L}$</li>
+<li>$\text{Ag}_2\text{CrO}_4$：$K_{sp}=4s^3$，故 $s\approx6.5\times10^{-5}\ \text{mol/L}$</li>
+<p>$\text{Ag}_2\text{CrO}_4$ 的 $K_{sp}$ 更小，溶解度反而更大。因此，只有当两种盐的离子个数比类型相同时，才能直接用 $K_{sp}$ 的大小比较溶解度。</p>
+<p><strong>解题应用二：同离子效应</strong>　求 $\text{CaF}_2$ 在 $0.10\ \text{mol/L}$ $\text{NaF}$ 溶液中的溶解度。此时 $\text{F}^-$ 的初始浓度为 $0.10$，平衡时：</p>
+$$K_{sp}=(s)(0.10+2s)^2\approx s(0.10)^2$$
+<p>解得 $s\approx3.9\times10^{-9}\ \text{mol/L}$。由于 $2s\ll0.10$，近似成立。与纯水相比，溶解度降低到约五万分之一，这正符合勒夏特列原理：增加产物离子，平衡向生成固体的方向移动。</p>
+<p><strong>解题要点</strong>　先确认溶液中是否已有同离子，再按化学计量数填写 ICE 表；使用近似后，务必回头检验其是否合理。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch15: Equilibria of Other Reaction Classes (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometric Isomer | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="geometric-isomer">Geometric Isomer</h2>
+<p><strong>几何异构体</strong>（顺反异构体）是指原子连接顺序完全相同、但基团在刚性 $\mathrm{C=C}$ 双键两侧的空间取向不同的一对异构体。两个参照基团位于双键同侧的称为<strong>顺式</strong>（cis），位于异侧的称为<strong>反式</strong>（trans）。</p>
+<p>双键由一个 σ 键和一个 π 键组成。旋转双键会破坏 π 键，约需 $260\ \mathrm{kJ/mol}$ 的能量，室温下通常无法实现，因此两种异构体是可以分离的不同物质。</p>
+<p>存在几何异构的关键条件是：<strong>双键的每一个碳原子都必须连有两个不同的基团。</strong></p>
+<h3 id="例题">例题</h3>
+<p><strong>问：</strong> 1‑丁烯和 2‑丁烯中，哪一个有几何异构体？</p>
+<p><strong>解：</strong></p>
+<li>1‑丁烯 $\mathrm{CH_2{=}CHCH_2CH_3}$：左端碳连着两个 H，交换它们得到的仍是同一分子，因此<strong>没有</strong>几何异构体。</li>
+<li>2‑丁烯 $\mathrm{CH_3CH{=}CHCH_3}$：两个双键碳都连有 H 和 $\mathrm{CH_3}$，因此<strong>有</strong>几何异构体。两个 $\mathrm{CH_3}$ 同侧为顺‑2‑丁烯，异侧为反‑2‑丁烯。</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>应用一：预测物理性质</strong></p>
+<p>比较顺式与反式 1,2‑二氯乙烯 $\mathrm{ClCH{=}CHCl}$ 的沸点。</p>
+<li>顺式：两个 C–Cl 键的偶极位于同侧，不能抵消，分子有极性。</li>
+<li>反式：两个键偶极方向相反，相互抵消，分子偶极矩为零。</li>
+<p>顺式分子间作用力更强，故沸点更高。实测值约为顺式 $60\,^{\circ}\mathrm{C}$、反式 $48\,^{\circ}\mathrm{C}$，与预测一致。注意熔点还取决于晶体堆积，不能只凭极性判断。</p>
+<p><strong>应用二：顺/反不够用时改用 E/Z</strong></p>
+<p>判断下面分子的构型：一个碳连 Br 和 H，另一个碳连 Cl 和 $\mathrm{CH_3}$，且 Br 与 Cl 位于双键同侧。</p>
+<p>这里四个基团各不相同，“顺”“反”缺少明确的参照，应使用 <strong>E/Z 命名法</strong>：</p>
+<li>在每个碳上分别按原子序数排优先级。第一个碳：$\mathrm{Br > H}$；第二个碳：$\mathrm{Cl > C}$（甲基）。</li>
+<li>两个高优先基团同侧为 <strong>Z</strong>，异侧为 <strong>E</strong>。</li>
+<p>本题中 Br 与 Cl 同侧，所以是 <strong>Z 构型</strong>。</p>
+<p><strong>解题口诀：</strong> 先查每个双键碳上的基团是否不同，再判断相对位置；遇到复杂取代时，先排优先级，再定 E 或 Z。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

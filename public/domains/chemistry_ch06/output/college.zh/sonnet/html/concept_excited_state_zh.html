@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excited State | Chemistry Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="excited-state">Excited State</h2>
+<p><strong>激发态</strong>（excited state）是指原子中一个或多个电子吸收能量后，占据了比<strong>基态</strong>（ground state，总能量最低的排布）更高能量轨道的状态。例如，钠的基态为 $1s^2\,2s^2\,2p^6\,3s^1$，而 $1s^2\,2s^2\,2p^6\,3p^1$ 是它的一个激发态。</p>
+<p>判断时抓住两点：</p>
+<li><strong>电子总数不变</strong>。激发不等于电离，电子仍被原子核束缚。</li>
+<li><strong>能级量子化</strong>。吸收的光子能量必须等于两能级之差：$\Delta E = h\nu = \dfrac{hc}{\lambda}$。</li>
+<p>激发态不稳定，寿命通常很短（常见约 $10^{-8}$ s）。电子跃迁回较低能级时，多余的能量常以光子形式放出，形成发射光谱。</p>
+<pre class="mermaid">flowchart LR
+    A["基态"] -->|"吸收能量"| B["激发态"]
+    B -->|"放出光子或热"| A
+    A -->|"能量足以移走电子"| C["离子（电离）"]</pre>
+<p><em>图：原子的激发、退激发与电离之间的区别。</em></p>
+<h3 id="例题">例题</h3>
+<p><strong>问</strong>：下列哪些是中性原子的激发态排布？ (a) $1s^2\,2s^2\,2p^3$  (b) $1s^2\,2s^1\,2p^4$  (c) $1s^2\,2s^2\,2p^7$</p>
+<p><strong>解</strong>：</p>
+<li>(a) 共 7 个电子，按能量从低到高依次填充，是氮的<strong>基态</strong>。</li>
+<li>(b) 同样是 7 个电子，但 $2s$ 未填满时 $2p$ 已多占一个电子，是氮的<strong>激发态</strong>。</li>
+<li>(c) $p$ 亚层最多容纳 6 个电子，该排布<strong>不可能存在</strong>。</li>
+<p><strong>解题步骤</strong>：先数电子确定元素，再检查各亚层是否超过容量，最后与基态排布比较。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问</strong>：钠灯发出波长 $589\ \text{nm}$ 的黄光，对应 $3p \to 3s$ 跃迁。两能级相差多少？</p>
+<p><strong>解</strong>：单个原子放出的能量为</p>
+$$\Delta E = \frac{hc}{\lambda} = \frac{(6.626\times10^{-34})(3.00\times10^{8})}{589\times10^{-9}} \approx 3.37\times10^{-19}\ \text{J}$$
+<p>换算为每摩尔：</p>
+$$3.37\times10^{-19} \times 6.022\times10^{23} \approx 2.03\times10^{5}\ \text{J/mol} = 203\ \text{kJ/mol}$$
+<p>钠的第一电离能约为 $496\ \text{kJ/mol}$，大于 $203\ \text{kJ/mol}$，可见该激发态的电子仍未脱离原子。</p>
+<p><strong>延伸思考</strong>：焰色试验中不同金属颜色不同，是因为各元素的能级间隔不同，放出光子的波长也就不同。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

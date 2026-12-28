@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqueous Solution | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="aqueous-solution-水溶液">Aqueous Solution（水溶液）</h2>
+<p><strong>定义</strong></p>
+<p>水溶液是以水为溶剂的均一混合物，被溶解的物质称为溶质。化学式后标注 $(aq)$ 表示该物质溶于水，例如 $\mathrm{NaCl}(aq)$。</p>
+<p>水分子是极性分子：氧端带部分负电荷，氢端带部分正电荷，因此能包围并稳定离子或极性分子，这一过程称为水合。按导电性，溶质可分为三类：</p>
+<li><strong>强电解质</strong>：几乎完全电离，如 $\mathrm{NaCl}$、$\mathrm{HCl}$。</li>
+<li><strong>弱电解质</strong>：只部分电离，如醋酸 $\mathrm{CH_3COOH}$。</li>
+<li><strong>非电解质</strong>：溶解但不电离，如蔗糖。</li>
+<p>浓度常用物质的量浓度表示：</p>
+$$c=\frac{n}{V}$$
+<p>其中 $n$ 是溶质的物质的量（mol），$V$ 是<strong>溶液</strong>（不是溶剂）的体积（L）。</p>
+<pre class="mermaid">flowchart TD
+    A["溶质加入水中"] --> B{"是否电离？"}
+    B -->|"几乎完全"| C["强电解质：主要为离子"]
+    B -->|"部分"| D["弱电解质：分子与离子共存"]
+    B -->|"不电离"| E["非电解质：只有分子"]</pre>
+<p><em>图：按电离程度对水溶液中的溶质分类。</em></p>
+<p><strong>例题</strong></p>
+<p>将 $11.1\ \mathrm{g}$ 氯化钙（$M=111\ \mathrm{g/mol}$）溶于水，配成 $500\ \mathrm{mL}$ 溶液。求氯离子浓度。</p>
+<li>求物质的量：$n=\dfrac{11.1}{111}=0.100\ \mathrm{mol}$</li>
+<li>求溶质浓度：$c=\dfrac{0.100}{0.500}=0.200\ \mathrm{mol/L}$</li>
+<li>写电离方程式：$\mathrm{CaCl_2}(aq)\rightarrow \mathrm{Ca^{2+}}(aq)+2\,\mathrm{Cl^-}(aq)$</li>
+<li>按化学计量比换算：$[\mathrm{Cl^-}]=2\times0.200=0.400\ \mathrm{mol/L}$</li>
+<p><strong>解题应用</strong></p>
+<p><strong>问题</strong>：向上述溶液中取出 $25.0\ \mathrm{mL}$，加入足量硝酸银溶液，最多生成多少克 $\mathrm{AgCl}$（$M=143.3\ \mathrm{g/mol}$）？</p>
+<p><strong>思路</strong>：水溶液中的反应实质上常是离子间的反应，因此先写净离子方程式：</p>
+$$\mathrm{Ag^+}(aq)+\mathrm{Cl^-}(aq)\rightarrow \mathrm{AgCl}(s)$$
+<p><strong>求解</strong>：</p>
+$$n(\mathrm{Cl^-})=0.400\times0.0250=0.0100\ \mathrm{mol}$$
+$$m(\mathrm{AgCl})=0.0100\times143.3\approx1.43\ \mathrm{g}$$
+<p><strong>检查要点</strong>：取出部分溶液时，浓度不变，但所含物质的量按体积减少。常见错误是忘记乘以离子系数 $2$，或忘记把 mL 换算为 L。</p>
+<p><strong>自测</strong>：若将原溶液 $25.0\ \mathrm{mL}$ 加水稀释至 $100\ \mathrm{mL}$，$[\mathrm{Cl^-}]$ 是多少？利用稀释前后溶质的量不变（$c_1V_1=c_2V_2$），可得 $0.100\ \mathrm{mol/L}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cell Potential | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cell-potential">Cell Potential</h2>
+<p><strong>電池電位</strong>（cell potential，$E_{\text{cell}}$）是電化學電池中陰極與陽極兩個半電池之間的電位差，單位為伏特（V，即 J/C），用來衡量氧化還原反應的驅動力。標準狀態（溶質 1 M、氣體 1 bar，通常取 25 °C）下的值稱為標準電池電位：</p>
+$$E^\circ_{\text{cell}} = E^\circ_{\text{陰極}} - E^\circ_{\text{陽極}}$$
+<p>式中兩項<strong>都使用標準還原電位</strong>。陰極發生還原，陽極發生氧化。$E_{\text{cell}} > 0$ 表示反應在該條件下自發，可作為原電池對外供電；$E_{\text{cell}} < 0$ 則須外加電壓才能進行（電解）。它與自由能的關係為 $\Delta G = -nFE_{\text{cell}}$，其中 $n$ 是轉移電子的莫耳數，$F \approx 96485\ \text{C/mol}$。</p>
+<pre class="mermaid">flowchart LR
+    A["陽極：鋅<br>氧化反應"] -->|電子經外電路| C["陰極：銅<br>還原反應"]
+    B["鹽橋"] -.陰離子.-> A
+    B -.陽離子.-> C</pre>
+<p><em>鋅銅電池：電子由陽極流向陰極，鹽橋中的離子維持兩側電中性。</em></p>
+<h3 id="範例演練">範例演練</h3>
+<p>求鋅銅電池的 $E^\circ_{\text{cell}}$。已知：</p>
+<li>$\text{Cu}^{2+} + 2e^- \rightarrow \text{Cu}$，$E^\circ = +0.34\ \text{V}$</li>
+<li>$\text{Zn}^{2+} + 2e^- \rightarrow \text{Zn}$，$E^\circ = -0.76\ \text{V}$</li>
+<p><strong>步驟一：</strong> 還原電位較高的 $\text{Cu}^{2+}$ 被還原（陰極），Zn 被氧化（陽極）。</p>
+<p><strong>步驟二：</strong> $E^\circ_{\text{cell}} = 0.34 - (-0.76) = 1.10\ \text{V}$</p>
+<p><strong>步驟三：</strong> $\Delta G^\circ = -(2)(96485)(1.10) \approx -212\ \text{kJ/mol}$，反應自發。</p>
+<h3 id="解題應用">解題應用</h3>
+<p><strong>問題：</strong> 用銅與銀組成電池（$E^\circ_{\text{Ag}^+/\text{Ag}} = +0.80\ \text{V}$）。若 $[\text{Cu}^{2+}] = 1.0\ \text{M}$、$[\text{Ag}^+] = 0.010\ \text{M}$，25 °C 時電池電位為何？</p>
+<p><strong>解法：</strong> 總反應為 $\text{Cu} + 2\text{Ag}^+ \rightarrow \text{Cu}^{2+} + 2\text{Ag}$。</p>
+<li>$E^\circ_{\text{cell}} = 0.80 - 0.34 = 0.46\ \text{V}$。銀的半反應雖須乘以 2，但<strong>電位不可乘以係數</strong>，因為它是強度性質。</li>
+<li>濃度非標準狀態，使用能斯特方程式（Nernst equation）：</li>
+$$E = E^\circ - \frac{0.0592}{n}\log Q$$
+<li>$Q = \dfrac{[\text{Cu}^{2+}]}{[\text{Ag}^+]^2} = \dfrac{1.0}{(0.010)^2} = 1.0 \times 10^4$</li>
+<li>$E = 0.46 - \dfrac{0.0592}{2}(4) \approx 0.34\ \text{V}$</li>
+<p><strong>檢核：</strong> 反應物 $\text{Ag}^+$ 濃度偏低，反應驅動力應減弱；算出的 0.34 V 確實小於 0.46 V。隨著電池持續放電，$Q$ 增大、$E$ 下降，達平衡時 $E = 0$，電池即「沒電」。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

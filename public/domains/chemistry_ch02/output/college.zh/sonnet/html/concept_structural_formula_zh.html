@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structural Formula | Chemistry Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="structural-formula">Structural Formula</h2>
+<p><strong>结构式</strong>（structural formula）用元素符号表示原子，用短线表示共价键，从而同时给出分子中原子的<strong>种类、数目和连接顺序</strong>。分子式 $\mathrm{C_2H_6O}$ 只说明“有哪些原子、各有几个”，结构式还说明“谁和谁相连”。</p>
+<p>常见写法有三种：<strong>展开式</strong>画出所有键；<strong>结构简式</strong>将原子成组书写，如 $\mathrm{CH_3CH_2OH}$；<strong>键线式</strong>用折线表示碳骨架，端点和拐点代表碳原子，碳上的氢省略不写。注意，平面结构式一般不反映真实的键角和立体形状。</p>
+<h3 id="例题-写出-mathrm-c_2h_6o-的可能结构">例题：写出 $\mathrm{C_2H_6O}$ 的可能结构</h3>
+<p><strong>第一步：确定成键数。</strong> 在中性有机分子中，C 通常形成 4 个键，O 形成 2 个，H 形成 1 个。</p>
+<p><strong>第二步：搭骨架。</strong> H 只能位于末端，因此 C、C、O 的连接方式有两种：C–C–O 或 C–O–C。</p>
+<p><strong>第三步：用 H 补足成键数。</strong></p>
+$$
+\begin{array}{ccc}
+\begin{array}{ccccccc}
+ & \mathrm{H} & & \mathrm{H} & & & \\
+ & \vert & & \vert & & & \\
+\mathrm{H}- & \mathrm{C} & - & \mathrm{C} & - & \mathrm{O} & -\mathrm{H} \\
+ & \vert & & \vert & & & \\
+ & \mathrm{H} & & \mathrm{H} & & &
+\end{array}
+& \qquad &
+\begin{array}{ccccc}
+ & \mathrm{H} & & \mathrm{H} & \\
+ & \vert & & \vert & \\
+\mathrm{H}- & \mathrm{C} & -\mathrm{O}- & \mathrm{C} & -\mathrm{H} \\
+ & \vert & & \vert & \\
+ & \mathrm{H} & & \mathrm{H} &
+\end{array}
+\\[4pt]
+\text{乙醇} & & \text{二甲醚}
+\end{array}
+$$
+<p>两者分子式相同而连接顺序不同，互为<strong>构造异构体</strong>。乙醇含 O–H 键，分子间能形成氢键，沸点约 $78\,^\circ\mathrm{C}$；二甲醚则约为 $-24\,^\circ\mathrm{C}$。</p>
+<h3 id="解题应用-由性质推断结构">解题应用：由性质推断结构</h3>
+<p><strong>问题：</strong> 某化合物分子式为 $\mathrm{C_3H_8O}$，能与金属钠反应放出氢气，温和氧化后生成酮。写出它的结构简式。</p>
+<p><strong>分析：</strong></p>
+<li>列出全部构造异构体：</li>
+<p>   - $\mathrm{CH_3CH_2CH_2OH}$（1-丙醇）    - $\mathrm{CH_3CH(OH)CH_3}$（2-丙醇）    - $\mathrm{CH_3OCH_2CH_3}$（甲乙醚）</p>
+<li>能与钠反应放出 $\mathrm{H_2}$，说明含羟基，排除醚。</li>
+<li>氧化生成酮，说明羟基所连的碳还与两个碳相连（仲醇）。1-丙醇氧化得到的是醛或羧酸，应排除。</li>
+<p><strong>答案：</strong> $\mathrm{CH_3CH(OH)CH_3}$，氧化产物为丙酮 $\mathrm{CH_3COCH_3}$。</p>
+<p><strong>解题策略：</strong> 先按成键规则列出所有异构体，再用实验现象逐一排除，最后检查每个原子的成键数是否正确。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

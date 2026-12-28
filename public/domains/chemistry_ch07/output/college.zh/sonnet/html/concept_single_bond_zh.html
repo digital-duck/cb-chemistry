@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Bond | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="single-bond">Single Bond</h2>
+<p><strong>单键</strong>（single bond）是两个原子共用<strong>一对电子</strong>（2 个电子）形成的共价键，在结构式中用一条短线表示，如 $\mathrm{H-H}$。</p>
+<p>单键通常是 <strong>σ 键</strong>：成键轨道沿两原子核的连线“头对头”重叠，电子云集中在两核之间。由于这种重叠绕键轴对称，单键两端的基团一般可以相对旋转（成环等结构会限制旋转）。</p>
+<p>与双键、三键相比，同种原子间的单键通常更长、更弱。以碳碳键为例（典型值）：</p>
+<p>| 键型 | 键长 / pm | 键能 / $\mathrm{kJ\,mol^{-1}}$ | |---|---|---| | $\mathrm{C-C}$ | 154 | 347 | | $\mathrm{C=C}$ | 134 | 614 | | $\mathrm{C\equiv C}$ | 120 | 839 |</p>
+<h3 id="例题-画出甲醇-mathrm-ch_3oh-的路易斯结构">例题：画出甲醇 $\mathrm{CH_3OH}$ 的路易斯结构</h3>
+<li><strong>数价电子</strong>：C 有 4 个，4 个 H 共 4 个，O 有 6 个，合计 14 个。</li>
+<li><strong>用单键连接骨架</strong>：C 连接 3 个 H 和 1 个 O，O 再连接 1 个 H。共 5 个单键，用去 $5\times2=10$ 个电子。</li>
+<li><strong>分配剩余电子</strong>：余下 4 个电子作为两对孤对电子放在 O 上。</li>
+<li><strong>检查</strong>：C 和 O 周围各有 8 个电子，每个 H 周围有 2 个电子，结构合理，无需双键。</li>
+<h3 id="解题应用-用键能估算反应焓变">解题应用：用键能估算反应焓变</h3>
+<p><strong>问题</strong>：估算 $\mathrm{H_2(g) + Cl_2(g) \rightarrow 2HCl(g)}$ 的 $\Delta H$。已知键能（$\mathrm{kJ\,mol^{-1}}$）：H–H 为 436，Cl–Cl 为 243，H–Cl 为 431。</p>
+<p><strong>思路</strong>：断键吸收能量，成键释放能量，因此</p>
+$$\Delta H \approx \sum E_{\text{断裂}} - \sum E_{\text{形成}}$$
+<p><strong>计算</strong>：需断裂 1 mol H–H 键和 1 mol Cl–Cl 键，形成 2 mol H–Cl 键：</p>
+$$\Delta H \approx (436+243) - 2(431) = -183\ \mathrm{kJ\,mol^{-1}}$$
+<p>结果为负，说明反应放热。常见错误是忘记乘以产物的化学计量数 2。</p>
+<p><strong>自测</strong>：丙烷 $\mathrm{C_3H_8}$ 中有几个单键？（提示：分别数 C–C 键和 C–H 键。答案：$2+8=10$ 个。可用价电子数验证：$3\times4+8=20$，恰好组成 10 对成键电子。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exact Number | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="exact-number">Exact Number</h2>
+<p><strong>精确数</strong>（exact number）是通过<strong>计数</strong>或<strong>定义</strong>得到、不带任何测量不确定度的数。它可视为具有<strong>无限多位有效数字</strong>，因此在计算中<strong>永远不会限制结果的有效数字位数</strong>。</p>
+<p>常见来源有两类：</p>
+<li><strong>计数</strong>：一个烧杯里有 3 颗锌粒；一个水分子含 2 个氢原子。</li>
+<li><strong>定义</strong>：$1\ \text{min}=60\ \text{s}$；$1\ \text{in}=2.54\ \text{cm}$；$1\ \text{dozen（打）}=12$。</li>
+<p>与之相对，<strong>测量值</strong>（如质量、体积、温度）的精度受仪器限制。判断时可以问：“这个数是数出来或规定的，还是用仪器量出来或估计出来的？”</p>
+<p>需要注意，单位换算因子并不都是精确数。$1\ \text{lb}=453.59237\ \text{g}$ 是定义，因而精确；$1\ \text{kg}\approx 2.205\ \text{lb}$ 是舍入后的近似值，只有 4 位有效数字。同样，“体育场里约有 50000 人”是估计，不是精确计数。</p>
+<h3 id="例题">例题</h3>
+<p>三次称量同一样品，质量分别为 $2.51\ \text{g}$、$2.49\ \text{g}$、$2.54\ \text{g}$。求平均质量。</p>
+$$\bar{m}=\frac{2.51+2.49+2.54}{3}\ \text{g}=\frac{7.54\ \text{g}}{3}=2.51\ \text{g}$$
+<p>分母 3 是称量次数，由计数得到，是精确数。结果保留几位只取决于测量数据，所以答案是 $2.51\ \text{g}$，而<strong>不能</strong>因为“3 只有一位数字”就写成 $3\ \text{g}$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1：</strong> 一根金属棒长 $12.50\ \text{in}$，合多少厘米？</p>
+$$12.50\ \text{in}\times\frac{2.54\ \text{cm}}{1\ \text{in}}=31.75\ \text{cm}$$
+<p>$2.54$ 是定义值，结果应按 $12.50$ 保留 4 位有效数字。若误认为 $2.54$ 限定了 3 位，就会得到 $31.8\ \text{cm}$，白白损失精度。</p>
+<p><strong>问题 2：</strong> 每片药含有效成分 $325\ \text{mg}$（测定值）。患者每次服 2 片，每天 4 次，一天共摄入多少？</p>
+<p>片数 $2\times 4=8$ 是精确数：</p>
+$$8\times 325\ \text{mg}=2600\ \text{mg}=2.60\times10^{3}\ \text{mg}$$
+<p>结果保留 3 位有效数字，由 $325\ \text{mg}$ 决定。用科学记数法书写，可以清楚表明末尾第一个 0 是有效数字。</p>
+<p><strong>解题步骤小结：</strong> 先把题中每个数标记为“精确”或“测量”，计算时带上全部数字，最后只依据测量值（以及近似换算因子）决定如何修约。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nernst Equation | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nernst-equation">Nernst Equation</h2>
+<p><strong>能斯特方程</strong>（Nernst equation）描述非标准条件下的电池电势 $E_{\text{cell}}$ 如何随组成和温度变化：</p>
+$$E_{\text{cell}} = E^\circ_{\text{cell}} - \frac{RT}{nF}\ln Q$$
+<p>其中 $E^\circ_{\text{cell}}$ 为标准电池电势，$R = 8.314\ \text{J·mol}^{-1}\text{·K}^{-1}$，$T$ 为热力学温度（K），$n$ 为配平后的总反应中转移电子的物质的量（计算时取其数值），$F = 96485\ \text{C·mol}^{-1}$ 为法拉第常数，$Q$ 为反应商。在 $298\ \text{K}$ 时，可简化为：</p>
+$$E_{\text{cell}} = E^\circ_{\text{cell}} - \frac{0.0592\ \text{V}}{n}\log Q$$
+<p>写 $Q$ 时，溶液用浓度（mol/L，近似代替活度），气体用分压（bar），纯固体和纯液体不写入。直观地看，产物越多，$Q$ 越大，反应继续向前的驱动力越小，电势就越低。</p>
+<h3 id="例题">例题</h3>
+<p>丹尼尔电池的反应为 $\text{Zn(s)} + \text{Cu}^{2+}\text{(aq)} \rightarrow \text{Zn}^{2+}\text{(aq)} + \text{Cu(s)}$，$E^\circ_{\text{cell}} = 1.10\ \text{V}$。求 $298\ \text{K}$、$[\text{Zn}^{2+}] = 1.0\ \text{M}$、$[\text{Cu}^{2+}] = 0.010\ \text{M}$ 时的电池电势。</p>
+<li>确定电子数：锌失去 2 个电子，故 $n = 2$。</li>
+<li>写出反应商：$Q = [\text{Zn}^{2+}]/[\text{Cu}^{2+}] = 100$。</li>
+<li>代入方程：</li>
+$$E_{\text{cell}} = 1.10 - \frac{0.0592}{2}\log 100 \approx 1.04\ \text{V}$$
+<p>反应物 $\text{Cu}^{2+}$ 浓度偏低，因此电势低于标准值，结果合理。</p>
+<h3 id="解题应用-用电压测浓度">解题应用：用电压测浓度</h3>
+<p>能斯特方程可以反过来使用：由测得的电势推算未知浓度，这正是离子选择性电极和 pH 计的基本原理。</p>
+<p><strong>问题：</strong> 上述电池中 $[\text{Zn}^{2+}] = 1.0\ \text{M}$，测得 $E_{\text{cell}} = 1.01\ \text{V}$，求 $[\text{Cu}^{2+}]$。</p>
+<p><strong>解：</strong></p>
+$$1.01 = 1.10 - \frac{0.0592}{2}\log\frac{1.0}{[\text{Cu}^{2+}]}$$
+<p>整理得 $\log(1.0/[\text{Cu}^{2+}]) \approx 3.04$，所以 $[\text{Cu}^{2+}] \approx 9.1\times10^{-4}\ \text{M}$。</p>
+<p><strong>延伸思考：</strong> 电池放电时，$Q$ 不断增大，$E_{\text{cell}}$ 不断下降。当 $E_{\text{cell}} = 0$ 时，反应达到平衡，$Q = K$，于是</p>
+$$\ln K = \frac{nFE^\circ_{\text{cell}}}{RT}$$
+<p><strong>易错提醒：</strong> $n$ 必须与书写 $Q$ 所用的配平方程一致；还要区分 $\ln$ 与 $\log$，系数 $0.0592\ \text{V}$ 只适用于 $298\ \text{K}$ 下的 $\log$ 形式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

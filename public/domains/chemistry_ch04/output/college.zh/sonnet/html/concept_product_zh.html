@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="生成物">生成物</h2>
+<p><strong>生成物</strong>（product）是化学反应中新形成的物质，写在化学方程式箭头的右侧；箭头左侧是被消耗的<strong>反应物</strong>。例如：</p>
+$$2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O}$$
+<p>水是这个反应的生成物。反应中原子只是重新组合，既不凭空产生，也不消失，所以方程式两侧每种元素的原子数必须相等。配平时只能改变化学式前的系数，不能改动下标：把 $\mathrm{H_2O}$ 改成 $\mathrm{H_2O_2}$，生成物就变成了另一种物质。</p>
+<h3 id="例题-由反应物计算生成物的质量">例题：由反应物计算生成物的质量</h3>
+<p><strong>问题：</strong> 44.1 g 丙烷（$\mathrm{C_3H_8}$）完全燃烧，生成多少克二氧化碳？</p>
+<p><strong>第一步，写出并配平方程式：</strong></p>
+$$\mathrm{C_3H_8} + 5\mathrm{O_2} \rightarrow 3\mathrm{CO_2} + 4\mathrm{H_2O}$$
+<p><strong>第二步，把质量换算为物质的量：</strong> 丙烷的摩尔质量为 44.1 g/mol，故有 1.00 mol。</p>
+<p><strong>第三步，利用系数比：</strong> 1 mol 丙烷生成 3 mol $\mathrm{CO_2}$。</p>
+<p><strong>第四步，换算回质量：</strong></p>
+$$3.00\ \mathrm{mol} \times 44.0\ \mathrm{g/mol} = 132\ \mathrm{g}$$
+<p>生成物的质量大于丙烷的质量，这并不违反质量守恒，因为氧气也参与了反应。</p>
+<h3 id="解题应用-限量反应物与产率">解题应用：限量反应物与产率</h3>
+<p><strong>问题：</strong> 28.0 g $\mathrm{N_2}$ 与 4.04 g $\mathrm{H_2}$ 反应，实际得到 5.68 g 氨。求产率。</p>
+$$\mathrm{N_2} + 3\mathrm{H_2} \rightleftharpoons 2\mathrm{NH_3}$$
+<p><strong>分析：</strong> $\mathrm{N_2}$ 为 1.00 mol，$\mathrm{H_2}$ 为 2.00 mol。消耗 1.00 mol $\mathrm{N_2}$ 需要 3.00 mol $\mathrm{H_2}$，氢气不足，因此 $\mathrm{H_2}$ 是<strong>限量反应物</strong>，生成物的最大量由它决定。</p>
+<p><strong>理论产量</strong>（按反应完全进行计算）：</p>
+$$2.00\ \mathrm{mol\ H_2} \times \frac{2\ \mathrm{mol\ NH_3}}{3\ \mathrm{mol\ H_2}} \times 17.0\ \mathrm{g/mol} = 22.7\ \mathrm{g}$$
+<p><strong>产率：</strong></p>
+$$\frac{5.68\ \mathrm{g}}{22.7\ \mathrm{g}} \times 100\% \approx 25.0\%$$
+<p>产率偏低的一个重要原因是该反应可逆（用 $\rightleftharpoons$ 表示）：生成的氨会部分分解回氮气和氢气。</p>
+<p><strong>解题要诀：</strong> 先配平，再换算为物质的量，找出限量反应物，最后按系数比求生成物。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

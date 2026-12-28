@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Conversion Factor | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unit-conversion-factor">Unit Conversion Factor</h2>
+<p><strong>单位换算因子</strong>（也称转换因子）是一个分数，分子和分母是用不同单位表示的同一个量。例如，由 $1\ \text{km} = 1000\ \text{m}$ 可以写出</p>
+$$\frac{1000\ \text{m}}{1\ \text{km}} \quad\text{或}\quad \frac{1\ \text{km}}{1000\ \text{m}}$$
+<p>由于分子与分母相等，换算因子的值就是 $1$。乘以它只改变数字和单位的表达方式，不改变实际的量。</p>
+<p>利用换算因子解题的方法叫<strong>量纲分析</strong>。关键是让要消去的单位在分子、分母中各出现一次，像代数中的公因子一样约掉。</p>
+<h3 id="例题">例题</h3>
+<p>将车速 $90\ \text{km/h}$ 换算为 $\text{m/s}$。</p>
+$$90\ \frac{\text{km}}{\text{h}} \times \frac{1000\ \text{m}}{1\ \text{km}} \times \frac{1\ \text{h}}{3600\ \text{s}} = 25\ \text{m/s}$$
+<p>$\text{km}$ 和 $\text{h}$ 均被消去，只剩目标单位 $\text{m/s}$。如果某个因子放倒了，单位就无法约掉，这正是发现错误的信号。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 某实验需要 $0.250\ \text{mol}$ 乙醇。已知乙醇的摩尔质量为 $46.07\ \text{g/mol}$，密度为 $0.789\ \text{g/mL}$，应量取多少毫升？</p>
+<p><strong>思路：</strong> 规划单位路径 $\text{mol} \rightarrow \text{g} \rightarrow \text{mL}$。摩尔质量和密度在这里充当针对特定物质的换算因子。</p>
+$$0.250\ \text{mol} \times \frac{46.07\ \text{g}}{1\ \text{mol}} \times \frac{1\ \text{mL}}{0.789\ \text{g}} \approx 14.6\ \text{mL}$$
+<p><strong>检查：</strong> 单位只剩 $\text{mL}$；密度略小于 $1\ \text{g/mL}$，所以体积的数值应略大于质量的数值（约 $11.5\ \text{g}$），结果合理。</p>
+<h3 id="常见陷阱">常见陷阱</h3>
+<li><strong>平方与立方单位：</strong> 整个因子都要乘方。因为 $1\ \text{m} = 100\ \text{cm}$，所以 $1\ \text{m}^3 = 10^6\ \text{cm}^3$，而不是 $100\ \text{cm}^3$。</li>
+<li><strong>有效数字：</strong> 定义性关系（如 $1\ \text{h} = 3600\ \text{s}$）是精确值，不限制有效数字；密度等测量值则会限制。</li>
+<li><strong>温标换算：</strong> 摄氏度与开尔文的零点不同，应使用 $T/\text{K} = t/{}^\circ\text{C} + 273.15$，不能只乘一个比值。</li>
+<p><strong>自测：</strong> 水的密度为 $1.00\ \text{g/cm}^3$，它等于多少 $\text{kg/m}^3$？（答案：$1.00 \times 10^3\ \text{kg/m}^3$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

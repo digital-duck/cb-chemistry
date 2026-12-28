@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Band Of Stability | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="band-of-stability">Band Of Stability</h2>
+<p><strong>稳定带</strong>（band of stability）是指在以质子数 $Z$ 为横轴、中子数 $N$ 为纵轴的核素图上，稳定核素聚集成的狭窄区域。落在带外的核素具有放射性，会通过衰变向稳定带靠近。</p>
+<p>稳定带的走向反映了两种力的竞争。强核力使相邻核子相互吸引，但作用距离极短；质子间的静电排斥则作用距离长，会随质子数增多而不断累积。中子能提供强核力而不增加电荷排斥，因此：</p>
+<li>轻核（约 $Z \le 20$）：稳定核素的 $N/Z \approx 1$。</li>
+<li>重核：$N/Z$ 逐渐增大到约 $1.5$，例如 ${}^{208}_{82}\text{Pb}$ 的 $N/Z = 126/82 \approx 1.54$。</li>
+<li>$Z > 82$：不存在稳定核素。</li>
+<p>核素相对稳定带的位置决定了常见的衰变方式：</p>
+<p>| 位置 | 问题 | 典型衰变 | 结果 | |---|---|---|---| | 带上方 | 中子过多 | $\beta^-$ 衰变 | $N-1,\ Z+1$ | | 带下方 | 质子过多 | $\beta^+$ 衰变或电子俘获 | $N+1,\ Z-1$ | | 超出带的重端 | 原子核过大 | 常见 $\alpha$ 衰变 | $N-2,\ Z-2$ |</p>
+<h3 id="例题">例题</h3>
+<p><strong>问：</strong> ${}^{14}_{6}\text{C}$ 可能如何衰变？</p>
+<p><strong>解：</strong></p>
+<li>计算中子数：$N = 14 - 6 = 8$。</li>
+<li>计算比值：$N/Z = 8/6 \approx 1.33$。</li>
+<li>碳是轻元素，稳定比值应接近 $1$，故该核素中子过多，位于稳定带上方。</li>
+<li>预测发生 $\beta^-$ 衰变：</li>
+$$
+{}^{14}_{6}\text{C} \rightarrow {}^{14}_{7}\text{N} + {}^{0}_{-1}e + \bar{\nu}_e
+$$
+<p>产物 ${}^{14}_{7}\text{N}$ 的 $N/Z = 1$，是稳定核素。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问：</strong> 钠唯一的稳定同位素是 ${}^{23}_{11}\text{Na}$。请预测 ${}^{22}\text{Na}$ 和 ${}^{24}\text{Na}$ 的衰变方式。</p>
+<p><strong>思路：</strong> 以同一元素的稳定同位素为参照，比单纯套用 $N/Z = 1$ 更可靠。</p>
+<li>${}^{22}\text{Na}$ 比稳定同位素少一个中子，相对质子过多，应发生 $\beta^+$ 衰变或电子俘获，生成 ${}^{22}_{10}\text{Ne}$。</li>
+<li>${}^{24}\text{Na}$ 多一个中子，应发生 $\beta^-$ 衰变，生成 ${}^{24}_{12}\text{Mg}$。</li>
+<p>注意 ${}^{22}\text{Na}$ 的 $N/Z = 1$，却仍不稳定。可见稳定带是由实验数据归纳出的经验区域，$N/Z$ 只是快速判断的工具。落在带的范围内并不保证稳定，质子数和中子数的奇偶性等因素同样有影响。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

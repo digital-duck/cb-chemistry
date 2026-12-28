@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydrated Metal Ion Acidity | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="水合金属离子的酸性">水合金属离子的酸性</h2>
+<p><strong>定义</strong></p>
+<p>金属离子溶于水后，会与若干水分子配位，形成水合离子，如 $[\text{Al}(\text{H}_2\text{O})_6]^{3+}$。中心阳离子吸引配位水中氧原子的电子，使 O–H 键极性增强、更易断裂，质子因而可以转移给周围的水分子：</p>
+$$[\text{Al}(\text{H}_2\text{O})_6]^{3+} + \text{H}_2\text{O} \rightleftharpoons [\text{Al}(\text{H}_2\text{O})_5(\text{OH})]^{2+} + \text{H}_3\text{O}^+$$
+<p>因此，这类水合离子是弱酸，可用 $K_a$ 描述。一般来说，金属离子电荷越高、半径越小，酸性越强。例如 $\text{Fe}^{3+}$ 的酸性远强于 $\text{Fe}^{2+}$，而 $\text{Na}^+$、$\text{K}^+$ 的酸性可以忽略。电子构型等因素也有影响，所以这一规律只用于粗略比较。</p>
+<p><strong>例题</strong></p>
+<p>求 25 °C 时 0.10 mol/L $\text{AlCl}_3$ 溶液的 pH（$K_a = 1.4\times10^{-5}$）。</p>
+<p><strong>解：</strong> $\text{Cl}^-$ 的碱性可忽略，只需考虑水合铝离子的电离。设 $[\text{H}_3\text{O}^+] = x$：</p>
+$$K_a = \frac{x^2}{0.10 - x} \approx \frac{x^2}{0.10}$$
+<p>解得 $x \approx 1.2\times10^{-3}$ mol/L，<strong>pH ≈ 2.93</strong>。电离度约为 1.2%，小于 5%，近似成立。可见，一种“盐溶液”的酸性可以相当明显。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 浓度同为 0.10 mol/L 的 $\text{FeCl}_3$（$K_a = 6.3\times10^{-3}$）和 $\text{FeCl}_2$（$K_a = 3.2\times10^{-10}$），pH 各是多少？配制时应注意什么？</p>
+<p><strong>分析与解答：</strong></p>
+<li><strong>$\text{FeCl}_3$：</strong> 若用近似式，得 $x \approx 0.025$，电离度达 25%，近似不成立。必须解二次方程：</li>
+$$x^2 + (6.3\times10^{-3})x - 6.3\times10^{-4} = 0$$
+<p>得 $x \approx 0.022$ mol/L，<strong>pH ≈ 1.65</strong>。</p>
+<li><strong>$\text{FeCl}_2$：</strong> $x \approx \sqrt{(3.2\times10^{-10})(0.10)} = 5.7\times10^{-6}$ mol/L，<strong>pH ≈ 5.2</strong>。</li>
+<li><strong>实际操作：</strong> 水解产生的羟基配离子会进一步聚合，生成氢氧化物或水合氧化物沉淀，使 $\text{FeCl}_3$ 溶液变浑浊。配制时应先将固体溶于较浓的盐酸，再加水稀释。增大 $[\text{H}_3\text{O}^+]$ 可使平衡左移，从而抑制水解。</li>
+<p><strong>解题要点：</strong> 先判断金属离子是否有明显酸性，再按弱酸处理；使用近似式后，务必检验电离度是否小于 5%。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

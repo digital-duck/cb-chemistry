@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Order | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="反应级数">反应级数</h2>
+<p><strong>定义</strong></p>
+<p>对于反应 $a\mathrm{A}+b\mathrm{B}\rightarrow$ 产物，速率方程常可写成</p>
+$$v = k[\mathrm{A}]^m[\mathrm{B}]^n$$
+<p>指数 $m$ 称为反应对 A 的<strong>级数</strong>，$n$ 为对 B 的级数，$m+n$ 为<strong>总级数</strong>。级数表示浓度对速率的影响有多强。若某反应物浓度加倍，而其他条件不变：</p>
+<p>| 级数 | 速率变为原来的 | 含义 | |---|---|---| | 0 | 1 倍 | 速率与该浓度无关 | | 1 | 2 倍 | 速率与浓度成正比 | | 2 | 4 倍 | 速率与浓度的平方成正比 |</p>
+<p>注意：级数必须由<strong>实验测定</strong>，一般不能从配平方程式的系数直接读出（基元反应除外）。级数也可以是分数或负数。</p>
+<p><strong>例题：初始速率法</strong></p>
+<p>反应 $2\mathrm{NO}+\mathrm{O_2}\rightarrow 2\mathrm{NO_2}$ 在恒温下测得：</p>
+<p>| 实验 | $[\mathrm{NO}]$ (mol/L) | $[\mathrm{O_2}]$ (mol/L) | 初始速率 (mol·L⁻¹·s⁻¹) | |---|---|---|---| | 1 | 0.010 | 0.010 | $2.5\times10^{-5}$ | | 2 | 0.020 | 0.010 | $1.0\times10^{-4}$ | | 3 | 0.010 | 0.020 | $5.0\times10^{-5}$ |</p>
+<p>解题关键是每次只比较<strong>一个浓度发生变化</strong>的两组实验。</p>
+<li>实验 1→2：$[\mathrm{NO}]$ 加倍，速率变为 4 倍。由 $2^m=4$ 得 $m=2$。</li>
+<li>实验 1→3：$[\mathrm{O_2}]$ 加倍，速率变为 2 倍。由 $2^n=2$ 得 $n=1$。</li>
+<p>因此 $v=k[\mathrm{NO}]^2[\mathrm{O_2}]$，总级数为 3。代入实验 1 的数据：</p>
+$$k=\frac{2.5\times10^{-5}}{(0.010)^2(0.010)}=25\ \mathrm{L^2\cdot mol^{-2}\cdot s^{-1}}$$
+<p>$k$ 的单位随总级数而变，可用来检查答案。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题一：预测速率。</strong> 上述反应中，若 $[\mathrm{NO}]$ 减半、$[\mathrm{O_2}]$ 增至 4 倍，速率如何变化？</p>
+$$\frac{v'}{v}=\left(\tfrac12\right)^2\times 4^1=1$$
+<p>速率不变。可见级数越高，该浓度的变化影响越大。</p>
+<p><strong>问题二：倍数不是整数幂。</strong> 某反应只有一种反应物，浓度增至 3 倍时，速率增至 5.2 倍。求级数。</p>
+<p>由 $3^n=5.2$，两边取对数：</p>
+$$n=\frac{\ln 5.2}{\ln 3}\approx 1.5$$
+<p>该反应为 1.5 级。这通常提示反应并非一步完成，而是经历了更复杂的机理。</p>
+<p><strong>解题步骤小结：</strong> 控制变量 → 计算浓度比与速率比 → 解出指数 → 代回求 $k$ → 核对单位。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valence Bond Theory | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="valence-bond-theory">Valence Bond Theory</h2>
+<p><strong>价键理论</strong>（valence bond theory, VB）认为：相邻两个原子各提供一个<strong>半充满</strong>的原子轨道，两轨道发生重叠，其中两个自旋相反的电子配对，同时受两个原子核吸引，从而形成共价键。</p>
+<p>应用时抓住三点：</p>
+<li><strong>重叠越有效，键通常越强。</strong> 但两核过近时排斥力急剧增大，因此存在能量最低的核间距，即键长。</li>
+<li><strong>重叠方式决定键型。</strong> 沿键轴“头碰头”重叠形成 $\sigma$ 键；两个平行 p 轨道“肩并肩”重叠形成 $\pi$ 键。单键为 $1\sigma$，双键为 $1\sigma+1\pi$，三键为 $1\sigma+2\pi$。</li>
+<li><strong>杂化解释分子形状。</strong> 中心原子的价层轨道可组合成 $sp$（直线形，$180^\circ$）、$sp^2$（平面三角形，$120^\circ$）或 $sp^3$（四面体形，$109.5^\circ$）杂化轨道。</li>
+<h3 id="例题-氮分子的成键">例题：氮分子的成键</h3>
+<p><strong>问题：</strong> 用价键理论解释 $\mathrm{N_2}$ 为何非常稳定。</p>
+<p><strong>解答：</strong></p>
+<li>N 的价电子排布为 $2s^22p^3$，三个 2p 轨道各有一个未成对电子。</li>
+<li>设键轴为 $z$ 轴，两个 $2p_z$ 轨道头碰头重叠，形成 1 个 $\sigma$ 键。</li>
+<li>$2p_x$ 与 $2p_x$、$2p_y$ 与 $2p_y$ 分别肩并肩重叠，形成 2 个 $\pi$ 键。</li>
+<li>因此 $\mathrm{N_2}$ 含有三键，每个 N 还保留一对孤对电子。其键能约为 $945\ \mathrm{kJ/mol}$，断键需要大量能量，所以常温下很不活泼。</li>
+<h3 id="解题应用-分析有机分子">解题应用：分析有机分子</h3>
+<p><strong>问题：</strong> 丙烯腈 $\mathrm{CH_2{=}CH{-}C{\equiv}N}$ 中有几个 $\sigma$ 键和 $\pi$ 键？各碳原子如何杂化？</p>
+<p><strong>策略：</strong> 先画出结构式，再数每个原子周围的“电子域”。一个单键、双键、三键或一对孤对电子都只算一个电子域；2、3、4 个电子域分别对应 $sp$、$sp^2$、$sp^3$。</p>
+<p><strong>解答：</strong></p>
+<li>$\sigma$ 键：3 个 C–H 键，加上碳骨架和 C–N 之间的 3 个连接，共 <strong>6 个</strong>。</li>
+<li>$\pi$ 键：C=C 中 1 个，C≡N 中 2 个，共 <strong>3 个</strong>。</li>
+<li>从左到右，前两个碳各有 3 个电子域，为 $sp^2$；第三个碳有 2 个电子域，为 $sp$。</li>
+<p><strong>延伸判断：</strong> C=C 键难以自由旋转，因为扭转会破坏两个 p 轨道的平行重叠，使 $\pi$ 键断裂。</p>
+<p><strong>适用边界：</strong> 价键理论擅长解释定域键和分子几何，但简单的电子配对图像会错误地预测 $\mathrm{O_2}$ 没有未成对电子。实验表明 $\mathrm{O_2}$ 具有顺磁性，这一现象可由分子轨道理论自然地解释。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

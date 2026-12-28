@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heterogeneous Mixture | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="heterogeneous-mixture">Heterogeneous Mixture</h2>
+<p><strong>非均相混合物</strong>（heterogeneous mixture，也称异质混合物）是指组成随取样位置不同而变化的混合物。它的各组分没有均匀分散，通常存在两个或更多可区分的<strong>相</strong>（性质均一、与其他部分有界面的区域），例如花岗岩、油和水、泥浆。</p>
+<p>判断时要注意观察尺度。牛奶肉眼看来均匀，但在显微镜下可以看到分散在水溶液中的脂肪小球，因此它是非均相的。相反，盐完全溶于水后，各处组成相同，属于均相混合物（溶液）。另外，“只含一种物质”不等于“只有一个相”：冰水混合物有两个相，却是纯物质，不是混合物。</p>
+<h3 id="例题">例题</h3>
+<p>一罐沙子和食盐的混合物，从顶部和底部各取 $10.0\ \text{g}$ 样品，分别测得含盐 $2.0\ \text{g}$ 和 $3.5\ \text{g}$。它是哪类混合物？</p>
+<p><strong>解：</strong> 盐的质量分数为</p>
+$$w_{\text{顶}}=\frac{2.0}{10.0}\times 100\%=20\%,\qquad w_{\text{底}}=\frac{3.5}{10.0}\times 100\%=35\%$$
+<p>两处组成明显不同（假定差异远大于测量误差），所以是非均相混合物。注意：两个样品结果相近并不足以证明混合物均匀，还应多点取样，并考虑观察尺度。</p>
+<h3 id="解题应用-设计分离方案">解题应用：设计分离方案</h3>
+<p><strong>问题：</strong> $25.0\ \text{g}$ 样品含铁粉、食盐和沙子。如何分离并求各组分的质量分数？</p>
+<p><strong>思路：</strong> 找出各组分物理性质的差异，并安排合理的操作顺序。</p>
+<li><strong>磁铁吸引</strong>：先取出铁粉，称得 $5.0\ \text{g}$。</li>
+<li><strong>加水溶解并过滤</strong>：食盐进入滤液，沙子留在滤纸上。洗涤沙子并将洗液并入滤液，烘干后沙子为 $12.0\ \text{g}$。</li>
+<li><strong>蒸发滤液</strong>：回收食盐，干燥后称得 $8.0\ \text{g}$。</li>
+<p><strong>计算：</strong> 铁、沙、盐的质量分数分别为 $20\%$、$48\%$、$32\%$。</p>
+<p><strong>检验：</strong> $5.0+12.0+8.0=25.0\ \text{g}$，质量守恒。若总和偏小，可能是转移时有损失；若偏大，可能是样品未烘干。</p>
+<p><strong>结论的适用范围：</strong> 这些百分数只描述这份 $25.0\ \text{g}$ 样品。由于非均相混合物各处组成不同，若要代表整批物料，应从多个位置取样，或先充分混匀再取样。</p>
+<p><strong>自测：</strong> 如果先加水、后用磁铁，会带来什么麻烦？（提示：湿铁粉容易粘附沙粒，也可能生锈，使称量结果偏大。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

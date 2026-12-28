@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D Orbital Splitting | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="d-orbital-splitting">D Orbital Splitting</h2>
+<p><strong>Definition.</strong> In an isolated transition-metal ion, the five d orbitals are <em>degenerate</em> (equal in energy). <strong>d orbital splitting</strong> is their separation into groups of different energy when ligands surround the metal and their electrons repel the metal's d electrons unequally.</p>
+<p>In an octahedral complex, six ligands approach along the $\pm x$, $\pm y$, and $\pm z$ axes. The $d_{z^2}$ and $d_{x^2-y^2}$ orbitals point directly at them, so they are raised in energy (the $e_g$ set). The $d_{xy}$, $d_{xz}$, and $d_{yz}$ orbitals point between the axes and are lower (the $t_{2g}$ set). The gap is $\Delta_o$. Relative to the average energy, each $t_{2g}$ orbital sits at $-0.4\Delta_o$ and each $e_g$ orbital at $+0.6\Delta_o$.</p>
+<pre class="mermaid">flowchart BT
+    A["Five degenerate d orbitals (average energy in ligand field)"]
+    A -->|"-0.4 Δo"| B["t2g: dxy, dxz, dyz"]
+    A -->|"+0.6 Δo"| C["eg: dz², dx²−y²"]</pre>
+<p><em>Octahedral splitting of the d orbitals into a lower t2g set and a higher eg set.</em></p>
+<p><strong>Worked example.</strong> How many unpaired electrons does $\mathrm{Fe^{2+}}$ (a $d^6$ ion) have in $[\mathrm{Fe(H_2O)_6}]^{2+}$ versus $[\mathrm{Fe(CN)_6}]^{4-}$?</p>
+<p>Compare $\Delta_o$ with the pairing energy $P$, the cost of putting two electrons in one orbital.</p>
+<li>$\mathrm{H_2O}$ is a relatively weak-field ligand here $(\Delta_o < P)$. Electrons occupy $e_g$ before pairing further: $t_{2g}^4e_g^2$, with <strong>4 unpaired electrons</strong> (high spin).</li>
+<li>$\mathrm{CN^-}$ is a strong-field ligand $(\Delta_o > P)$. Electrons pair in the lower set: $t_{2g}^6e_g^0$, with <strong>0 unpaired electrons</strong> (low spin).</li>
+<p>The hexaaqua complex is therefore paramagnetic, while the hexacyanido complex is diamagnetic.</p>
+<p><strong>Problem-solving application.</strong> $[\mathrm{Ti(H_2O)_6}]^{3+}$ absorbs most strongly near 500 nm. Find $\Delta_o$ and explain its color.</p>
+<p>$\mathrm{Ti^{3+}}$ is $d^1$, so absorption promotes its single electron from $t_{2g}$ to $e_g$. The photon energy per mole equals $\Delta_o$:</p>
+$$\Delta_o = \frac{N_A hc}{\lambda} = \frac{(6.022\times10^{23})(6.626\times10^{-34})(3.00\times10^{8})}{500\times10^{-9}} \approx 2.39\times10^{5}\ \mathrm{J/mol}$$
+<p>So $\Delta_o \approx 239$ kJ/mol. The complex absorbs green light and transmits red and blue, so it looks purple.</p>
+<p><strong>Strategy for similar problems:</strong> find the metal's oxidation state, count its d electrons, judge the field strength (roughly $\mathrm{I^- < Cl^- < F^- < H_2O < NH_3 < CN^-}$), then fill the orbitals. Metal charge matters too: a higher oxidation state generally increases $\Delta_o$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

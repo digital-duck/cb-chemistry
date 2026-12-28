@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordination Sphere | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coordination-sphere">Coordination Sphere</h2>
+<p><strong>配位层</strong>（coordination sphere，又称内界）是指中心金属原子或离子，连同所有直接与它键合的配体所组成的整体，在化学式中用方括号 $[\ ]$ 括起。方括号外的离子称为<strong>外界</strong>离子，用来平衡电荷。</p>
+<p>区分内外界的关键在于它们在水中的行为：外界离子会解离成自由离子；内界配体与金属以配位键结合，通常作为一个整体留在配离子中。直接与中心金属成键的配位原子数目称为<strong>配位数</strong>。</p>
+<h3 id="例题">例题</h3>
+<p>分析 $[\mathrm{Co(NH_3)_5Cl}]\mathrm{Cl_2}$。</p>
+<li><strong>划分内外界</strong>：内界为 $[\mathrm{Co(NH_3)_5Cl}]^{2+}$，外界为 2 个 $\mathrm{Cl^-}$。</li>
+<li><strong>求配位数</strong>：5 个 $\mathrm{NH_3}$ 加 1 个 $\mathrm{Cl^-}$，配位数为 6。</li>
+<li><strong>求钴的氧化态</strong>：设为 $x$。$\mathrm{NH_3}$ 呈电中性，内界的氯带 $-1$ 电荷，故 $x + (-1) = +2$，得 $x = +3$。</li>
+<li><strong>写出解离方程式</strong>：</li>
+$$[\mathrm{Co(NH_3)_5Cl}]\mathrm{Cl_2} \rightarrow [\mathrm{Co(NH_3)_5Cl}]^{2+} + 2\,\mathrm{Cl^-}$$
+<p>注意：同一化学式中的氯可以扮演两种角色，只有外界的 $\mathrm{Cl^-}$ 是自由离子。</p>
+<h3 id="解题应用-由实验推断结构">解题应用：由实验推断结构</h3>
+<p><strong>问题</strong>：某化合物组成为 $\mathrm{CoCl_3 \cdot 4NH_3}$，钴的配位数为 6。取 1 mol 该化合物溶于水，加入过量 $\mathrm{AgNO_3}$，立即生成 1 mol $\mathrm{AgCl}$ 沉淀。请写出其配位化学式。</p>
+<p><strong>思路与解答</strong>：</p>
+<li>$\mathrm{Ag^+}$ 能迅速沉淀的是外界的 $\mathrm{Cl^-}$。生成 1 mol $\mathrm{AgCl}$，说明外界有 1 个 $\mathrm{Cl^-}$。</li>
+<li>其余 $3 - 1 = 2$ 个氯位于内界。</li>
+<li>检验配位数：$4 + 2 = 6$，符合题意。</li>
+<p>因此化学式为 $[\mathrm{Co(NH_3)_4Cl_2}]\mathrm{Cl}$。溶解后每个化学式单元产生 2 个离子，其导电能力应与同浓度的 $\mathrm{NaCl}$ 类型（1:1 型）电解质相近，可作为独立验证。</p>
+<p><strong>易错提醒</strong>：配位数数的是配位原子，而不是配体个数。例如 $[\mathrm{Co(en)_3}]^{3+}$ 中只有 3 个乙二胺（en）配体，但每个提供 2 个氮原子，所以配位数是 6。</p>
+<p><strong>自测</strong>：若 1 mol $\mathrm{CoCl_3 \cdot 6NH_3}$ 生成 3 mol $\mathrm{AgCl}$，它的配位层是什么？（答案：$[\mathrm{Co(NH_3)_6}]^{3+}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

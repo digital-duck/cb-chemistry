@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rate Determining Step | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rate-determining-step">Rate Determining Step</h2>
+<p><strong>定义</strong></p>
+<p>多数化学反应并非一步完成，而是经由一系列<strong>基元反应</strong>（反应机理）进行。其中最慢的一步称为<strong>速率决定步骤</strong>（决速步），它像流水线上最窄的瓶颈，限制了总反应的速率。决速步通常是活化能最高（更准确地说，是过渡态自由能最高）的环节。</p>
+<p>使用这一概念时要记住三点：</p>
+<li>基元反应的速率方程可直接由其反应物的分子数写出；总反应则不能直接由配平方程式写出。</li>
+<li>总速率方程由决速步及其之前的步骤决定。</li>
+<li>速率方程中不应含有中间体浓度。若决速步涉及中间体，需用它之前的快速平衡将其消去。</li>
+<p><strong>例题</strong></p>
+<p>反应 $\mathrm{2NO(g) + O_2(g) \rightarrow 2NO_2(g)}$ 的一种拟议机理为：</p>
+<li>步骤1（快速平衡）：$\mathrm{2NO \rightleftharpoons N_2O_2}$</li>
+<li>步骤2（慢）：$\mathrm{N_2O_2 + O_2 \rightarrow 2NO_2}$</li>
+<p>决速步是步骤2，因此：</p>
+$$\text{速率} = k_2[\mathrm{N_2O_2}][\mathrm{O_2}]$$
+<p>$\mathrm{N_2O_2}$ 是中间体。由步骤1的平衡 $k_1[\mathrm{NO}]^2 = k_{-1}[\mathrm{N_2O_2}]$，得 $[\mathrm{N_2O_2}] = \dfrac{k_1}{k_{-1}}[\mathrm{NO}]^2$。代入后：</p>
+$$\text{速率} = k[\mathrm{NO}]^2[\mathrm{O_2}],\quad k = \frac{k_1k_2}{k_{-1}}$$
+<pre class="mermaid">flowchart LR
+    A["反应物：一氧化氮与氧气"] -->|"步骤1：快速平衡"| B["中间体 N₂O₂ 与氧气"]
+    B -->|"步骤2：慢（决速步）"| C["产物：二氧化氮"]</pre>
+<p><em>图示：快速平衡生成中间体，随后的慢步骤限制总反应速率。</em></p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 实验测得 $\mathrm{NO_2 + CO \rightarrow NO + CO_2}$ 在较低温度下的速率方程为 速率 $= k[\mathrm{NO_2}]^2$。下列哪种机理与之相符？</p>
+<li>机理甲：一步完成，$\mathrm{NO_2 + CO \rightarrow NO + CO_2}$</li>
+<li>机理乙：① $\mathrm{2NO_2 \rightarrow NO_3 + NO}$（慢）；② $\mathrm{NO_3 + CO \rightarrow NO_2 + CO_2}$（快）</li>
+<p><strong>分析步骤：</strong></p>
+<li><strong>检查加和：</strong> 两种机理相加都得到总反应式。</li>
+<li><strong>写决速步速率方程：</strong> 甲给出 $k[\mathrm{NO_2}][\mathrm{CO}]$；乙给出 $k[\mathrm{NO_2}]^2$。</li>
+<li><strong>对照实验：</strong> 只有乙相符。CO 在决速步之后才参与反应，所以在该条件下改变其浓度几乎不影响速率。</li>
+<p><strong>注意：</strong> 速率方程相符只说明机理<strong>可能</strong>正确，并不能证明它唯一成立。还需寻找其他证据，例如检测中间体 $\mathrm{NO_3}$。</p>
+<p><strong>自测：</strong> 若机理乙成立，将 $[\mathrm{NO_2}]$ 加倍、$[\mathrm{CO}]$ 增至三倍，速率如何变化？（答案：变为原来的 $4$ 倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

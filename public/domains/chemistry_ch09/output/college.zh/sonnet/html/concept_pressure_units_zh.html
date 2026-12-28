@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pressure Units | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pressure-units">Pressure Units</h2>
+<p><strong>压强</strong>是单位面积上受到的垂直作用力，即 $P = F/A$。国际单位是<strong>帕斯卡</strong>（Pa），$1\ \text{Pa} = 1\ \text{N/m}^2$。帕斯卡很小，不同领域因此沿用了多种单位：</p>
+<p>| 单位 | 换算关系 | 常见场景 | |---|---|---| | 千帕 kPa | $1\ \text{kPa} = 1000\ \text{Pa}$ | 科学与工程 | | 巴 bar | $1\ \text{bar} = 10^5\ \text{Pa}$ | 气象、热力学标准态 | | 标准大气压 atm | $1\ \text{atm} = 101325\ \text{Pa}$ | 化学计算 | | 托 Torr | $1\ \text{atm} = 760\ \text{Torr}$ | 真空技术 | | 毫米汞柱 mmHg | $1\ \text{mmHg} \approx 1\ \text{Torr}$ | 血压、气压计 | | 磅力每平方英寸 psi | $1\ \text{atm} \approx 14.696\ \text{psi}$ | 轮胎、工业设备 |</p>
+<p>换算时使用<strong>量纲分析</strong>：乘以一个等于 1 的换算因子，让原单位约掉。</p>
+<h3 id="例题">例题</h3>
+<p>胎压表读数为 $32.0\ \text{psi}$。轮胎内的绝对压强是多少 atm 和 kPa？设外界气压为 $1\ \text{atm}$。</p>
+<p><strong>关键点</strong>：胎压表测的是<strong>表压</strong>，即高出大气压的部分。</p>
+$$P_{\text{绝对}} = 32.0 + 14.7 = 46.7\ \text{psi}$$
+$$46.7\ \text{psi} \times \frac{1\ \text{atm}}{14.696\ \text{psi}} = 3.18\ \text{atm}$$
+$$3.18\ \text{atm} \times \frac{101.325\ \text{kPa}}{1\ \text{atm}} = 322\ \text{kPa}$$
+<h3 id="解题应用-排水法收集气体">解题应用：排水法收集气体</h3>
+<p>在 $25\,^\circ\text{C}$ 下用排水法收集氢气，气体体积为 $0.250\ \text{L}$，总压为 $755\ \text{Torr}$，该温度下水的饱和蒸气压为 $23.8\ \text{Torr}$。求氢气的物质的量。</p>
+<p><strong>第一步</strong>：用道尔顿分压定律扣除水蒸气。</p>
+$$P_{\text{H}_2} = 755 - 23.8 = 731.2\ \text{Torr}$$
+<p><strong>第二步</strong>：让压强单位与气体常数匹配。若取 $R = 0.08206\ \text{L·atm/(mol·K)}$，压强必须用 atm。</p>
+$$P_{\text{H}_2} = 731.2 \times \frac{1}{760} = 0.962\ \text{atm}$$
+<p><strong>第三步</strong>：代入理想气体定律，温度用开尔文。</p>
+$$n = \frac{PV}{RT} = \frac{(0.962)(0.250)}{(0.08206)(298.15)} = 9.83 \times 10^{-3}\ \text{mol}$$
+<p><strong>检查清单</strong>：</p>
+<li>题目给的是表压还是绝对压强？气体定律只能用绝对压强。</li>
+<li>压强单位是否与 $R$ 一致？若用 $R = 8.314\ \text{J/(mol·K)}$，应取 Pa 和 $\text{m}^3$。</li>
+<li>数量级是否合理？例如 $731\ \text{Torr}$ 略低于 $760\ \text{Torr}$，换算结果应略小于 $1\ \text{atm}$。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

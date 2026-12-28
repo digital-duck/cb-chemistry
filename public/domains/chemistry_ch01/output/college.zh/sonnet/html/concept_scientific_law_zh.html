@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Law | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="scientific-law">Scientific Law</h2>
+<p><strong>科学定律</strong>（scientific law）是对大量实验观测结果的概括性陈述，用来描述或预测自然界某一方面的规律，常可写成数学关系式。</p>
+<p>理解定律时要抓住三点：</p>
+<li><strong>定律描述“会发生什么”，理论解释“为什么”。</strong> 玻意耳定律指出气体压强增大时体积如何变化；分子动理论则用分子对器壁的碰撞解释这一现象。</li>
+<li><strong>理论不会“升级”为定律。</strong> 两者回答的问题不同，并无高低之分。</li>
+<li><strong>定律有适用条件。</strong> 超出条件范围，预测可能出现明显偏差；新的证据也可能使定律得到修正。</li>
+<h3 id="例题-从数据中归纳定律">例题：从数据中归纳定律</h3>
+<p>在温度恒定时，对注射器内一定量的气体加压，测得：</p>
+<p>| 压强 $P$（kPa） | 100 | 150 | 200 | 300 | |---|---|---|---|---| | 体积 $V$（mL） | 60.0 | 40.1 | 29.9 | 20.0 | | $PV$（kPa·mL） | 6000 | 6015 | 5980 | 6000 |</p>
+<p><strong>分析：</strong> 压强增大，体积减小；乘积 $PV$ 在实验误差范围内保持恒定。由此可写出：</p>
+$$PV = k \quad\text{或}\quad P_1V_1 = P_2V_2$$
+<p>这就是<strong>玻意耳定律</strong>：一定量的气体在温度不变时，压强与体积成反比。当然，单凭这四组数据不足以确立定律；它之所以成立，是因为经过了大量独立实验的反复检验。</p>
+<h3 id="解题应用-上升的气泡">解题应用：上升的气泡</h3>
+<p><strong>问题：</strong> 潜水员在水下 20 m 处呼出一个 2.0 mL 的气泡，该处总压强约为 3.0 atm。气泡升到水面（1.0 atm）时体积是多少？</p>
+<p><strong>第一步，检查适用条件。</strong> 假设水温均匀，且气泡内气体的量不变（忽略气体溶解，气泡也不破裂、不合并）。</p>
+<p><strong>第二步，选择关系式并求解。</strong></p>
+$$V_2 = \frac{P_1V_1}{P_2} = \frac{(3.0\ \text{atm})(2.0\ \text{mL})}{1.0\ \text{atm}} = 6.0\ \text{mL}$$
+<p><strong>第三步，检验合理性。</strong> 压强降为原来的三分之一，体积应增为三倍，结果相符。</p>
+<p><strong>延伸思考：</strong> 如果水面温度明显高于深处，实际体积会比 6.0 mL 大还是小？此时温度不再恒定，应改用联合气体定律 $\dfrac{P_1V_1}{T_1}=\dfrac{P_2V_2}{T_2}$（$T$ 为热力学温度）。由于 $T_2>T_1$，实际体积会<strong>大于</strong> 6.0 mL。可见，运用科学定律时，判断“能不能用”与会代公式同样重要。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

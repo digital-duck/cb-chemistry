@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avogadros Number | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="avogadros-number">Avogadros Number</h2>
+<p><strong>定义</strong></p>
+<p>阿伏伽德罗常数 $N_A$ 表示每摩尔物质所含的指定微粒数：</p>
+$$N_A = 6.02214076\times10^{23}\ \text{mol}^{-1}$$
+<p>它最初由实验测定，但自 2019 年国际单位制（SI）修订后，它已成为<strong>精确的定义值</strong>：1 mol 恰好包含 $6.02214076\times10^{23}$ 个微粒。计算时通常取 $6.022\times10^{23}$。</p>
+<p>微粒可以是原子、分子、离子或电子，解题时必须先指明是哪一种。质量 $m$、摩尔质量 $M$、物质的量 $n$ 与微粒数 $N$ 的关系为：</p>
+$$n=\frac{m}{M},\qquad N=nN_A$$
+<p>摩尔是连接宏观与微观的桥梁：天平只能称出质量，而化学反应是按微粒个数比进行的。</p>
+<p><strong>例题</strong></p>
+<p>求 9.01 g 水中含有多少个水分子和氢原子。（$M=18.02\ \text{g/mol}$）</p>
+<li>质量换算为物质的量：$n=\dfrac{9.01}{18.02}=0.500\ \text{mol}$</li>
+<li>求分子数：$N=0.500\times6.022\times10^{23}=3.01\times10^{23}$</li>
+<li>每个 $\text{H}_2\text{O}$ 含 2 个氢原子，故氢原子数为 $6.02\times10^{23}$</li>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 质量均为 1.00 g 的 $\text{O}_2$、$\text{O}_3$ 和 $\text{CO}_2$，哪种含氧原子最多？</p>
+<p><strong>思路：</strong> 按“质量 → 分子的物质的量 → 氧原子的物质的量”推进，最后乘以 $N_A$。</p>
+<p>| 物质 | 氧原子的物质的量 (mol) | 氧原子数 | |---|---|---| | $\text{O}_2$ | $\dfrac{1.00}{32.00}\times2=0.0625$ | $3.76\times10^{22}$ | | $\text{O}_3$ | $\dfrac{1.00}{48.00}\times3=0.0625$ | $3.76\times10^{22}$ | | $\text{CO}_2$ | $\dfrac{1.00}{44.01}\times2=0.0454$ | $2.74\times10^{22}$ |</p>
+<p><strong>结论：</strong> $\text{O}_2$ 与 $\text{O}_3$ 所含氧原子一样多，且多于 $\text{CO}_2$。原因是前两者都只由氧元素组成，1.00 g 样品就是 1.00 g 氧原子；而 $\text{CO}_2$ 的部分质量来自碳。</p>
+<p><strong>易错提醒：</strong> 分子数不等于原子数。上例中 $\text{O}_2$ 的分子数是 $\text{O}_3$ 的 1.5 倍，但两者氧原子数相同。</p>
+<p><strong>自测：</strong> 一个水分子的质量是多少？ <strong>答案：</strong> $\dfrac{18.02}{6.022\times10^{23}}\approx2.99\times10^{-23}\ \text{g}$</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

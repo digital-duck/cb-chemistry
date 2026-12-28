@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inert Pair Effect | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inert-pair-effect">Inert Pair Effect</h2>
+<p><strong>惰性电子对效应</strong>（inert pair effect）是指：p 区较重的元素倾向于形成比本族最高氧化态<strong>低 2</strong> 的稳定离子，因为最外层的 $ns^2$ 电子对"不愿"参与成键或电离。例如第 13 族的最高氧化态为 +3，但铊以 Tl⁺ 更稳定；第 14 族最高为 +4，但铅以 Pb²⁺ 更稳定。</p>
+<p><strong>原因</strong>在于能量收支。第 6 周期元素的内层含有 $4f$ 和 $5d$ 电子，它们屏蔽核电荷的能力较弱，使 $6s$ 电子受到更强的吸引；重原子中的相对论效应又使 $6s$ 轨道进一步收缩、能量降低。同时，原子越大，形成的键通常越弱。当多形成两个键释放的能量不足以补偿动用 $ns^2$ 电子所需的能量时，低氧化态就占优势。因此"惰性"只是相对的，这对电子并非完全不能参与反应。</p>
+<p>同一族自上而下，低氧化态通常越来越稳定：</p>
+<pre class="mermaid">flowchart LR
+    A["碳、硅：+4 占主导"] --> B["锗：+4 较稳定，+2 易被氧化"]
+    B --> C["锡：+2 与 +4 均常见"]
+    C --> D["铅：+2 占主导，+4 是强氧化剂"]</pre>
+<p><em>第 14 族元素自上而下，+2 氧化态的相对稳定性逐渐增强。</em></p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> PbO₂ 与浓盐酸共热会生成什么？</p>
+<p><strong>分析：</strong></p>
+<li>PbO₂ 中铅为 +4，而铅更"偏好" +2，所以 Pb(IV) 是强氧化剂。</li>
+<li>浓盐酸中的 Cl⁻ 可作还原剂，被氧化为 Cl₂。</li>
+<li>按电子守恒配平：Pb 得 2 个电子，两个 Cl⁻ 共失去 2 个电子。</li>
+$$\mathrm{PbO_2 + 4HCl(浓) \xrightarrow{\Delta} PbCl_2 + Cl_2\uparrow + 2H_2O}$$
+<p>作为对比，MnO₂ 之外的同族氧化物 SnO₂ 一般不能氧化 Cl⁻，因为 Sn(IV) 本身相当稳定。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> Sn²⁺ 和 Pb²⁺，哪个更适合作还原剂？Tl³⁺ 能否氧化 I⁻？</p>
+<p><strong>思路：</strong> 先确定元素在族中的位置，再判断哪个氧化态更稳定；不稳定的一方倾向于转化为稳定的一方。</p>
+<li>锡位于铅上方，惰性电子对效应较弱，Sn²⁺ 容易失去两个电子变为 Sn⁴⁺，所以 <strong>Sn²⁺ 是更好的还原剂</strong>。</li>
+<li>铊的 +1 态更稳定，Tl³⁺ 倾向于得到两个电子，因此<strong>能氧化 I⁻</strong>。产物是 Tl⁺ 与碘；在过量 I⁻ 中，还会形成配合物而改变相对稳定性，可见配位环境也会影响结论。</li>
+<p><strong>自测：</strong> 预测 Bi(V) 化合物（如 NaBiO₃）的氧化性强弱。提示：铋属于第 15 族、第 6 周期。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sp Hybridization | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sp-hybridization">Sp Hybridization</h2>
+<p><strong>定义</strong>：sp 杂化是指同一原子的一个 $s$ 轨道与一个 $p$ 轨道混合，生成两个能量相同、形状相同的 <strong>sp 杂化轨道</strong>。每个 sp 轨道含 50% 的 $s$ 成分和 50% 的 $p$ 成分。为使电子间排斥最小，两者指向相反方向，夹角为 $180^\circ$，呈<strong>直线形</strong>。原子余下的两个未杂化 $p$ 轨道彼此垂直，且都垂直于杂化轨道的轴线，可用于形成 π 键。</p>
+<p>判断方法很简单：计算中心原子的<strong>空间位数</strong>（σ 键数 + 孤对电子数）。若等于 2，通常即为 sp 杂化。注意，双键和三键都只含<strong>一个</strong> σ 键。</p>
+<h3 id="例题-气态-text-becl-_2-的成键">例题：气态 $\text{BeCl}_2$ 的成键</h3>
+<p><strong>问题</strong>：解释气态 $\text{BeCl}_2$ 分子为何是直线形。</p>
+<p><strong>解</strong>：</p>
+<li>Be 的基态电子排布为 $1s^2 2s^2$，没有未成对电子。</li>
+<li>成键时，可设想一个 $2s$ 电子跃迁到 $2p$ 轨道。</li>
+<li>一个 $2s$ 轨道与一个 $2p$ 轨道杂化，得到两个各含一个电子的 sp 轨道。</li>
+<li>每个 sp 轨道与一个 Cl 的 $3p$ 轨道重叠，形成 σ 键。</li>
+<p>Be 的空间位数为 2，因此 $\text{Cl–Be–Cl}$ 键角为 $180^\circ$。两个 Be–Cl 键的键矩大小相等、方向相反，所以分子无极性。</p>
+<h3 id="解题应用-分析丙烯腈">解题应用：分析丙烯腈</h3>
+<p><strong>问题</strong>：丙烯腈 $\text{CH}_2\text{=CH–C}\equiv\text{N}$ 是合成腈纶的原料。哪些原子是 sp 杂化？分子中有几个 σ 键和 π 键？哪些原子一定共线？</p>
+<p><strong>解题思路</strong>：</p>
+<li><strong>逐个数空间位数</strong>。前两个碳各有 3 个 σ 键，为 $sp^2$ 杂化。腈基碳有 2 个 σ 键、无孤对电子，为 <strong>sp</strong>。氮有 1 个 σ 键和 1 对孤对电子，也是 <strong>sp</strong>。</li>
+<li><strong>数键</strong>。σ 键包括 3 个 C–H、2 个碳碳键和 1 个碳氮键，共 <strong>6 个</strong>。π 键包括 C=C 中的 1 个和 C≡N 中的 2 个，共 <strong>3 个</strong>。</li>
+<li><strong>判断几何形状</strong>。直线形由 sp 碳决定，因此与它直接相连的碳、它本身和氮这<strong>三个原子共线</strong>。</li>
+<p><strong>易错提醒</strong>：氮只连接一个原子，仍可判为 sp 杂化，因为孤对电子也要计入空间位数。</p>
+<p><strong>延伸思考</strong>：$s$ 成分越高，电子离原子核平均越近。因此乙炔的 C–H 键（sp）比乙烯（$sp^2$）和乙烷（$sp^3$）的更短，氢的酸性也更强。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

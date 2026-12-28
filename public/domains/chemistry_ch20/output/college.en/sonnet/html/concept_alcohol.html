@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="alcohol">Alcohol</h2>
-<p>An alcohol is an organic compound in which a hydroxyl group ($-\text{OH}$) is bonded to a saturated carbon atom. This functional group defines the chemistry of the entire class: the oxygen's electronegativity and its two lone pairs make alcohols polar, capable of hydrogen bonding with water and with each other, and reactive at the carbon-oxygen or oxygen-hydrogen bond depending on conditions. Alcohols are classified by how many carbon groups attach to the carbon bearing the $-\text{OH}$: primary (one), secondary (two), or tertiary (three). This classification matters because it predicts reactivity — for instance, primary alcohols oxidize to aldehydes and then carboxylic acids, while tertiary alcohols resist oxidation entirely because there is no hydrogen left on that carbon to remove.</p>
-<p><strong>Worked example.</strong> Consider ethanol, $\text{CH}_3\text{CH}_2\text{OH}$, the alcohol produced by fermentation and used as a fuel additive and disinfectant. Its carbon bearing the $-\text{OH}$ is attached to only one other carbon, so ethanol is primary. Its physical properties — a boiling point of 78°C, far higher than ethane's -89°C — come directly from hydrogen bonding between $-\text{OH}$ groups, a pattern general to all alcohols compared with hydrocarbons of similar size.</p>
-<p><strong>Problem-solving application.</strong> Suppose you're given an unlabeled sample and told it's either 1-propanol, 2-propanol, or 2-methyl-2-propanol (tert-butanol), and you need to identify it using a simple oxidation test with an oxidizing agent like chromic acid, which turns from orange to green when it successfully oxidizes an alcohol.</p>
-<li>1-propanol (primary): oxidizes readily, color changes.</li>
-<li>2-propanol (secondary): oxidizes to a ketone, color changes.</li>
-<li>2-methyl-2-propanol (tertiary): no reaction, color stays orange.</li>
-<p>If your sample shows no color change, you can immediately rule out both primary and secondary structures and conclude it's tertiary — because the test isn't detecting "alcohol" generically, it's detecting the presence of a removable hydrogen on the hydroxyl-bearing carbon. This illustrates the broader problem-solving principle: classifying a functional group by its structural detail (here, degree of substitution) lets you predict — and diagnose — chemical behavior rather than memorizing it case by case.</p>
+<p>An <strong>alcohol</strong> is a hydrocarbon derivative in which a hydroxyl group ($-\text{OH}$) is covalently bonded to a saturated ($sp^3$-hybridized) carbon atom. The general formula for a simple, open-chain alcohol with one hydroxyl group is $\text{C}_n\text{H}_{2n+1}\text{OH}$.</p>
+<p>To name one, find the longest carbon chain containing the $-\text{OH}$ carbon, replace the final <em>-e</em> of the parent alkane with <em>-ol</em>, and number the chain so that carbon gets the lowest possible number. Ethane therefore becomes ethanol.</p>
+<p>Alcohols are classified by how many carbons are attached to the carbon bearing the $-\text{OH}$: <strong>primary</strong> (one), <strong>secondary</strong> (two), or <strong>tertiary</strong> (three). Methanol, with none, is usually grouped with the primary alcohols.</p>
+<p>The polar $\text{O–H}$ bond lets alcohols form hydrogen bonds with one another and with water. As a result, they boil much higher than alkanes of similar mass, and small alcohols mix completely with water.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Name and classify</strong> $\text{CH}_3\text{CH(OH)CH}_2\text{CH}_3$.</p>
+<li>The longest chain has four carbons, so the parent is butane.</li>
+<li>Numbering from the left puts $-\text{OH}$ on carbon 2 (from the right it would be carbon 3).</li>
+<li>The name is <strong>butan-2-ol</strong> (also written 2-butanol).</li>
+<li>Carbon 2 is bonded to two other carbons, so this is a <strong>secondary</strong> alcohol.</li>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> Two unlabeled liquids are butan-2-ol and 2-methylpropan-2-ol. Both have the formula $\text{C}_4\text{H}_{10}\text{O}$. How could you tell them apart?</p>
+<p><strong>Strategy:</strong> They are isomers, so look for a difference in reactivity. Oxidation of an alcohol typically requires a hydrogen on the carbon that holds the $-\text{OH}$.</p>
+<p><strong>Solution:</strong> Warm a sample of each with acidified potassium dichromate.</p>
+<li>Butan-2-ol has that hydrogen, so it oxidizes to a ketone, butanone:</li>
+$$\text{CH}_3\text{CH(OH)CH}_2\text{CH}_3 + [\text{O}] \rightarrow \text{CH}_3\text{COCH}_2\text{CH}_3 + \text{H}_2\text{O}$$
+<p>The solution turns from orange to green as $\text{Cr}_2\text{O}_7^{2-}$ is reduced to $\text{Cr}^{3+}$.</p>
+<li>2-Methylpropan-2-ol is tertiary and has no such hydrogen, so the solution stays orange under these mild conditions.</li>
+<p><strong>Check your reasoning:</strong> A color change alone does not prove a liquid is secondary, since primary alcohols also turn dichromate green. It works here because you already know the only two possibilities.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

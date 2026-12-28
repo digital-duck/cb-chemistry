@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Octet Rule Exceptions | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="octet-rule-exceptions">Octet Rule Exceptions</h2>
+<p><strong>定义</strong></p>
+<p>八隅体规则指出,主族原子成键时倾向于使价层拥有8个电子。当<strong>中心原子</strong>的价电子数不等于8时,就是八隅体规则的例外,主要有三类:</p>
+<li><strong>缺电子</strong>:中心原子少于8个电子,常见于 Be、B,如 $\mathrm{BeCl_2}$(气态,4个)和 $\mathrm{BF_3}$(6个)。</li>
+<li><strong>扩展八隅体</strong>:中心原子多于8个电子,只见于第三周期及以后的元素,如 $\mathrm{PCl_5}$(10个)和 $\mathrm{SF_6}$(12个)。第二周期原子半径小,且价层只有 $2s$、$2p$ 轨道,不会超过8个。</li>
+<li><strong>奇电子</strong>:价电子总数为奇数,必有未成对电子,这类粒子称为<strong>自由基</strong>,如 $\mathrm{NO}$ 和 $\mathrm{NO_2}$。</li>
+<p>扩展八隅体常被解释为 $d$ 轨道参与成键,但现代计算表明 $d$ 轨道贡献很小,三中心四电子键等模型更合理。</p>
+<pre class="mermaid">flowchart TD
+    A["计算价电子总数"] --> B{"总数是奇数?"}
+    B -->|是| C["奇电子物种"]
+    B -->|否| D["画路易斯结构并数中心原子电子"]
+    D --> E{"中心原子电子数"}
+    E -->|少于8| F["缺电子"]
+    E -->|等于8| G["符合八隅体"]
+    E -->|多于8| H["扩展八隅体"]</pre>
+<p><em>判断一个分子或离子属于哪类情况的流程。</em></p>
+<p><strong>例题</strong></p>
+<p>画出 $\mathrm{SF_4}$ 的路易斯结构,并判断其类型。</p>
+<li>价电子总数:$6 + 4\times7 = 34$。</li>
+<li>S 与4个 F 各成一个单键,用去8个电子,剩26个。</li>
+<li>每个 F 补3对孤对电子,用去24个,剩2个。</li>
+<li>剩下的1对放在 S 上。</li>
+<p>S 周围有4对成键电子和1对孤对电子,共 $10$ 个电子,属于扩展八隅体。由 VSEPR 理论,5个电子域呈三角双锥排布,孤对电子占赤道位置,分子为<strong>跷跷板形</strong>。</p>
+<p><strong>解题应用</strong></p>
+<p>问题:$\mathrm{BF_3}$ 为什么容易与 $\mathrm{NH_3}$ 反应?</p>
+<p>分析:先用<strong>形式电荷</strong>检查结构。若为让 B 满足八隅体而画一个 $\mathrm{B=F}$ 双键,则 B 的形式电荷为 $-1$,该 F 为 $+1$。电负性最大的 F 带正电很不利,因此通常以6电子结构为主要表示(实际上存在一定程度的 π 反馈)。B 有一个空的 $2p$ 轨道,可接受 $\mathrm{NH_3}$ 中 N 的孤对电子:</p>
+$$\mathrm{BF_3 + NH_3 \rightarrow F_3B{-}NH_3}$$
+<p>产物中 B 达到八隅体。这里 $\mathrm{BF_3}$ 是路易斯酸,$\mathrm{NH_3}$ 是路易斯碱。</p>
+<p><strong>自测</strong>:判断 $\mathrm{XeF_2}$、$\mathrm{ClO_2}$、$\mathrm{NH_4^+}$ 各属哪种情况。 (答案:扩展八隅体,Xe 周围10个电子;奇电子,共19个价电子;符合八隅体。)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formal Charge | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="formal-charge-形式电荷">Formal Charge（形式电荷）</h2>
+<p><strong>形式电荷</strong>是在假设每个化学键中的成键电子由两个原子<strong>平均分享</strong>的前提下，分配给路易斯结构中各原子的假想电荷：</p>
+$$\text{FC} = V - N - \frac{B}{2}$$
+<p>其中 $V$ 是该原子作为自由原子时的价电子数，$N$ 是它的非键（孤对）电子数，$B$ 是它周围的成键电子总数。</p>
+<p>形式电荷是一种“记账工具”，并不是原子上真实的电荷。它的用途是在几种可能的路易斯结构中挑出最合理的一种。判断时，先确认第二周期原子不超过八隅体，并尽量让各原子满足八隅体，然后依次考虑：</p>
+<li>各原子形式电荷的绝对值越小越好；</li>
+<li>负形式电荷应优先落在电负性较大的原子上；</li>
+<li>所有形式电荷之和必须等于分子或离子的总电荷。</li>
+<h3 id="例题-二氧化碳">例题：二氧化碳</h3>
+<p>$\mathrm{CO_2}$ 有两种满足八隅体的写法。</p>
+<p><strong>结构一：O=C=O</strong></p>
+<li>每个 O：$6 - 4 - \frac{4}{2} = 0$</li>
+<li>C：$4 - 0 - \frac{8}{2} = 0$</li>
+<p><strong>结构二：O≡C−O</strong></p>
+<li>三键 O：$6 - 2 - \frac{6}{2} = +1$</li>
+<li>C：$4 - 0 - \frac{8}{2} = 0$</li>
+<li>单键 O：$6 - 6 - \frac{2}{2} = -1$</li>
+<p>两者的总和都是 0，但结构一的形式电荷全部为零，因此是更合理的结构。</p>
+<h3 id="解题应用-氰酸根-mathrm-ocn">解题应用：氰酸根 $\mathrm{OCN^-}$</h3>
+<p><strong>问题：</strong> 下列三种结构（原子顺序均为 O–C–N），哪一种对真实结构贡献最大？</p>
+<p><strong>步骤：</strong> 对每个原子套用公式。</p>
+<p>| 结构 | O | C | N | 总和 | |---|---|---|---|---| | A：O=C=N | $0$ | $0$ | $-1$ | $-1$ | | B：O−C≡N | $-1$ | $0$ | $0$ | $-1$ | | C：O≡C−N | $+1$ | $0$ | $-2$ | $-1$ |</p>
+<p><strong>分析：</strong></p>
+<li>C 的形式电荷绝对值较大，而且让电负性更大的 O 带正电荷，应首先排除。</li>
+<li>A 和 B 的电荷绝对值相同，区别在于负电荷的位置。O 的电负性大于 N，所以 B 更有利。</li>
+<p><strong>结论：</strong> 贡献大小为 B > A ≫ C。真实的离子并不是在这些结构之间来回切换，而是它们的<strong>共振杂化体</strong>，其中 B 占比最大，A 也有重要贡献。</p>
+<p><strong>自测：</strong> 试画出 $\mathrm{N_2O}$（原子顺序 N–N–O）的几种路易斯结构，并用形式电荷判断哪一种最合理。注意：当所有结构都无法使形式电荷全为零时，电负性规则往往起决定作用。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

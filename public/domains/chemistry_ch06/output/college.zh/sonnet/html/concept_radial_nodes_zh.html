@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radial Nodes | Chemistry Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radial-nodes">Radial Nodes</h2>
+<p><strong>径向节面</strong>（radial node）是以原子核为球心、位于特定半径处的球面。在这个球面上，波函数 $\psi$ 为零，因此电子概率密度 $|\psi|^2$ 也为零。氢原子型波函数可以写成 $\psi = R_{n,l}(r)\,Y_{l,m}(\theta,\phi)$，径向节面就出现在径向部分 $R_{n,l}(r)=0$ 的地方。$r=0$ 和 $r\to\infty$ 处不计入。</p>
+<p>节面数目由主量子数 $n$ 和角量子数 $l$ 决定：</p>
+$$\text{径向节面数}=n-l-1,\qquad \text{角度节面数}=l,\qquad \text{总节面数}=n-1$$
+<h3 id="例题-氢原子-3s-轨道的节面在哪里">例题：氢原子 3s 轨道的节面在哪里？</h3>
+<p>3s 轨道有 $n=3$、$l=0$，所以应有 $3-0-1=2$ 个径向节面。它的径向波函数满足</p>
+$$R_{3,0}(r)\propto\left(27-18\rho+2\rho^2\right)e^{-\rho/3},\qquad \rho=r/a_0$$
+<p>其中 $a_0\approx 52.9\ \text{pm}$ 是玻尔半径。指数项永远不为零，因此只需解 $2\rho^2-18\rho+27=0$：</p>
+$$\rho=\frac{18\pm\sqrt{108}}{4}\approx 1.90\ \text{或}\ 7.10$$
+<p>即两个节面的半径约为 $101\ \text{pm}$ 和 $376\ \text{pm}$。它们把电子云分成内、中、外三层。</p>
+<h3 id="解题应用-由节面反推轨道">解题应用：由节面反推轨道</h3>
+<p><strong>问题：</strong> 某轨道有 2 个径向节面和 1 个角度节面，它是什么轨道？</p>
+<p><strong>思路：</strong></p>
+<li>角度节面数等于 $l$，所以 $l=1$，是 p 轨道。</li>
+<li>总节面数为 $2+1=3$。</li>
+<li>由 $n-1=3$ 得 $n=4$。</li>
+<p><strong>答案：</strong> 4p 轨道。验算：$4-1-1=2$，与题意一致。</p>
+<p><strong>读图技巧：</strong> 在径向分布函数 $r^2R^2$ 对 $r$ 的图中，数一数曲线在原点以外、两峰之间降到零的次数，就是径向节面数。例如，某个 s 轨道的图有 3 个峰，则有 2 个径向节面，因此是 3s。</p>
+<p><strong>常见错误：</strong></p>
+<li>把原点或无穷远处的零值也算作节面。</li>
+<li>把角度节面（平面或锥面）当成径向节面。例如 2p 轨道有一个节平面，但径向节面数为 $2-1-1=0$。</li>
+<p><strong>自测：</strong> 3p、3d 和 5d 轨道各有几个径向节面？（答案：1、0、2）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disproportionation Reaction | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="disproportionation-reaction-歧化反应">Disproportionation Reaction（歧化反应）</h2>
+<p><strong>定义</strong>：歧化反应是一类特殊的氧化还原反应：<strong>同一物质中处于同一氧化态的某种元素</strong>，一部分被氧化（化合价升高），另一部分被还原（化合价降低），因此该物质既是氧化剂又是还原剂。</p>
+<p>发生歧化的元素必须处于<strong>中间价态</strong>，即既能升高也能降低。例如 $\mathrm{H_2O_2}$ 中的氧为 $-1$ 价，介于 $-2$ 与 $0$ 之间：</p>
+$$2\mathrm{H_2O_2} \rightarrow 2\mathrm{H_2O} + \mathrm{O_2}\uparrow$$
+<p>其逆向类型称为<strong>归中反应</strong>：同一元素的高、低价态反应生成中间价态。</p>
+<h3 id="例题-氯气与冷的稀氢氧化钠溶液">例题：氯气与冷的稀氢氧化钠溶液</h3>
+$$\mathrm{Cl_2} + 2\mathrm{NaOH} \rightarrow \mathrm{NaCl} + \mathrm{NaClO} + \mathrm{H_2O}$$
+<li><strong>标化合价</strong>：$\mathrm{Cl_2}$ 中氯为 $0$；$\mathrm{NaCl}$ 中为 $-1$；$\mathrm{NaClO}$ 中为 $+1$。</li>
+<li><strong>判断变化</strong>：$0 \rightarrow -1$ 是还原，$0 \rightarrow +1$ 是氧化。</li>
+<li><strong>结论</strong>：两种变化都来自 $\mathrm{Cl_2}$，故为歧化反应。每反应 $1\ \mathrm{mol\ Cl_2}$，转移 $1\ \mathrm{mol}$ 电子。</li>
+<h3 id="解题应用一-配平与电子计数">解题应用一：配平与电子计数</h3>
+<p><strong>问题</strong>：$0.30\ \mathrm{mol\ Cl_2}$ 与足量热的浓 $\mathrm{NaOH}$ 溶液反应，生成 $\mathrm{NaCl}$ 和 $\mathrm{NaClO_3}$。转移多少电子？</p>
+<p><strong>分析</strong>：一个氯原子 $0 \rightarrow +5$，失去 $5e^-$；每个 $0 \rightarrow -1$ 的氯原子只得 $1e^-$。因此还原产物与氧化产物之比为 $5:1$：</p>
+$$3\mathrm{Cl_2} + 6\mathrm{NaOH} \rightarrow 5\mathrm{NaCl} + \mathrm{NaClO_3} + 3\mathrm{H_2O}$$
+<p>每 $3\ \mathrm{mol\ Cl_2}$ 转移 $5\ \mathrm{mol}$ 电子，所以 $0.30\ \mathrm{mol\ Cl_2}$ 转移 <strong>$0.50\ \mathrm{mol}$</strong> 电子。</p>
+<p><strong>易错点</strong>：不能按“每个氯原子都得失电子一次”把两边的电子数相加，转移电子数只等于失去的总数（也等于得到的总数）。</p>
+<h3 id="解题应用二-预测歧化能否发生">解题应用二：预测歧化能否发生</h3>
+<p><strong>问题</strong>：水溶液中的 $\mathrm{Cu^+}$ 稳定吗？已知标准电极电势：$E^\circ(\mathrm{Cu^+/Cu}) = 0.52\ \mathrm{V}$，$E^\circ(\mathrm{Cu^{2+}/Cu^+}) = 0.16\ \mathrm{V}$。</p>
+<p><strong>分析</strong>：对反应 $2\mathrm{Cu^+} \rightarrow \mathrm{Cu^{2+}} + \mathrm{Cu}$，</p>
+$$E^\circ_{\text{反应}} = 0.52 - 0.16 = +0.36\ \mathrm{V} > 0$$
+<p>因此标准状态下该歧化反应自发进行。由 $\lg K = \dfrac{nE^\circ}{0.0592}$（$n=1$，$298\ \mathrm{K}$）得 $K \approx 10^6$，说明水溶液中的 $\mathrm{Cu^+}$ 很不稳定。</p>
+<p><strong>通用判据</strong>：中间价态物质作氧化剂的电势高于它作还原剂所在电对的电势时，即可发生歧化。注意，该判据只说明热力学趋势，不代表反应速率。例如 $\mathrm{H_2O_2}$ 的歧化趋势很大，但常温下分解缓慢，加入 $\mathrm{MnO_2}$ 催化后才迅速放出氧气。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homogeneous Catalyst | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="homogeneous-catalyst">Homogeneous Catalyst</h2>
+<p><strong>均相催化剂</strong>是与反应物处于同一相（通常为同一溶液或同一气体混合物）的催化剂。它先参与反应，生成短暂存在的<strong>中间体</strong>，再在后续步骤中再生。催化剂提供了一条活化能较低的新路径，因而加快反应，但不改变 $\Delta H$ 和平衡常数。</p>
+<p>判断机理中各物种的身份，可以看出现顺序：</p>
+<li><strong>催化剂</strong>：先被消耗，后又生成。</li>
+<li><strong>中间体</strong>：先生成，后被消耗。</li>
+<li>两者都不出现在总反应式中，但催化剂可能出现在速率方程中。</li>
+<h3 id="例题-碘离子催化过氧化氢分解">例题：碘离子催化过氧化氢分解</h3>
+<p>机理如下：</p>
+$$\text{步骤1（慢）：}\quad \mathrm{H_2O_2 + I^- \rightarrow H_2O + IO^-}$$
+$$\text{步骤2（快）：}\quad \mathrm{H_2O_2 + IO^- \rightarrow H_2O + O_2 + I^-}$$
+<p>两步相加，消去两侧相同的物种：</p>
+$$\mathrm{2H_2O_2 \rightarrow 2H_2O + O_2}$$
+<p>$\mathrm{I^-}$ 先消耗后再生，是催化剂；$\mathrm{IO^-}$ 是中间体。慢步骤决定速率，所以</p>
+$$v = k[\mathrm{H_2O_2}][\mathrm{I^-}]$$
+<p>因此，$[\mathrm{I^-}]$ 加倍时，速率也加倍。</p>
+<p>活化能降低的效果有多大？该反应的 $E_a$ 约从 75 kJ/mol 降至 56 kJ/mol。假设指前因子相同，在 298 K 时：</p>
+$$\frac{k_{\text{催}}}{k_{\text{无}}} = e^{\Delta E_a/RT} = e^{19000/(8.314\times 298)} \approx 2\times10^{3}$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 反应 $\mathrm{2Ce^{4+} + Tl^+ \rightarrow 2Ce^{3+} + Tl^{3+}}$ 很慢。加入 $\mathrm{Mn^{2+}}$ 后，机理为：</p>
+<li>$\mathrm{Ce^{4+} + Mn^{2+} \rightarrow Ce^{3+} + Mn^{3+}}$（慢）</li>
+<li>$\mathrm{Ce^{4+} + Mn^{3+} \rightarrow Ce^{3+} + Mn^{4+}}$（快）</li>
+<li>$\mathrm{Mn^{4+} + Tl^+ \rightarrow Mn^{2+} + Tl^{3+}}$（快）</li>
+<p>请指出催化剂和中间体，写出速率方程，并判断 $[\mathrm{Tl^+}]$ 加倍的影响。</p>
+<p><strong>解答：</strong> $\mathrm{Mn^{2+}}$ 在步骤1被消耗、在步骤3再生，是催化剂；$\mathrm{Mn^{3+}}$ 和 $\mathrm{Mn^{4+}}$ 是中间体。由慢步骤得</p>
+$$v = k[\mathrm{Ce^{4+}}][\mathrm{Mn^{2+}}]$$
+<p>$\mathrm{Tl^+}$ 只参与决速步之后的快步骤，故其浓度加倍对速率基本没有影响。</p>
+<p><strong>为什么催化有效？</strong> 原反应需要两个 $\mathrm{Ce^{4+}}$ 与一个 $\mathrm{Tl^+}$ 协同完成电子转移，三个正离子同时有效碰撞的概率很低。$\mathrm{Mn^{2+}}$ 能呈现多种氧化态，可将过程拆成一系列双分子步骤。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

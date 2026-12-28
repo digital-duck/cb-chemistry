@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poh Scale | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="poh-scale">Poh Scale</h2>
+<p><strong>定义</strong></p>
+<p>pOH 是用对数表示溶液中氢氧根离子浓度的标度：</p>
+$$\text{pOH} = -\log_{10}[\text{OH}^-]$$
+<p>其中 $[\text{OH}^-]$ 取以 mol/L 为单位的数值。反过来，$[\text{OH}^-] = 10^{-\text{pOH}}$。</p>
+<p>由于取了负对数，<strong>pOH 越小，碱性越强</strong>。pOH 每减小 1，$[\text{OH}^-]$ 就增大为原来的 10 倍。</p>
+<p>水存在自电离平衡，25 °C 时离子积 $K_w = [\text{H}^+][\text{OH}^-] = 1.0\times10^{-14}$。两边取负对数得：</p>
+$$\text{pH} + \text{pOH} = 14.00$$
+<p>因此在 25 °C 时，中性溶液 pOH = 7，碱性溶液 pOH < 7，酸性溶液 pOH > 7。温度改变时 $K_w$ 随之改变，这个"14"不再适用。</p>
+<p><strong>例题</strong></p>
+<p>求 25 °C 时 $0.0050\ \text{mol/L}$ $\text{Ba(OH)}_2$ 溶液的 pOH 和 pH。</p>
+<li>$\text{Ba(OH)}_2$ 是强碱，按完全解离处理，每个单元给出 2 个 $\text{OH}^-$：</li>
+$$[\text{OH}^-] = 2\times0.0050 = 0.010\ \text{mol/L}$$
+<li>$\text{pOH} = -\log(0.010) = 2.00$</li>
+<li>$\text{pH} = 14.00 - 2.00 = 12.00$</li>
+<p>检验：碱溶液的 pH 应大于 7，结果合理。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题</strong>：将 pH = 12.00 的 NaOH 溶液用水稀释 100 倍，新的 pOH 和 pH 是多少？若稀释 $10^8$ 倍呢？</p>
+<p><strong>思路</strong>：稀释直接改变的是浓度，所以先把 pH 换成 $[\text{OH}^-]$。</p>
+<p>原溶液 pOH = 2.00，$[\text{OH}^-] = 0.010\ \text{mol/L}$。稀释 100 倍后：</p>
+$$[\text{OH}^-] = 1.0\times10^{-4}\ \text{mol/L}$$
+<p>所以 pOH = 4.00，pH = 10.00。</p>
+<p>稀释 $10^8$ 倍时，若照搬上述算法，会得到 $[\text{OH}^-] = 10^{-10}\ \text{mol/L}$、pH = 4。碱溶液不可能因加水而变成酸性，错误在于忽略了水自身电离出的 $\text{OH}^-$。此时溶液极接近中性，pOH 和 pH 都略偏向各自的 7：pOH 略小于 7，pH 略大于 7。</p>
+<p><strong>解题要点</strong>：先判断酸碱性，再计算离子浓度（注意化学式中 $\text{OH}^-$ 的个数），最后取对数。当碱的浓度接近或低于 $10^{-6}\ \text{mol/L}$ 时，必须考虑水的自电离。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

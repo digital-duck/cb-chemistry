@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Nuclear Force | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="strong-nuclear-force">Strong Nuclear Force</h2>
+<p>The <strong>strong nuclear force</strong> is the attraction that binds <strong>nucleons</strong> (protons and neutrons) into a nucleus. It is the residual effect of the more fundamental interaction that holds quarks together inside each nucleon. Four features explain most of its behavior:</p>
+<li><strong>Very strong:</strong> at about 1–2 fm ($1\ \text{fm} = 10^{-15}$ m), it exceeds the electrostatic repulsion between protons.</li>
+<li><strong>Short-range:</strong> it becomes negligible beyond about 3 fm.</li>
+<li><strong>Charge-independent (approximately):</strong> p–p, n–n, and p–n pairs attract about equally through it.</li>
+<li><strong>Repulsive core:</strong> below about 0.5 fm it pushes nucleons apart, so nuclei do not collapse.</li>
+<p>Because of its short range, each nucleon attracts mainly its immediate neighbors. Electrostatic repulsion has a long range, so every proton repels <em>every</em> other proton. Nuclear stability depends on the competition between the two.</p>
+<pre class="mermaid">flowchart TD
+    A[Add more protons] --> B[Repulsion acts between all proton pairs]
+    A --> C[Strong force acts mainly between neighbors]
+    B --> D[Repulsion grows rapidly]
+    C --> E[Attraction per nucleon levels off]
+    D --> F[Extra neutrons needed]
+    E --> F
+    F --> G[Very heavy nuclei become unstable]</pre>
+<p><em>Why the short range of the strong force limits the size of stable nuclei.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How large is the repulsion that the strong force must overcome between two protons 2.0 fm apart?</strong></p>
+<p>Apply Coulomb's law:</p>
+$$F = \frac{ke^2}{r^2} = \frac{(8.99\times10^9)(1.60\times10^{-19})^2}{(2.0\times10^{-15})^2} \approx 58\ \text{N}$$
+<p>This is roughly the weight of a 6 kg object, acting on a single proton. For the pair to stay bound, the attraction must be larger. Gravity cannot help: between these protons it is only about $5\times10^{-35}$ N.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Helium-4 is very stable, but helium-2 (two protons, no neutrons) does not exist as a bound nucleus. Explain why.</p>
+<p><strong>Strategy:</strong> Count the attracting pairs and the repelling pairs.</p>
+<p>| Nucleus | Strong-force pairs | Repelling proton pairs | |---|---|---| | Helium-2 | 1 | 1 | | Helium-4 | 6 | 1 |</p>
+<p><strong>Solution:</strong> Helium-4's two neutrons add five attracting pairs without adding any charge. All four nucleons are close neighbors, so attraction far outweighs repulsion. In helium-2, the single strong-force interaction is not enough to form a bound state. Quantum rules also matter: two identical protons cannot occupy the lowest state with their spins aligned, and the arrangement left to them is slightly too weakly attractive to bind.</p>
+<p><strong>Try it:</strong> Lead-208 has 82 protons and 126 neutrons. How many proton pairs repel? Use $Z(Z-1)/2$ to get $3321$. Then explain why neighbor-only attraction makes the neutron surplus necessary.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

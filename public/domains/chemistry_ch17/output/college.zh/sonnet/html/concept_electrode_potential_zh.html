@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrode Potential | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electrode-potential">Electrode Potential</h2>
+<p><strong>电极电势</strong>（符号 $E$）是衡量半电池中氧化型物质得电子能力的物理量。单个半电池的电势无法直接测量，因此人为规定<strong>标准氢电极</strong>（SHE）的电势为零：</p>
+$$2\mathrm{H^+}(1\,\mathrm{mol/L}) + 2e^- \rightleftharpoons \mathrm{H_2}(100\,\mathrm{kPa}),\quad E^\circ = 0.00\ \mathrm{V}$$
+<p>将待测半电池作为正极（按阴极书写）、SHE 作为负极（阳极）组成电池，测得的电池电动势就是该半电池的电极电势。若各溶质浓度为 $1\,\mathrm{mol/L}$、气体压强为 $100\,\mathrm{kPa}$，所得值即<strong>标准电极电势</strong> $E^\circ$，通常指定温度为 $298\,\mathrm{K}$。</p>
+<p>$E^\circ$ 越正，氧化型物质的氧化性越强；$E^\circ$ 越负，对应还原型物质的还原性越强。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问：</strong> 用 $\mathrm{Zn^{2+}/Zn}$ 半电池与 SHE 相连，按上述接法，电压表读数为 $-0.76\ \mathrm{V}$。这说明什么？它与 $\mathrm{Cu^{2+}/Cu}$（$E^\circ=+0.34\ \mathrm{V}$）组成的原电池电动势是多少？</p>
+<p><strong>解：</strong> 读数为负，说明锌电极实际上是负极：$\mathrm{Zn}$ 失电子，$\mathrm{H^+}$ 得电子，故 $E^\circ(\mathrm{Zn^{2+}/Zn})=-0.76\ \mathrm{V}$。</p>
+<p>铜电对的电势更高，作正极：</p>
+$$E^\circ_{\text{电池}} = E^\circ_{\text{正}} - E^\circ_{\text{负}} = 0.34-(-0.76) = 1.10\ \mathrm{V}$$
+<h3 id="解题应用-判断反应能否发生">解题应用：判断反应能否发生</h3>
+<p><strong>问：</strong> 标准状态下，$\mathrm{FeCl_3}$ 溶液能否腐蚀铜板？已知 $E^\circ(\mathrm{Fe^{3+}/Fe^{2+}})=+0.77\ \mathrm{V}$。</p>
+<p><strong>思路：</strong></p>
+<li>设定反应：$2\mathrm{Fe^{3+}} + \mathrm{Cu} \rightarrow 2\mathrm{Fe^{2+}} + \mathrm{Cu^{2+}}$</li>
+<li>找出得电子的电对（$\mathrm{Fe^{3+}/Fe^{2+}}$）和失电子的电对（$\mathrm{Cu^{2+}/Cu}$）。</li>
+<li>计算：$E^\circ_{\text{电池}} = 0.77 - 0.34 = +0.43\ \mathrm{V}$</li>
+<p>结果大于零，反应可自发进行。这正是用 $\mathrm{FeCl_3}$ 溶液蚀刻印刷电路板的原理。</p>
+<p><strong>易错提醒：</strong> 配平时 $\mathrm{Fe^{3+}}$ 的半反应要乘以 2，但 $E^\circ$ <strong>不能</strong>乘以 2。电势是强度性质，与物质的量无关。</p>
+<p><strong>进一步思考：</strong> 浓度偏离标准状态时，需用能斯特方程（$298\,\mathrm{K}$）修正：</p>
+$$E = E^\circ - \frac{0.0592}{n}\lg Q$$
+<p>例如当 $c(\mathrm{Cu^{2+}})=0.010\ \mathrm{mol/L}$ 时，$E = 0.34 - \frac{0.0592}{2}\lg\frac{1}{0.010} \approx 0.28\ \mathrm{V}$。可见氧化型物质浓度降低，电极电势随之下降。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

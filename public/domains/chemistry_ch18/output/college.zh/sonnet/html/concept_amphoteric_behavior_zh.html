@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amphoteric Behavior | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="amphoteric-behavior">Amphoteric Behavior</h2>
+<p><strong>定义</strong>：两性（amphoterism）是指一种物质既能与酸反应、又能与碱反应的性质。氢氧化铝 $\mathrm{Al(OH)_3}$、氧化铝 $\mathrm{Al_2O_3}$、氧化锌 $\mathrm{ZnO}$ 都是典型的两性物质。在周期表中，这类元素常位于金属与非金属的交界附近：金属性强的元素（如 Na、Mg），其氧化物呈碱性；非金属性强的元素（如 S、Cl），其氧化物呈酸性；居中者往往两者兼具。</p>
+<p>碳酸氢根 $\mathrm{HCO_3^-}$ 同样能"两面应对"：它既可接受质子，也可给出质子。这类能充当质子受体和给体的物种又称<strong>两性质子物质</strong>（amphiprotic）。注意，两性物质的范围更广，例如 $\mathrm{ZnO}$ 是两性的，却没有质子可给出。</p>
+<p><strong>例题</strong>：写出 $\mathrm{Al(OH)_3}$ 分别与盐酸、氢氧化钠溶液反应的离子方程式。</p>
+<p><em>与酸反应</em>（$\mathrm{Al(OH)_3}$ 表现为碱）：</p>
+$$\mathrm{Al(OH)_3 + 3H^+ \rightarrow Al^{3+} + 3H_2O}$$
+<p><em>与碱反应</em>（表现为酸，接受一个 $\mathrm{OH^-}$）：</p>
+$$\mathrm{Al(OH)_3 + OH^- \rightarrow [Al(OH)_4]^-}$$
+<pre class="mermaid">flowchart LR
+    A["铝离子（溶解）"]
+    B["氢氧化铝（白色沉淀）"]
+    C["四羟基合铝酸根（溶解）"]
+    B -->|加酸| A
+    B -->|加强碱| C
+    A -->|加适量碱| B
+    C -->|加适量酸| B</pre>
+<p><em>图：氢氧化铝在酸性和强碱性条件下均可溶解，在中间条件下沉淀。</em></p>
+<p><strong>解题应用</strong>：向含 $0.020\ \mathrm{mol}\ \mathrm{AlCl_3}$ 的溶液中逐滴加入 $\mathrm{NaOH}$，共加入 $0.070\ \mathrm{mol}$。最终得到多少沉淀？</p>
+<p><strong>第一步</strong>：先生成沉淀。</p>
+$$\mathrm{Al^{3+} + 3OH^- \rightarrow Al(OH)_3\downarrow}$$
+<p>此步消耗 $\mathrm{OH^-}$ $0.060\ \mathrm{mol}$，生成沉淀 $0.020\ \mathrm{mol}$。</p>
+<p><strong>第二步</strong>：剩余的 $0.010\ \mathrm{mol}\ \mathrm{OH^-}$ 按 $1:1$ 溶解沉淀，溶掉 $0.010\ \mathrm{mol}$。</p>
+<p><strong>结果</strong>：剩余 $\mathrm{Al(OH)_3}$ 为 $0.010\ \mathrm{mol}$，质量约为 $0.010 \times 78.0 = 0.78\ \mathrm{g}$。</p>
+<p><strong>解题要点</strong>：遇到两性物质，不能默认"碱加得越多，沉淀越多"。应先比较 $n(\mathrm{OH^-})/n(\mathrm{Al^{3+}})$ 的比值 $r$：</p>
+<li>$r \le 3$：沉淀量为 $n(\mathrm{OH^-})/3$；</li>
+<li>$3 < r < 4$：沉淀部分溶解，剩余量为 $4n(\mathrm{Al^{3+}}) - n(\mathrm{OH^-})$；</li>
+<li>$r \ge 4$：沉淀完全溶解。</li>
+<p><strong>思考</strong>：若要让 $\mathrm{Al^{3+}}$ 尽可能完全沉淀，应选用氨水还是 $\mathrm{NaOH}$？由于氨水是弱碱，过量时也几乎不能溶解 $\mathrm{Al(OH)_3}$，因此氨水更合适。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

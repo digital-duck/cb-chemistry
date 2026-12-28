@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ionic Solid | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ionic-solid">Ionic Solid</h2>
+<p><strong>离子固体</strong>（ionic solid）是由阳离子和阴离子按一定比例、在三维空间中周期性排列而成的晶体。晶体中没有独立的“分子”，每个离子都被多个异号离子包围，因此化学式（如 NaCl）表示的是离子的<strong>最简整数比</strong>。</p>
+<p>离子间的静电作用强弱可用库仑关系估计：</p>
+$$E \propto \frac{|q_+ q_-|}{r}$$
+<p>其中 $q$ 为离子电荷，$r$ 为相邻阴、阳离子的核间距。<strong>电荷越高、距离越小，吸引越强</strong>，熔点通常也越高。</p>
+<p>这一结构解释了离子固体的典型性质：</p>
+<li><strong>熔点高</strong>：熔化需要克服大量强静电吸引。</li>
+<li><strong>硬而脆</strong>：受力使离子层错位后，同号离子相对而互相排斥，晶体随即裂开。</li>
+<li><strong>导电性</strong>：固态时离子被固定在晶格位置，通常不导电；熔融或溶于水后，离子可以移动，因而导电。</li>
+<h3 id="例题-比较熔点">例题：比较熔点</h3>
+<p><strong>问题：</strong> 将 NaCl、NaF、MgO 按熔点从低到高排列。（离子半径/pm：Na⁺ 102，Mg²⁺ 72，F⁻ 133，Cl⁻ 181，O²⁻ 140）</p>
+<p><strong>解：</strong></p>
+<p>| 物质 | $\lvert q_+q_-\rvert$ | $r$/pm | $\lvert q_+q_-\rvert/r$ | |---|---|---|---| | NaCl | 1 | 283 | 0.0035 | | NaF | 1 | 235 | 0.0043 | | MgO | 4 | 212 | 0.0189 |</p>
+<p>预测顺序为 NaCl < NaF < MgO，与实测熔点（约 801 °C、993 °C、2852 °C）一致。注意：该比值只用于判断趋势，熔点并不与它成正比。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>应用一：鉴别固体类型。</strong> 某白色晶体熔点为 770 °C，固态不导电，水溶液导电。它属于哪类固体？</p>
+<p><strong>分析：</strong> 高熔点排除了典型的分子固体；固态不导电排除了金属；水溶液中出现可移动离子，说明它很可能是离子固体（例如 KCl）。解题时应综合多项证据，单凭“熔点高”无法区分离子固体与石英等共价网络固体。</p>
+<p><strong>应用二：由晶胞确定化学式。</strong> 某晶胞中，Ca²⁺ 位于 8 个顶点和 6 个面心，F⁻ 有 8 个且全部在晶胞内部。</p>
+<p><strong>分析：</strong> 顶点离子由 8 个晶胞共享，面心离子由 2 个晶胞共享：</p>
+$$N(\text{Ca}^{2+}) = 8\times\tfrac18 + 6\times\tfrac12 = 4,\qquad N(\text{F}^-) = 8$$
+<p>离子数之比为 $4:8 = 1:2$，化学式为 <strong>CaF₂</strong>。检验电荷：$(+2) + 2\times(-1) = 0$，符合电中性。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

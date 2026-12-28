@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="crystal-field-theory">Crystal Field Theory</h2>
-<p>When a transition-metal ion sits at the center of a complex, it is surrounded by ligands—molecules or ions like $\text{H}_2\text{O}$, $\text{NH}_3$, or $\text{Cl}^-$ that donate electron pairs to the metal. Crystal field theory (CFT) explains what happens to the metal's five $d$ orbitals when this electrostatic environment is imposed on them. In an isolated ion, all five $d$ orbitals have identical energy (they are "degenerate"). But ligands are not spread uniformly in space—they approach along specific directions, typically the $x$, $y$, and $z$ axes in an octahedral complex. Orbitals that point directly at the incoming ligands ($d_{x^2-y^2}$ and $d_{z^2}$) experience stronger electron-electron repulsion than orbitals that point between the ligands ($d_{xy}$, $d_{xz}$, $d_{yz}$). This splits the five orbitals into two energy groups: a higher-energy pair ($e_g$) and a lower-energy triplet ($t_{2g}$), separated by an energy gap called $\Delta_o$ (the octahedral splitting energy).</p>
-<p>Consider $[\text{Ti}(\text{H}_2\text{O})_6]^{3+}$, which has one $d$ electron. That electron occupies the lower $t_{2g}$ level rather than being spread evenly, because doing so lowers the ion's total energy. When light strikes the complex, the electron can absorb a photon and jump from $t_{2g}$ to $e_g$—and the energy of that photon equals $\Delta_o$. Because $\Delta_o$ falls in the visible range, the complex absorbs a specific color of light and appears colored (violet, in this case) as the complement of the absorbed wavelength.</p>
-<p>This model lets you predict and explain real chemical behavior. Given an ion's $d$-electron count and whether ligands are "strong-field" (like $\text{CN}^-$, which produces a large $\Delta_o$) or "weak-field" (like $\text{Cl}^-$, small $\Delta_o$), you can determine whether electrons pair up in the lower orbitals (low-spin) or spread out singly across both levels (high-spin) before pairing, following Hund's rule modified by $\Delta_o$. For a $d^6$ ion like $\text{Fe}^{2+}$, a strong-field ligand forces all six electrons into $t_{2g}$ (low-spin, diamagnetic or weakly paramagnetic), while a weak-field ligand keeps four electrons unpaired (high-spin, strongly paramagnetic). This directly predicts magnetic behavior and helps explain why hemoglobin's iron center changes properties when it binds oxygen versus when it doesn't.</p>
+<p><strong>Crystal field theory (CFT)</strong> treats the ligands around a transition-metal ion as negative point charges that repel the metal's $d$ electrons. Orbitals pointing toward the ligands rise in energy, while those pointing between them are lowered, so the five $d$ orbitals are no longer equal in energy.</p>
+<p>In an <strong>octahedral</strong> complex, ligands lie along the $x$, $y$, and $z$ axes. The $d_{x^2-y^2}$ and $d_{z^2}$ orbitals (the $e_g$ set) point directly at them and rise. The $d_{xy}$, $d_{xz}$, and $d_{yz}$ orbitals (the $t_{2g}$ set) drop. The gap is $\Delta_o$. <strong>Tetrahedral</strong> complexes show the reverse ordering with a smaller gap, $\Delta_t \approx \tfrac{4}{9}\Delta_o$.</p>
+<p>The size of $\Delta$ depends on the metal's charge (higher charge gives a larger gap) and on the ligand, ranked in the <strong>spectrochemical series</strong>:</p>
+$$\text{I}^- < \text{Br}^- < \text{Cl}^- < \text{F}^- < \text{H}_2\text{O} < \text{NH}_3 < \text{en} < \text{CN}^- < \text{CO}$$
+<p>Electrons fill the orbitals according to a competition between $\Delta$ and the pairing energy $P$. If $\Delta < P$, electrons spread out (<strong>high spin</strong>). If $\Delta > P$, they pair in the lower set (<strong>low spin</strong>).</p>
+<pre class="mermaid">flowchart TD
+    A["Free metal ion: five equal d orbitals"] --> B["Octahedral ligand field"]
+    B --> C["Upper e_g: two orbitals"]
+    B --> D["Lower t_2g: three orbitals"]
+    C -. "gap = Δo" .- D</pre>
+<p><em>Octahedral splitting of the metal d orbitals into two energy levels.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How many unpaired electrons are in $[\text{Fe(H}_2\text{O)}_6]^{2+}$ and $[\text{Fe(CN)}_6]^{4-}$?</strong></p>
+<li>Both contain Fe(II), which is $d^6$.</li>
+<li>Water is a relatively weak-field ligand, so $\Delta_o < P$: $t_{2g}^4 e_g^2$, giving <strong>4 unpaired electrons</strong> (paramagnetic).</li>
+<li>Cyanide is a strong-field ligand, so $\Delta_o > P$: $t_{2g}^6 e_g^0$, giving <strong>0 unpaired electrons</strong> (diamagnetic).</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A solution of $[\text{Ti(H}_2\text{O)}_6]^{3+}$ absorbs most strongly near 500 nm. Find $\Delta_o$ and predict the color.</strong></p>
+<p>Ti(III) is $d^1$, so absorbed light promotes one electron from $t_{2g}$ to $e_g$:</p>
+$$\Delta_o = \frac{hcN_A}{\lambda} = \frac{(6.626\times10^{-34})(3.00\times10^{8})(6.022\times10^{23})}{500\times10^{-9}} \approx 239\ \text{kJ/mol}$$
+<p>A 500 nm wavelength is blue-green light. The solution transmits the remaining red and violet light, so it appears <strong>red-violet</strong>.</p>
+<p><strong>Strategy for new problems:</strong> find the metal's oxidation state, count its $d$ electrons, identify the geometry and ligand strength, fill the orbitals, then read off magnetism or color. Remember that CFT ignores covalent bonding, so it cannot explain why neutral CO produces such a large splitting. Ligand field theory, which includes orbital overlap, addresses this.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

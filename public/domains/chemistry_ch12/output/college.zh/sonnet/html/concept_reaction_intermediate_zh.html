@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Intermediate | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="reaction-intermediate-反应中间体">Reaction Intermediate（反应中间体）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>反应中间体</strong>是在反应机理的某个基元步骤中<strong>生成</strong>、又在后续步骤中被<strong>消耗</strong>的物种。各步相加时它被抵消，因此不出现在总反应方程式中。</p>
+<p>判断时要区分三类易混淆的角色：</p>
+<p>| 角色 | 在机理中的表现 | 是否出现在总方程式 | |---|---|---| | 中间体 | <strong>先生成，后消耗</strong> | 否 | | 催化剂 | <strong>先消耗，后再生</strong> | 否 | | 过渡态 | 能量曲线的峰顶，寿命极短，无法分离 | 否 |</p>
+<p>中间体位于两个能垒之间的“能量谷”中。它可能非常活泼、寿命很短，但原则上可以被光谱等手段检测到。</p>
+<h3 id="例题">例题</h3>
+<p>臭氧分解的一种简化机理为：</p>
+$$\text{步骤1（快速平衡）：}\quad O_3 \rightleftharpoons O_2 + O$$
+$$\text{步骤2（慢）：}\quad O + O_3 \rightarrow 2O_2$$
+<p>两式相加，消去两边都有的 $O$，得到总反应：</p>
+$$2O_3 \rightarrow 3O_2$$
+<p>氧原子 $O$ 在步骤1中生成，在步骤2中消耗，所以它是<strong>中间体</strong>。</p>
+<h3 id="解题应用-消去速率方程中的中间体">解题应用：消去速率方程中的中间体</h3>
+<p>实验速率方程通常用反应物（有时还有产物或催化剂）的浓度表示，而不用难以测量的中间体浓度。</p>
+<p><strong>第一步</strong>：由慢步骤（决速步）写出速率：</p>
+$$\text{速率} = k_2[O][O_3]$$
+<p><strong>第二步</strong>：利用步骤1的快速平衡，令正、逆反应速率相等：</p>
+$$k_1[O_3] = k_{-1}[O_2][O] \quad\Rightarrow\quad [O] = \frac{k_1[O_3]}{k_{-1}[O_2]}$$
+<p><strong>第三步</strong>：代入消去 $[O]$：</p>
+$$\text{速率} = k\frac{[O_3]^2}{[O_2]}, \qquad k = \frac{k_1k_2}{k_{-1}}$$
+<p><strong>解读</strong>：$[O_3]$ 加倍，速率变为原来的4倍；$[O_2]$ 加倍，速率减半。产物 $O_2$ 会抑制反应，因为它使步骤1的平衡左移，降低了中间体浓度。</p>
+<pre class="mermaid">flowchart LR
+    A["反应物 O₃"] -->|"步骤1（快，可逆）"| B["中间体 O + O₂"]
+    B -->|"步骤2（慢），另需一个 O₃"| C["产物：共 3 个 O₂"]
+    B -->|"逆反应（快）"| A</pre>
+<p><em>图：氧原子作为中间体，在步骤1中生成，在步骤2中被消耗。</em></p>
+<p><strong>自测</strong>：某机理为 $H_2O_2 + I^- \rightarrow H_2O + IO^-$，接着 $H_2O_2 + IO^- \rightarrow H_2O + O_2 + I^-$。请找出中间体和催化剂。（答案：$IO^-$ 先生成后消耗，是中间体；$I^-$ 先消耗后再生，是催化剂。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

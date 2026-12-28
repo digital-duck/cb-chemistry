@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Decay | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="alpha-decay">Alpha Decay</h2>
+<p><strong>Definition.</strong> Alpha decay is radioactive decay in which an unstable nucleus emits an <strong>alpha particle</strong>, a tightly bound cluster of two protons and two neutrons identical to a helium-4 nucleus. The general equation is</p>
+$$^{A}_{Z}\text{X} \rightarrow \, ^{A-4}_{Z-2}\text{Y} + \, ^{4}_{2}\text{He}$$
+<p>The parent X becomes a daughter Y, a different element two places lower on the periodic table. Both mass number $A$ and atomic number $Z$ are conserved across the arrow.</p>
+<p>Alpha decay occurs mainly in heavy nuclei ($A > 200$). The strong nuclear force that holds nucleons together acts only over very short distances, while the electric repulsion between protons reaches across the whole nucleus. Emitting an alpha particle relieves some of that strain. The decay releases energy $Q$, because the products have less total mass than the parent. Most of this energy appears as kinetic energy of the alpha particle.</p>
+<p><strong>Worked example.</strong> Radium-226 $(Z = 88)$ undergoes alpha decay. Identify the daughter and find $Q$. Atomic masses are: Ra-226, 226.02541 u; Rn-222, 222.01758 u; He-4, 4.00260 u.</p>
+<p>The daughter has $A = 226 - 4 = 222$ and $Z = 88 - 2 = 86$, which is radon:</p>
+$$^{226}_{88}\text{Ra} \rightarrow \, ^{222}_{86}\text{Rn} + \, ^{4}_{2}\text{He}$$
+<p>The mass lost is</p>
+$$\Delta m = 226.02541 - (222.01758 + 4.00260) = 0.00523 \text{ u}$$
+<p>Since 1 u is equivalent to 931.5 MeV, $Q = (0.00523)(931.5) \approx 4.87$ MeV.</p>
+<p><strong>Problem-solving application.</strong> How fast does the alpha particle move relative to the recoiling radon, and how is the energy shared?</p>
+<p>If the parent is at rest, momentum conservation requires the two products to move in opposite directions with equal momentum magnitude $p$. Since $KE = p^2/2m$, kinetic energy divides in inverse proportion to mass, so the alpha particle is about $222/4 = 55.5$ times faster than the radon and receives</p>
+$$KE_\alpha = Q\left(\frac{222}{222 + 4}\right) = 4.87 \times 0.982 \approx 4.78 \text{ MeV}$$
+<p>The radon recoils with only about 0.09 MeV.</p>
+<p><strong>Try it.</strong> Radium-226 $(Z = 88)$ can become lead-214 $(Z = 82)$ through a chain of alpha decays. How many occur? Each one lowers $A$ by 4, so there are $(226 - 214)/4 = 3$ alpha decays. Check the result with atomic number: three decays lower $Z$ by $3 \times 2 = 6$, giving $88 - 6 = 82$, which is lead. The chain passes through radon-222 and polonium-218. Solving with $A$ and then checking $Z$ is a reliable strategy for decay-chain problems.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

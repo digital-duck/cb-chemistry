@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="nuclear-stability">Nuclear Stability</h2>
-<p>Every atomic nucleus is a tight cluster of protons and neutrons held together by the strong nuclear force, which acts over extremely short ranges but overwhelms the electrostatic repulsion between positively charged protons. Whether a nucleus is stable or radioactive depends on the balance between the number of protons ($Z$) and neutrons ($N$). Too few neutrons, and the protons' mutual repulsion tears the nucleus apart; too many neutrons, and the nucleus becomes unstable in a different way, decaying to restore balance. Stability is not about the total number of nucleons — it's about the ratio $N/Z$.</p>
-<p>For light elements (roughly $Z < 20$), stable nuclei have $N \approx Z$, a 1:1 ratio, because the strong force is short-range and doesn't need much neutron "padding" to overcome the relatively weak proton repulsion. As nuclei grow larger, the proton repulsion (which acts across the whole nucleus) accumulates faster than the strong force (which only acts between neighbors), so heavier stable nuclei need extra neutrons to dilute that repulsion — the stable ratio rises toward roughly $N/Z \approx 1.5$ for the heaviest elements. Plotting $N$ versus $Z$ for all known nuclei produces the "band of stability": a curved zone of stable isotopes, with unstable (radioactive) isotopes falling above or below it.</p>
-<p><strong>Worked example</strong>: Consider tin-120 ($Z=50$, $N=70$), a stable isotope, versus tin-100 ($Z=50$, $N=50$). The ratio $N/Z=1.4$ for Sn-120 sits inside the band of stability, while Sn-100's ratio of $1.0$ is too low for that mass region, so Sn-100 is radioactive — it decays in a way that converts a proton into a neutron, raising its $N/Z$ ratio toward the band.</p>
-<p><strong>Problem-solving application</strong>: Given an isotope's $Z$ and $N$, you can predict how it will decay without consulting a chart, using only the band of stability as your reference. If $N/Z$ is too high, the nucleus decays in a way that converts a neutron into a proton, lowering $N$ and raising $Z$ toward the band. If $N/Z$ is too low, it decays in the opposite direction, converting a proton into a neutron. Very heavy nuclei ($Z>82$) instead tend to shed a small cluster of nucleons at once, reducing overall size and repulsion. In every case, the underlying logic is the same: compare the isotope's position to the band of stability, then recognize that decay always moves it back toward that band.</p>
+<p><strong>Nuclear stability</strong> is a nucleus's resistance to spontaneous transformation, such as alpha decay, beta decay, or fission. A nucleus is unstable if it can change into products with less total mass, releasing the difference as energy, although the change may be very slow.</p>
+<p>Four clues help you judge stability:</p>
+<li><strong>Neutron-to-proton ratio ($N/Z$):</strong> Stable light nuclei have $N/Z \approx 1$. Heavier ones need extra neutrons (up to about 1.5) to offset proton–proton repulsion.</li>
+<li><strong>Even numbers:</strong> Nucleons pair up, so even–even nuclei are the most commonly stable. Very few odd–odd nuclei are.</li>
+<li><strong>Magic numbers:</strong> 2, 8, 20, 28, 50, 82, and 126 correspond to filled nuclear shells and give extra stability.</li>
+<li><strong>Binding energy per nucleon ($B/A$):</strong> This is the average energy per nucleon needed to take a nucleus completely apart. It peaks near iron and nickel, at about 8.8 MeV.</li>
+<p>These are guides. The deciding test is whether a lower-mass set of products is accessible.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Find $B/A$ for $^{4}\text{He}$, using atomic masses $^{1}\text{H} = 1.007825$ u, neutron $= 1.008665$ u, and $^{4}\text{He} = 4.002602$ u.</p>
+<p>The mass defect is</p>
+$$\Delta m = 2(1.007825) + 2(1.008665) - 4.002602 = 0.030378\ \text{u}$$
+<p>Since $1\ \text{u}$ is equivalent to $931.5$ MeV,</p>
+$$B = (0.030378)(931.5) = 28.30\ \text{MeV}, \qquad B/A = 7.07\ \text{MeV}$$
+<p>This is unusually high for such a light nucleus, as expected for a "doubly magic" one ($Z = 2$, $N = 2$).</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem 1:</strong> $^{8}\text{Be}$ (8.005305 u) is even–even with $N/Z = 1$. Is it stable?</p>
+<p>Compare it with two alpha particles:</p>
+$$8.005305 - 2(4.002602) = +0.000101\ \text{u} \approx 0.09\ \text{MeV}$$
+<p>$^{8}\text{Be}$ is heavier than its products, so it splits into two $^{4}\text{He}$ nuclei almost immediately. Favorable rules of thumb do not guarantee stability.</p>
+<p><strong>Problem 2:</strong> Predict how $^{14}\text{C}$ (14.003242 u) decays, given $^{14}\text{N} = 14.003074$ u.</p>
+<li>$^{14}\text{C}$ has $Z = 6$ and $N = 8$, so it is neutron-rich compared with stable carbon.</li>
+<li>Beta-minus decay converts a neutron into a proton: $^{14}_{6}\text{C} \rightarrow {}^{14}_{7}\text{N} + e^- + \bar{\nu}_e$.</li>
+<li>The energy released is $(14.003242 - 14.003074)(931.5) \approx 0.156$ MeV. It is positive, so the decay is allowed.</li>
+<p>Notice that the product, $^{14}\text{N}$, is odd–odd yet stable. Also, the small energy release does not by itself tell you the decay rate: the half-life of $^{14}\text{C}$, about 5,700 years, depends also on the quantum structure of both nuclei.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

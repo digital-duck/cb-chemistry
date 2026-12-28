@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polyprotic Acid | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="polyprotic-acid">Polyprotic Acid</h2>
+<p><strong>多元酸</strong>是每个分子能电离出不止一个质子（H⁺）的酸，例如 H₂SO₄、H₂CO₃（二元酸）和 H₃PO₄（三元酸）。它们分步电离，每一步有自己的电离常数。以磷酸为例（25 °C）：</p>
+$$\text{H}_3\text{PO}_4 \rightleftharpoons \text{H}^+ + \text{H}_2\text{PO}_4^-\qquad K_{a1}=7.5\times10^{-3}$$
+$$\text{H}_2\text{PO}_4^- \rightleftharpoons \text{H}^+ + \text{HPO}_4^{2-}\qquad K_{a2}=6.2\times10^{-8}$$
+$$\text{HPO}_4^{2-} \rightleftharpoons \text{H}^+ + \text{PO}_4^{3-}\qquad K_{a3}=4.8\times10^{-13}$$
+<p>总有 $K_{a1}>K_{a2}>K_{a3}$：从带负电荷越多的粒子上移走带正电的质子越困难。注意，硫酸是常见特例，其第一步完全电离，第二步只部分电离。</p>
+<h3 id="例题">例题</h3>
+<p><strong>求 0.100 mol/L H₃PO₄ 溶液的 pH。</strong></p>
+<p>由于 $K_{a1}\gg K_{a2}$，H⁺ 几乎全部来自第一步。设 $[\text{H}^+]=x$：</p>
+$$\frac{x^2}{0.100-x}=7.5\times10^{-3}$$
+<p>$x$ 相对于 0.100 不可忽略，需解二次方程，得 $x=0.0239$ mol/L，故 <strong>pH = 1.62</strong>。</p>
+<p>再看第二步：此时 $[\text{H}^+]\approx[\text{H}_2\text{PO}_4^-]$，两者在 $K_{a2}$ 表达式中约去，所以 $[\text{HPO}_4^{2-}]\approx K_{a2}=6.2\times10^{-8}$ mol/L。这个数值远小于 0.0239，说明忽略第二步是合理的。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 要配制 pH = 7.40 的缓冲液，应选哪一对磷酸盐？两者比例是多少？</p>
+<p><strong>思路：</strong> 缓冲对的 $\text{p}K_a$ 应尽量接近目标 pH。磷酸的三个 $\text{p}K_a$ 依次为 2.12、7.21、12.32，因此选第二步，即 NaH₂PO₄ 与 Na₂HPO₄。</p>
+<p>由 Henderson–Hasselbalch 方程：</p>
+$$7.40=7.21+\log\frac{[\text{HPO}_4^{2-}]}{[\text{H}_2\text{PO}_4^-]}$$
+$$\frac{[\text{HPO}_4^{2-}]}{[\text{H}_2\text{PO}_4^-]}=10^{0.19}\approx1.55$$
+<p>即 Na₂HPO₄ 与 NaH₂PO₄ 的物质的量之比约为 1.55 : 1。实际配制时，离子强度会使 pH 略有偏移，应再用 pH 计校准。</p>
+<p><strong>解题要诀：</strong> 计算纯酸溶液的 pH，通常先看 $K_{a1}$；设计缓冲液，则先找最接近目标 pH 的 $\text{p}K_a$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

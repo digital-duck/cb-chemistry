@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Molar Volume | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="标准摩尔体积">标准摩尔体积</h2>
+<p><strong>定义</strong>：标准摩尔体积是指在标准状况（STP）下，1 mol 理想气体所占的体积。本节的 STP 指 $0\,^\circ\text{C}$（273.15 K）和 1 atm（101.325 kPa）。由理想气体状态方程 $PV=nRT$ 可得：</p>
+$$V_m=\frac{V}{n}=\frac{RT}{P}=\frac{0.08206\times 273.15}{1}\approx 22.4\ \text{L/mol}$$
+<p>式中没有任何与气体种类有关的量，因此在相同温度和压强下，1 mol 的 $\text{H}_2$、$\text{O}_2$ 或 $\text{CO}_2$ 体积近似相等，尽管它们的质量差别很大。真实气体与 22.4 L/mol 略有偏差。</p>
+<p>使用时务必核对条件：IUPAC 现行的标准压强为 100 kPa，此时 $V_m\approx 22.7$ L/mol；而在 $25\,^\circ\text{C}$、1 atm 下，$V_m\approx 24.5$ L/mol。</p>
+<p><strong>解题桥梁</strong>：在 STP 下，$n=V/22.4$，气体体积、物质的量与质量可以相互换算：</p>
+<p>质量 ⇄ 物质的量 ⇄ 气体体积</p>
+<p><strong>例题</strong>：0.486 g 镁与足量盐酸反应，在 STP 下能生成多少升氢气？</p>
+$$\text{Mg}+2\text{HCl}\rightarrow \text{MgCl}_2+\text{H}_2\uparrow$$
+<li>求镁的物质的量：$n(\text{Mg})=0.486/24.3=0.0200$ mol</li>
+<li>按化学计量比（1∶1）：$n(\text{H}_2)=0.0200$ mol</li>
+<li>换算体积：$V=0.0200\times 22.4=0.448$ L</li>
+<p>注意：22.4 L/mol 只适用于气体，不能用来计算盐酸溶液或固体镁的体积。</p>
+<p><strong>应用：鉴别未知气体</strong></p>
+<p>某无色气体在 STP 下的密度为 1.96 g/L，它可能是 $\text{N}_2$、$\text{O}_2$ 还是 $\text{CO}_2$？</p>
+<p>密度是每升气体的质量，乘以每摩尔气体的体积，就得到摩尔质量：</p>
+$$M=\rho V_m=1.96\times 22.4\approx 43.9\ \text{g/mol}$$
+<p>三者的摩尔质量分别约为 28、32、44 g/mol，故该气体是 $\text{CO}_2$。不过，丙烷（$\text{C}_3\text{H}_8$）的摩尔质量也约为 44 g/mol，若候选范围更广，还需借助化学性质（如可燃性）加以区分。</p>
+<p><strong>自测</strong>：STP 下 5.60 L 氧气的质量是多少？（思路：先求得 0.250 mol，再乘以 32.0 g/mol，答案为 8.00 g。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

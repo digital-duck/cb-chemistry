@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Condensed Structural Formula | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="condensed-structural-formula">Condensed Structural Formula</h2>
+<p>A <strong>condensed structural formula</strong> is a shorthand for an organic molecule that shows which atoms are connected without drawing every bond line. Each carbon is written with the atoms attached to it, usually in chain order. For example, butane is $\mathrm{CH_3CH_2CH_2CH_3}$.</p>
+<p>To read or write one, follow these conventions:</p>
+<li><strong>Hydrogens</strong> follow the carbon that holds them.</li>
+<li><strong>Branches</strong> go in parentheses after the carbon they are attached to: $\mathrm{CH_3CH(CH_3)CH_3}$.</li>
+<li><strong>Repeated units</strong> in a chain can be collapsed: $\mathrm{CH_3(CH_2)_4CH_3}$ is hexane.</li>
+<li><strong>Multiple bonds</strong> are often shown explicitly ($\mathrm{CH_2{=}CH_2}$) or implied by functional groups such as $\mathrm{CHO}$ (aldehyde) and $\mathrm{COOH}$ (carboxylic acid).</li>
+<p>The key check is that neutral carbon forms <strong>four bonds</strong>. A molecular formula such as $\mathrm{C_4H_{10}O}$ gives only atom counts, but a condensed formula distinguishes between isomers that share those counts.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Expand $\mathrm{(CH_3)_2CHCH_2OH}$ and find its molecular formula.</strong></p>
+<li>The prefix $\mathrm{(CH_3)_2}$ means two methyl groups, both bonded to the next carbon.</li>
+<li>That $\mathrm{CH}$ carbon has one H, two methyl groups, and one bond to the following $\mathrm{CH_2}$, for a total of four bonds.</li>
+<li>The $\mathrm{CH_2}$ carbon has two H atoms and bonds to the $\mathrm{CH}$ carbon and to $\mathrm{OH}$.</li>
+<p>The molecule is 2-methylpropan-1-ol. Counting atoms gives 4 C, 10 H, and 1 O: $\mathrm{C_4H_{10}O}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A student writes $\mathrm{CH_3CH_2CHCH_3}$ for a neutral, stable compound. Is this valid? If not, suggest corrections.</p>
+<p><strong>Strategy:</strong> Count the bonds on each carbon from left to right.</p>
+<li>C1 ($\mathrm{CH_3}$): 3 H + 1 C = 4 bonds</li>
+<li>C2 ($\mathrm{CH_2}$): 2 H + 2 C = 4 bonds</li>
+<li>C3 ($\mathrm{CH}$): 1 H + 2 C = <strong>3 bonds</strong></li>
+<li>C4 ($\mathrm{CH_3}$): 3 H + 1 C = 4 bonds</li>
+<p>C3 is one bond short, so the formula is not valid as written. Possible fixes include:</p>
+<li>Adding H: $\mathrm{CH_3CH_2CH_2CH_3}$ (butane)</li>
+<li>Adding a hydroxyl group: $\mathrm{CH_3CH_2CH(OH)CH_3}$ (butan-2-ol)</li>
+<li>Adding a methyl branch: $\mathrm{CH_3CH_2CH(CH_3)CH_3}$ (2-methylbutane)</li>
+<p><strong>Try it:</strong> Write condensed formulas for all alkanes with molecular formula $\mathrm{C_5H_{12}}$. You should find exactly three: a straight chain, one with a single branch, and one with two branches on the same carbon. If you get more, check whether two of your formulas are the same molecule written from opposite ends.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

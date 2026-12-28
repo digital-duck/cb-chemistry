@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Covalent Network Solid | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="covalent-network-solid">Covalent Network Solid</h2>
+<p><strong>共价网络固体</strong>（又称原子晶体）是一类晶体：原子通过<strong>共价键</strong>在三维（或二维）方向上连续连接成网络，整块晶体可视为一个“巨型分子”，其中不存在独立的小分子。熔化或破坏它必须断裂大量强共价键，因此这类固体通常硬度极高、熔点很高，多数不溶于常见溶剂。</p>
+<p>典型例子：</p>
+<li><strong>金刚石</strong>：每个碳原子以 $sp^3$ 杂化与4个碳原子成键，形成四面体网络。</li>
+<li><strong>二氧化硅</strong>（$\mathrm{SiO_2}$，如石英）：每个 Si 连4个 O，每个 O 桥连2个 Si。化学式只表示原子个数比，并不代表一个分子。</li>
+<li><strong>石墨</strong>：层内每个碳原子与3个碳原子成键，层间仅靠较弱的色散力结合。因此石墨质软、可润滑，但熔点（升华温度）仍极高；层内的离域电子使它能导电。</li>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 金刚石的立方晶胞边长 $a = 357\ \mathrm{pm}$，每个晶胞含8个碳原子。求其密度。</p>
+<p><strong>解：</strong> 晶胞中碳的质量为</p>
+$$m=\frac{8\times 12.01\ \mathrm{g\,mol^{-1}}}{6.022\times10^{23}\ \mathrm{mol^{-1}}}=1.60\times10^{-22}\ \mathrm{g}$$
+<p>晶胞体积为</p>
+$$V=(3.57\times10^{-8}\ \mathrm{cm})^3=4.55\times10^{-23}\ \mathrm{cm^3}$$
+<p>所以密度</p>
+$$\rho=\frac{m}{V}\approx 3.51\ \mathrm{g\,cm^{-3}}$$
+<p>结果与实测值一致。</p>
+<h3 id="解题应用-根据性质判断晶体类型">解题应用：根据性质判断晶体类型</h3>
+<p><strong>问题：</strong> 三种固体的性质如下，请判断它们的类型。</p>
+<p>| 固体 | 熔点 | 固态导电性 | 熔融态导电性 | |---|---|---|---| | X | 801 °C | 否 | 是 | | Y | 约1700 °C | 否 | 否 | | Z | 80 °C | 否 | 否 |</p>
+<p><strong>分析步骤：</strong></p>
+<li><strong>看熔点。</strong> Z 熔点很低，说明熔化时只需克服较弱的分子间作用力，应为<strong>分子晶体</strong>（如萘）。</li>
+<li><strong>看熔融态导电性。</strong> X 熔化后能导电，说明出现了可自由移动的离子，应为<strong>离子晶体</strong>（如 NaCl）。</li>
+<li><strong>综合判断。</strong> Y 熔点很高，且固态和熔融态都不导电，符合<strong>共价网络固体</strong>（如 $\mathrm{SiO_2}$）。</li>
+<p><strong>易错提醒：</strong> $\mathrm{CO_2}$ 与 $\mathrm{SiO_2}$ 的化学式相似，结构却截然不同。干冰由独立的 $\mathrm{CO_2}$ 分子堆积而成，常压下在 $-78.5\ ^\circ\mathrm{C}$ 即升华；石英则是连续的 Si–O 共价网络。判断晶体类型应依据<strong>粒子间的连接方式</strong>，不能只看化学式。同理，“硬而熔点高”也不是绝对标准，石墨就是质软的共价网络固体。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

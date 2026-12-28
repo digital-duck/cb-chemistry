@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radioactive Decay Series | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="放射性衰变系">放射性衰变系</h2>
+<p><strong>放射性衰变系</strong>（又称衰变链）是指一个长寿命的母体核素经过一连串衰变，依次生成多个子体核素，直到形成稳定的终产物为止。链中主要有两种衰变：</p>
+<li><strong>α 衰变</strong>：放出 $^{4}_{2}\text{He}$，质量数 $A$ 减 4，原子序数 $Z$ 减 2。</li>
+<li><strong>β⁻ 衰变</strong>：一个中子转变为质子，$A$ 不变，$Z$ 加 1。</li>
+<p>γ 辐射只释放能量，不改变 $A$ 和 $Z$。由于 $A$ 每次只能变化 4 或 0，同一链中所有核素的 $A$ 除以 4 的余数相同，因此衰变系共有四类：</p>
+<p>| 类型 | 名称 | 母体 → 终产物 | |---|---|---| | $4n$ | 钍系 | $^{232}\text{Th} \to {}^{208}\text{Pb}$ | | $4n+1$ | 镎系 | $^{237}\text{Np} \to {}^{209}\text{Bi}$（半衰期极长，实际可视为稳定） | | $4n+2$ | 铀系 | $^{238}\text{U} \to {}^{206}\text{Pb}$ | | $4n+3$ | 锕系 | $^{235}\text{U} \to {}^{207}\text{Pb}$ |</p>
+<p>镎系母体的半衰期远短于地球年龄，原生的 $^{237}\text{Np}$ 几乎已衰变殆尽。</p>
+<h3 id="例题-计算衰变次数">例题：计算衰变次数</h3>
+<p><strong>问</strong>：$^{238}_{92}\text{U}$ 衰变为 $^{206}_{82}\text{Pb}$，共经历几次 α 衰变和 β⁻ 衰变？</p>
+<p><strong>解</strong>：先看质量数，因为只有 α 衰变能改变它：</p>
+$$n_\alpha = \frac{238-206}{4} = 8$$
+<p>再看原子序数：</p>
+$$92 - 2(8) + n_\beta = 82 \quad\Rightarrow\quad n_\beta = 6$$
+<p>即 <strong>8 次 α 衰变和 6 次 β⁻ 衰变</strong>。</p>
+<h3 id="解题应用-久期平衡">解题应用：久期平衡</h3>
+<p>若母体半衰期远长于所有子体，且样品长期封闭（子体不流失），各成员的活度会趋于相等，称为<strong>久期平衡</strong>：</p>
+$$\lambda_1 N_1 = \lambda_2 N_2, \qquad \lambda = \frac{\ln 2}{t_{1/2}}$$
+<p><strong>问</strong>：古老铀矿中，每 1 kg $^{238}\text{U}$ 伴生多少 $^{226}\text{Ra}$？（半衰期分别为 $4.47\times10^{9}$ 年和 $1600$ 年）</p>
+<p><strong>解</strong>：</p>
+<li>由活度相等得原子数之比：</li>
+$$\frac{N_{\text{Ra}}}{N_{\text{U}}} = \frac{1600}{4.47\times10^{9}} = 3.58\times10^{-7}$$
+<li>换算为质量：</li>
+$$m_{\text{Ra}} = 1000\ \text{g} \times 3.58\times10^{-7} \times \frac{226}{238} \approx 3.4\times10^{-4}\ \text{g}$$
+<p>即仅约 <strong>0.34 mg</strong>。这说明为什么居里夫妇必须处理数吨矿渣，才能分离出极少量的镭。</p>
+<p><strong>解题提示</strong>：先判断体系是否封闭、时间是否足够长，再使用平衡公式。例如，气态的 $^{222}\text{Rn}$ 容易从岩石裂隙中逸出，这会破坏其后续子体的平衡。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

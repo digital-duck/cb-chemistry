@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cell Notation | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cell-notation">Cell Notation</h2>
+<p><strong>电池符号</strong>（cell notation）是表示原电池组成的简写方式，不必画装置图就能说明哪里发生氧化、哪里发生还原。书写规则如下：</p>
+<li><strong>左负右正</strong>：阳极（负极，发生氧化）写在左边，阴极（正极，发生还原）写在右边。</li>
+<li><strong>单竖线 $|$</strong>：表示相界面，如固体电极与溶液之间。</li>
+<li><strong>双竖线 $||$</strong>：表示盐桥，分隔两个半电池。</li>
+<li><strong>逗号</strong>：分隔处于同一相的不同物种。</li>
+<li><strong>惰性电极</strong>：若半反应中没有可导电的固体金属，需加 Pt 或石墨。</li>
+<li>通常注明物态、浓度或气体分压。</li>
+<p>顺序可记为：阳极 → 阳极区溶液 $||$ 阴极区溶液 → 阴极。</p>
+<h3 id="例题">例题</h3>
+<p>写出锌铜电池的符号并求标准电动势。总反应为：</p>
+$$\mathrm{Zn(s) + Cu^{2+}(aq) \rightarrow Zn^{2+}(aq) + Cu(s)}$$
+<p><strong>解</strong>：Zn 失电子，为阳极；$\mathrm{Cu^{2+}}$ 得电子，在阴极反应。因此：</p>
+$$\mathrm{Zn(s)\,|\,Zn^{2+}(aq,\ 1.0\ M)\,||\,Cu^{2+}(aq,\ 1.0\ M)\,|\,Cu(s)}$$
+<p>已知标准还原电势 $E^\circ(\mathrm{Cu^{2+}/Cu}) = +0.34\ \mathrm{V}$，$E^\circ(\mathrm{Zn^{2+}/Zn}) = -0.76\ \mathrm{V}$，则</p>
+$$E^\circ_{\text{cell}} = E^\circ_{\text{阴极}} - E^\circ_{\text{阳极}} = 0.34 - (-0.76) = 1.10\ \mathrm{V}$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：某电池的符号为</p>
+$$\mathrm{Pt(s)\,|\,Sn^{2+}(aq),\ Sn^{4+}(aq)\,||\,Fe^{3+}(aq),\ Fe^{2+}(aq)\,|\,Pt(s)}$$
+<p>写出总反应，并判断标准状态下能否自发进行。已知 $E^\circ(\mathrm{Fe^{3+}/Fe^{2+}}) = +0.77\ \mathrm{V}$，$E^\circ(\mathrm{Sn^{4+}/Sn^{2+}}) = +0.15\ \mathrm{V}$。</p>
+<p><strong>第一步：读出半反应。</strong> 左侧为氧化，右侧为还原：</p>
+<li>阳极：$\mathrm{Sn^{2+} \rightarrow Sn^{4+} + 2e^-}$</li>
+<li>阴极：$\mathrm{Fe^{3+} + e^- \rightarrow Fe^{2+}}$</li>
+<p><strong>第二步：配平电子。</strong> 阴极反应乘以 2 后相加：</p>
+$$\mathrm{Sn^{2+} + 2Fe^{3+} \rightarrow Sn^{4+} + 2Fe^{2+}}$$
+<p><strong>第三步：计算电动势。</strong></p>
+$$E^\circ_{\text{cell}} = 0.77 - 0.15 = 0.62\ \mathrm{V} > 0$$
+<p>故反应在标准状态下<strong>自发</strong>进行。注意：半反应乘以系数时，$E^\circ$ <strong>不能</strong>跟着乘，因为电势是强度性质。</p>
+<p><strong>常见错误检查</strong>：若算出 $E^\circ_{\text{cell}} < 0$，说明按所写方向反应不自发；作为原电池，两极应左右对调。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,35 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="nuclear-reaction">Nuclear Reaction</h2>
-<p>A nuclear reaction is a process in which the nucleus of an atom is altered—by splitting, merging, or absorbing/emitting particles—resulting in a different nucleus, different isotope, or release of energy. This is distinct from a chemical reaction, where only electron configurations change while nuclei remain untouched. Because nuclear reactions involve the strong force binding protons and neutrons, they release or absorb energies roughly a million times greater than chemical bonds, governed by Einstein's mass-energy relation:</p>
-$$E = \Delta m \, c^2$$
-<p>where $\Delta m$ is the mass defect—the difference between the total mass of reactants and products—and $c$ is the speed of light. This equation is essential here because nuclear energy release cannot be understood without accounting for the tiny, measurable loss of mass converted directly into energy.</p>
-<p><strong>Worked example.</strong> Consider a fission reaction: a uranium-235 nucleus absorbs a neutron and splits into barium-141, krypton-92, and three neutrons:</p>
-$$^{235}_{92}\text{U} + {}^1_0\text{n} \rightarrow {}^{141}_{56}\text{Ba} + {}^{92}_{36}\text{Kr} + 3\,{}^1_0\text{n}$$
-<p>Suppose the total mass of reactants is $235.0439$ u and the total mass of products is $234.8362$ u. The mass defect is $\Delta m = 0.2077$ u. Converting to kilograms ($1\text{ u} = 1.6605 \times 10^{-27}$ kg) and applying $E = \Delta m c^2$ gives approximately $3.1 \times 10^{-11}$ J released per fission event—a value confirmed experimentally and used to design reactor cores.</p>
-<p><strong>Problem-solving application.</strong> Engineers use mass-defect calculations to compare fuel efficiency: given the atomic masses of reactants and products for two candidate fission or fusion reactions, you can compute $\Delta m$ for each and predict which releases more energy per gram of fuel. This same method extends to fusion (e.g., hydrogen isotopes combining into helium in stars or fusion reactors) and to radioactive decay, where you balance mass numbers and atomic numbers on both sides of the equation before computing energy release. Mastering this skill—balancing nuclear equations, then applying $E = \Delta m c^2$—is the foundation for solving real problems in reactor design, nuclear medicine dosing, and estimating stellar energy output.</p>
+<p>A <strong>nuclear reaction</strong> is a process that changes a nucleus's atomic number $Z$ (number of protons), mass number $A$ (protons plus neutrons), or energy state. Chemical reactions only rearrange electrons, so elements keep their identities. Nuclear reactions can turn one element into another and typically release or absorb about a million times more energy per event.</p>
+<p>In the notation $^{A}_{Z}\text{X}$, every nuclear equation must satisfy two bookkeeping rules:</p>
+<li><strong>Mass number is conserved:</strong> the sum of $A$ is the same on both sides.</li>
+<li><strong>Charge is conserved:</strong> the sum of $Z$ (counting an electron as $-1$ and a positron as $+1$) is the same on both sides.</li>
+<p>Common particles include the alpha particle $^{4}_{2}\text{He}$, beta particle $^{0}_{-1}e$, positron $^{0}_{+1}e$, neutron $^{1}_{0}n$, proton $^{1}_{1}\text{H}$, and gamma ray $^{0}_{0}\gamma$. Gamma emission changes only the energy state of a nucleus.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Uranium-238 undergoes alpha decay. What nucleus forms?</p>
+$$^{238}_{92}\text{U} \rightarrow {}^{A}_{Z}\text{X} + {}^{4}_{2}\text{He}$$
+<li>Mass number: $238 = A + 4$, so $A = 234$.</li>
+<li>Charge: $92 = Z + 2$, so $Z = 90$.</li>
+<p>Element 90 is thorium, so the product is $^{234}_{90}\text{Th}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1:</strong> In a fission reactor, a neutron strikes uranium-235, producing barium-141, krypton-92, and some neutrons:</p>
+$$^{1}_{0}n + {}^{235}_{92}\text{U} \rightarrow {}^{141}_{56}\text{Ba} + {}^{92}_{36}\text{Kr} + k\,{}^{1}_{0}n$$
+<p>How many neutrons are released?</p>
+<p><strong>Solve:</strong> Balance mass number:</p>
+$$1 + 235 = 141 + 92 + k \quad\Rightarrow\quad k = 3$$
+<p>Check charge: $0 + 92 = 56 + 36 + 0$. ✓</p>
+<p><strong>Problem 2:</strong> Through a series of alpha and beta decays, uranium-238 eventually becomes stable lead-206. How many of each decay occur?</p>
+$$^{238}_{92}\text{U} \rightarrow {}^{206}_{82}\text{Pb} + a\,{}^{4}_{2}\text{He} + b\,{}^{0}_{-1}e$$
+<p><strong>Solve:</strong> Start with mass number, because beta particles do not affect it:</p>
+$$238 = 206 + 4a \quad\Rightarrow\quad a = 8$$
+<p>Then balance charge:</p>
+$$92 = 82 + 2(8) - b \quad\Rightarrow\quad b = 6$$
+<p>The chain therefore involves eight alpha decays and six beta decays.</p>
+<p><strong>Interpret:</strong> The eight alpha decays alone would lower $Z$ from 92 to 76. Each beta decay raises $Z$ by one, bringing it back up to 82, the atomic number of lead.</p>
+<p><strong>Strategy for any problem:</strong> write $A$ and $Z$ for every particle, balance each separately, then use $Z$ to identify unknown elements.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

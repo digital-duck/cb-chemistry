@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Average Kinetic Energy | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="average-kinetic-energy">Average Kinetic Energy</h2>
+<p><strong>平均动能</strong>（这里指平均<strong>平动</strong>动能）是气体样品中分子因整体移动而具有的动能的平均值。它只由热力学温度决定：</p>
+$$\overline{E_k}=\frac{3}{2}RT\quad(\text{每摩尔}),\qquad \overline{\varepsilon_k}=\frac{3}{2}k_BT\quad(\text{每个分子})$$
+<p>其中 $R=8.314\ \mathrm{J\,mol^{-1}\,K^{-1}}$，$k_B=R/N_A=1.381\times10^{-23}\ \mathrm{J/K}$，$T$ 必须用开尔文。</p>
+<p>使用时要注意三点：</p>
+<li><strong>与气体种类无关</strong>：同一温度下，氦气和氮气的平均平动动能相同。</li>
+<li><strong>动能相同不等于速率相同</strong>：由 $\frac{1}{2}M v_{\text{rms}}^2=\frac{3}{2}RT$ 得 $v_{\text{rms}}=\sqrt{3RT/M}$（$M$ 的单位为 kg/mol），分子越轻，运动越快。</li>
+<li><strong>它是平均值</strong>：同一时刻各分子的速率有快有慢，服从麦克斯韦–玻尔兹曼分布。</li>
+<h3 id="例题">例题</h3>
+<p><strong>问题</strong>：求 $25\,^\circ\mathrm{C}$ 时 $\mathrm{N_2}$ 的摩尔平均平动动能和方均根速率。</p>
+<p><strong>解</strong>：先换算温度：$T=298\ \mathrm{K}$。</p>
+$$\overline{E_k}=\frac{3}{2}(8.314)(298)=3.72\times10^3\ \mathrm{J/mol}=3.72\ \mathrm{kJ/mol}$$
+<p>氮气 $M=0.02802\ \mathrm{kg/mol}$，因此</p>
+$$v_{\text{rms}}=\sqrt{\frac{3(8.314)(298)}{0.02802}}\approx 515\ \mathrm{m/s}$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>情境一</strong>：将气体从 $27\,^\circ\mathrm{C}$ 加热，使平均动能加倍，末温是多少？</p>
+<p>动能与开尔文温度成正比，所以 $T_2=2T_1=2\times300=600\ \mathrm{K}$，即 $327\,^\circ\mathrm{C}$。常见错误是直接把摄氏度加倍，得出 $54\,^\circ\mathrm{C}$。</p>
+<p><strong>情境二</strong>：同温下，He 与 $\mathrm{N_2}$ 哪个扩散得更快？</p>
+<p>两者平均动能相等，故</p>
+$$\frac{v_{\text{He}}}{v_{\mathrm{N_2}}}=\sqrt{\frac{M_{\mathrm{N_2}}}{M_{\text{He}}}}=\sqrt{\frac{28.02}{4.003}}\approx2.65$$
+<p>氦分子的方均根速率约为氮分子的 2.65 倍，因此扩散更快。</p>
+<p><strong>解题步骤</strong>：先把温度化为开尔文；再判断题目问的是“能量”还是“速率”。问能量时只看 $T$；问速率时还要考虑摩尔质量 $M$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weak Electrolyte | Chemistry Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="weak-electrolyte-弱电解质">Weak Electrolyte（弱电解质）</h2>
+<p><strong>定义</strong></p>
+<p>弱电解质是指溶于水后<strong>只有一部分电离</strong>的物质。溶液中大部分溶质仍以分子形式存在，只有少量变成离子，因此导电能力较弱。电离是可逆的，最终达到动态平衡。以醋酸为例：</p>
+$$\mathrm{CH_3COOH \rightleftharpoons CH_3COO^- + H^+}$$
+<p>常见弱电解质包括弱酸（如 $\mathrm{CH_3COOH}$、$\mathrm{HF}$）、弱碱（如 $\mathrm{NH_3\cdot H_2O}$）和水。注意，“弱”描述的是<strong>电离程度</strong>，而不是浓度或溶解度。</p>
+<p>电离程度用电离度 $\alpha$（已电离的量占起始总量的比例）表示，平衡位置用电离常数表示。对弱酸 $\mathrm{HA}$：</p>
+$$K_a=\frac{[\mathrm{H^+}][\mathrm{A^-}]}{[\mathrm{HA}]}$$
+<p><strong>例题</strong></p>
+<p>25 °C 时，求 $0.10\ \mathrm{mol/L}$ 醋酸的 $[\mathrm{H^+}]$、pH 和电离度（$K_a=1.8\times10^{-5}$）。</p>
+<p>设平衡时 $[\mathrm{H^+}]=x$，则 $[\mathrm{CH_3COO^-}]=x$，$[\mathrm{CH_3COOH}]=0.10-x$（忽略水的电离）。由于 $K_a$ 很小，可近似 $0.10-x\approx0.10$：</p>
+$$x\approx\sqrt{K_a c}=\sqrt{1.8\times10^{-6}}\approx1.3\times10^{-3}\ \mathrm{mol/L}$$
+<p>因此 $\mathrm{pH}\approx2.87$，$\alpha=x/c\approx1.3\%$。电离度远小于 $5\%$，说明近似合理。也就是说，约 99% 的醋酸仍是分子。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 将上述醋酸稀释到 $0.010\ \mathrm{mol/L}$，电离度和导电能力如何变化？</p>
+<p><strong>分析：</strong> 温度不变，$K_a$ 不变。</p>
+$$[\mathrm{H^+}]\approx\sqrt{1.8\times10^{-7}}\approx4.2\times10^{-4}\ \mathrm{mol/L},\quad \alpha\approx4.2\%$$
+<p>稀释使平衡向电离方向移动，$\alpha$ 增大；但体积增大了10倍，离子<strong>浓度</strong>反而下降，所以导电能力减弱。解题时务必区分“电离的比例”和“离子的浓度”。</p>
+<p><strong>拓展判断：</strong> 等浓度的盐酸与醋酸，盐酸导电更强，因为它几乎完全电离。但若两者体积和浓度都相同，它们能中和的 $\mathrm{NaOH}$ 一样多：随着 $\mathrm{H^+}$ 被消耗，醋酸会持续电离，直到反应完全。可见，导电性取决于<strong>此刻的离子浓度</strong>，中和能力取决于<strong>酸的总量</strong>。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

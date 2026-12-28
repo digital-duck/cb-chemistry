@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -34,20 +42,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <body>
 <div class="page">
   <main>
-    <h2 id="parent-daughter-nuclide">Parent Daughter Nuclide</h2>
-<p>When an unstable atomic nucleus undergoes radioactive decay, the original nucleus is called the <strong>parent nuclide</strong>, and the nucleus produced by the decay is called the <strong>daughter nuclide</strong>. Depending on the type of decay, the daughter differs from the parent in a predictable way: alpha decay reduces the mass number by 4 and the atomic number by 2; beta-minus decay leaves the mass number unchanged but increases the atomic number by 1 (a neutron converts to a proton); beta-plus decay and electron capture decrease the atomic number by 1.</p>
-<p><strong>Worked example.</strong> Uranium-238 decays by alpha emission:</p>
-$$
-{}^{238}_{92}\text{U} \rightarrow {}^{234}_{90}\text{Th} + {}^{4}_{2}\text{He}
-$$
-<p>Here U-238 is the parent, and Th-234 is the daughter. But Th-234 is itself unstable — it undergoes beta-minus decay:</p>
-$$
-{}^{234}_{90}\text{Th} \rightarrow {}^{234}_{91}\text{Pa} + {}^{0}_{-1}e
-$$
-<p>In this second step, Th-234 is the parent and Pa-234 is the daughter. This illustrates a key point: "parent" and "daughter" are relative labels tied to a specific decay step, not permanent identities. A nuclide can be a daughter in one reaction and a parent in the next. This sequence of transformations, continuing until a stable nuclide is reached, is called a decay chain — in this case it ends only at stable Pb-206.</p>
-<p><strong>Problem-solving application.</strong> Given a parent nuclide and the mode of decay, you should be able to identify the daughter by balancing mass number ($A$) and atomic number ($Z$) on both sides of the equation — this follows directly from conservation of nucleons and charge. For example, if Radon-222 undergoes alpha decay, the daughter must satisfy $A = 222-4 = 218$ and $Z = 86-2 = 84$, identifying it as Polonium-218. This bookkeeping skill is essential for predicting the products of any decay chain, calculating how activity shifts between parent and daughter over time (relevant in radiometric dating and nuclear medicine), and determining whether a given decay chain will pass through hazardous intermediate daughters, such as the radioactive gas radon in the uranium series.</p>
+    <h2 id="parent-and-daughter-nuclides">Parent and Daughter Nuclides</h2>
+<p>In radioactive decay, the unstable starting nucleus is the <strong>parent nuclide</strong>, and the nucleus it turns into is the <strong>daughter nuclide</strong>. This parent–daughter relationship links the two sides of a decay equation. The daughter may be stable, or it may be radioactive and act as the parent in a further decay.</p>
+<p>To identify a daughter, conserve both total mass number $A$ and total charge, using the decay modes you already know:</p>
+<p>| Decay mode | Emitted or absorbed | Change in $A$ | Change in $Z$ | |---|---|---|---| | Alpha | emits ${}^{4}_{2}\text{He}$ | $-4$ | $-2$ | | Beta minus | emits an electron and an antineutrino | $0$ | $+1$ | | Positron emission | emits a positron and a neutrino | $0$ | $-1$ | | Electron capture | absorbs an electron, emits a neutrino | $0$ | $-1$ | | Gamma | emits a photon | $0$ | $0$ |</p>
+<p>When the atomic number $Z$ changes, the daughter is a different element. In gamma decay, the nucleus only drops to a lower energy state.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Uranium-238 undergoes alpha decay. What is the daughter?</p>
+<p>The parent is ${}^{238}_{92}\text{U}$. Subtract 4 from $A$ and 2 from $Z$, giving $A = 234$ and $Z = 90$. Element 90 is thorium:</p>
+$${}^{238}_{92}\text{U} \rightarrow {}^{234}_{90}\text{Th} + {}^{4}_{2}\text{He}$$
+<p>The daughter, thorium-234, is itself radioactive. As a parent, it undergoes beta-minus decay to protactinium-234. Successive decays continue until reaching stable lead-206.</p>
+<h3 id="problem-solving-application-dating-a-mineral">Problem-Solving Application: Dating a Mineral</h3>
+<p>Because parents turn into daughters at a predictable rate, their ratio can act as a clock. Recall that the half-life is the time needed for half of the parent nuclei in a sample to decay.</p>
+<p><strong>Problem:</strong> A zircon crystal contains three lead-207 atoms for every uranium-235 atom. The half-life of uranium-235 is about 704 million years. How old is the crystal?</p>
+<p><strong>Step 1: Reconstruct the original amount.</strong> Assume the crystal started with no lead-207 and has neither gained nor lost uranium or lead. Also neglect the short-lived nuclides between uranium-235 and lead-207. Each lead atom then represents one decayed uranium atom, so for every 1 uranium atom left, there were originally $1 + 3 = 4$.</p>
+<p><strong>Step 2: Find the fraction of parent remaining.</strong> It is $\tfrac{1}{4}$.</p>
+<p><strong>Step 3: Count half-lives.</strong> Since $\tfrac{1}{4} = \left(\tfrac{1}{2}\right)^2$, two half-lives have passed.</p>
+<p><strong>Step 4: Calculate the age.</strong></p>
+$$t = 2 \times 704 \text{ million years} \approx 1.41 \text{ billion years}$$
+<p><strong>Check your assumptions:</strong> If some lead had escaped, the calculated age would be too young. If lead-207 had been present at the start, it would be too old.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

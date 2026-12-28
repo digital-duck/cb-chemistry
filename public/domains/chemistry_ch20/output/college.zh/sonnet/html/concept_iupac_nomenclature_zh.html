@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iupac Nomenclature | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="iupac-nomenclature">Iupac Nomenclature</h2>
+<p><strong>IUPAC 命名法</strong>是国际纯粹与应用化学联合会制定的系统命名规则，目标是让名称与结构一一对应：看到名称就能画出结构，反之亦然。名称通常由“位号 + 取代基 + 母体 + 后缀”组成。烷烃的命名步骤如下：</p>
+<li><strong>选主链</strong>：取最长的连续碳链作母体；若长度相同，取支链较多者。</li>
+<li><strong>编号</strong>：使取代基的位号组在第一个不同处尽可能小。</li>
+<li><strong>列取代基</strong>：按英文字母顺序排列；相同基团用“二、三”（di-、tri-）合并，这类数量前缀不参与排序。</li>
+<li><strong>组合名称</strong>：数字之间用逗号，数字与文字之间用连字符。</li>
+<p>含有羟基等主官能团时，主链必须包含与该官能团相连的碳，并优先让它获得最小位号。</p>
+<h3 id="例题">例题</h3>
+<p>命名 $\mathrm{CH_3CH(CH_2CH_3)CH_2CH(CH_3)CH_3}$。</p>
+<li><strong>选主链</strong>：括号里的乙基容易被误认作支链。从乙基末端起连续计数，最长链有 6 个碳，母体是己烷。</li>
+<li><strong>编号</strong>：从右端编号，两个甲基位于 2、4 位；从左端编号则为 3、5 位。应选前者。</li>
+<li><strong>命名</strong>：<strong>2,4-二甲基己烷</strong>（2,4-dimethylhexane）。</li>
+<p>若只看书写时的“横向”链，就会错误地命名为“2-乙基-4-甲基戊烷”。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1</strong>：命名 $\mathrm{CH_3CH_2CH(CH_3)CH_2CH(CH_2CH_3)CH_2CH_3}$。</p>
+<p>主链有 7 个碳（庚烷），从两端编号，取代基位号都是 3、5。此时让字母顺序靠前的 ethyl（乙基）取较小位号，得到 <strong>3-乙基-5-甲基庚烷</strong>（3-ethyl-5-methylheptane）。注意：这里按 IUPAC 英文字母顺序排列；一些中文教材按中文命名规则将较小的基团写在前面，答题时应看清要求。</p>
+<p><strong>问题 2</strong>：命名 $\mathrm{CH_3CH(OH)CH_2CH(CH_3)_2}$。</p>
+<p>主官能团是羟基，因此后缀为“醇”。主链含 5 个碳，从靠近羟基的一端编号，羟基在 2 位，甲基在 4 位，名称为 <strong>4-甲基戊-2-醇</strong>（4-methylpentan-2-ol）。</p>
+<p><strong>自查方法</strong>：根据你写出的名称反向画出结构，核对分子式和连接方式，再检查是否存在更长的碳链或更小的位号。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

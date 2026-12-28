@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sp3 Hybridization | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sp3-hybridization">Sp3 Hybridization</h2>
+<p><strong>sp³ 杂化</strong>是指同一原子的一个 $s$ 轨道与三个 $p$ 轨道混合，形成四个能量相等、形状相同的 <strong>sp³ 杂化轨道</strong>。每个杂化轨道含 25% 的 $s$ 成分和 75% 的 $p$ 成分。为使电子对之间的排斥最小，四个轨道指向正四面体的四个顶点，夹角约为 $109.5^\circ$。</p>
+<p>以碳为例，其基态价电子构型为 $2s^2 2p^2$，只有两个未成对电子。价键理论的解释是：一个 $2s$ 电子跃迁到空的 $2p$ 轨道，随后四个轨道杂化，得到四个各含一个电子的 sp³ 轨道。多形成两个键所释放的能量，足以补偿跃迁所需的能量。需要注意，杂化是解释分子几何的模型，而不是可以直接观察到的过程。</p>
+<p>判断方法是计算中心原子的<strong>价层电子域数</strong>：</p>
+$$\text{电子域数}=\sigma\text{键数}+\text{孤对电子数}$$
+<p>电子域数为 4 时，通常可判定为 sp³ 杂化。双键和三键都只含一个 $\sigma$ 键。</p>
+<h3 id="例题-甲烷-氨和水">例题：甲烷、氨和水</h3>
+<p><strong>问题：</strong> 判断 $\mathrm{CH_4}$、$\mathrm{NH_3}$、$\mathrm{H_2O}$ 中心原子的杂化方式，并比较键角。</p>
+<p><strong>解：</strong></p>
+<p>| 分子 | σ键 | 孤对电子 | 分子形状 | 键角 | |---|---|---|---|---| | $\mathrm{CH_4}$ | 4 | 0 | 正四面体 | $109.5^\circ$ | | $\mathrm{NH_3}$ | 3 | 1 | 三角锥形 | 约 $107^\circ$ | | $\mathrm{H_2O}$ | 2 | 2 | V 形 | 约 $104.5^\circ$ |</p>
+<p>三者的电子域数均为 4，中心原子都可视为 sp³ 杂化。孤对电子只受一个原子核吸引，占据空间较大，会压缩成键电子对之间的夹角，因此键角依次减小。</p>
+<h3 id="解题应用-分析乙醇">解题应用：分析乙醇</h3>
+<p><strong>问题：</strong> 乙醇 $\mathrm{CH_3CH_2OH}$ 中，两个碳原子和氧原子各是什么杂化？分子中的 C–C 键由哪些轨道重叠而成？</p>
+<p><strong>分析步骤：</strong></p>
+<li><strong>画出路易斯结构</strong>，不要遗漏氧上的孤对电子。</li>
+<li><strong>逐个原子计数：</strong> $\mathrm{CH_3}$ 中的碳有 4 个 σ 键；$\mathrm{CH_2}$ 中的碳也有 4 个 σ 键；氧有 2 个 σ 键和 2 对孤对电子。</li>
+<li><strong>得出结论：</strong> 三个原子的电子域数都是 4，均为 sp³ 杂化。</li>
+<li><strong>分析成键：</strong> C–C 键为 sp³–sp³ 重叠，C–O 键为 sp³–sp³ 重叠，C–H 键为 sp³–$1s$ 重叠，O–H 键为 sp³–$1s$ 重叠。</li>
+<li><strong>推断结构：</strong> 两个碳周围近似为四面体，C–O–H 部分呈弯曲形，所以乙醇的重原子骨架并非直线。</li>
+<p><strong>自测：</strong> 甲醛 $\mathrm{H_2C=O}$ 中的碳是否为 sp³ 杂化？（提示：它只有 3 个电子域，因此是 sp² 杂化。不能仅凭“碳形成四个键”就判定为 sp³。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

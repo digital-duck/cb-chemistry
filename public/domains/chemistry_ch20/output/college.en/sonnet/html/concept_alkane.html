@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="alkane">Alkane</h2>
-<p>An alkane is a hydrocarbon — a molecule made only of carbon and hydrogen atoms — in which every carbon-carbon bond is a single bond and every carbon atom forms as many bonds to hydrogen as its remaining valence allows. Because carbon has four bonds available and none are used for double or triple bonds or rings (in the simplest, acyclic case), alkanes are described as <em>saturated</em>: they hold the maximum possible number of hydrogen atoms for a given carbon skeleton. This structural rule produces a predictable formula, $C_nH_{2n+2}$, where $n$ is the number of carbon atoms. Methane ($CH_4$), ethane ($C_2H_6$), and propane ($C_3H_8$) are the first three members of this family, and each one fits the pattern exactly.</p>
-<p><strong>Worked example.</strong> Suppose you're told a hydrocarbon contains 8 carbon atoms and is a straight-chain alkane. How many hydrogen atoms does it have? Apply the formula directly: $H = 2(8) + 2 = 18$. So the molecule is $C_8H_{18}$ — octane, the compound most associated with gasoline. Notice that the formula alone tells you the hydrogen count without needing to draw the structure, because saturation removes any ambiguity about how the bonds are arranged along a single chain.</p>
-<p><strong>Problem-solving application.</strong> The formula becomes especially useful when comparing molecules or checking whether a proposed structure is even chemically valid. For instance, if a chemist proposes a molecule with the formula $C_6H_{16}$, you can immediately flag it as impossible: for $n=6$, the maximum hydrogen count is $2(6)+2 = 14$, not 16 — there's no way to add "extra" hydrogens beyond saturation. Conversely, if a compound has fewer hydrogens than $2n+2$, it must contain a ring or a double/triple bond somewhere, since something other than single C–H and C–C bonds is using up carbon's valence. This is exactly the reasoning organic chemists use to narrow down candidate structures from a molecular formula before doing any spectroscopy: count the carbons, compute $2n+2$, and compare it to the actual hydrogen count to detect rings or unsaturation.</p>
+<p>An <strong>alkane</strong> is a hydrocarbon (only C and H) in which every carbon–carbon bond is a single bond. It is called <em>saturated</em> because each carbon holds as many hydrogens as its bonding allows. Each carbon is $sp^3$-hybridized and forms four bonds pointing toward the corners of a tetrahedron, with bond angles near $109.5^\circ$. Noncyclic alkanes have the formula $\mathrm{C}_n\mathrm{H}_{2n+2}$, and each ring removes two hydrogens.</p>
+<p>The first four are methane, ethane, propane, and butane. Because C–C and C–H bonds are strong and nearly nonpolar, alkanes are relatively unreactive, insoluble in water, and held together only by London dispersion forces. Their main reactions are combustion and free-radical halogenation.</p>
+<p>From $n = 4$ onward, <strong>constitutional isomers</strong> appear: same formula, different connectivity. Rotation about single bonds, by contrast, produces only different <em>conformations</em> of the same molecule.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Draw and name all isomers of $\mathrm{C}_5\mathrm{H}_{12}$.</strong></p>
+<p>Work systematically by shortening the longest carbon chain.</p>
+<li>Five-carbon chain: $\mathrm{CH_3CH_2CH_2CH_2CH_3}$, <strong>pentane</strong>.</li>
+<li>Four-carbon chain with one methyl branch: $\mathrm{(CH_3)_2CHCH_2CH_3}$, <strong>2-methylbutane</strong>.</li>
+<li>Three-carbon chain with two methyl branches: $\mathrm{C(CH_3)_4}$, <strong>2,2-dimethylpropane</strong>.</li>
+<p>There are three isomers. "3-Methylbutane" is not a fourth: it is 2-methylbutane numbered from the wrong end.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> Complete combustion of 0.100 mol of an unknown noncyclic alkane produces 17.6 g of $\mathrm{CO_2}$. Identify its formula, then predict which of its isomers boils highest.</p>
+<p><strong>Step 1: Find the carbon count.</strong></p>
+$$\frac{17.6\ \text{g}}{44.0\ \text{g/mol}} = 0.400\ \text{mol CO}_2$$
+<p>Each mole of alkane therefore yields 4 mol $\mathrm{CO_2}$, so $n = 4$ and the formula is $\mathrm{C_4H_{10}}$.</p>
+<p><strong>Step 2: Check with a balanced equation.</strong></p>
+$$2\,\mathrm{C_4H_{10}} + 13\,\mathrm{O_2} \rightarrow 8\,\mathrm{CO_2} + 10\,\mathrm{H_2O}$$
+<p><strong>Step 3: Compare the isomers.</strong> The candidates are butane and 2-methylpropane. Butane's elongated shape gives more surface contact between neighboring molecules, so its dispersion forces are stronger. It boils at about $-0.5\ ^\circ\mathrm{C}$, compared with about $-12\ ^\circ\mathrm{C}$ for 2-methylpropane.</p>
+<p><strong>Strategy to remember:</strong> use stoichiometry to find the formula, enumerate connectivities to find the isomers, and use molecular shape and size to compare physical properties.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

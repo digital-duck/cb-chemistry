@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Law Of Multiple Proportions | Chemistry Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="law-of-multiple-proportions">Law Of Multiple Proportions</h2>
+<p><strong>倍比定律</strong>（law of multiple proportions）指出：当两种元素能形成两种或更多种化合物时，若固定其中一种元素的质量，则与之化合的另一种元素的质量之比为<strong>简单整数比</strong>。</p>
+<p>这一定律由道尔顿提出，是原子论的有力证据。原子以整个的形式参与化合，所以每个碳原子可以结合 1 个氧原子（CO）或 2 个氧原子（CO₂），但不会结合 1.37 个。因此，$12\ \text{g}$ 碳在两种化合物中分别结合 $16\ \text{g}$ 和 $32\ \text{g}$ 氧，质量比为 $1:2$。</p>
+<h3 id="例题">例题</h3>
+<p>铜有两种氧化物：甲含铜 $79.89\%$，乙含铜 $88.82\%$（质量分数）。验证它们符合倍比定律。</p>
+<p><strong>第一步：固定一种元素的质量。</strong> 取氧为 $1\ \text{g}$，计算与之结合的铜：</p>
+$$\text{甲：}\frac{79.89}{100-79.89}=3.973\ \text{g}$$
+$$\text{乙：}\frac{88.82}{100-88.82}=7.945\ \text{g}$$
+<p><strong>第二步：求比值。</strong></p>
+$$\frac{7.945}{3.973}\approx 2.00$$
+<p>与等量氧结合的铜，质量比（甲 : 乙）为 $1:2$，符合倍比定律。这与化学式 CuO 和 Cu₂O 一致。</p>
+<p>注意：不能直接比较百分数（$88.82/79.89\approx 1.11$），因为两种样品中氧的质量并不相同。</p>
+<h3 id="解题应用-推断未知化学式">解题应用：推断未知化学式</h3>
+<p><strong>问题：</strong> 两种氮氧化物中，每 $7.00\ \text{g}$ 氮分别结合 $4.00\ \text{g}$ 氧（化合物 A）和 $12.00\ \text{g}$ 氧（化合物 B）。已知 A 为 N₂O，求 B 的最简式。</p>
+<p><strong>分析：</strong> 氮的质量已经固定，可直接比较氧：</p>
+$$\frac{m_{\text{O}}(\text{B})}{m_{\text{O}}(\text{A})}=\frac{12.00}{4.00}=3$$
+<p>即氮原子数相同时，B 的氧原子数是 A 的 3 倍。A 中 N : O = 2 : 1，故 B 中 N : O = 2 : 3，最简式为 <strong>N₂O₃</strong>。</p>
+<p><strong>解题要点：</strong></p>
+<li>确认两种化合物由<strong>相同的两种元素</strong>组成。</li>
+<li>将其中一种元素换算为相同质量。</li>
+<li>比较另一种元素的质量，化为整数比。比值不一定是整数倍，例如 $1.5$ 应写作 $3:2$。</li>
+<li>仅凭质量比只能得到原子数的<strong>相对关系</strong>。要确定化学式，还需要一个已知化学式作参照，或利用相对原子质量计算。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

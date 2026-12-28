@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monodentate Ligand | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="monodentate-ligand">Monodentate Ligand</h2>
+<p>A <strong>monodentate ligand</strong> is a molecule or ion that attaches to a central metal atom or ion through exactly one donor atom, forming a single coordinate covalent bond. The donor atom supplies both electrons of the shared pair, so the ligand acts as a Lewis base and the metal as a Lewis acid. The name means "one-toothed."</p>
+<p>Common examples include $\mathrm{H_2O}$, $\mathrm{NH_3}$, $\mathrm{Cl^-}$, $\mathrm{CN^-}$, and $\mathrm{OH^-}$. A ligand may have several lone pairs, as $\mathrm{Cl^-}$ does, and still be monodentate. What counts is the number of atoms bonded to one metal center at the same time. Some ligands, such as $\mathrm{SCN^-}$, can bond through either of two atoms (S or N) but use only one at a time. These are called <strong>ambidentate</strong>, and they are still monodentate in any given bond.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Problem:</strong> For $\mathrm{[Co(NH_3)_5Cl]Cl_2}$, find the coordination number and the oxidation state of cobalt.</p>
+<p><strong>Solution:</strong></p>
+<li>Identify the ligands inside the brackets: five $\mathrm{NH_3}$ and one $\mathrm{Cl^-}$. All are monodentate.</li>
+<li>Because each contributes one bond, the coordination number is $5 + 1 = 6$, typically an octahedral arrangement.</li>
+<li>The two chloride ions outside the brackets give the complex ion a charge of $2+$.</li>
+<li>Let $x$ be cobalt's oxidation state. Ammonia is neutral and chloride is $-1$, so $x + 5(0) + (-1) = +2$, giving $x = +3$.</li>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Scenario:</strong> You dissolve 0.010 mol of $\mathrm{[Co(NH_3)_5Cl]Cl_2}$ in water and add excess $\mathrm{AgNO_3}$. How many moles of $\mathrm{AgCl}$ precipitate immediately?</p>
+<p><strong>Reasoning:</strong> Chloride bonded directly to cobalt is held in the <em>inner coordination sphere</em> and, in this complex, is released only slowly. The chlorides outside the brackets are free ions in solution and react at once:</p>
+$$\mathrm{Ag^+(aq) + Cl^-(aq) \rightarrow AgCl(s)}$$
+<p>Each formula unit releases two free chloride ions, so the yield is $2 \times 0.010 = 0.020$ mol of $\mathrm{AgCl}$, not 0.030 mol.</p>
+<p><strong>Strategy to reuse:</strong> First separate ligands (inside the brackets) from counter-ions (outside). Then count one bond for each monodentate ligand. If a complex contains a ligand such as ethylenediamine, which binds through two nitrogen atoms, counting ligands no longer gives the coordination number; you must count donor atoms.</p>
+<p><strong>Check yourself:</strong> What is the coordination number in $\mathrm{[Cu(NH_3)_4]^{2+}}$? Since there are four monodentate ligands, it is 4.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

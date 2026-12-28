@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Half Cell | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="half-cell">Half Cell</h2>
+<p><strong>半电池</strong>（half cell）是电化学电池的一个组成部分，包含同一种反应物的一对<strong>氧化还原共轭对</strong>（氧化态与还原态），氧化或还原反应就在这里发生。其半反应通常按还原方向书写：</p>
+$$\text{Ox} + n e^- \rightleftharpoons \text{Red}$$
+<p>典型的半电池由电极和电解质溶液组成。例如，锌片浸在含 $\text{Zn}^{2+}$ 的溶液中，记作 $\text{Zn}^{2+}/\text{Zn}$。如果共轭对的两种形态都不是可导电的固体（如 $\text{Fe}^{3+}/\text{Fe}^{2+}$），就需要插入铂或石墨等<strong>惰性电极</strong>来传递电子。</p>
+<p>单个半电池无法产生持续电流。必须将两个半电池用导线连接（传递电子），并用盐桥或多孔隔膜连通（传递离子）。发生氧化的一侧称为<strong>阳极</strong>，发生还原的一侧称为<strong>阴极</strong>。</p>
+<h3 id="例题">例题</h3>
+<p>将 $\text{Zn}^{2+}/\text{Zn}$（$E^\circ=-0.76\ \text{V}$）与 $\text{Cu}^{2+}/\text{Cu}$（$E^\circ=+0.34\ \text{V}$）两个半电池组成原电池。判断阳极和阴极，并求标准电动势。</p>
+<p><strong>解：</strong> 标准还原电势较高的一侧发生还原，所以铜半电池是阴极，锌半电池是阳极。</p>
+<li>阳极：$\text{Zn} \rightarrow \text{Zn}^{2+} + 2e^-$</li>
+<li>阴极：$\text{Cu}^{2+} + 2e^- \rightarrow \text{Cu}$</li>
+$$E^\circ_{\text{cell}} = E^\circ_{\text{阴}} - E^\circ_{\text{阳}} = 0.34 - (-0.76) = 1.10\ \text{V}$$
+<p>注意：公式中两项都代入<strong>还原电势</strong>，不要先改变阳极电势的符号再相减。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 在 298 K 下，若上述电池中 $[\text{Zn}^{2+}]=0.010\ \text{M}$，$[\text{Cu}^{2+}]=1.0\ \text{M}$，电动势是多少？</p>
+<p><strong>思路：</strong> 浓度偏离标准状态时，先用能斯特方程分别计算每个半电池的电势：</p>
+$$E = E^\circ - \frac{0.0592}{n}\log\frac{[\text{Red}]}{[\text{Ox}]}$$
+<p>纯固体不写入浓度项。对锌半电池：</p>
+$$E_{\text{Zn}} = -0.76 - \frac{0.0592}{2}\log\frac{1}{0.010} \approx -0.82\ \text{V}$$
+<p>铜半电池处于标准状态，$E_{\text{Cu}}=0.34\ \text{V}$。因此：</p>
+$$E_{\text{cell}} = 0.34 - (-0.82) = 1.16\ \text{V}$$
+<p><strong>检验：</strong> 降低产物 $\text{Zn}^{2+}$ 的浓度，会使总反应更倾向于正向进行，电动势应高于 1.10 V，与计算结果一致。</p>
+<p><strong>解题步骤小结：</strong> 写出两个半反应 → 计算各半电池的还原电势 → 电势高者为阴极 → 两者相减得电池电动势。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

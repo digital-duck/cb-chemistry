@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heating Cooling Curves | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="heating-cooling-curves">Heating Cooling Curves</h2>
+<p><strong>加热曲线</strong>描述物质持续吸热时温度随加入热量（或恒定功率下的加热时间）的变化；<strong>冷却曲线</strong>描述放热过程，走向正好相反。曲线由两类线段组成：</p>
+<li><strong>斜线段</strong>：只有一个相。热量使粒子平均动能增大，温度改变，用 $q = mc\Delta T$ 计算。斜率为 $1/(mc)$，比热容越大，线越平缓。</li>
+<li><strong>平台段</strong>：两相共存。热量用于克服分子间作用力（放热时则因作用力形成而释放），平均动能不变，所以温度恒定。用 $q = m\Delta H$ 计算，$\Delta H$ 为熔化焓或汽化焓。</li>
+<h3 id="例题">例题</h3>
+<p>将 10.0 g、$-20.0\,^\circ\text{C}$ 的冰加热成 $120.0\,^\circ\text{C}$ 的水蒸气（常压），需要多少热量？</p>
+<p>已知：$c_{冰}=2.09$、$c_{水}=4.18$、$c_{汽}=2.01\ \text{J/(g·°C)}$；$\Delta H_{熔}=334\ \text{J/g}$，$\Delta H_{汽}=2260\ \text{J/g}$。</p>
+<p>| 阶段 | 计算 | 热量/J | |---|---|---| | 冰升温 | $10.0\times2.09\times20.0$ | 418 | | 冰熔化 | $10.0\times334$ | 3340 | | 水升温 | $10.0\times4.18\times100.0$ | 4180 | | 水汽化 | $10.0\times2260$ | 22600 | | 水蒸气升温 | $10.0\times2.01\times20.0$ | 402 |</p>
+<p>总热量 $q \approx 3.09\times10^{4}\ \text{J} = 30.9\ \text{kJ}$。汽化约占 73%，因为液体变成气体时，分子间的吸引几乎要被完全克服。</p>
+<h3 id="解题应用-反求末态">解题应用：反求末态</h3>
+<p><strong>问题</strong>：向上述冰样品只提供 5.00 kJ 热量，末态是什么？</p>
+<p><strong>策略</strong>：按曲线顺序逐段“花掉”热量，直到不够完成下一段为止。</p>
+<li>冰升至 $0\,^\circ\text{C}$：剩余 $5000-418=4582\ \text{J}$。</li>
+<li>冰全部熔化：剩余 $4582-3340=1242\ \text{J}$。</li>
+<li>水升温（升到沸点需 4180 J，热量不够）：</li>
+$$\Delta T=\frac{1242}{10.0\times4.18}=29.7\,^\circ\text{C}$$
+<p><strong>答案</strong>：末态为约 $29.7\,^\circ\text{C}$ 的液态水。</p>
+<p><strong>检查要点</strong>：若热量在某个平台段用完，温度就是相变温度，熔化或汽化的质量为 $m_{相变}=q_{剩余}/\Delta H$。例如只提供 2.00 kJ 时，末态为 $0\,^\circ\text{C}$ 的冰水混合物，熔化的冰为 $(2000-418)/334\approx4.74\ \text{g}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

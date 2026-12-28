@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spectrochemical Series | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spectrochemical-series">Spectrochemical Series</h2>
+<p>The <strong>spectrochemical series</strong> ranks ligands by the size of the octahedral crystal field splitting, $\Delta_{oct}$, that they produce between a metal's lower $t_{2g}$ and upper $e_g$ d-orbitals. An abbreviated version is:</p>
+$$\text{I}^- < \text{Br}^- < \text{Cl}^- < \text{F}^- < \text{OH}^- < \text{H}_2\text{O} < \text{NH}_3 < \text{en} < \text{NO}_2^- < \text{CN}^- < \text{CO}$$
+<p>Here "en" is ethylenediamine, and $\text{NO}_2^-$ is bonded through nitrogen. Ligands on the left are <strong>weak-field</strong> (small $\Delta_{oct}$); those on the right are <strong>strong-field</strong> (large $\Delta_{oct}$).</p>
+<p>The order comes from experimental absorption spectra. Simple point-charge crystal field theory cannot explain it, since neutral CO splits the orbitals more than negatively charged halides do. Bonding explains the trend: π-donor ligands such as halides shrink $\Delta_{oct}$, while π-acceptor ligands such as CO and $\text{CN}^-$ enlarge it.</p>
+<p>The metal matters too: $\Delta_{oct}$ generally increases with higher oxidation state and from 3d to 4d to 5d metals.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Predict the number of unpaired electrons in $[\text{Fe(H}_2\text{O)}_6]^{2+}$ and $[\text{Fe(CN)}_6]^{4-}$.</strong></p>
+<li>Both contain $\text{Fe}^{2+}$, a $d^6$ ion.</li>
+<li>$\text{H}_2\text{O}$ is a relatively weak-field ligand here, so $\Delta_{oct}$ is smaller than the electron pairing energy, $P$. Electrons occupy $e_g$ before pairing further: $t_{2g}^4e_g^2$, with <strong>4 unpaired electrons</strong> (high spin).</li>
+<li>$\text{CN}^-$ is strong-field, so $\Delta_{oct} > P$. Electrons pair in the lower set: $t_{2g}^6e_g^0$, with <strong>0 unpaired electrons</strong> (low spin).</li>
+<p>The aqua complex is therefore paramagnetic, and the cyano complex is diamagnetic.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Three cobalt(III) complexes, $[\text{CoF}_6]^{3-}$, $[\text{Co(NH}_3)_6]^{3+}$, and $[\text{Co(CN)}_6]^{3-}$, have absorption bands at 310, 475, and 700 nm. Match each complex to its band.</strong></p>
+<p><em>Strategy:</em> The metal and oxidation state are the same, so only the ligands differ. The series gives $\text{F}^- < \text{NH}_3 < \text{CN}^-$. Since</p>
+$$E = \frac{hc}{\lambda}$$
+<p>a larger splitting means absorption at a <em>shorter</em> wavelength.</p>
+<p><em>Solution:</em></p>
+<p>| Complex | Absorbed $\lambda$ | Photon energy | |---|---|---| | $[\text{CoF}_6]^{3-}$ | 700 nm | 171 kJ/mol | | $[\text{Co(NH}_3)_6]^{3+}$ | 475 nm | 252 kJ/mol | | $[\text{Co(CN)}_6]^{3-}$ | 310 nm | 386 kJ/mol |</p>
+<p>These photon energies track $\Delta_{oct}$, although electron–electron repulsion keeps them from equaling it exactly.</p>
+<p><em>Check with color:</em> We see the light that is <em>not</em> absorbed. The ammine complex absorbs blue light and looks yellow-orange. The cyano complex absorbs mainly ultraviolet light, so it appears only pale yellow.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

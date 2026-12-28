@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dissociation Constant | Chemistry Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dissociation-constant">Dissociation Constant</h2>
+<p><strong>解离常数</strong>（$K_d$，也称不稳定常数 $K_{\text{不稳}}$）是配离子解离为中心金属离子和配体这一反应的平衡常数。对于</p>
+$$\mathrm{ML}_n \rightleftharpoons \mathrm{M} + n\,\mathrm{L}$$
+<p>（为简洁起见省略电荷），有</p>
+$$K_d=\frac{[\mathrm{M}][\mathrm{L}]^n}{[\mathrm{ML}_n]}=\frac{1}{K_f}$$
+<p>其中 $K_f$ 是生成常数（稳定常数）。$K_d$ 越小，配离子越难解离，也就越稳定。直接比较 $K_d$ 大小时，应限于配体数 $n$ 相同的配离子。这里的 $K_d$ 指总反应，等于各分步解离常数的乘积。</p>
+<h3 id="例题">例题</h3>
+<p>已知 $[\mathrm{Ag(NH_3)_2}]^+$ 的 $K_f=1.6\times10^7$。某溶液中该配离子浓度为 $0.10\ \mathrm{M}$，游离 $\mathrm{NH_3}$ 浓度为 $1.0\ \mathrm{M}$，求 $[\mathrm{Ag^+}]$。</p>
+<p><strong>第一步</strong>，求解离常数：</p>
+$$K_d=\frac{1}{1.6\times10^7}=6.3\times10^{-8}$$
+<p><strong>第二步</strong>，代入平衡表达式。注意 $\mathrm{NH_3}$ 的浓度要平方：</p>
+$$[\mathrm{Ag^+}]=\frac{K_d\,[\mathrm{Ag(NH_3)_2^+}]}{[\mathrm{NH_3}]^2}=\frac{(6.3\times10^{-8})(0.10)}{(1.0)^2}=6.3\times10^{-9}\ \mathrm{M}$$
+<p>解离出的 $\mathrm{Ag^+}$ 远小于 $0.10\ \mathrm{M}$，说明绝大部分银仍以配离子形式存在。</p>
+<h3 id="解题应用-会不会产生沉淀">解题应用：会不会产生沉淀？</h3>
+<p>向上述溶液中加入 $\mathrm{Cl^-}$，使 $[\mathrm{Cl^-}]=0.010\ \mathrm{M}$（忽略体积变化）。已知 $K_{sp}(\mathrm{AgCl})=1.8\times10^{-10}$。</p>
+<p><strong>思路</strong>：先由 $K_d$ 求游离 $\mathrm{Ag^+}$ 浓度，再比较离子积 $Q$ 与 $K_{sp}$。</p>
+$$Q=[\mathrm{Ag^+}][\mathrm{Cl^-}]=(6.3\times10^{-9})(0.010)=6.3\times10^{-11}<K_{sp}$$
+<p>因此<strong>不产生沉淀</strong>。</p>
+<p><strong>改变条件</strong>：若游离 $\mathrm{NH_3}$ 浓度只有 $0.10\ \mathrm{M}$，其他条件不变，则 $[\mathrm{Ag^+}]$ 增大到原来的 100 倍，即 $6.3\times10^{-7}\ \mathrm{M}$。此时 $Q=6.3\times10^{-9}>K_{sp}$，<strong>会析出 AgCl</strong>。</p>
+<p><strong>方法小结</strong>：处理“配位平衡与沉淀平衡共存”的问题时，关键是找出两个平衡共有的物种（此处为 $\mathrm{Ag^+}$）。用 $K_d$ 算出它的浓度，再用 $K_{sp}$ 作判断。增大配体浓度会抑制配离子解离，有利于难溶盐溶解；降低配体浓度（例如加酸，使 $\mathrm{NH_3}$ 转化为 $\mathrm{NH_4^+}$）则有利于沉淀重新析出。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch15: Equilibria of Other Reaction Classes (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

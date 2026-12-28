@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="hybridization">Hybridization</h2>
-<p>When two atoms form a bond, the electrons involved don't simply occupy the plain $s$ and $p$ orbitals you'd predict from an atom's electron configuration. Instead, atoms often mix, or "hybridize," their atomic orbitals into a new set of equivalent orbitals better suited for bonding. Hybridization explains why methane's four C–H bonds are identical in length and angle (109.5°), even though carbon's ground-state configuration ($2s^2 2p^2$) would naively suggest two unequal bond types from unequal orbitals.</p>
-<p>The rule is straightforward: the number of hybrid orbitals formed equals the number of atomic orbitals mixed, and that number is determined by counting the atom's electron domains (bonding groups plus lone pairs). One $s$ and three $p$ orbitals combine to form four $sp^3$ orbitals (tetrahedral, 109.5°); one $s$ and two $p$ orbitals form three $sp^2$ orbitals (trigonal planar, 120°); one $s$ and one $p$ orbital form two $sp$ orbitals (linear, 180°).</p>
-<p><strong>Worked example.</strong> Consider ethylene, $\text{C}_2\text{H}_4$. Each carbon has three electron domains: two C–H bonds and one C=C bond (a double bond counts as one domain). Three domains → $sp^2$ hybridization → trigonal planar geometry with 120° bond angles. The unhybridized $p$ orbital on each carbon, left perpendicular to the plane, overlaps sideways with its neighbor to form the $\pi$ bond of the double bond, while the $sp^2$ orbitals form the $\sigma$ framework. This is why ethylene is flat and rigid — rotation around the C=C bond would break the $\pi$ overlap.</p>
-<p><strong>Problem-solving application.</strong> Given a molecule's Lewis structure, you can predict hybridization and geometry in three steps: (1) draw the structure and count electron domains around the atom of interest, (2) match that count to a hybridization scheme (2→$sp$, 3→$sp^2$, 4→$sp^3$), and (3) assign geometry accordingly, remembering that lone pairs count as domains but aren't shown in the final molecular shape. Try this on $\text{XeF}_4$: xenon has six domains (4 bonds + 2 lone pairs), giving $sp^3d^2$ hybridization and octahedral electron geometry — but square planar molecular geometry once the two lone pairs are placed opposite each other to minimize repulsion.</p>
+<p><strong>Hybridization</strong> is the mathematical mixing of valence atomic orbitals on one atom to form an equal number of new <strong>hybrid orbitals</strong>, whose directions match the observed molecular shape. Carbon's $2s$ and $2p$ orbitals alone cannot explain why methane has four identical C–H bonds at $109.5^\circ$. Mixing one $s$ and three $p$ orbitals gives four equivalent $sp^3$ orbitals pointing to the corners of a tetrahedron.</p>
+<p>To assign hybridization, draw the Lewis structure and count the <strong>electron domains</strong> around the atom (its steric number):</p>
+$$\text{domains} = \sigma\text{ bonds} + \text{lone pairs}$$
+<p>A single, double, or triple bond each counts as <strong>one</strong> $\sigma$ bond.</p>
+<p>| Domains | Hybridization | Electron geometry | Ideal angle | Unhybridized $p$ orbitals | |---|---|---|---|---| | 2 | $sp$ | linear | $180^\circ$ | 2 | | 3 | $sp^2$ | trigonal planar | $120^\circ$ | 1 | | 4 | $sp^3$ | tetrahedral | $109.5^\circ$ | 0 |</p>
+<p>Leftover $p$ orbitals overlap side by side to form $\pi$ bonds.</p>
+<h3 id="worked-example-formaldehyde-mathrm-h_2co">Worked example: formaldehyde, $\mathrm{H_2CO}$</h3>
+<li><strong>Lewis structure:</strong> Carbon has two C–H single bonds and one C=O double bond.</li>
+<li><strong>Count domains:</strong> Carbon has three $\sigma$ bonds and no lone pairs, giving 3 domains.</li>
+<li><strong>Assign:</strong> Carbon is $sp^2$, so the molecule is trigonal planar with angles near $120^\circ$.</li>
+<li><strong>Describe the bonds:</strong> The three $sp^2$ orbitals form $\sigma$ bonds. Carbon's remaining $p$ orbital overlaps with one on oxygen to form the $\pi$ bond.</li>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> In acetonitrile, $\mathrm{CH_3{-}C{\equiv}N}$, find the hybridization of each C and N, and count the $\sigma$ and $\pi$ bonds.</p>
+<p><strong>Strategy:</strong> Analyze one atom at a time, since a molecule can contain several hybridization types.</p>
+<li><strong>Methyl carbon:</strong> 4 $\sigma$ bonds, so $sp^3$ (about $109.5^\circ$).</li>
+<li><strong>Nitrile carbon:</strong> 2 $\sigma$ bonds, so $sp$ (the C–C–N unit is linear).</li>
+<li><strong>Nitrogen:</strong> 1 $\sigma$ bond + 1 lone pair, so $sp$.</li>
+<p><strong>Bond count:</strong> There are three C–H, one C–C, and one C–N $\sigma$ bonds, for <strong>5 $\sigma$ bonds</strong>. The triple bond contributes <strong>2 $\pi$ bonds</strong>.</p>
+<p><strong>Check for traps:</strong> Lone pairs count as domains, so the oxygen in water is $sp^3$ even though water is bent. However, a lone pair next to a double bond may occupy a $p$ orbital so it can delocalize. This is why amide nitrogen is usually planar and described as $sp^2$. Remember that hybridization is a model used to explain geometry, not a physical step that atoms undergo before bonding.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

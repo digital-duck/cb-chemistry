@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saturated Solution | Chemistry Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="saturated-solution">Saturated Solution</h2>
+<p><strong>定义</strong>：在一定温度（气体溶质还需指定压强）下，当溶液中溶质的浓度等于其溶解度时，该溶液称为<strong>饱和溶液</strong>。若体系中有未溶解的固体，则固体与溶液处于<strong>动态平衡</strong>：</p>
+$$\text{溶质（固）} \rightleftharpoons \text{溶质（溶液中）}$$
+<p>此时溶解和结晶仍在进行，只是两者速率相等，所以浓度保持不变。</p>
+<p>需要注意两点：</p>
+<li>“饱和”不等于“浓”。例如 AgCl 的饱和溶液其实极稀。</li>
+<li>饱和溶液不一定要有剩余固体，恰好溶解到极限的溶液也是饱和的。</li>
+<p>浓度低于溶解度的是<strong>不饱和溶液</strong>；暂时高于溶解度的是<strong>过饱和溶液</strong>，它不稳定，加入晶种后会析出晶体。</p>
+<p><strong>例题</strong>：20 °C 时，NaCl 的溶解度为 36.0 g/100 g 水。向 50 g 水中加入 20 g NaCl，充分搅拌后所得溶液是否饱和？</p>
+<li>50 g 水最多能溶解 $36.0 \times \dfrac{50}{100} = 18.0\ \text{g}$。</li>
+<li>因为 $20 > 18.0$，所以溶液饱和，剩余固体 $2.0\ \text{g}$。</li>
+<li>溶液质量为 $50 + 18.0 = 68.0\ \text{g}$，未溶固体不计入。</li>
+<li>溶质质量分数为 $\dfrac{18.0}{68.0} \times 100\% \approx 26.5\%$。</li>
+<p><strong>解题应用：降温结晶</strong></p>
+<p>KNO₃ 的溶解度在 60 °C 时约为 110 g/100 g 水，在 20 °C 时约为 31.6 g/100 g 水。现将 60 °C 的 KNO₃ 饱和溶液 105 g 冷却到 20 °C，能析出多少晶体？</p>
+<p><strong>思路</strong>：降温前后水的质量不变，因此应先求水量，再比较溶解能力。</p>
+<li>60 °C 时，每 210 g 饱和溶液含 100 g 水和 110 g KNO₃。因此 105 g 溶液含水 50 g、KNO₃ 55 g。</li>
+<li>20 °C 时，50 g 水最多溶解 $15.8\ \text{g}$。</li>
+<li>析出晶体的质量为 $55 - 15.8 = 39.2\ \text{g}$。</li>
+<p><strong>检验</strong>：剩下的溶液仍与晶体共存，所以它是 20 °C 下的饱和溶液。</p>
+<p><strong>易错提醒</strong>：溶解度的基准是“100 g <strong>溶剂</strong>”，而不是 100 g 溶液。解题时应先确认温度，再分清溶剂、溶质和溶液的质量。</p>
+<p><strong>自测</strong>：在例题的体系中至少再加多少水，才能使 NaCl 全部溶解？（提示：$20 \times \dfrac{100}{36.0} - 50 \approx 5.6\ \text{g}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

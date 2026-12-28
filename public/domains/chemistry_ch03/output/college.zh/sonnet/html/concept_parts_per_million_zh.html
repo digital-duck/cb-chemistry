@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parts Per Million | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="parts-per-million">Parts Per Million</h2>
+<p><strong>百万分率</strong>（parts per million，简称 ppm）用于表示痕量溶质的浓度，定义为溶质质量与<strong>溶液</strong>总质量之比乘以 $10^6$：</p>
+$$\text{ppm}=\frac{m_{\text{溶质}}}{m_{\text{溶液}}}\times 10^6$$
+<p>两个质量必须使用相同单位。1 ppm 表示每 $10^6$ g 溶液中含 1 g 溶质，也就是每千克溶液中含 1 mg 溶质。稀水溶液的密度约为 $1.00\ \text{g/mL}$，因此常用近似 $1\ \text{ppm}\approx 1\ \text{mg/L}$。浓度更低时可用十亿分率（ppb），$1\ \text{ppm}=1000\ \text{ppb}$。注意，气体中的 ppm（如大气 CO₂ 浓度）通常指体积比或摩尔比，而不是质量比。</p>
+<h3 id="例题">例题</h3>
+<p>500 g 自来水样品中检出 0.015 mg 铅，铅浓度是多少？是否超过中国饮用水标准限值（0.01 mg/L）？</p>
+<p>先统一单位：$0.015\ \text{mg}=1.5\times10^{-5}\ \text{g}$，于是</p>
+$$\text{ppm}=\frac{1.5\times10^{-5}\ \text{g}}{500\ \text{g}}\times10^6=0.030\ \text{ppm}$$
+<p>即 30 ppb。按稀溶液近似，它相当于 0.030 mg/L，是限值的 3 倍，因此<strong>超标</strong>。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>某废水含 $\text{Cu}^{2+}$ 8.0 ppm。（1）求其物质的量浓度；（2）若要将 2.0 L 该废水稀释到 0.50 ppm，最终体积应为多少？</p>
+<p><strong>思路：</strong> ppm 是质量比，要得到 mol/L，应先换算为 mg/L，再除以摩尔质量。</p>
+<p>（1）$8.0\ \text{ppm}\approx 8.0\times10^{-3}\ \text{g/L}$，故</p>
+$$c=\frac{8.0\times10^{-3}\ \text{g/L}}{63.55\ \text{g/mol}}\approx1.3\times10^{-4}\ \text{mol/L}$$
+<p>（2）稀释前后溶质质量不变，且两种溶液密度近似相同，可用 $c_1V_1=c_2V_2$：</p>
+$$V_2=\frac{8.0\times 2.0}{0.50}=32\ \text{L}$$
+<p>即约需加水 30 L。但稀释并没有减少铜的总量（仍为 16 mg），所以实际废水处理应采用沉淀、离子交换等方法去除污染物。</p>
+<p><strong>自测：</strong> 250 g 溶液含 1.0 mg 氟离子，浓度是多少 ppm？（答案：4.0 ppm）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

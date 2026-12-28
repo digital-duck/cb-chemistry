@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ionic Crystal Structure | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ionic-crystal-structure-离子晶体结构">Ionic Crystal Structure（离子晶体结构）</h2>
+<p><strong>定义</strong></p>
+<p>离子晶体常可用这样的模型描述：半径较大的阴离子作最密堆积（立方 ccp 或六方 hcp），较小的阳离子填入其间的空隙。若有 $N$ 个阴离子，就有 $N$ 个八面体空隙（配位数 6）和 $2N$ 个四面体空隙（配位数 4）。</p>
+<p>阳离子占哪种空隙，可用半径比 $r_+/r_-$ 预测：</p>
+<p>| $r_+/r_-$ | 空隙类型 | 配位数 | |---|---|---| | 0.225–0.414 | 四面体 | 4 | | 0.414–0.732 | 八面体 | 6 | | ≥0.732 | 立方体（阴离子改为简单立方排列） | 8 |</p>
+<p>占据空隙的比例则由电荷平衡决定。半径比规则只是经验近似，因为离子并非理想硬球，化学键也常带共价成分。</p>
+<p><strong>例题：NaCl</strong></p>
+<p>已知 $r(\text{Na}^+)=102$ pm，$r(\text{Cl}^-)=181$ pm，求结构与密度。</p>
+<li>$r_+/r_- = 102/181 = 0.564$，Na⁺ 应占八面体空隙。</li>
+<li>Cl⁻ 作立方最密堆积，每个晶胞含 4 个 Cl⁻、4 个八面体空隙。化学式为 1:1，故空隙全部填满。</li>
+<li>沿晶胞棱方向，阴阳离子相接触：</li>
+$$a = 2(r_+ + r_-) = 566\ \text{pm}$$
+<li>密度：</li>
+$$\rho=\frac{ZM}{N_A a^3}=\frac{4\times 58.44}{(6.022\times10^{23})(5.66\times10^{-8})^3}\approx 2.14\ \text{g/cm}^3$$
+<p>结果与实验值 $2.17\ \text{g/cm}^3$ 很接近。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题 1：</strong> ZnS 中 $r(\text{Zn}^{2+})=60$ pm，$r(\text{S}^{2-})=184$ pm。若 S²⁻ 作立方最密堆积，Zn²⁺ 如何分布？</p>
+<p>半径比为 $0.33$，应占四面体空隙。每个晶胞有 4 个 S²⁻ 和 8 个四面体空隙，而电荷平衡要求 4 个 Zn²⁺，所以<strong>只填一半</strong>。这就是闪锌矿结构。</p>
+<p><strong>问题 2：</strong> 某氧化物中 O²⁻ 作立方最密堆积，A 离子占 1/8 的四面体空隙，B 离子占 1/2 的八面体空隙。求化学式。</p>
+<p>以 4 个 O²⁻ 为基准：A 有 $8\times\frac18=1$ 个，B 有 $4\times\frac12=2$ 个，化学式为 <strong>AB₂O₄</strong>（尖晶石型，如 MgAl₂O₄）。</p>
+<p><strong>解题思路：</strong> 先数阴离子，再算空隙数；用半径比判断空隙类型，用化学式或电荷平衡确定填充比例。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

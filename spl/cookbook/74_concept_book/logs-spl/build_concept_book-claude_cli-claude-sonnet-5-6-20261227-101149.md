@@ -1,0 +1,233 @@
+# SPL Run: build_concept_book
+
+- **Adapter:** claude_cli
+- **Model:** claude-sonnet-5-6
+- **Tokens:** 3046 in / 2010 out
+- **Latency:** 55981ms
+- **Timestamp:** 2026-12-27 10:11:49
+
+## Output
+
+```output
+
+
+---
+
+## Electron Configuration
+
+An **electron configuration** describes how an atom's electrons are distributed among its orbitals. In subshell notation such as $2p^4$, the number $2$ is the energy level (shell), the letter $p$ is the subshell type, and the superscript $4$ is the number of electrons in that subshell. The $s$, $p$, $d$ and $f$ subshells hold at most 2, 6, 10 and 14 electrons.
+
+Three rules determine the lowest-energy (ground-state) arrangement:
+
+- **Aufbau principle:** fill lower-energy subshells first, in the order $1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, \ldots$
+- **Pauli exclusion principle:** an orbital holds at most two electrons, with opposite spins.
+- **Hund's rule:** within a subshell, electrons occupy separate orbitals with parallel spins before pairing.
+
+### Worked Example: Iron
+
+A neutral iron atom ($Z = 26$) has 26 electrons. Filling in order gives:
+
+$$1s^2\,2s^2\,2p^6\,3s^2\,3p^6\,4s^2\,3d^6$$
+
+The first 18 electrons match argon, so the shorthand is $[\text{Ar}]\,3d^6\,4s^2$.
+
+To count unpaired electrons, place the six $3d$ electrons into five orbitals. The first five go in singly, and the sixth pairs with one of them. Iron therefore has **4 unpaired electrons** and is attracted to a magnetic field (paramagnetic).
+
+### Problem-Solving Application: Ions
+
+**Problem:** Which ion has more unpaired electrons, $\text{Fe}^{2+}$ or $\text{Fe}^{3+}$?
+
+**Strategy:** Write the neutral atom first, then remove electrons from the highest shell number first. For transition metals, $4s$ electrons leave **before** $3d$ electrons, even though $4s$ filled first.
+
+1. Neutral Fe: $[\text{Ar}]\,3d^6\,4s^2$
+2. $\text{Fe}^{2+}$: remove both $4s$ electrons, giving $[\text{Ar}]\,3d^6$, with 4 unpaired electrons.
+3. $\text{Fe}^{3+}$: remove one more from $3d$, giving $[\text{Ar}]\,3d^5$, with 5 unpaired electrons.
+
+**Answer:** $\text{Fe}^{3+}$ has more. Its half-filled $3d$ subshell also helps explain why $\text{Fe}^{2+}$ is readily oxidized to $\text{Fe}^{3+}$.
+
+**Watch for exceptions.** Chromium is $[\text{Ar}]\,3d^5\,4s^1$ and copper is $[\text{Ar}]\,3d^{10}\,4s^1$. Half-filled and filled $d$ subshells provide extra stability when $3d$ and $4s$ energies are close.
+
+**Check your work:** the superscripts, plus any noble-gas core, must add up to $Z$ minus the ion's charge. For $\text{Fe}^{3+}$, $18 + 5 = 23 = 26 - 3$.
+
+---
+
+## Oxidation State
+
+**Definition.** The **oxidation state** (or oxidation number) of an atom is the charge it *would* have if every bond to a different element were completely ionic, with the shared electrons assigned to the more electronegative atom. It is a bookkeeping tool, not necessarily a real charge. It tracks where electrons go in a reaction: an increase in oxidation state is **oxidation** (loss of electrons), and a decrease is **reduction** (gain).
+
+Apply these rules, giving earlier ones priority when two conflict:
+
+1. An atom in a pure element (such as $\text{Fe}$ or $\text{O}_2$) is $0$.
+2. The oxidation states sum to the overall charge of the species.
+3. In compounds, Group 1 metals are $+1$, Group 2 metals are $+2$, and fluorine is $-1$.
+4. Hydrogen is usually $+1$ (but $-1$ in metal hydrides).
+5. Oxygen is usually $-2$ (but $-1$ in peroxides).
+
+**Worked example.** Find the oxidation state of Cr in the dichromate ion, $\text{Cr}_2\text{O}_7^{2-}$.
+
+Let each Cr be $x$. Each oxygen is $-2$, and the total must equal the ion's charge:
+
+$$2x + 7(-2) = -2 \quad\Rightarrow\quad x = +6$$
+
+**Problem-solving application.** In acidic solution, dichromate reacts with iron(II):
+
+$$\text{Cr}_2\text{O}_7^{2-} + \text{Fe}^{2+} + \text{H}^+ \rightarrow \text{Cr}^{3+} + \text{Fe}^{3+} + \text{H}_2\text{O}$$
+
+*Which species is oxidized, and what are the balanced coefficients?*
+
+**Step 1: Track changes.** Cr goes from $+6$ to $+3$, so it is reduced. Fe goes from $+2$ to $+3$, so it is oxidized. That makes $\text{Fe}^{2+}$ the reducing agent and $\text{Cr}_2\text{O}_7^{2-}$ the oxidizing agent.
+
+**Step 2: Balance electrons.** Each dichromate contains two Cr atoms, so it gains $2 \times 3 = 6$ electrons. Each $\text{Fe}^{2+}$ loses one. Therefore, six $\text{Fe}^{2+}$ are needed per dichromate.
+
+**Step 3: Balance O, then H.** Seven oxygens require $7\,\text{H}_2\text{O}$, which requires $14\,\text{H}^+$:
+
+$$\text{Cr}_2\text{O}_7^{2-} + 6\,\text{Fe}^{2+} + 14\,\text{H}^+ \rightarrow 2\,\text{Cr}^{3+} + 6\,\text{Fe}^{3+} + 7\,\text{H}_2\text{O}$$
+
+**Step 4: Check charge.** The left side is $-2 + 12 + 14 = +24$. The right side is $6 + 18 = +24$. The equation is balanced.
+
+**Watch for averages.** In $\text{Fe}_3\text{O}_4$, the rules give Fe a value of $+\tfrac{8}{3}$. No atom carries a fractional electron; the solid contains one $\text{Fe}^{2+}$ for every two $\text{Fe}^{3+}$. When a fraction appears, check the structure for atoms of the same element in different environments.
+
+---
+
+## Transition Metals
+
+**Transition metals** are the elements in groups 3–11 whose atoms, or common ions, have a partially filled $d$ subshell. They form four series, filling the $3d$ (Sc–Cu), $4d$ (Y–Ag), $5d$ (Lu–Au), and $6d$ (Lr–Rg) subshells. Periodic tables differ on whether La and Ac or Lu and Lr belong in group 3. Zinc, cadmium, and mercury (group 12) are usually excluded because their atoms and common ions have full $d$ subshells.
+
+Because the outer $s$ and inner $d$ electrons are close in energy, varying numbers of them can be lost or shared. This explains several characteristic properties:
+
+- **Multiple oxidation states**, such as $\text{Fe}^{2+}$ and $\text{Fe}^{3+}$
+- **Colored compounds**, often because electrons absorb visible light while moving between $d$ orbitals split by surrounding ligands
+- **Paramagnetism**, caused by unpaired electrons
+- **Catalytic activity**, as in the iron catalyst of the Haber process
+
+### Worked Example
+
+**How many unpaired electrons does the $\text{Fe}^{3+}$ ion have?**
+
+1. Neutral iron ($Z = 26$) has the configuration $[\text{Ar}]\,3d^6\,4s^2$.
+2. When forming cations, transition metals lose their $s$ electrons **before** their $d$ electrons. Removing two $4s$ electrons and one $3d$ electron gives $[\text{Ar}]\,3d^5$.
+3. By Hund's rule, the five electrons in a free ion occupy the five $d$ orbitals singly.
+
+The ion therefore has **five unpaired electrons** and is strongly paramagnetic. In a complex, strong-field ligands such as $\text{CN}^-$ can force electrons to pair, leaving only one unpaired.
+
+### Problem-Solving Application
+
+Variable oxidation states make transition metals useful in redox titrations.
+
+**Problem:** A 25.00 mL sample containing $\text{Fe}^{2+}$ requires 18.40 mL of 0.0200 M $\text{KMnO}_4$ to reach the endpoint in acid. Find $[\text{Fe}^{2+}]$.
+
+**Strategy:** Balance the reaction, then convert volume of titrant to moles of iron.
+
+$$\text{MnO}_4^- + 5\text{Fe}^{2+} + 8\text{H}^+ \rightarrow \text{Mn}^{2+} + 5\text{Fe}^{3+} + 4\text{H}_2\text{O}$$
+
+Manganese goes from $+7$ to $+2$, gaining five electrons, while each iron loses one.
+
+$$n(\text{MnO}_4^-) = (0.01840\ \text{L})(0.0200\ \text{mol/L}) = 3.68 \times 10^{-4}\ \text{mol}$$
+
+$$n(\text{Fe}^{2+}) = 5(3.68 \times 10^{-4}) = 1.84 \times 10^{-3}\ \text{mol}$$
+
+$$[\text{Fe}^{2+}] = \frac{1.84 \times 10^{-3}\ \text{mol}}{0.02500\ \text{L}} = 0.0736\ \text{M}$$
+
+No separate indicator is needed: purple $\text{MnO}_4^-$ turns into nearly colorless $\text{Mn}^{2+}$, so the first persistent faint pink marks the endpoint.
+
+---
+
+## Metal Extraction
+
+**Metal extraction** is the process of isolating a usable metal from its **ore**, a rock containing enough of a metal compound (or free metal) to be worth mining. It usually has three stages:
+
+1. **Preliminary treatment** concentrates the ore and may convert it to a more reactive form. Methods include crushing, magnetic separation, froth flotation, and roasting (heating in air).
+2. **Smelting** reduces the metal at high temperature, while a **flux** combines with impurities to form a molten **slag**. Some metals are instead recovered in water solution (**hydrometallurgy**).
+3. **Refining** removes the remaining impurities.
+
+| Metal | Preliminary treatment | Reduction | Refining |
+|---|---|---|---|
+| Iron | Crushing, magnetic or gravity concentration | CO in a blast furnace | Oxygen blown through molten pig iron removes excess carbon |
+| Copper | Flotation, partial roasting | $\mathrm{Cu_2S + O_2 \rightarrow 2Cu + SO_2}$ | Electrolysis |
+| Silver | Crushing, cyanide leaching | Zinc displaces Ag from solution | Electrolysis |
+
+For silver metal in ore, leaching and recovery are:
+
+$$\mathrm{4Ag + 8CN^- + O_2 + 2H_2O \rightarrow 4[Ag(CN)_2]^- + 4OH^-}$$
+
+$$\mathrm{2[Ag(CN)_2]^- + Zn \rightarrow 2Ag + [Zn(CN)_4]^{2-}}$$
+
+### Worked Example
+
+**How much iron can be obtained from 1.00 metric ton of ore that is 80.0% $\mathrm{Fe_2O_3}$ by mass?**
+
+The blast furnace reaction is
+
+$$\mathrm{Fe_2O_3 + 3CO \rightarrow 2Fe + 3CO_2}$$
+
+The ore contains 800 kg of $\mathrm{Fe_2O_3}$ (159.7 g/mol):
+
+$$n_{\mathrm{Fe_2O_3}} = \frac{800{,}000\ \text{g}}{159.7\ \text{g/mol}} = 5.01\times10^3\ \text{mol}$$
+
+Each mole of oxide yields two moles of iron:
+
+$$m_{\mathrm{Fe}} = 2(5.01\times10^3\ \text{mol})(55.85\ \text{g/mol}) = 5.60\times10^5\ \text{g} = 560\ \text{kg}$$
+
+This is the theoretical yield. Real output is lower because some iron is lost during processing.
+
+### Problem-Solving Application
+
+**An electrorefining cell runs at 200 A for 24.0 h with 95.0% current efficiency. What mass of pure copper is deposited?**
+
+Impure copper is the anode and pure copper forms at the cathode: $\mathrm{Cu^{2+} + 2e^- \rightarrow Cu}$.
+
+**Strategy:** current → charge → moles of electrons → moles of Cu → mass.
+
+$$Q = It = (200)(24.0 \times 3600) = 1.73\times10^7\ \text{C}$$
+
+$$n_{e^-} = \frac{Q}{96{,}485\ \text{C/mol}} = 179\ \text{mol}$$
+
+$$m_{\mathrm{Cu}} = \frac{179}{2}(63.55)(0.950) = 5.40\times10^3\ \text{g} \approx 5.40\ \text{kg}$$
+
+**Interpret the chemistry:** More easily oxidized impurities, such as zinc and iron, dissolve but remain in solution at a properly controlled voltage. Less easily oxidized silver and gold do not dissolve; they collect below the anode as **anode mud**. Copper refining is therefore also a valuable source of silver.
+
+---
+
+## Hydrometallurgy
+
+**Hydrometallurgy** is the extraction of a metal from its ore using aqueous solutions. It is especially useful for low-grade ores, where melting large amounts of waste rock would be costly. The process has three main stages:
+
+1. **Leaching:** A reagent such as acid, base, or cyanide solution dissolves the metal, converting it into soluble ions. Much of the unwanted rock stays solid.
+2. **Separation and concentration:** The solution is filtered and may be purified, for example by solvent extraction or ion exchange.
+3. **Recovery:** The metal ions gain electrons (are reduced) and come out of solution as solid metal. The electrons can come from a more reactive metal (*cementation*), a reducing gas such as $\text{H}_2$, or an electric current (*electrowinning*).
+
+### Worked Example
+
+An operator treats 1000 kg of ore containing 1.60% copper by mass, present as $\text{CuO}$. How much sulfuric acid is needed to leach it, and how much iron to recover it?
+
+$$\text{CuO(s)} + \text{H}_2\text{SO}_4\text{(aq)} \rightarrow \text{CuSO}_4\text{(aq)} + \text{H}_2\text{O(l)}$$
+
+$$\text{Fe(s)} + \text{Cu}^{2+}\text{(aq)} \rightarrow \text{Fe}^{2+}\text{(aq)} + \text{Cu(s)}$$
+
+The ore holds 16.0 kg of copper:
+
+$$n_{\text{Cu}} = \frac{16{,}000\ \text{g}}{63.55\ \text{g/mol}} = 252\ \text{mol}$$
+
+Both reactions have 1:1 mole ratios with copper, so:
+
+- Acid: $252\ \text{mol} \times 98.08\ \text{g/mol} = 24.7\ \text{kg}$
+- Iron: $252\ \text{mol} \times 55.85\ \text{g/mol} = 14.1\ \text{kg}$
+
+These are theoretical minimums. Real operations need more because other minerals also consume acid, and side reactions consume iron.
+
+### Problem-Solving Application
+
+Suppose leaching recovers only 90.0% of the copper, and the plant wants a purer product than cementation gives, so it uses electrowinning. How long will a 2000 A cell take if 90.0% of the current goes into depositing copper?
+
+**Step 1: Find the copper in solution.** $0.900 \times 252 = 227\ \text{mol}$
+
+**Step 2: Find the charge required.** Each $\text{Cu}^{2+}$ ion needs two electrons:
+
+$$Q = 227\ \text{mol Cu} \times 2 \times 96{,}485\ \text{C/mol} = 4.38 \times 10^7\ \text{C}$$
+
+**Step 3: Use the effective current.** $I = 0.900 \times 2000 = 1800\ \text{A}$
+
+$$t = \frac{Q}{I} = \frac{4.38 \times 10^7\ \text{C}}{1800\ \text{C/s}} = 2.43 \times 10^4\ \text{s} \approx 6.8\ \text{h}$$
+
+**Check your reasoning:** Could iron also recover zinc from a $\text{Zn}^{2+}$ solution? No. Iron is less reactive than zinc, so it cannot reduce $\text{Zn}^{2+}$ under standard conditions. Zinc plants typically use electrowinning instead. Always check relative reduction potentials before choosing a reducing agent.
+```

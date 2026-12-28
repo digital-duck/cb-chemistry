@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beta Decay | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="beta-decay">Beta Decay</h2>
+<p><strong>Beta decay</strong> is a type of radioactive decay in which a neutron in an unstable nucleus turns into a proton and the nucleus emits an electron, called a beta particle:</p>
+$$n \rightarrow p + e^- + \bar{\nu}_e$$
+<p>The last symbol is an antineutrino, a neutral particle of very small mass. It belongs in a complete equation but does not affect the bookkeeping below.</p>
+<p>For a parent nuclide X decaying to a daughter Y:</p>
+$$^{A}_{Z}\text{X} \rightarrow \, ^{A}_{Z+1}\text{Y} + \, ^{0}_{-1}e + \bar{\nu}_e$$
+<p>The atomic number $Z$ rises by 1, so the element changes. The mass number $A$ stays the same because the total count of protons and neutrons is unchanged. The electron is created during the decay; it does not come from the atom's electron cloud. Beta decay typically occurs in nuclei with too many neutrons for stability.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Write the equation for the beta decay of carbon-14.</strong></p>
+<li>Carbon has $Z = 6$, so the parent is $^{14}_{6}\text{C}$.</li>
+<li>Keep $A = 14$ and raise $Z$ to 7.</li>
+<li>Element 7 is nitrogen.</li>
+$$^{14}_{6}\text{C} \rightarrow \, ^{14}_{7}\text{N} + \, ^{0}_{-1}e + \bar{\nu}_e$$
+<p>Check the balance: mass numbers give $14 = 14 + 0$, and charges give $6 = 7 + (-1)$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A hospital receives 80 mg of iodine-131, a beta emitter used to treat thyroid disease. Recall that a half-life is the time needed for half of a radioactive sample to decay; for iodine-131 it is about 8.0 days. What is the daughter nuclide, and how much iodine-131 remains after 24 days?</p>
+<p><strong>Step 1: Identify the daughter.</strong> Iodine has $Z = 53$. Beta decay gives $Z = 54$, which is xenon:</p>
+$$^{131}_{53}\text{I} \rightarrow \, ^{131}_{54}\text{Xe} + \, ^{0}_{-1}e + \bar{\nu}_e$$
+<p><strong>Step 2: Count half-lives.</strong> $24 / 8.0 = 3$ half-lives.</p>
+<p><strong>Step 3: Find the remaining mass.</strong></p>
+$$m = 80 \text{ mg} \times \left(\tfrac{1}{2}\right)^3 = 10 \text{ mg}$$
+<p>So 10 mg of iodine-131 remains, and about 70 mg has decayed. The sample's total mass has <em>not</em> dropped by 70 mg: the xenon-131 produced has nearly the same mass per atom, although as a gas it may escape if the container is not sealed.</p>
+<p><strong>Strategy for any beta-decay problem:</strong> first balance $A$ and $Z$ to identify the product, then use the half-life to determine how much parent is left. Treat these as separate questions: the equation tells you <em>what</em> forms, while the half-life tells you <em>how fast</em>.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

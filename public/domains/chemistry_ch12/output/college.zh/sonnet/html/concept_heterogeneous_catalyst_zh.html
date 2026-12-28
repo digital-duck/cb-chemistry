@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heterogeneous Catalyst | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="heterogeneous-catalyst-多相催化剂">Heterogeneous Catalyst（多相催化剂）</h2>
+<p><strong>多相催化剂</strong>是与反应物处于<strong>不同相</strong>的催化剂，最常见的是固体催化气体或液体反应。反应发生在固体表面的<strong>活性位点</strong>上，通常经历五步：</p>
+<li>反应物扩散到表面；</li>
+<li><strong>吸附</strong>（化学吸附会削弱反应物内部的化学键）；</li>
+<li>吸附物种在表面迁移并反应；</li>
+<li>产物<strong>脱附</strong>，空出活性位点；</li>
+<li>产物扩散离开。</li>
+<p>催化剂提供活化能更低的反应路径，同时加快正、逆反应，但<strong>不改变</strong> $\Delta H$ 和平衡常数 $K$。它的优点是容易与产物分离，可重复使用。</p>
+<h3 id="例题-乙烯加氢">例题：乙烯加氢</h3>
+$$\mathrm{C_2H_4(g) + H_2(g) \xrightarrow{Ni(s)} C_2H_6(g)}$$
+<p><strong>问：</strong> 镍为什么能加快这个反应？</p>
+<p><strong>分析：</strong></p>
+<li>$\mathrm{H_2}$ 吸附在镍表面，H–H 键断裂，形成两个吸附氢原子。</li>
+<li>$\mathrm{C_2H_4}$ 通过 π 电子与表面原子结合，C=C 双键被削弱。</li>
+<li>氢原子分两步加到碳原子上。</li>
+<li>生成的乙烷与表面结合很弱，迅速脱附。</li>
+<p>关键在于，气相中直接断开 H–H 键需要很高的能量，而在表面上，新形成的 Ni–H 键补偿了这一代价。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1：</strong> 将边长 1 cm 的立方体催化剂分割成边长 10 nm 的小立方体，总表面积变为原来的多少倍？</p>
+<p><strong>解：</strong> 总体积不变时，立方体总表面积与边长成反比。</p>
+$$\frac{A_2}{A_1}=\frac{L_1}{L_2}=\frac{10^{-2}\ \mathrm{m}}{10^{-8}\ \mathrm{m}}=10^6$$
+<p>表面积从 $6\ \mathrm{cm^2}$ 增至 $600\ \mathrm{m^2}$。若活性位点密度不变且扩散不限速，反应速率最多可提高约 $10^6$ 倍。因此工业上常把贵金属制成纳米颗粒，分散在多孔载体上。</p>
+<p><strong>问题 2：</strong> 汽车尾气催化转化器（含 Pt、Pd、Rh）为什么不能使用含铅汽油？</p>
+<p><strong>解：</strong> 铅会牢固地覆盖在金属表面，占据活性位点且难以脱附，使 CO、NO 等无法吸附。这称为<strong>催化剂中毒</strong>。</p>
+<p><strong>解题提示：</strong> 好的催化剂对反应物的吸附应当<strong>强弱适中</strong>（Sabatier 原理）。吸附太弱，反应物得不到活化；吸附太强，中间体或产物难以离开。分析陌生体系时，可依次检查吸附、表面反应和脱附，找出最慢的一步。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

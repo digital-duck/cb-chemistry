@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Substitution Reaction | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="substitution-reaction">Substitution Reaction</h2>
+<p><strong>取代反应（substitution reaction）</strong>是指分子中的某个原子或原子团被另一个原子或原子团替换的反应。在本节讨论的烷烃卤代中，碳骨架的 C–C 键不断裂，碳原子始终保持 $sp^3$ 杂化，只是 C–H 键换成了 C–X 键（X 为卤素）。通式为：</p>
+$$\text{R–H} + \text{X}_2 \xrightarrow{h\nu\ \text{或}\ \Delta} \text{R–X} + \text{HX}$$
+<p>该反应需要光照或加热，按<strong>自由基链式机理</strong>进行：</p>
+<li><strong>链引发</strong>：$\text{Cl}_2 \xrightarrow{h\nu} 2\,\text{Cl·}$</li>
+<li><strong>链增长</strong>：$\text{Cl·} + \text{CH}_4 \rightarrow \text{·CH}_3 + \text{HCl}$，接着 $\text{·CH}_3 + \text{Cl}_2 \rightarrow \text{CH}_3\text{Cl} + \text{Cl·}$</li>
+<li><strong>链终止</strong>：两个自由基结合，例如 $\text{·CH}_3 + \text{Cl·} \rightarrow \text{CH}_3\text{Cl}$</li>
+<pre class="mermaid">flowchart LR
+    A["氯气受光照"] --> B["氯自由基"]
+    B -->|"夺取甲烷的氢"| C["甲基自由基和氯化氢"]
+    C -->|"与氯气反应"| D["一氯甲烷"]
+    C -->|"再生氯自由基"| B</pre>
+<p><em>甲烷氯代的链引发与链增长：氯自由基不断再生，使反应持续进行。</em></p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 乙烷与氯气在光照下反应。写出生成一氯代物的方程式；若消耗 0.20 mol 乙烷且只生成一氯乙烷，求其理论质量。</p>
+<p><strong>解：</strong></p>
+$$\text{C}_2\text{H}_6 + \text{Cl}_2 \xrightarrow{h\nu} \text{C}_2\text{H}_5\text{Cl} + \text{HCl}$$
+<p>乙烷与一氯乙烷的化学计量比为 1:1，一氯乙烷的摩尔质量约为 64.5 g/mol，故</p>
+$$m = 0.20\ \text{mol} \times 64.5\ \text{g/mol} = 12.9\ \text{g}$$
+<p>实际产量会低于此值，因为产物可继续被氯代，生成二氯代物等。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 丙烷一氯代可得几种结构异构体？若各氢原子被取代的机会均等，产物比例是多少？实测结果为何不同？</p>
+<p><strong>思路：</strong></p>
+<li><strong>找等效氢</strong>：$\text{CH}_3\text{CH}_2\text{CH}_3$ 中，两端甲基的 6 个 H 等效，中间的 2 个 H 等效。</li>
+<li><strong>确定产物</strong>：有两种，即 1-氯丙烷和 2-氯丙烷。</li>
+<li><strong>统计预测</strong>：比例为 $6:2 = 3:1$。</li>
+<li><strong>对照实验</strong>：25 °C 光照下，实测比例约为 45:55，2-氯丙烷反而更多。原因是二级自由基比一级自由基更稳定，中间碳上的氢更容易被夺走。</li>
+<p><strong>方法总结：</strong> 判断一卤代产物的种类，看等效氢有几类；估计产物比例，则须同时考虑<strong>氢的数目</strong>与<strong>每个氢的反应活性</strong>。</p>
+<p><strong>易错提醒：</strong> 即使按 1:1 投料，甲烷氯代也会得到多种卤代物的混合物。若主要想制一氯代物，应使烷烃大大过量，从而降低产物再次被氯代的机会。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

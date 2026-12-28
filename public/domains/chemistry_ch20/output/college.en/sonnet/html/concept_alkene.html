@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="alkene">Alkene</h2>
-<p>An alkene is a hydrocarbon containing at least one carbon-carbon double bond ($\text{C=C}$). This double bond consists of one sigma ($\sigma$) bond and one pi ($\pi$) bond, and it fundamentally changes both the geometry and the reactivity of the molecule compared to alkanes (which contain only single bonds). Each carbon in the double bond is $sp^2$ hybridized, forcing the four atoms directly attached to the two double-bonded carbons into a single plane, with bond angles near $120°$. The general formula for an acyclic alkene with one double bond is $C_nH_{2n}$, reflecting the "degree of unsaturation" — two fewer hydrogens than the corresponding alkane.</p>
-<p><strong>Worked example.</strong> Consider ethene, $C_2H_4$ (commonly called ethylene), the simplest alkene. Its structure is $H_2C=CH_2$: two carbons connected by a double bond, each bonded to two hydrogens. Ethene is planar, and rotation around the double bond is restricted — unlike the free rotation seen around single bonds in alkanes. This restricted rotation is the key structural fact that explains alkene reactivity: the $\pi$ bond, formed from unhybridized p-orbitals overlapping above and below the plane, is weaker than a $\sigma$ bond and is exposed, making it an accessible site for chemical attack.</p>
-<p><strong>Problem-solving application.</strong> Because the $\pi$ bond is electron-rich and weaker than a $\sigma$ bond, alkenes readily undergo addition reactions, where a reagent breaks the double bond and adds atoms to each carbon. Suppose you want to convert propene ($CH_3-CH=CH_2$) into 1,2-dibromopropane. You would react propene with bromine ($Br_2$): the $\pi$ bond breaks, and one bromine atom attaches to each of the two double-bonded carbons, yielding $CH_3-CHBr-CH_2Br$. This bromine addition test is also used diagnostically — if you add bromine water to an unknown hydrocarbon sample and the orange color disappears, you can conclude the sample contains a $C=C$ double bond, since alkanes do not react with bromine under these mild conditions. This distinguishes alkenes from alkanes using a simple, visible chemical test rather than structural analysis alone.</p>
+<p>An <strong>alkene</strong> is an unsaturated hydrocarbon containing at least one carbon–carbon double bond, $\mathrm{C{=}C}$. Acyclic alkenes with one double bond have the general formula $\mathrm{C}_n\mathrm{H}_{2n}$.</p>
+<p>Each double-bonded carbon is $sp^2$-hybridized, with its three attached atoms arranged in a trigonal planar geometry (bond angles near $120^\circ$). The double bond has two distinct parts:</p>
+<li>A <strong>sigma (σ) bond</strong>, formed by head-on overlap of two $sp^2$ orbitals.</li>
+<li>A <strong>pi (π) bond</strong>, formed by side-by-side overlap of the unhybridized $p$ orbitals, above and below the molecular plane.</li>
+<p>This structure explains two key behaviors. First, rotating about the double bond would break the π overlap, so rotation is restricted and <strong>cis–trans isomers</strong> can exist. Second, the π electrons are exposed and held less tightly than σ electrons, so alkenes undergo <strong>addition reactions</strong>: the π bond breaks and two new σ bonds form.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Problem:</strong> A hydrocarbon $\mathrm{C_4H_8}$ decolorizes bromine and exists as a pair of cis–trans isomers. Identify it.</p>
+<li>The formula fits $\mathrm{C}_n\mathrm{H}_{2n}$, so it is either an alkene or a cycloalkane.</li>
+<li>Rapid decolorization of bromine without light indicates a $\mathrm{C{=}C}$ bond.</li>
+<li>The candidate alkenes are but-1-ene, but-2-ene, and 2-methylpropene.</li>
+<li>Cis–trans isomerism requires <em>each</em> double-bonded carbon to carry two different groups. But-1-ene and 2-methylpropene each have a carbon with two identical groups.</li>
+<p><strong>Answer:</strong> The compound is but-2-ene, $\mathrm{CH_3CH{=}CHCH_3}$. In the cis isomer, the methyl groups lie on the same side of the double bond; in the trans isomer, they lie on opposite sides.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Predicting a product:</strong> What forms when HBr adds to propene, $\mathrm{CH_3CH{=}CH_2}$?</p>
+<p>By <strong>Markovnikov's rule</strong>, H adds to the double-bonded carbon that already has more hydrogens. This produces the more stable secondary carbocation, which then bonds to $\mathrm{Br^-}$. The major product is 2-bromopropane, $\mathrm{CH_3CHBrCH_3}$.</p>
+<p><strong>Calculating a reagent:</strong> What volume of $\mathrm{H_2}$ at STP (0 °C, 1 atm) is needed to hydrogenate 5.60 g of but-2-ene over a Pd catalyst?</p>
+$$\mathrm{C_4H_8 + H_2 \xrightarrow{Pd} C_4H_{10}}$$
+$$5.60\ \text{g} \times \frac{1\ \text{mol}}{56.1\ \text{g}} = 0.0998\ \text{mol alkene}$$
+<p>The mole ratio is 1:1, so</p>
+$$V_{\mathrm{H_2}} = 0.0998\ \text{mol} \times 22.4\ \text{L/mol} = 2.24\ \text{L}$$
+<p><strong>Strategy:</strong> Locate the π bond, decide what adds across it, and then check regiochemistry (which carbon gets which group) and stoichiometry. Each $\mathrm{C{=}C}$ consumes one equivalent of $\mathrm{H_2}$, so a diene would need twice as much per mole.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

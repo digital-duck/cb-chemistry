@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuclear Fusion | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nuclear-fusion">Nuclear Fusion</h2>
+<p><strong>Nuclear fusion</strong> is the joining of very light nuclei into a heavier nucleus. The products have slightly less mass than the reactants, and this <strong>mass defect</strong> $\Delta m$ is released as energy, $E = \Delta m c^2$. For light elements, fusion releases energy because the product nucleons are more tightly bound (higher binding energy per nucleon).</p>
+<p>Nuclei are positively charged, so they repel each other. They must approach within about $10^{-15}$ m before the attractive strong nuclear force can take over. Extremely high temperatures give nuclei enough speed to get close, and <strong>quantum tunneling</strong> lets some pass through the remaining electrical barrier. High density and long confinement time also matter, because they determine how many collisions lead to fusion.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the energy released by deuterium–tritium (D–T) fusion:</p>
+$$^{2}_{1}\text{H} + {}^{3}_{1}\text{H} \rightarrow {}^{4}_{2}\text{He} + {}^{1}_{0}\text{n}$$
+<p>Atomic masses in u are: D = 2.014102, T = 3.016049, He-4 = 4.002602, n = 1.008665.</p>
+<li><strong>Check conservation.</strong> Mass number: $2+3 = 4+1$. Charge: $1+1 = 2+0$.</li>
+<li><strong>Find the mass defect.</strong> $\Delta m = 5.030151 - 5.011267 = 0.018884\ \text{u}$</li>
+<li><strong>Convert to energy</strong> using $1\ \text{u} = 931.5$ MeV:</li>
+$$E = (0.018884)(931.5) \approx 17.6\ \text{MeV}$$
+<p>Because momentum is conserved, the lighter neutron carries about four-fifths of this energy (14.1 MeV). A power reactor would need to capture these neutrons to harvest their heat.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> The Sun emits $3.83 \times 10^{26}$ W. Its net reaction turns four hydrogen-1 atoms (1.007825 u each) into one helium-4 atom. How much hydrogen does it consume each second?</p>
+<p><strong>Strategy:</strong> Find the fraction of fuel mass converted to energy, then compare it with the mass the Sun loses each second.</p>
+<p><strong>Fraction converted:</strong></p>
+$$f = \frac{4(1.007825) - 4.002602}{4(1.007825)} = \frac{0.028698}{4.031300} = 0.00712$$
+<p><strong>Mass converted per second:</strong></p>
+$$\frac{\Delta m}{t} = \frac{P}{c^2} = \frac{3.83 \times 10^{26}}{(3.00 \times 10^8)^2} = 4.26 \times 10^9\ \text{kg/s}$$
+<p><strong>Hydrogen consumed per second:</strong></p>
+$$\frac{4.26 \times 10^9}{0.00712} \approx 6.0 \times 10^{11}\ \text{kg/s}$$
+<p>The Sun fuses about 600 million metric tons of hydrogen every second. (This estimate neglects the roughly 2% of energy carried off by neutrinos.)</p>
+<p><strong>Check your reasoning:</strong> Only 0.7% of the hydrogen's mass becomes energy. The rest remains as helium. A common mistake is to apply $E = mc^2$ to the entire fuel mass, which overestimates the energy about 140-fold.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

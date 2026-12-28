@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,31 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="carbon-tetravalence">Carbon Tetravalence</h2>
-<p>Every carbon atom forms exactly four covalent bonds. This behavior, called tetravalence, follows directly from carbon's electron configuration: $1s^2\,2s^2\,2p^2$. Carbon has six electrons total, but only the four in its outer (valence) shell — two in the $2s$ orbital and two in the $2p$ orbitals — are available for bonding. To achieve a stable octet (eight valence electrons, matching the nearest noble gas, neon), carbon must gain, in effect, four more electrons by sharing them with other atoms. It does this by forming four single covalent bonds, or fewer bonds with some doubled or tripled in bond order, as long as the total bonding capacity sums to four.</p>
-<p>Consider methane, $\text{CH}_4$. Carbon shares one electron with each of four hydrogen atoms, and each hydrogen shares its single electron back, giving carbon a full octet and each hydrogen a full duet. The same principle explains carbon dioxide, $\text{CO}_2$: carbon forms two double bonds, one with each oxygen atom. A double bond counts as two shared electron pairs, so two double bonds still total four bonds' worth of shared electrons — tetravalence is satisfied even though carbon is bonded to only two other atoms rather than four.</p>
-<p>Tetravalence becomes a practical problem-solving tool when predicting molecular structure. Given a molecular formula, you can often deduce the connectivity by asking: how must carbon's four bonds be distributed to satisfy every atom's valence requirement? Take ethylene, $\text{C}_2\text{H}_4$. Each carbon needs four bonds total. If the two carbons form a double bond between them (using two of each carbon's four bonds), each carbon has two bonds remaining, which it uses to bond with two hydrogen atoms. This matches the formula exactly and correctly predicts the planar, double-bonded structure of ethylene, rather than, say, a single C–C bond with mismatched hydrogen counts.</p>
-<p>This bond-counting method scales to more complex organic molecules. Before drawing a full structure, check that every carbon's bonds sum to four, every hydrogen's sum to one, and every oxygen's typically sum to two. Structures that violate this constraint are chemically impossible, making tetravalence a fast, reliable filter for eliminating incorrect candidate structures.</p>
+<p><strong>Carbon tetravalence</strong> is the capacity of a carbon atom to form four covalent bonds. Carbon (atomic number 6) has four valence electrons, so sharing four more completes its octet. A single bond counts as one of the four, a double bond as two, and a triple bond as three. Because carbon bonds strongly to other carbon atoms, it can build chains, branches, and rings. When a carbon has four single bonds, they point toward the corners of a tetrahedron, about $109.5^\circ$ apart.</p>
+<pre class="mermaid">graph TD
+    A["Carbon: 4 valence electrons"] --> B["Forms 4 covalent bonds"]
+    B --> C["Straight chains"]
+    B --> D["Branched chains"]
+    B --> E["Rings"]
+    B --> F["Double and triple bonds"]</pre>
+<p><em>How carbon's four bonds give rise to structural variety.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How many hydrogens are in a three-carbon chain with one double bond (propene)?</strong></p>
+<li>Draw the carbon skeleton: $\text{C}=\text{C}-\text{C}$.</li>
+<li>Count the bonds each carbon already uses: the first uses 2, the middle uses 3, and the last uses 1.</li>
+<li>Fill each carbon up to four with hydrogen: $4-2=2$, $4-3=1$, and $4-1=3$.</li>
+<p>The structure is $\text{CH}_2{=}\text{CH}{-}\text{CH}_3$, with formula $\text{C}_3\text{H}_6$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Find all the structural isomers of $\text{C}_4\text{H}_{10}$, and check whether a ring is possible.</p>
+<p><strong>Strategy:</strong> Arrange the carbon skeletons first, then add hydrogens so every carbon has four bonds.</p>
+<li><strong>Straight chain:</strong> $\text{CH}_3\text{CH}_2\text{CH}_2\text{CH}_3$ (butane)</li>
+<li><strong>Branched:</strong> $\text{CH(CH}_3)_3$ (2-methylpropane), in which the central carbon bonds to three carbons and one hydrogen</li>
+<p>Bending the drawing of a straight chain does not create a new isomer, because the atoms remain connected in the same order.</p>
+<p>A four-carbon ring uses two bonds on every carbon just to close the loop. That leaves room for only two hydrogens each, giving $\text{C}_4\text{H}_8$. A ring therefore cannot be an isomer of $\text{C}_4\text{H}_{10}$. So there are exactly <strong>two</strong> isomers.</p>
+<p><strong>Check your reasoning:</strong> A proposed structure of $\text{CH}_3{-}\text{CH}{=}\text{CH}_3$ is impossible. The right-hand carbon has three hydrogens plus a double bond, for a total of five bonds. Counting to four at every carbon is the quickest way to catch errors in organic structures.</p>
+<p><strong>Try it:</strong> Draw two different molecules with formula $\text{C}_3\text{H}_6$. (Hint: one has a double bond and one has a ring.)</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,17 +43,31 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="first-order-kinetics">First Order Kinetics</h2>
-<p>A first-order reaction is one whose rate depends on the concentration of a single reactant raised to the first power. If $A$ is the reactant, the rate law is $\text{rate} = k[A]$, where $k$ is the rate constant (units of inverse time, such as $\text{s}^{-1}$). This is a genuinely mathematical concept — its defining feature is a differential equation — so the formalism below is necessary, not decorative.</p>
-<p>Starting from $-\dfrac{d[A]}{dt} = k[A]$, separating variables and integrating gives the exponential decay law:</p>
-$$[A]_t = [A]_0 \, e^{-kt}$$
-<p>Taking the natural log of both sides yields a linear relationship, $\ln[A]_t = \ln[A]_0 - kt$, which is why a plot of $\ln[A]$ versus $t$ producing a straight line is the standard experimental test for first-order behavior. A defining consequence of this law is that the half-life, $t_{1/2} = \dfrac{\ln 2}{k}$, is <em>constant</em> — independent of the starting concentration. This is the single most useful diagnostic: if successive half-lives are equal, the process is first-order.</p>
-<p><strong>Worked example.</strong> A drug in the bloodstream degrades with a first-order rate constant $k = 0.231\ \text{hr}^{-1}$. Starting from an initial concentration of $80\ \mu\text{g/mL}$, find the concentration after 6 hours and the half-life.</p>
-<p>Half-life: $t_{1/2} = \dfrac{\ln 2}{0.231} \approx 3.0\ \text{hr}$.</p>
-<p>Concentration at $t=6$: $[A]_6 = 80\,e^{-0.231(6)} = 80\,e^{-1.386} \approx 80(0.25) = 20\ \mu\text{g/mL}$.</p>
-<p>Notice that 6 hours is exactly two half-lives, and $80 \to 40 \to 20$ confirms the answer without even using the exponential formula directly — a useful sanity check.</p>
-<p><strong>Problem-solving application.</strong> First-order kinetics governs radioactive decay, drug elimination (pharmacokinetics), and many chemical reactions. The practical skill is recognizing which piece of data you're given and solving for the unknown: if you know two concentrations and the elapsed time, solve for $k$ using $k = \dfrac{\ln([A]_0/[A]_t)}{t}$; if you know $k$, use $t_{1/2}=\ln 2/k$ to predict how long a substance takes to fall to any fraction of its original amount, since every additional half-life simply halves whatever remains.</p>
+<p>A reaction is <strong>first order</strong> when its rate is directly proportional to the concentration of one reactant. For a reactant A that is consumed,</p>
+$$\text{rate} = -\frac{d[A]}{dt} = k[A]$$
+<p>where $k$ is the <strong>rate constant</strong>, with units of inverse time (such as $\text{s}^{-1}$). Doubling $[A]$ doubles the rate. Integrating the rate law gives the concentration at any time $t$:</p>
+$$[A]_t = [A]_0e^{-kt} \qquad \text{or} \qquad \ln[A]_t = \ln[A]_0 - kt$$
+<p>A plot of $\ln[A]$ versus $t$ is therefore a straight line with slope $-k$. The <strong>half-life</strong>, the time needed for half of the reactant to disappear, is</p>
+$$t_{1/2} = \frac{\ln 2}{k}$$
+<p>It does not depend on the starting concentration. Radioactive decay and the elimination of many drugs from the body follow this pattern.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>The decomposition of $\text{N}_2\text{O}_5$ is first order, with $k = 6.2\times10^{-4}\ \text{s}^{-1}$ for its disappearance at about 45 °C. If $[\text{N}_2\text{O}_5]_0 = 0.100\ \text{M}$, what remains after 600 s, and what is the half-life?</p>
+$$[\text{N}_2\text{O}_5]_{600} = (0.100\ \text{M})\,e^{-(6.2\times10^{-4})(600)} = (0.100)e^{-0.372} = 0.069\ \text{M}$$
+$$t_{1/2} = \frac{0.693}{6.2\times10^{-4}\ \text{s}^{-1}} \approx 1.1\times10^{3}\ \text{s}$$
+<p>As a check, 600 s is less than one half-life, so more than half of the reactant should remain. It does: 69%.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>A patient's blood is sampled after a drug dose:</p>
+<p>| Time (h) | 1 | 3 | 5 | |---|---|---|---| | Concentration (mg/L) | 12.0 | 8.0 | 5.33 |</p>
+<p><strong>Is elimination first order, and when will the level fall below the effective threshold of 2.0 mg/L?</strong></p>
+<p><strong>Step 1: Test the order.</strong> Over equal time intervals, a first-order process loses the same <em>fraction</em>, not the same amount. Here $8.0/12.0 \approx 5.33/8.0 \approx 0.667$, so the data fit first-order kinetics. The amounts lost (4.0, then 2.67 mg/L) are not constant, which rules out zero order.</p>
+<p><strong>Step 2: Find $k$.</strong></p>
+$$k = \frac{\ln(12.0/8.0)}{2\ \text{h}} = 0.203\ \text{h}^{-1}$$
+<p><strong>Step 3: Solve for time.</strong> Starting the clock at the 1 h sample,</p>
+$$\Delta t = \frac{\ln(12.0/2.0)}{0.203\ \text{h}^{-1}} = 8.8\ \text{h}$$
+<p>The concentration reaches 2.0 mg/L about <strong>9.8 h after the dose</strong>, so another dose would be needed by then to keep the drug effective.</p>
+<p><strong>Strategy to remember:</strong> confirm the order, determine $k$, then use the integrated rate law to solve for the unknown.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamma Emission | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gamma-emission">Gamma Emission</h2>
+<p><strong>伽马发射</strong>（γ衰变）是处于激发态的原子核跃迁到较低能级时，以高能光子（γ射线）形式释放多余能量的过程。γ光子不带电荷，也没有静质量，因此原子核的<strong>质量数 $A$ 和原子序数 $Z$ 都不变</strong>，元素种类也不变：</p>
+$$^{A}_{Z}\text{X}^{*} \rightarrow {}^{A}_{Z}\text{X} + \gamma$$
+<p>星号表示激发态。激发态通常由 α 或 β 衰变产生，多数寿命极短；寿命较长的称为<strong>亚稳态</strong>，在质量数后加“m”表示。光子能量等于两个核能级之差（忽略微小的核反冲）：</p>
+$$E_\gamma = h\nu = \frac{hc}{\lambda}$$
+<h3 id="例题">例题</h3>
+<p>医学显像常用的 $^{99m}\text{Tc}$ 放出能量为 140.5 keV 的 γ 光子。写出核反应方程，并求波长。</p>
+<p><strong>解：</strong> 锝的原子序数为 43，衰变前后保持不变：</p>
+$$^{99m}_{43}\text{Tc} \rightarrow {}^{99}_{43}\text{Tc} + \gamma$$
+<p>利用便捷常数 $hc \approx 1240\ \text{eV·nm}$：</p>
+$$\lambda = \frac{1240\ \text{eV·nm}}{1.405\times10^{5}\ \text{eV}} \approx 8.83\times10^{-3}\ \text{nm} = 8.83\ \text{pm}$$
+<p>这个波长远小于原子直径（约 100 pm）。此能量的 γ 射线有相当一部分能穿出人体，又便于探测器捕获，所以适合成像。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> $^{137}_{55}\text{Cs}$ 经 β⁻ 衰变生成激发态子核 Y，Y 再放出 γ 光子。（1）Y 是什么？（2）某医院上午 8:00 备有活度 800 MBq 的 $^{99m}\text{Tc}$（半衰期约 6.0 h），当天 20:00 还剩多少？</p>
+<p><strong>思路与解答：</strong></p>
+<p>（1）分两步配平。β⁻ 衰变使 $Z$ 加 1，$A$ 不变；γ 发射两者都不变：</p>
+$$^{137}_{55}\text{Cs} \rightarrow {}^{137m}_{56}\text{Ba} + {}^{0}_{-1}e + \bar{\nu}_e$$
+$$^{137m}_{56}\text{Ba} \rightarrow {}^{137}_{56}\text{Ba} + \gamma$$
+<p>所以 Y 是 $^{137m}\text{Ba}$。</p>
+<p>（2）经过 12 h，即 2 个半衰期：</p>
+$$A = 800 \times \left(\frac{1}{2}\right)^{2} = 200\ \text{MBq}$$
+<p><strong>解题要点：</strong> 配平核方程时，γ 不改变任何上下标；计算剩余活度时，用半衰期公式；求光子波长或频率时，用 $E = hc/\lambda = h\nu$。另外要注意，γ 射线穿透力强，防护通常需要厚铅板或混凝土，一张纸或薄铝片远远不够。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

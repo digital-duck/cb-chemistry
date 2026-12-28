@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molecular Solid | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="molecular-solid-分子固体">Molecular Solid（分子固体）</h2>
+<p><strong>定义</strong>：分子固体是由<strong>中性分子</strong>排列在晶格点上，靠<strong>分子间作用力</strong>（IMFs）结合而成的晶体。需要区分两种力：分子内部的原子由强共价键连接；分子之间只靠较弱的作用力维系，包括伦敦色散力、偶极–偶极力和氢键。熔化或升华时，被克服的是分子间作用力，共价键通常保持完整。</p>
+<p>因此，分子固体一般熔点较低、质地较软、导电性差（没有可自由移动的离子或电子）。性质强弱取决于作用力：</p>
+<li>色散力随电子数增多、可极化性增大而增强，也与分子形状（接触面积）有关。</li>
+<li>极性分子还具有偶极–偶极力。</li>
+<li>分子含 O–H、N–H 或 F–H 时可形成氢键，通常使熔点明显升高。</li>
+<p>常见例子有干冰（CO₂）、冰（H₂O）、碘（I₂）和蔗糖。</p>
+<p><strong>例题</strong>：将 $\text{CH}_4$、$\text{H}_2\text{O}$、$\text{H}_2\text{S}$ 的固体按熔点从低到高排列。</p>
+<p><strong>分析</strong>：</p>
+<li>三者都是分子固体，应比较分子间作用力。</li>
+<li>$\text{CH}_4$ 是非极性分子，只有色散力，且电子数少。</li>
+<li>$\text{H}_2\text{S}$ 是极性分子，有偶极–偶极力，色散力也比 $\text{CH}_4$ 强。</li>
+<li>$\text{H}_2\text{O}$ 能形成广泛的氢键网络。</li>
+<p><strong>结论</strong>：$\text{CH}_4$（约 $-182\,^\circ\text{C}$）< $\text{H}_2\text{S}$（约 $-86\,^\circ\text{C}$）< $\text{H}_2\text{O}$（$0\,^\circ\text{C}$）。</p>
+<p><strong>解题应用</strong>：实验室有三种未知白色或无色晶体，请判断哪一种是分子固体。</p>
+<p>| 样品 | 熔点 | 固态导电 | 熔融态导电 | |---|---|---|---| | X | $801\,^\circ\text{C}$ | 否 | 是 | | Y | $80\,^\circ\text{C}$ | 否 | 否 | | Z | 约 $1600\,^\circ\text{C}$ | 否 | 否 |</p>
+<p><strong>推理</strong>：X 熔融后导电，说明熔化释放出可移动的离子，是离子固体。Z 熔点极高且不导电，符合共价网络固体（如 SiO₂）的特征。Y 熔点低，固态和熔融态都不导电，应为分子固体（例如萘）。</p>
+<p><strong>解题策略</strong>：先看导电性和熔点，判断固体类型；若要在多个分子固体之间比较，再依次检查氢键、极性和色散力。注意，不能机械地认为“有氢键者熔点一定最高”：$\text{I}_2$ 只有色散力，但电子多、可极化性大，熔点（约 $114\,^\circ\text{C}$）远高于冰。</p>
+<p><strong>自测</strong>：为什么干冰升华时不会生成碳和氧气？因为升华只克服 CO₂ 分子之间的色散力，分子内的 C=O 共价键并未断裂。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

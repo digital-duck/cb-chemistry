@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronic Transition | Chemistry Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electronic-transition-电子跃迁">Electronic Transition（电子跃迁）</h2>
+<p><strong>电子跃迁</strong>是指电子在原子或分子的量子化能级之间移动。电子从低能级升到高能级时<strong>吸收</strong>光子，从高能级落到低能级时通常<strong>发射</strong>光子。由于能级是分立的，光子能量必须与两能级之差相匹配：</p>
+$$\Delta E = |E_f - E_i| = h\nu = \frac{hc}{\lambda}$$
+<p>其中 $E_i$、$E_f$ 为初、末态能量，$h$ 为普朗克常数，$\nu$ 为频率，$\lambda$ 为波长。计算时常用 $hc \approx 1240\ \text{eV·nm}$。能级差越大，光子频率越高，波长越短。</p>
+<h3 id="例题">例题</h3>
+<p>氢原子的能级为 $E_n = -\dfrac{13.6\ \text{eV}}{n^2}$。求电子从 $n=3$ 跃迁到 $n=2$ 时发出光的波长。</p>
+<p><strong>第一步</strong>：求两个能级。$E_3 = -1.51\ \text{eV}$，$E_2 = -3.40\ \text{eV}$。</p>
+<p><strong>第二步</strong>：求能级差。$\Delta E = (-1.51) - (-3.40) = 1.89\ \text{eV}$。</p>
+<p><strong>第三步</strong>：求波长。$\lambda = \dfrac{1240}{1.89} \approx 656\ \text{nm}$。</p>
+<p>这是可见的红光，即氢光谱中著名的 H-α 谱线。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：一群处于基态（$n=1$）的氢原子分别受到能量为 $11.0\ \text{eV}$ 和 $12.09\ \text{eV}$ 的光子照射。哪种光子能被吸收？之后可能观察到哪些发射谱线？</p>
+<p><strong>分析</strong>：从基态出发，先列出所需的激发能：</p>
+<li>$1 \to 2$：$10.2\ \text{eV}$</li>
+<li>$1 \to 3$：$12.09\ \text{eV}$</li>
+<p>$11.0\ \text{eV}$ 不等于任何能级差，因此不被吸收。光子不能只交出一部分能量使电子跃迁后“留下余额”。$12.09\ \text{eV}$ 恰好使电子跃迁到 $n=3$。</p>
+<p>处于 $n=3$ 的电子可直接回到基态，也可经 $n=2$ 分两步返回，所以这群原子可发出三条谱线：</p>
+<p>| 跃迁 | 光子能量 | 波长 | 波段 | |---|---|---|---| | $3 \to 1$ | $12.09\ \text{eV}$ | 约 $103\ \text{nm}$ | 紫外 | | $3 \to 2$ | $1.89\ \text{eV}$ | 约 $656\ \text{nm}$ | 可见光 | | $2 \to 1$ | $10.2\ \text{eV}$ | 约 $122\ \text{nm}$ | 紫外 |</p>
+<p><strong>解题要点</strong>：先判断是吸收还是发射，再算能级差，最后换算波长。注意两个常见陷阱：若光子能量不低于电离能（基态氢为 $13.6\ \text{eV}$），电子可直接脱离原子，多余能量转为动能，此时不要求能量“恰好匹配”；另外，单个原子从 $n=3$ 返回时最多发出两个光子，三条谱线需要由大量原子共同呈现。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiple Bonds | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="multiple-bonds">Multiple Bonds</h2>
+<p><strong>定义</strong></p>
+<p>两个原子之间共用两对或三对电子，即形成<strong>多重键</strong>。第一对电子构成 $\sigma$ 键：轨道沿核间轴“头对头”重叠，通常使用杂化轨道。其余电子对构成 $\pi$ 键：两个未杂化的 $p$ 轨道“肩并肩”重叠，电子云分布在核间轴两侧。因此，双键为 $1\sigma + 1\pi$，三键为 $1\sigma + 2\pi$。</p>
+<p>两条规律很实用：</p>
+<li>$\pi$ 键的侧面重叠程度较小，通常比 $\sigma$ 键弱，也更容易发生反应。</li>
+<li>旋转双键会破坏 $p$ 轨道的平行排列，所以双键不能自由旋转。</li>
+<p><strong>例题：分析乙烯 $\mathrm{C_2H_4}$ 的成键</strong></p>
+<li><strong>画路易斯结构</strong>：$\mathrm{H_2C{=}CH_2}$，共 12 个价电子。</li>
+<li><strong>数电子域</strong>：每个碳连接 2 个 H 和 1 个 C，共 3 个电子域（双键只算一个），故为 $sp^2$ 杂化，键角约 $120^\circ$。</li>
+<li><strong>分配轨道</strong>：每个碳用 3 个 $sp^2$ 轨道形成 3 个 $\sigma$ 键，剩下 1 个 $p$ 轨道与另一个碳的 $p$ 轨道形成 $\pi$ 键。</li>
+<li><strong>结论</strong>：分子中有 5 个 $\sigma$ 键和 1 个 $\pi$ 键。两个 $p$ 轨道必须平行，因此 6 个原子共平面。</li>
+<p><strong>解题应用</strong></p>
+<p><strong>问题</strong>：丙炔 $\mathrm{CH_3{-}C{\equiv}CH}$ 中有多少个 $\sigma$ 键和 $\pi$ 键？各碳如何杂化？哪些原子共线？</p>
+<p><strong>思路</strong>：先数所有相连的原子对（每对恰有一个 $\sigma$ 键），再数多重键中“多出”的键（即 $\pi$ 键）。</p>
+<li>$\sigma$ 键：3 个甲基 C–H、1 个 C–C、1 个 C≡C 中的 $\sigma$ 键、1 个末端 C–H，共 <strong>6 个</strong>。</li>
+<li>$\pi$ 键：三键贡献 <strong>2 个</strong>，两者所在平面互相垂直。</li>
+<li>杂化：甲基碳有 4 个电子域，为 $sp^3$；三键两端的碳各有 2 个电子域，为 $sp$。</li>
+<li>几何：$sp$ 碳的键角为 $180^\circ$，所以三个碳原子和末端氢共 <strong>4 个原子共线</strong>。</li>
+<p><strong>拓展判断</strong>：2-丁烯 $\mathrm{CH_3CH{=}CHCH_3}$ 存在顺反异构体，而丁烷没有类似现象。原因是 $\pi$ 键限制了旋转：两个甲基位于双键同侧（顺式）或异侧（反式）时，是两种可以分离的不同化合物。</p>
+<figure class="cb-figure">
+  <img src="https://openstax.org/apps/archive/20240226.164129/resources/d4e6d4c6a9e0f0b1f6c2" alt="" class="cb-figure-img">
+</figure>
+<pre class="mermaid">flowchart LR
+    A["两原子间的化学键"] --> B["单键：1个σ键"]
+    A --> C["双键：1个σ键和1个π键"]
+    A --> D["三键：1个σ键和2个π键"]
+    C --> E["碳常见sp²杂化（如乙烯）"]
+    D --> F["碳为sp杂化（如乙炔）"]</pre>
+<p><em>单键、双键与三键的组成，以及碳原子的典型杂化方式。</em></p>
+<p><strong>小结</strong>：遇到多重键问题，按“路易斯结构 → 电子域 → 杂化 → $\sigma$/$\pi$ 计数 → 几何形状”的顺序分析即可。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

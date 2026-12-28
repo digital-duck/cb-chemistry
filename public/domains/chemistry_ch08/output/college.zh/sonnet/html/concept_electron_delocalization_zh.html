@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electron Delocalization | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electron-delocalization">Electron Delocalization</h2>
+<p><strong>电子离域</strong>是指π电子（有时包括参与共轭的孤对电子）分布在三个或更多原子上，而不固定于某一个化学键或原子。当一个粒子可以画出多个合理的<strong>共振结构</strong>时，通常就存在离域。真实分子并不是在这些结构之间来回切换，而是始终处于它们的“共振杂化体”状态。</p>
+<p>离域的前提是相邻原子具有可以连续侧面重叠的p轨道，因此相关原子通常处于同一平面。一般来说，离域使电子活动范围扩大，体系能量降低、稳定性提高。</p>
+<h3 id="例题-碳酸根离子-mathrm-co_3-2">例题：碳酸根离子 $\mathrm{CO_3^{2-}}$</h3>
+<p><strong>问题：</strong> 三个C–O键的键级和每个氧的平均形式电荷是多少？</p>
+<p><strong>第一步：画共振结构。</strong> 每个结构含一个C=O双键和两个带 $-1$ 电荷的C–O单键。双键可以位于三个氧中的任意一个，因此有三个等价结构。</p>
+<p><strong>第二步：求平均键级。</strong> 三个C–O位置共有4对成键电子：</p>
+$$\text{键级}=\frac{4}{3}\approx 1.33$$
+<p><strong>第三步：分配电荷。</strong> $-2$ 的电荷由三个氧均分，每个氧为 $-\dfrac{2}{3}$。</p>
+<p><strong>结论：</strong> 三个C–O键长度相同，介于典型单键与双键之间。这与实验结果一致。</p>
+<h3 id="解题应用-为什么乙酸的酸性远强于乙醇">解题应用：为什么乙酸的酸性远强于乙醇？</h3>
+<p><strong>思路：</strong> 比较酸性时，先看失去 $\mathrm{H^+}$ 后的共轭碱哪个更稳定。</p>
+<li>乙醇生成 $\mathrm{CH_3CH_2O^-}$：负电荷集中在一个氧上。</li>
+<li>乙酸生成 $\mathrm{CH_3COO^-}$：可画出两个等价共振结构，负电荷分散在两个氧上。</li>
+<p>乙酸根因离域而更稳定，乙酸更容易给出质子。实际数据为：乙酸 $pK_a\approx 4.8$，乙醇 $pK_a\approx 16$，酸性相差约 $10^{11}$ 倍。氧原子的吸电子诱导效应也有贡献，但离域是重要原因。</p>
+<h3 id="自己试一试">自己试一试</h3>
+<p>判断 $\mathrm{CH_2{=}CH{-}CH_2^+}$ 和 $\mathrm{CH_2{=}CH{-}CH_2{-}CH_2^+}$ 中，哪个阳离子存在离域？</p>
+<p><strong>解答：</strong> 前者存在。带正电的碳与双键直接相邻，空p轨道能与π键重叠，正电荷由两端碳原子分担。后者中间隔着一个 $sp^3$ 杂化的 $\mathrm{CH_2}$，共轭被打断，因此双键的π电子不能通过共振离域到带正电的碳上。</p>
+<p><strong>解题口诀：</strong> 先找相邻的p轨道，再画共振结构，最后判断电荷和键级如何被分摊。注意：只能移动π电子或孤对电子，不能移动原子。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

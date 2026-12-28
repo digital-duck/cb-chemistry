@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linkage Isomers | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linkage-isomers">Linkage Isomers</h2>
+<p><strong>键合异构体</strong>（linkage isomers）是指组成相同、但两可配体（ambidentate ligand）用不同配位原子与金属结合的配合物。两可配体含有两种可供配位的原子，但在单个金属中心上通常一次只用其中一个。需要注意，键合异构属于<strong>结构异构</strong>的一种；教材中的“配位异构”（coordination isomerism）一般另指配阳离子与配阴离子之间交换配体。</p>
+<p>| 配体 | 两种键合方式（下划线为配位原子） | |---|---| | $\mathrm{NO_2^-}$ | 硝基 $-\underline{\mathrm{N}}\mathrm{O_2}$；亚硝酸根 $-\underline{\mathrm{O}}\mathrm{NO}$ | | $\mathrm{SCN^-}$ | 硫氰酸根 $-\underline{\mathrm{S}}\mathrm{CN}$；异硫氰酸根 $-\underline{\mathrm{N}}\mathrm{CS}$ | | $\mathrm{CN^-}$ | 氰基 $-\underline{\mathrm{C}}\mathrm{N}$；异氰基 $-\underline{\mathrm{N}}\mathrm{C}$ |</p>
+<p>哪种方式更稳定，常可用软硬酸碱理论初步判断：软酸（如 $\mathrm{Pd^{2+}}$、$\mathrm{Pt^{2+}}$）倾向与 S 结合，较硬的酸（如 $\mathrm{Cr^{3+}}$、$\mathrm{Fe^{3+}}$）倾向与 N 结合。空间位阻和其他配体也会影响结果。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 化学式为 $[\mathrm{Co(NH_3)_5(NO_2)}]\mathrm{Cl_2}$ 的样品有红色和黄色两种。红色固体久置后逐渐变黄。请解释原因。</p>
+<p><strong>解答：</strong></p>
+<li>两者组成相同，且 $\mathrm{NO_2^-}$ 是两可配体，因此可能是键合异构体。</li>
+<li>红色异构体为 O 配位：$[\mathrm{Co(NH_3)_5(ONO)}]^{2+}$。</li>
+<li>黄色异构体为 N 配位：$[\mathrm{Co(NH_3)_5(NO_2)}]^{2+}$。</li>
+<li>颜色由红变黄，说明 O 配位形式逐渐重排为更稳定的 N 配位形式。N 端产生的配体场更强，d–d 跃迁能量更高，吸收光向短波方向移动。</li>
+<p>实验上可用红外光谱区分二者，因为配位原子不同会改变 N–O 键的振动频率。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 平面正方形配合物 $[\mathrm{Pd(NH_3)_2(SCN)_2}]$ 理论上有多少种异构体（同时考虑键合异构与顺反异构）？</p>
+<p><strong>思路：</strong> 先分配配位原子，再考虑空间排列。</p>
+<li>两个 $\mathrm{SCN^-}$ 的键合组合有三种：(S, S)、(S, N)、(N, N)。两个配体等同，所以 (S, N) 与 (N, S) 不重复计数。</li>
+<li>每种组合中，两个硫氰酸根都可处于顺式或反式位置。</li>
+<li>总数为 $3 \times 2 = 6$ 种。</li>
+<p><strong>追问：</strong> 哪种键合组合可能最稳定？按软硬酸碱理论，软酸 $\mathrm{Pd^{2+}}$ 倾向于 (S, S)。但“理论上可写出”不等于“实验上都能分离”，实际产物还取决于配体环境、溶剂、温度和反应动力学。</p>
+<p><strong>解题要诀：</strong> 先找两可配体，再列出配位原子组合，最后检查几何异构，避免漏数或重复计数。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

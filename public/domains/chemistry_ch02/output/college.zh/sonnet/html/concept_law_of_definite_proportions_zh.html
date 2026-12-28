@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Law Of Definite Proportions | Chemistry Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="law-of-definite-proportions">Law Of Definite Proportions</h2>
+<p><strong>定比定律</strong>（law of definite proportions，又称定组成定律）指出：任何一种纯净化合物，无论来源、制法或样品大小，所含元素的质量比总是固定的。例如，纯水中氢约占 $11.19\%$，氧约占 $88.81\%$，质量比约为 $1:8$。</p>
+<p>原因在于化合物中各种原子按固定的个数比结合，而每种元素的原子又有确定的平均质量。注意，该定律不适用于混合物（如盐水的组成可任意改变）。此外，少数“非整比化合物”以及同位素组成明显不同的样品，会出现偏差。</p>
+<h3 id="例题">例题</h3>
+<p>实验测得 $7.95\ \text{g}$ 某纯净氧化铜样品含铜 $6.35\ \text{g}$。另一份同种化合物样品重 $25.0\ \text{g}$，其中含铜多少克？</p>
+<p><strong>解：</strong> 铜的质量分数是固定的：</p>
+$$w(\text{Cu})=\frac{6.35}{7.95}=0.799$$
+<p>因此第二份样品中：</p>
+$$m(\text{Cu})=25.0\ \text{g}\times\frac{6.35}{7.95}=20.0\ \text{g}$$
+<p>其余约 $5.0\ \text{g}$ 为氧。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：反应物有剩余吗？</strong> 将 $10.0\ \text{g}$ 铜与 $3.00\ \text{g}$ 氧气放在一起，假设只生成上述氧化铜并反应完全，最多能得到多少产物？</p>
+<p>由例题数据，$6.35\ \text{g}$ 铜需结合 $7.95-6.35=1.60\ \text{g}$ 氧。所以 $10.0\ \text{g}$ 铜需要：</p>
+$$m(\text{O})=10.0\times\frac{1.60}{6.35}=2.52\ \text{g}$$
+<p>现有氧 $3.00\ \text{g}$，足量有余。因此铜是限量反应物，生成氧化铜 $12.5\ \text{g}$，剩余氧气 $0.48\ \text{g}$。多出的氧不会被“硬塞”进化合物中。</p>
+<p><strong>问题二：是同一种化合物吗？</strong> 另一种铜的氧化物样品含铜 $8.00\ \text{g}$、氧 $1.01\ \text{g}$。</p>
+<p>比较铜与氧的质量比：</p>
+<li>原样品：$6.35/1.60=3.97$</li>
+<li>新样品：$8.00/1.01=7.92$</li>
+<p>两者的差异远超合理的测量误差，所以它们不是同一种化合物。进一步看，$7.92/3.97\approx 2$，即与等质量氧结合的铜质量之比约为 $2:1$。这体现了<strong>倍比定律</strong>：前者是 $\text{CuO}$，后者是 $\text{Cu}_2\text{O}$。</p>
+<p><strong>解题要点：</strong> 先求已知样品中的元素质量比或质量分数，再按比例推算未知量。还要记住，逆命题不成立：元素质量比相同，不一定是同一种物质。例如乙炔（$\text{C}_2\text{H}_2$）和苯（$\text{C}_6\text{H}_6$）的碳氢质量比相同，性质却截然不同。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

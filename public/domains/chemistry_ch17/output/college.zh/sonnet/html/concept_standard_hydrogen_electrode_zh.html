@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Hydrogen Electrode | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="standard-hydrogen-electrode">Standard Hydrogen Electrode</h2>
+<p><strong>标准氢电极</strong>（SHE）是测量电极电势的通用参比半电池。它的构造是：将镀有铂黑的铂片浸入 $\mathrm{H^+}$ 活度为 1 的溶液（入门计算中常近似为 $1\ \mathrm{mol/L}$），并持续通入压强为 $1\ \mathrm{bar}$ 的氢气。电极反应为：</p>
+$$2\mathrm{H^+(aq)} + 2e^- \rightleftharpoons \mathrm{H_2(g)} \qquad E^\circ = 0\ \mathrm{V}$$
+<p>铂本身不参与净反应，只提供导电表面并催化反应。</p>
+<p>单个半电池的电势无法单独测量，电压表只能测出两个电极之间的<strong>差值</strong>。因此化学家人为规定 SHE 的电势在任何温度下都为零，就像把海平面定为海拔零点。其他电对与 SHE 组成电池，在标准状态下测得的电动势，就给出了该电对的标准电极电势。</p>
+<h3 id="例题">例题</h3>
+<p>将 $\mathrm{Zn}$ 片插入 $1\ \mathrm{mol/L}\ \mathrm{Zn^{2+}}$ 溶液，与 SHE 相连（$25\,^\circ\mathrm{C}$）。电压表读数为 $0.76\ \mathrm{V}$，电子从锌经导线流向氢电极。求 $E^\circ(\mathrm{Zn^{2+}/Zn})$。</p>
+<p><strong>解：</strong> 电子流出的一极是负极（阳极），所以锌被氧化，$\mathrm{H^+}$ 在阴极被还原。</p>
+$$E^\circ_{\text{电池}} = E^\circ_{\text{阴极}} - E^\circ_{\text{阳极}}$$
+$$0.76 = 0 - E^\circ(\mathrm{Zn^{2+}/Zn})$$
+<p>因此 $E^\circ(\mathrm{Zn^{2+}/Zn}) = -0.76\ \mathrm{V}$。负号表示在标准状态下，$\mathrm{Zn^{2+}}$ 比 $\mathrm{H^+}$ 更难得到电子。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1：铜能否溶于 $1\ \mathrm{mol/L}$ 盐酸并放出氢气？</strong> 已知 $E^\circ(\mathrm{Cu^{2+}/Cu}) = +0.34\ \mathrm{V}$。</p>
+<p>假设反应发生，则铜为阳极，$\mathrm{H^+}$ 在阴极被还原：</p>
+$$E^\circ_{\text{电池}} = 0 - 0.34 = -0.34\ \mathrm{V}$$
+<p>结果为负，说明该反应在标准状态下不自发，铜不会置换出氢气。同理，锌的计算结果为 $+0.76\ \mathrm{V}$，可以置换。</p>
+<p><strong>问题 2：中性水中的氢电极电势还是零吗？</strong> 不是。此时 $\mathrm{pH}=7$，已偏离标准状态。在 $25\,^\circ\mathrm{C}$、氢气压强为 $1\ \mathrm{bar}$ 时，由能斯特方程得：</p>
+$$E = -0.0592 \times \mathrm{pH} \approx -0.41\ \mathrm{V}$$
+<p><strong>解题要点：</strong> 先判断哪一极发生还原，再用“阴极减阳极”计算；代入的两个值都应是<strong>还原电势</strong>。只有满足标准状态时，氢电极的电势才按规定等于零。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transuranium Elements | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="transuranium-elements">Transuranium Elements</h2>
+<p><strong>超铀元素</strong>（transuranium elements）是指原子序数大于 92（铀）的元素，目前已知的是 93 号镎到 118 号鿫（Og）。它们都具有放射性，主要靠人工核嬗变制得；自然界中只有镎、钚等在铀矿中以痕量存在。</p>
+<p>合成途径主要有两类：</p>
+<li><strong>中子俘获后 β 衰变</strong>：原子核吸收中子，再经 β⁻ 衰变使原子序数加 1。首个超铀元素镎就由此发现（1940 年）：</li>
+$$^{238}_{92}\text{U} + {}^{1}_{0}\text{n} \rightarrow {}^{239}_{92}\text{U} \rightarrow {}^{239}_{93}\text{Np} + {}^{0}_{-1}\text{e} + \bar{\nu}_e$$
+<li><strong>重离子聚变</strong>：用加速器让较轻的原子核轰击重靶核。超重元素只能这样制备，但产率极低，寿命通常很短。</li>
+<h3 id="例题-配平核反应方程">例题：配平核反应方程</h3>
+<p>1944 年，西博格团队用 α 粒子轰击钚-239，放出一个中子。产物是什么？</p>
+$$^{239}_{94}\text{Pu} + {}^{4}_{2}\text{He} \rightarrow {}^{A}_{Z}\text{X} + {}^{1}_{0}\text{n}$$
+<p><strong>解</strong>：核反应前后，质量数与电荷数分别守恒。</p>
+<li>质量数：$239 + 4 = A + 1$，得 $A = 242$</li>
+<li>电荷数：$94 + 2 = Z + 0$，得 $Z = 96$</li>
+<p>96 号元素是锔，产物为 $^{242}_{96}\text{Cm}$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1：反推靶核。</strong> 合成鿫的反应为</p>
+$$\text{X} + {}^{48}_{20}\text{Ca} \rightarrow {}^{294}_{118}\text{Og} + 3\,{}^{1}_{0}\text{n}$$
+<p>求靶核 X。</p>
+<p><strong>解</strong>：$A = 294 + 3 - 48 = 249$，$Z = 118 - 20 = 98$，所以 X 是 $^{249}_{98}\text{Cf}$（锎-249）。注意靶核本身也是超铀元素，必须先在反应堆中制备。</p>
+<p><strong>问题 2：评估核电池寿命。</strong> 深空探测器常用 $^{238}\text{Pu}$（半衰期 87.7 年）的衰变热发电。飞行 30 年后，热功率还剩多少？</p>
+<p><strong>解</strong>：热功率与剩余核数成正比（忽略子体衰变的贡献）：</p>
+$$\frac{P}{P_0} = \left(\frac{1}{2}\right)^{t/T_{1/2}} = \left(\frac{1}{2}\right)^{30/87.7} \approx 0.79$$
+<p>即还剩约 79%。实际电功率下降得更快，因为热电转换材料也会老化。</p>
+<p><strong>解题要点</strong>：遇到超铀元素问题，先用两个守恒关系确定未知核素，再由原子序数判断元素种类；涉及时间变化时，使用半衰期公式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

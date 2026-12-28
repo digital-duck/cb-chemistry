@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Effect On Solubility | Chemistry Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="temperature-effect-on-solubility">Temperature Effect On Solubility</h2>
+<p><strong>定义</strong></p>
+<p><strong>溶解度</strong>是指在一定温度(气体还需指定压强)下,某物质在一定量溶剂中达到饱和时所能溶解的最大量,固体常用"g 溶质 / 100 g 水"表示。温度对溶解度的影响取决于溶解过程的热效应,可用勒夏特列原理判断:升温使平衡向吸热方向移动。</p>
+<li><strong>多数固体</strong>:溶解通常吸热($\Delta H_{soln}>0$),溶解度随温度升高而增大,如 $\mathrm{KNO_3}$。</li>
+<li><strong>少数固体</strong>:溶解放热,升温时溶解度减小,如 $\mathrm{Ce_2(SO_4)_3}$。</li>
+<li><strong>气体</strong>:在水中溶解通常放热,升温使分子更易逸出,溶解度减小。</li>
+<p>注意:溶解度描述平衡时"能溶多少",不等于溶解的快慢。</p>
+<p><strong>例题</strong></p>
+<p>已知 $\mathrm{KNO_3}$ 的溶解度在 60 °C 时约为 110 g/100 g 水,20 °C 时约为 32 g/100 g 水。将 60 °C 的 210 g 饱和溶液冷却到 20 °C,析出多少晶体?</p>
+<p><strong>解</strong>:210 g 饱和溶液含水 100 g、溶质 110 g。冷却后,这 100 g 水最多溶解 32 g,因此析出</p>
+$$110-32=78\ \text{g}$$
+<p>这就是<strong>重结晶</strong>提纯的依据:溶解度随温度变化越大,降温结晶的收率越高。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题 1</strong>:上述条件下,若热的饱和溶液为 500 g,析出多少 $\mathrm{KNO_3}$?</p>
+<p><strong>思路</strong>:析出量与溶液质量成正比。每 210 g 溶液析出 78 g,故</p>
+$$m=500\times\frac{78}{210}\approx 186\ \text{g}$$
+<p>常见错误是直接用 $500\times\frac{78}{100}$,即把溶液质量当成了水的质量。</p>
+<p><strong>问题 2</strong>:工厂向河中排放温热的冷却水,为什么可能导致鱼类死亡?</p>
+<p><strong>分析</strong>:水温升高使 $\mathrm{O_2}$ 溶解度下降。淡水在 1 atm 空气下的溶解氧,10 °C 时约为 11.3 mg/L,30 °C 时约为 7.6 mg/L,减少约 33%。同时,鱼的代谢随水温升高而加快,需氧量增加。供氧减少而需求上升,两者叠加造成缺氧,这称为<strong>热污染</strong>。</p>
+<p><strong>解题要点</strong>:先分清溶质是固体还是气体;再查溶解度数据或 $\Delta H_{soln}$ 的符号,不要默认"升温一定更易溶";计算时始终区分<strong>溶剂质量</strong>与<strong>溶液质量</strong>。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

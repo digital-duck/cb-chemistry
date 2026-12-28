@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tyndall Effect | Chemistry Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="tyndall-effect-丁达尔效应">Tyndall Effect（丁达尔效应）</h2>
+<p><strong>定义</strong>：光束穿过胶体时，分散质粒子把部分光散射到四周，使我们能从侧面看到一条光亮的“通路”，这就是丁达尔效应。胶体粒子直径通常约为 $1\text{–}1000\ \text{nm}$。真溶液中的离子和小分子一般小于 $1\ \text{nm}$，散射极弱，肉眼几乎看不到光路。</p>
+<p>需要区分两点：</p>
+<li>胶体不一定浑浊。稀的胶体可能看起来澄清透明，用强光束照射才显出差别。</li>
+<li>悬浊液也能散射光，但其粒子更大，静置后通常会沉降。</li>
+<p><strong>例题</strong>：两个烧杯分别盛有硫酸铜溶液和氢氧化铁胶体，二者都透明。如何用绿色激光笔区分？</p>
+<p><strong>解</strong>：在暗处让光束水平射入烧杯，从垂直于光束的方向观察（切勿直视激光）。氢氧化铁胶体中出现清晰的光路，硫酸铜溶液中基本看不到。因此，有明显光路的是胶体。注意，颜色不能作为判断胶体的依据。</p>
+<p><strong>解题应用</strong>：无色或浅色液体 A、B、C 分别是食盐水、淀粉胶体和泥水，请设计鉴别方案。</p>
+<li><strong>静置</strong>：出现沉淀的是泥水（悬浊液）。</li>
+<li><strong>光束照射</strong>：其余两份中，出现明显光路的是淀粉胶体，另一份是食盐水。</li>
+<p>解这类题的思路是：先用沉降排除悬浊液，再用丁达尔效应区分胶体与溶液。</p>
+<p><strong>进阶问题</strong>：向水中滴几滴牛奶，用白光手电照射。为什么侧面偏蓝，而透射出的光偏橙黄？</p>
+<p><strong>分析</strong>：当粒子远小于光的波长时（瑞利散射），散射强度近似满足 $I \propto 1/\lambda^4$。比较 $450\ \text{nm}$ 的蓝光与 $650\ \text{nm}$ 的红光：</p>
+$$\frac{I_{蓝}}{I_{红}}\approx\left(\frac{650}{450}\right)^4\approx 4.4$$
+<p>蓝光更容易被散射到侧面，透射光中红、橙成分的比例因而升高。牛奶中还有许多较大的脂肪球，它们对波长的选择性弱得多，所以上述比值只适用于其中的小粒子，不能代表整杯液体。牛奶浓度高时，光经多次散射，各种颜色混合，液体便呈白色。</p>
+<p><strong>自测</strong>：清晨树林中的光柱是丁达尔效应吗？是。空气中悬浮的微小水滴构成气溶胶，阳光被这些液滴散射，光的路径因此可见。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

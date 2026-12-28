@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accuracy | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="accuracy-准确度">Accuracy（准确度）</h2>
+<p><strong>准确度</strong>是指测量值与被测量的真实值或公认值的接近程度。偏差越小，准确度越高。常用<strong>百分误差</strong>来定量描述：</p>
+$$
+\text{百分误差}=\frac{|\text{测量值}-\text{公认值}|}{\text{公认值}}\times 100\%
+$$
+<p>准确度不同于<strong>精密度</strong>（precision）。精密度描述多次测量结果彼此之间的接近程度，与是否接近公认值无关。数据可以非常集中，却整体偏离公认值。</p>
+<h3 id="例题">例题</h3>
+<p>铝的公认密度为 $2.70\ \text{g/cm}^3$。两名学生各测三次（单位：$\text{g/cm}^3$）：</p>
+<p>| 学生 | 三次测量值 | 平均值 | |---|---|---| | 甲 | 2.68，2.73，2.69 | 2.70 | | 乙 | 2.84，2.85，2.83 | 2.84 |</p>
+<p><strong>问：</strong> 谁的结果更准确？谁的更精密？</p>
+<p><strong>解：</strong> 甲的平均值与公认值一致，百分误差为 $0\%$。乙的百分误差为：</p>
+$$
+\frac{|2.84-2.70|}{2.70}\times 100\%\approx 5.2\%
+$$
+<p>因此<strong>甲更准确</strong>。但乙的数据只相差 $0.02$，甲的相差 $0.05$，所以<strong>乙更精密</strong>。乙的数据集中却整体偏高，提示可能存在<strong>系统误差</strong>，即让结果总朝同一方向偏移的误差。</p>
+<h3 id="解题应用-找出并修正误差来源">解题应用：找出并修正误差来源</h3>
+<p><strong>情境：</strong> 某学生测定一块铜的密度（公认值 $8.96\ \text{g/cm}^3$），测得质量 $45.20\ \text{g}$、体积 $5.00\ \text{cm}^3$。事后发现，天平空载时读数为 $+0.40\ \text{g}$。</p>
+<p><strong>第一步：计算原始结果。</strong></p>
+$$
+\rho=\frac{45.20\ \text{g}}{5.00\ \text{cm}^3}=9.04\ \text{g/cm}^3
+$$
+<p>百分误差约为 $0.89\%$。</p>
+<p><strong>第二步：判断误差性质。</strong> 天平未归零，会使每次读数都偏大 $0.40\ \text{g}$。这是系统误差，单靠重复测量取平均<strong>无法消除</strong>。</p>
+<p><strong>第三步：修正。</strong></p>
+$$
+\rho=\frac{45.20-0.40}{5.00}=8.96\ \text{g/cm}^3
+$$
+<p>修正后的结果与公认值一致。</p>
+<p><strong>解题要诀：</strong> 遇到准确度问题，先将结果与公认值比较，再看偏差是否有固定方向。若总是偏高或偏低，应检查仪器校准和实验方法；若忽高忽低，则主要是<strong>随机误差</strong>，增加测量次数并取平均值通常有助于改善结果。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acid Base Reaction | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="acid-base-reaction">Acid Base Reaction</h2>
+<p><strong>酸碱反应</strong>（acid–base reaction）是指氢离子 $\mathrm{H^+}$（即质子）从一个物种转移到另一个物种的化学反应。按照布朗斯特–劳里（Brønsted–Lowry）理论，给出质子的是<strong>酸</strong>，接受质子的是<strong>碱</strong>：</p>
+$$\mathrm{HA + B \rightleftharpoons A^- + BH^+}$$
+<p>酸 HA 失去质子后成为它的<strong>共轭碱</strong> $\mathrm{A^-}$；碱 B 得到质子后成为它的<strong>共轭酸</strong> $\mathrm{BH^+}$。反应通常偏向生成较弱酸和较弱碱的一侧。酸越强，$K_a$ 越大，$\mathrm{p}K_a = -\log K_a$ 越小。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 在反应 $\mathrm{CH_3COOH + NH_3 \rightleftharpoons CH_3COO^- + NH_4^+}$ 中，指出酸、碱及共轭对，并判断平衡方向。已知 $\mathrm{p}K_a$：$\mathrm{CH_3COOH}$ 为 4.76，$\mathrm{NH_4^+}$ 为 9.25。</p>
+<p><strong>解：</strong></p>
+<li>追踪质子：$\mathrm{CH_3COOH}$ 失去 $\mathrm{H^+}$，是酸；$\mathrm{NH_3}$ 得到 $\mathrm{H^+}$，是碱。</li>
+<li>共轭对：$\mathrm{CH_3COOH/CH_3COO^-}$ 和 $\mathrm{NH_4^+/NH_3}$。</li>
+<li>平衡常数：</li>
+$$K = 10^{\,\mathrm{p}K_a(\text{产物酸}) - \mathrm{p}K_a(\text{反应物酸})} = 10^{9.25-4.76} \approx 3\times10^4$$
+<p>由于 $K \gg 1$，平衡明显偏向右侧。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 中和 25.00 mL 的硫酸溶液，恰好用去 30.00 mL 0.1000 mol/L 的 NaOH。求硫酸的浓度。</p>
+<p><strong>思路：</strong> 先写配平方程式，再用化学计量比换算，不要直接假设酸碱按 1:1 反应。</p>
+$$\mathrm{H_2SO_4 + 2NaOH \rightarrow Na_2SO_4 + 2H_2O}$$
+<li>NaOH 的物质的量：$0.03000 \times 0.1000 = 3.000\times10^{-3}$ mol</li>
+<li>$\mathrm{H_2SO_4}$ 的物质的量：$3.000\times10^{-3} \div 2 = 1.500\times10^{-3}$ mol</li>
+<li>浓度：$1.500\times10^{-3} \div 0.02500 = 0.06000$ mol/L</li>
+<p><strong>检查：</strong> 硫酸是二元酸，每摩尔可提供 2 摩尔质子。若忽略这一点，会得到 0.1200 mol/L，恰好是正确值的两倍。</p>
+<p><strong>自测：</strong> $\mathrm{HCO_3^- + OH^- \rightleftharpoons CO_3^{2-} + H_2O}$ 中，$\mathrm{HCO_3^-}$ 扮演什么角色？它遇到 $\mathrm{H_3O^+}$ 时又如何？（答案：前者作酸；后者作碱，生成 $\mathrm{H_2CO_3}$。像这样既能给出又能接受质子的物质称为<strong>两性物质</strong>。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

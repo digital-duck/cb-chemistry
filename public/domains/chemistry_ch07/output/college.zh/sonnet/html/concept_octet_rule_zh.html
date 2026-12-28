@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Octet Rule | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="octet-rule">Octet Rule</h2>
+<p><strong>八隅体规则（octet rule）</strong>：主族原子倾向于通过得失或共用电子，使最外层达到 8 个价电子，形成类似稀有气体的稳定构型。例如，Na 失去 1 个电子成为 $\mathrm{Na^+}$，Cl 得到 1 个电子成为 $\mathrm{Cl^-}$；非金属原子之间则通常共用电子对，形成共价键。氢是重要例外，它只需 2 个电子（类似氦）。</p>
+<p>画路易斯结构时，可用下式估算共用电子数：</p>
+$$S = N - A$$
+<p>其中 $N$ 是各原子满足稳定构型所需的电子总数（H 为 2，其他通常为 8），$A$ 是实际拥有的价电子总数，成键数为 $S/2$。此式只适用于遵守八隅体规则（氢为两电子）的分子。</p>
+<h3 id="例题-画出-mathrm-co_2-的路易斯结构">例题：画出 $\mathrm{CO_2}$ 的路易斯结构</h3>
+<li>$N = 3 \times 8 = 24$</li>
+<li>$A = 4 + 2 \times 6 = 16$</li>
+<li>$S = 24 - 16 = 8$，即共有 4 个键。</li>
+<li>碳作中心原子，与两个氧各形成双键。剩余 $16 - 8 = 8$ 个电子，分给每个氧 2 对孤对电子。</li>
+<p>结果为 $\mathrm{O{=}C{=}O}$。检查：C 周围有 $4 \times 2 = 8$ 个电子；每个 O 有 4 个成键电子和 4 个孤对电子，也是 8 个。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1：</strong> 确定氰根离子 $\mathrm{CN^-}$ 的结构。</p>
+<p><strong>解：</strong> $N = 16$；$A = 4 + 5 + 1 = 10$（负电荷贡献 1 个电子）；$S = 6$，所以是三键。剩余 4 个电子在 C、N 上各成 1 对孤对电子，得 $[:\mathrm{C{\equiv}N}:]^-$。</p>
+<p>再用形式电荷（价电子数 − 孤对电子数 − 键数）核对：C 为 $4-2-3=-1$，N 为 $5-2-3=0$，总和 $-1$，与离子电荷一致。</p>
+<p><strong>问题 2：</strong> $\mathrm{NO}$、$\mathrm{BF_3}$、$\mathrm{PCl_5}$ 为什么不符合八隅体规则？</p>
+<p><strong>解：</strong> 按以下三类逐一判断：</p>
+<li><strong>奇数电子</strong>：$\mathrm{NO}$ 共有 $5+6=11$ 个价电子，无法全部配对，是自由基。</li>
+<li><strong>缺电子</strong>：$\mathrm{BF_3}$ 的常见路易斯结构中，B 周围只有 6 个电子，因此它容易接受电子对。</li>
+<li><strong>扩展八隅体</strong>：$\mathrm{PCl_5}$ 中 P 形成 5 个键，按路易斯结构计有 10 个电子。这类情况见于第三周期及以后的元素。</li>
+<p><strong>解题提示：</strong> 先数价电子总数，再检查是否为奇数、中心原子是否为 Be 或 B，以及是否为可扩展八隅体的较重元素。C、N、O、F 的周围电子数不应超过 8。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

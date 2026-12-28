@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxwell Boltzmann Distribution | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="maxwell-boltzmann-distribution">Maxwell Boltzmann Distribution</h2>
+<p><strong>定义</strong></p>
+<p>麦克斯韦-玻尔兹曼分布描述：在一定温度下，处于热平衡的气体中，分子速率是如何分布的。分子不断碰撞、交换能量，因此速率有快有慢，但整体分布保持稳定：</p>
+$$f(v)=4\pi\left(\frac{M}{2\pi RT}\right)^{3/2}v^2e^{-Mv^2/2RT}$$
+<p>其中 $M$ 为摩尔质量（单位 kg/mol），$T$ 为热力学温度。曲线下某一速率区间的面积，等于速率落在该区间的分子比例，总面积为 1。</p>
+<p>曲线从零开始，升至峰值后拖出一条长长的高速"尾巴"。<strong>温度升高</strong>或<strong>摩尔质量减小</strong>时，峰向右移，曲线变矮变宽。</p>
+<p>常用的三种特征速率为：</p>
+<li>最概然速率（峰值位置）：$v_p=\sqrt{2RT/M}$</li>
+<li>平均速率：$\bar v=\sqrt{8RT/\pi M}$</li>
+<li>方均根速率：$v_{rms}=\sqrt{3RT/M}$</li>
+<p>三者大小关系恒为 $v_p<\bar v<v_{rms}$。</p>
+<p><strong>例题</strong></p>
+<p>求 300 K 时 $\mathrm{N_2}$（$M=0.02801\ \mathrm{kg/mol}$）的三种速率。</p>
+$$v_p=\sqrt{\frac{2(8.314)(300)}{0.02801}}\approx 422\ \mathrm{m/s}$$
+<p>利用比例关系 $v_p:\bar v:v_{rms}=1:1.128:1.225$，得 $\bar v\approx 476\ \mathrm{m/s}$，$v_{rms}\approx 517\ \mathrm{m/s}$。</p>
+<p>注意：$M$ 必须用 kg/mol。若误代入 28.01，结果会缩小约 31.6 倍。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题 1：</strong> $\mathrm{O_2}$ 在什么温度下，最概然速率与 300 K 的 $\mathrm{N_2}$ 相同？</p>
+<p><strong>思路：</strong> $v_p$ 只取决于 $T/M$，令两者相等：</p>
+$$\frac{T}{32.00}=\frac{300}{28.01}\quad\Rightarrow\quad T\approx 343\ \mathrm{K}$$
+<p>$\mathrm{O_2}$ 分子较重，需要更高温度才能达到同样的速率。</p>
+<p><strong>问题 2：</strong> 某反应的活化能 $E_a=50\ \mathrm{kJ/mol}$。温度从 300 K 升到 310 K，反应为何明显加快？</p>
+<p><strong>思路：</strong> 只有能量足够高的碰撞（位于分布的高能尾部）才可能引发反应。这部分比例近似正比于 $e^{-E_a/RT}$，因此：</p>
+$$\frac{\text{比例}_{310}}{\text{比例}_{300}}\approx\exp\left[\frac{50000}{8.314}\left(\frac{1}{300}-\frac{1}{310}\right)\right]\approx 1.9$$
+<p>平均速率只增加约 1.6%（$\sqrt{310/300}\approx1.016$），有效碰撞的比例却几乎翻倍。可见，解释反应速率的温度效应时，关键在于高能尾部的变化，而不只是"分子跑得更快"。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

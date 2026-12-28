@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combined Gas Law | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="combined-gas-law">Combined Gas Law</h2>
+<p><strong>定义</strong></p>
+<p>对一定量（物质的量 $n$ 不变）的理想气体，当压强 $P$、体积 $V$、热力学温度 $T$ 同时改变时，始末两个状态满足<strong>联合气体定律</strong>：</p>
+$$\frac{P_1V_1}{T_1}=\frac{P_2V_2}{T_2}$$
+<p>它来自理想气体定律 $PV=nRT$：$n$ 固定时，$PV/T=nR$ 是常数。固定某一个变量，即可得到波义耳定律（$T$ 不变）、查理定律（$P$ 不变）或盖-吕萨克定律（$V$ 不变）。</p>
+<p>使用时注意三点：</p>
+<li>温度必须用开尔文：$T(\text{K})=t(^\circ\text{C})+273.15$。</li>
+<li>$P$、$V$ 的单位可任选，但等式两边必须一致。</li>
+<li>气体不能泄漏、增加或发生反应；高压或低温下，真实气体会明显偏离该定律。</li>
+<p><strong>例题</strong></p>
+<p>一个气象气球在地面时 $P_1=101\ \text{kPa}$、$V_1=2.00\ \text{m}^3$、$t_1=27^\circ\text{C}$。升到高空后 $P_2=30.0\ \text{kPa}$、$t_2=-33^\circ\text{C}$。假设气球可自由膨胀且内外压强相等，求 $V_2$。</p>
+<p>先换算温度：$T_1=300\ \text{K}$，$T_2=240\ \text{K}$。再整理公式并代入：</p>
+$$V_2=V_1\times\frac{P_1}{P_2}\times\frac{T_2}{T_1}=2.00\times\frac{101}{30.0}\times\frac{240}{300}\approx 5.39\ \text{m}^3$$
+<p>检查合理性：压强降低使体积增大（因子 $101/30.0>1$），降温使体积减小（因子 $240/300<1$）。前者影响更大，所以气球总体膨胀。</p>
+<p><strong>解题应用</strong></p>
+<p>解题可按四步进行：①确认气体的量不变；②列出始末状态表；③温度换成开尔文；④解出未知量，并用“比例因子”判断结果方向。</p>
+<p><strong>情境</strong>：某气瓶内气体在 $20^\circ\text{C}$ 时压强为 $15.0\ \text{MPa}$，安全上限为 $18.0\ \text{MPa}$。若瓶体体积不变，最高可承受多少温度？</p>
+<p>由 $V_1=V_2$，定律简化为 $P_1/T_1=P_2/T_2$，故</p>
+$$T_2=293\ \text{K}\times\frac{18.0}{15.0}\approx 352\ \text{K}\approx 79^\circ\text{C}$$
+<p>因此气瓶应远离热源。注意：若误用摄氏温度计算，会得到 $24^\circ\text{C}$，结论完全错误。（高压下气体并非严格理想，实际安全设计须留余量。）</p>
+<p><strong>自测</strong>：某气体体积减半、热力学温度加倍，压强变为原来的几倍？（答案：4 倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supersaturated Solution | Chemistry Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="supersaturated-solution">Supersaturated Solution</h2>
+<p><strong>過飽和溶液</strong>（supersaturated solution）是指在特定溫度下，溶解的溶質濃度<strong>超過其溶解度</strong>的溶液。它處於非平衡狀態（準確地說是介穩態）：沒有擾動時可以長時間維持，但一旦出現晶種、灰塵、刮痕或振動，多餘的溶質就可能迅速結晶析出，直到濃度降回飽和值。</p>
+<p>製備方法通常是：在高溫下配成飽和（或接近飽和）溶液，濾去或完全溶解殘留固體，再緩慢、平穩地冷卻。此法適用於溶解度隨溫度升高而明顯增大的物質。</p>
+<p>判斷時可比較離子積（或濃度）$Q$ 與平衡值：$Q<K_{sp}$ 為未飽和，$Q=K_{sp}$ 為飽和，$Q>K_{sp}$ 為過飽和。</p>
+<pre class="mermaid">flowchart LR
+    A["高溫飽和溶液"] -->|緩慢冷卻且不擾動| B["過飽和溶液"]
+    B -->|加入晶種或刮擦| C["晶體析出"]
+    C --> D["飽和溶液與固體平衡"]</pre>
+<p><em>過飽和溶液的製備與結晶過程。</em></p>
+<h3 id="例題">例題</h3>
+<p>硝酸鉀（$\mathrm{KNO_3}$）的溶解度在 $60^\circ\mathrm{C}$ 約為每 100 g 水 110 g，在 $20^\circ\mathrm{C}$ 約為 32 g。將 80 g $\mathrm{KNO_3}$ 加入 100 g 水，加熱至 $60^\circ\mathrm{C}$ 完全溶解，再小心冷卻至 $20^\circ\mathrm{C}$，且無晶體析出。此時溶液屬於哪一類？加入晶種後會析出多少固體？</p>
+<p><strong>解：</strong></p>
+<li>$60^\circ\mathrm{C}$ 時，$80<110$，溶液未飽和。</li>
+<li>$20^\circ\mathrm{C}$ 時，$80>32$，溶液過飽和。</li>
+<li>加入晶種後，析出量約為 $80-32=48\ \mathrm{g}$（忽略晶種質量）。</li>
+<h3 id="解題應用">解題應用</h3>
+<p><strong>情境：</strong> 某學生有一瓶 $20^\circ\mathrm{C}$ 的透明 $\mathrm{KNO_3}$ 溶液，含 100 g 水，但不知道溶質含量。如何判斷它是未飽和、飽和還是過飽和？</p>
+<p><strong>策略：</strong> 加入一小粒 $\mathrm{KNO_3}$ 晶體，保持溫度不變並觀察：</p>
+<li>晶體溶解：原溶液未飽和。</li>
+<li>晶體大小幾乎不變：原溶液飽和。</li>
+<li>晶體長大，並有大量固體析出：原溶液過飽和。</li>
+<p><strong>延伸計算：</strong> 若加入 0.5 g 晶種，最後濾得乾燥固體 18.5 g，則析出的溶質為 $18.5-0.5=18.0\ \mathrm{g}$。因此原溶液每 100 g 水約含 $32+18=50\ \mathrm{g}$ 溶質。</p>
+<p><strong>常見陷阱：</strong> 過飽和不等於「濃」。溶解度很小的物質，即使濃度很低也可能過飽和。判斷依據永遠是<strong>同一溫度下</strong>的溶解度。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

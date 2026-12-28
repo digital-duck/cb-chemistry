@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Acid | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="strong-acid">Strong Acid</h2>
+<p><strong>强酸</strong>（strong acid）是指溶于水后几乎完全电离的酸：溶解的酸分子基本全部把质子交给水，生成水合氢离子。以一元强酸 HA 为例：</p>
+$$\mathrm{HA(aq) + H_2O(l) \longrightarrow H_3O^+(aq) + A^-(aq)}$$
+<p>这里用单向箭头，表示平衡极度偏向产物（$K_a \gg 1$）。常见强酸有 $\mathrm{HCl}$、$\mathrm{HBr}$、$\mathrm{HI}$、$\mathrm{HNO_3}$、$\mathrm{HClO_4}$ 和 $\mathrm{H_2SO_4}$。其中硫酸只有第一步电离是完全的，第二步（$\mathrm{HSO_4^-}$ 的电离）是部分电离。</p>
+<p>注意区分“强”与“浓”：强弱描述电离程度，浓稀描述单位体积中溶质的量。很稀的盐酸仍然是强酸。</p>
+<h3 id="例题">例题</h3>
+<p><strong>求 25 °C 时 0.020 mol/L 盐酸的 pH。</strong></p>
+<p>HCl 完全电离，因此无需列平衡表达式，直接得到：</p>
+$$[\mathrm{H_3O^+}] = 0.020\ \mathrm{mol/L}$$
+$$\mathrm{pH} = -\log(0.020) = 1.70$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：将 50.0 mL 0.100 mol/L $\mathrm{HNO_3}$ 与 30.0 mL 0.100 mol/L NaOH 混合，求 pH。</strong></p>
+<p>思路是先做化学计量，再算浓度。</p>
+<li>$n(\mathrm{H_3O^+}) = 50.0 \times 0.100 = 5.00\ \mathrm{mmol}$</li>
+<li>$n(\mathrm{OH^-}) = 30.0 \times 0.100 = 3.00\ \mathrm{mmol}$</li>
+<li>两者按 1:1 中和，剩余 $\mathrm{H_3O^+}$ 为 2.00 mmol。</li>
+<li>总体积为 80.0 mL，故 $[\mathrm{H_3O^+}] = 2.00/80.0 = 0.0250\ \mathrm{mol/L}$，$\mathrm{pH} = 1.60$。</li>
+<p>常见错误是忘记混合后总体积已经改变。</p>
+<p><strong>问题二：$1.0 \times 10^{-8}$ mol/L 盐酸的 pH 是 8 吗？</strong></p>
+<p>不是，酸溶液不会因为稀释而变成碱性。此时水自身电离产生的 $\mathrm{H_3O^+}$ 不能忽略。设 $x = [\mathrm{H_3O^+}]$，由电荷守恒得：</p>
+$$x = [\mathrm{Cl^-}] + [\mathrm{OH^-}] = 1.0\times10^{-8} + \frac{1.0\times10^{-14}}{x}$$
+<p>解得 $x \approx 1.05\times10^{-7}\ \mathrm{mol/L}$，即 $\mathrm{pH} \approx 6.98$，略低于 7。</p>
+<p><strong>解题要诀：</strong> 先确认酸是否为强酸，再检查是否发生了中和或稀释；当酸的浓度低至约 $10^{-6}$ mol/L 或更低时，还要考虑水的电离。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

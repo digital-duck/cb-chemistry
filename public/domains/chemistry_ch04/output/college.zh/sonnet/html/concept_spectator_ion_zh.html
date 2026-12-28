@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spectator Ion | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spectator-ion-旁观离子">Spectator Ion（旁观离子）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>旁观离子</strong>是指存在于反应混合物中，但在反应前后没有发生任何化学变化或物理状态变化的离子。它在完全离子方程式两边以相同的形式、相同的数量出现，因此写<strong>净离子方程式</strong>时应当约去。旁观离子并非“无用”：它们维持溶液的电中性。判断标准是：同一种离子在反应物和生成物中的化学式、电荷和状态（通常为 $(aq)$）是否完全相同。</p>
+<h3 id="例题">例题</h3>
+<p>将硝酸银溶液与氯化钠溶液混合，生成白色沉淀。请找出旁观离子。</p>
+<p><strong>第一步：写配平的分子方程式</strong></p>
+$$\mathrm{AgNO_3}(aq)+\mathrm{NaCl}(aq)\rightarrow \mathrm{AgCl}(s)+\mathrm{NaNO_3}(aq)$$
+<p><strong>第二步：拆分可溶的强电解质</strong>（沉淀 AgCl 不拆）</p>
+$$\mathrm{Ag^+}(aq)+\mathrm{NO_3^-}(aq)+\mathrm{Na^+}(aq)+\mathrm{Cl^-}(aq)\rightarrow \mathrm{AgCl}(s)+\mathrm{Na^+}(aq)+\mathrm{NO_3^-}(aq)$$
+<p><strong>第三步：约去两边相同的离子</strong></p>
+<p>$\mathrm{Na^+}$ 和 $\mathrm{NO_3^-}$ 是旁观离子，净离子方程式为：</p>
+$$\mathrm{Ag^+}(aq)+\mathrm{Cl^-}(aq)\rightarrow \mathrm{AgCl}(s)$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 将 $50.0\ \mathrm{mL}$、$0.200\ \mathrm{mol/L}$ 的 $\mathrm{BaCl_2}$ 溶液与 $50.0\ \mathrm{mL}$、$0.300\ \mathrm{mol/L}$ 的 $\mathrm{Na_2SO_4}$ 溶液混合。求沉淀的物质的量，以及反应后溶液中 $\mathrm{Na^+}$ 和 $\mathrm{Cl^-}$ 的浓度。</p>
+<p><strong>分析：</strong> 净离子方程式为 $\mathrm{Ba^{2+}}(aq)+\mathrm{SO_4^{2-}}(aq)\rightarrow \mathrm{BaSO_4}(s)$，因此 $\mathrm{Na^+}$ 和 $\mathrm{Cl^-}$ 是旁观离子。</p>
+<p><strong>沉淀量：</strong> $n(\mathrm{Ba^{2+}})=0.0100\ \mathrm{mol}$，$n(\mathrm{SO_4^{2-}})=0.0150\ \mathrm{mol}$。$\mathrm{Ba^{2+}}$ 是限量反应物，故生成 $0.0100\ \mathrm{mol}$ $\mathrm{BaSO_4}$。</p>
+<p><strong>旁观离子浓度：</strong> 其物质的量不变，但总体积变为 $0.1000\ \mathrm{L}$（假设体积可加和）：</p>
+$$[\mathrm{Na^+}]=\frac{0.0300}{0.1000}=0.300\ \mathrm{mol/L},\qquad [\mathrm{Cl^-}]=\frac{0.0200}{0.1000}=0.200\ \mathrm{mol/L}$$
+<p><strong>易错提醒：</strong> “物质的量不变”不等于“浓度不变”，混合会稀释溶液。另外，过量的 $\mathrm{SO_4^{2-}}$（剩余 $0.0050\ \mathrm{mol}$）虽然留在溶液中，却<strong>不是</strong>旁观离子，因为它这一物种参与了反应。同一种离子在某个反应中是旁观者，在另一个反应中可能是反应物，必须结合具体反应判断。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enthalpy Of Fusion | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="enthalpy-of-fusion">Enthalpy Of Fusion</h2>
+<p><strong>定义</strong>：熔化焓（$\Delta H_{\text{fus}}$）是在恒定压强下，使 1 mol 物质在熔点处由固态变为液态所需吸收的热量，单位通常为 kJ/mol。熔化是吸热过程，因此 $\Delta H_{\text{fus}}>0$；反向的凝固过程则放出等量的热：$\Delta H_{\text{凝固}}=-\Delta H_{\text{fus}}$。</p>
+<p>从分子角度看，熔化时吸收的热量用于<strong>部分克服分子间作用力</strong>（对离子晶体和金属，则是离子键和金属键）。粒子脱离固定的晶格位置，但彼此仍紧密接触。汽化则要让粒子几乎完全分离，所以同一物质的汽化焓（$\Delta H_{\text{vap}}$）大于熔化焓。例如水的 $\Delta H_{\text{fus}}=6.01$ kJ/mol，而在沸点时 $\Delta H_{\text{vap}}=40.7$ kJ/mol。</p>
+<p>熔化过程中温度保持不变：输入的热量用于改变相态，而不是提高粒子的平均动能。计算公式为</p>
+$$q = n\,\Delta H_{\text{fus}}$$
+<p><strong>例题</strong>：将 36.0 g、0 °C 的冰完全熔化成 0 °C 的水，需要多少热量？</p>
+<li>换算物质的量：$n = \dfrac{36.0\ \text{g}}{18.02\ \text{g/mol}} = 2.00\ \text{mol}$</li>
+<li>代入公式：$q = 2.00\ \text{mol} \times 6.01\ \text{kJ/mol} = 12.0\ \text{kJ}$</li>
+<p><strong>解题应用</strong>：把 20.0 g、0 °C 的冰放入 200.0 g、25.0 °C 的水中。假设体系与外界无热交换，水的比热容为 4.18 J/(g·°C)，求终温。</p>
+<p><strong>第一步：判断冰能否全部熔化。</strong></p>
+<li>熔化全部冰需要：$\dfrac{20.0}{18.02}\times 6.01 = 6.67\ \text{kJ}$</li>
+<li>温水降至 0 °C 最多放出：$200.0\times4.18\times25.0 = 20900\ \text{J} = 20.9\ \text{kJ}$</li>
+<p>由于 $20.9 > 6.67$，冰会全部熔化，终温高于 0 °C。</p>
+<p><strong>第二步：列热量守恒式。</strong> 冰吸收的热量（熔化，再由 0 °C 升温）等于温水放出的热量：</p>
+$$6670 + 20.0\times4.18\times T = 200.0\times4.18\times(25.0-T)$$
+<p>解得 $919.6\,T = 14230$，即 $T \approx 15.5$ °C。</p>
+<p><strong>常见错误</strong>：忘记熔化后的冰水还需从 0 °C 升温；或混淆单位，把以 kJ 表示的熔化热直接与以 J 表示的 $mc\Delta T$ 相加。另外，若第一步发现温水放出的热量不足，则终温应为 0 °C，且仍有部分冰未熔化。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

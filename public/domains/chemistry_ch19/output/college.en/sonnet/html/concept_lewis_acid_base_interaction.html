@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="lewis-acid-base-interaction">Lewis Acid Base Interaction</h2>
-<p>A Lewis acid is any species that can accept a pair of electrons; a Lewis base is any species that can donate one. The interaction between them forms a new covalent bond — called a coordinate covalent bond — in which both electrons originate from the base. This definition is broader than the Brønsted-Lowry framework (which is restricted to proton transfer): a Lewis acid need not contain hydrogen at all. What it must have is an empty, accessible orbital that can receive an electron pair, while the Lewis base must have a lone pair (or, less commonly, a $\pi$ bond) available to donate.</p>
-<p><strong>Worked example.</strong> Consider boron trifluoride, $\text{BF}_3$, reacting with ammonia, $\text{NH}_3$:</p>
-$$\text{BF}_3 + \text{NH}_3 \rightarrow \text{F}_3\text{B–NH}_3$$
-<p>Boron in $\text{BF}_3$ has only six valence electrons around it and an empty $p$ orbital, making it electron-deficient and a strong Lewis acid. Nitrogen in $\text{NH}_3$ has a lone pair it is not using for bonding, making it a Lewis base. When the lone pair on nitrogen fills boron's empty orbital, a new N–B bond forms, and boron's geometry shifts from trigonal planar to tetrahedral. Note that no protons moved — this reaction would not even register in a purely Brønsted-Lowry analysis, which is precisely why the Lewis definition matters.</p>
-<p><strong>Problem-solving application.</strong> The practical use of Lewis acid-base theory is predicting which species will react and what product will form, especially for metal-ligand complexes and industrial catalysis. A useful diagnostic: scan the structure for an atom with an incomplete octet or a formal positive charge with no lone pair (a candidate acid: $\text{BF}_3$, $\text{AlCl}_3$, $\text{H}^+$, $\text{Fe}^{3+}$) and an atom with an available lone pair or $\pi$ electrons (a candidate base: $\text{NH}_3$, $\text{H}_2\text{O}$, $\text{Cl}^-$, $\text{CO}$). For example, in the industrial synthesis of ethylbenzene, $\text{AlCl}_3$ acts as a Lewis acid catalyst, accepting an electron pair from chloroethane to generate a reactive carbocation, which then attacks benzene. Recognizing $\text{AlCl}_3$'s empty orbital immediately tells you its mechanistic role — electron-pair acceptor, not proton donor — and lets you correctly predict the reaction pathway rather than misapplying acid-base rules meant for aqueous proton transfer.</p>
+<p>A <strong>Lewis acid–base interaction</strong> occurs when a <strong>Lewis base</strong> donates a pair of electrons to a <strong>Lewis acid</strong>, which accepts it. The product is called an <strong>adduct</strong>, and the new bond is a <strong>coordinate (dative) covalent bond</strong>, one in which both shared electrons came from the same partner.</p>
+$$\text{A} + :\!\text{B} \rightarrow \text{A}\!-\!\text{B}$$
+<p>This definition is broader than the Brønsted–Lowry one because no proton transfer is required. To identify the roles, look for these features:</p>
+<li><strong>Lewis bases</strong> have an available lone pair or π electrons: $\text{NH}_3$, $\text{H}_2\text{O}$, $\text{OH}^-$, $\text{Cl}^-$, alkenes.</li>
+<li><strong>Lewis acids</strong> can accept a pair: species with an incomplete octet ($\text{BF}_3$, $\text{AlCl}_3$), metal cations ($\text{Cu}^{2+}$, $\text{Fe}^{3+}$), or molecules with an electron-poor atom that can shift electrons to make room ($\text{CO}_2$).</li>
+<pre class="mermaid">flowchart LR
+    B["Lewis base: NH3 (has lone pair)"] -->|donates electron pair| P["Adduct: H3N-BF3"]
+    A["Lewis acid: BF3 (empty orbital)"] -->|accepts electron pair| P</pre>
+<p><em>Ammonia supplies both electrons of the new N–B bond in the adduct.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Identify the acid and base in $\text{BF}_3 + \text{NH}_3 \rightarrow \text{F}_3\text{B}\!-\!\text{NH}_3$.</strong></p>
+<li><strong>Count electrons.</strong> Boron in $\text{BF}_3$ has only six valence electrons, leaving an empty $2p$ orbital. Nitrogen in $\text{NH}_3$ has one lone pair.</li>
+<li><strong>Assign roles.</strong> $\text{NH}_3$ donates, so it is the base. $\text{BF}_3$ accepts, so it is the acid.</li>
+<li><strong>Check the geometry.</strong> Boron goes from three electron domains (trigonal planar, $sp^2$) to four (tetrahedral, $sp^3$).</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Adding excess ammonia to pale blue aqueous $\text{Cu}^{2+}$ produces a deep blue solution. Explain this, and find the moles of $\text{NH}_3$ needed to convert $0.020$ mol of $\text{Cu}^{2+}$ completely into $[\text{Cu}(\text{NH}_3)_4]^{2+}$.</p>
+<p><strong>Strategy and solution:</strong></p>
+<li>The metal cation has vacant orbitals available, so $\text{Cu}^{2+}$ is the Lewis acid.</li>
+<li>Each $\text{NH}_3$ donates one lone pair, so it is the Lewis base (called a <strong>ligand</strong> when bonded to a metal).</li>
+<li>Ammonia replaces water molecules already coordinated to copper. This changes the energy gap between copper's $d$ orbitals and therefore the light absorbed, deepening the color.</li>
+<li>Apply the 4:1 stoichiometry:</li>
+$$0.020 \text{ mol Cu}^{2+} \times \frac{4 \text{ mol NH}_3}{1 \text{ mol Cu}^{2+}} = 0.080 \text{ mol NH}_3$$
+<p>In practice, you would add more than $0.080$ mol, since excess ammonia pushes the equilibrium toward the complex.</p>
+<p><strong>Transfer tip:</strong> For any unfamiliar reaction, ask <em>"Which species supplies the electron pair, and where does it go?"</em> For example, in $\text{CO}_2 + \text{OH}^- \rightarrow \text{HCO}_3^-$, an oxygen lone pair on hydroxide attacks the electron-poor carbon, while one C=O π pair moves onto oxygen. Hydroxide is the base and $\text{CO}_2$ is the acid.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

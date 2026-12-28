@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mass Volume Percentage | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="质量体积百分比">质量体积百分比</h2>
+<p><strong>质量体积百分比</strong>（记作 % (m/V) 或 % (w/v)）表示每 100 mL <strong>溶液</strong>中所含溶质的克数：</p>
+$$\%(m/V)=\frac{m_{\text{溶质}}\ (\text{g})}{V_{\text{溶液}}\ (\text{mL})}\times 100\%$$
+<p>例如，5% 葡萄糖注射液指每 100 mL 溶液含 5 g 葡萄糖。它便于配制（固体用天平称量，溶液用量筒或容量瓶定容），因此常用于生物化学和医学。</p>
+<p>使用时要注意两点。第一，分母是溶液的总体积，而不是加入的溶剂体积。第二，分子与分母的单位不同，所以这个“百分比”并非严格的无量纲量，计算时必须使用 g 和 mL。</p>
+<h3 id="例题">例题</h3>
+<p><strong>配制 500 mL 0.9% 的生理盐水，需要多少克 NaCl？</strong></p>
+$$m=\frac{0.9\ \text{g}}{100\ \text{mL}}\times 500\ \text{mL}=4.5\ \text{g}$$
+<p>操作时，称取 4.5 g NaCl，先用少于 500 mL 的水溶解，再加水<strong>定容</strong>至 500 mL。若直接加入 500 mL 水，最终体积未必恰好是 500 mL，浓度就会有偏差。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1（稀释）：</strong> 如何用 50% 葡萄糖溶液配制 500 mL 5% 葡萄糖溶液？</p>
+<p>稀释前后溶质质量不变，因此 $c_1V_1=c_2V_2$：</p>
+$$V_1=\frac{5\%\times 500\ \text{mL}}{50\%}=50\ \text{mL}$$
+<p>取 50 mL 浓溶液，加水定容至 500 mL。</p>
+<p><strong>问题 2（换算物质的量浓度）：</strong> 0.9% NaCl 的物质的量浓度是多少？（$M=58.44\ \text{g/mol}$）</p>
+<p>0.9% 即 9 g/L，所以</p>
+$$c=\frac{9\ \text{g/L}}{58.44\ \text{g/mol}}\approx 0.154\ \text{mol/L}$$
+<p><strong>问题 3（给药量）：</strong> 患者输注了 250 mL 5% 葡萄糖溶液，摄入多少葡萄糖？</p>
+$$m=250\ \text{mL}\times\frac{5\ \text{g}}{100\ \text{mL}}=12.5\ \text{g}$$
+<p><strong>解题要诀：</strong> 先把百分数改写成“克/100 mL”，再让单位参与运算。若题目给的是质量分数（g 溶质/100 g 溶液），须借助溶液密度 $\rho$（单位 g/mL）换算：</p>
+$$\%(m/V)=\text{质量分数}(\%)\times\rho/(\text{g/mL})$$
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

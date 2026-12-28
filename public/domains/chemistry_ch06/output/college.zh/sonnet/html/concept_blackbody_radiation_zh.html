@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackbody Radiation | Chemistry Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="blackbody-radiation">Blackbody Radiation</h2>
+<p><strong>黑体</strong>是一种理想物体：它吸收所有入射的电磁辐射，不反射也不透射。处于热平衡时，它发出的连续光谱称为<strong>黑体辐射</strong>，光谱形状只取决于温度 $T$，与材料和形状无关。恒星、电炉丝和带小孔的空腔都可以近似看作黑体。</p>
+<p>光谱分布由<strong>普朗克定律</strong>给出：</p>
+$$B_\lambda(\lambda,T)=\frac{2hc^2}{\lambda^5}\,\frac{1}{e^{hc/(\lambda k_BT)}-1}$$
+<p>其中 $h$ 为普朗克常数，$c$ 为光速，$k_B$ 为玻尔兹曼常数。经典物理预言短波端的辐射强度会无限增大（“紫外灾难”）；普朗克假设能量以 $E=h\nu$ 为单位一份份交换，从而解决了这一矛盾。</p>
+<p>解题时最常用它的两个推论：</p>
+<li><strong>维恩位移定律</strong>：$\lambda_{\max}T=b\approx 2.898\times10^{-3}\ \text{m·K}$。温度越高，峰值波长越短。</li>
+<li><strong>斯特藩–玻尔兹曼定律</strong>：单位表面积的总辐射功率 $j=\sigma T^4$，$\sigma\approx5.67\times10^{-8}\ \text{W·m}^{-2}\text{·K}^{-4}$。</li>
+<h3 id="例题">例题</h3>
+<p>太阳表面温度约为 $5772\ \text{K}$，求峰值波长和单位面积辐射功率。</p>
+<p><strong>解：</strong></p>
+$$\lambda_{\max}=\frac{2.898\times10^{-3}}{5772}\approx5.02\times10^{-7}\ \text{m}=502\ \text{nm}$$
+$$j=(5.67\times10^{-8})(5772)^4\approx6.29\times10^{7}\ \text{W/m}^2$$
+<p>峰值位于可见光区。注意温度必须使用开尔文。由于 $j\propto T^4$，温度加倍时，辐射功率变为原来的 $16$ 倍。</p>
+<h3 id="解题应用-估算地球的平衡温度">解题应用：估算地球的平衡温度</h3>
+<p>地球轨道处的太阳辐照度 $S=1361\ \text{W/m}^2$，地球反照率 $a=0.30$。若忽略大气温室效应，地表温度应是多少？</p>
+<p><strong>思路：</strong> 平衡时，吸收功率等于发射功率。地球以圆截面 $\pi R^2$ 拦截阳光，却从整个球面 $4\pi R^2$ 向外辐射：</p>
+$$S(1-a)\,\pi R^2=\sigma T^4\cdot 4\pi R^2$$
+$$T=\left[\frac{S(1-a)}{4\sigma}\right]^{1/4}\approx255\ \text{K}$$
+<p>对应的峰值波长 $\lambda_{\max}=b/T\approx11.4\ \mu\text{m}$，属于红外线。</p>
+<p><strong>结果分析：</strong> 实际地表平均温度约为 $288\ \text{K}$，比估算值高约 $33\ \text{K}$。差值主要来自温室效应：大气让大部分可见阳光通过，却吸收地表发出的红外辐射，并将其中一部分辐射回地面。</p>
+<p><strong>解题要点：</strong> 先判断问题问的是“峰值在哪里”（维恩定律）还是“总功率多大”（斯特藩–玻尔兹曼定律）；涉及平衡温度时，列出能量收支方程，并区分吸收面积与发射面积。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

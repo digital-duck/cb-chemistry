@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radiocarbon Dating | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radiocarbon-dating">Radiocarbon Dating</h2>
+<p><strong>Radiocarbon dating</strong> estimates when an organism died by measuring how much radioactive carbon-14 remains in its tissue. Cosmic rays continually produce ${}^{14}\text{C}$ in the upper atmosphere. It oxidizes to CO₂, enters plants through photosynthesis, and moves up food chains. A living organism therefore keeps a ${}^{14}\text{C}:{}^{12}\text{C}$ ratio close to that of its surroundings. At death, carbon uptake stops, while ${}^{14}\text{C}$ keeps decaying to nitrogen:</p>
+$$
+{}^{14}_{6}\text{C} \rightarrow {}^{14}_{7}\text{N} + e^- + \bar{\nu}_e
+$$
+<p>Decay is first-order with a half-life $t_{1/2} = 5730$ years. If $R_0$ is the ratio at death and $R$ is the ratio now, then</p>
+$$
+\frac{R}{R_0} = \left(\frac{1}{2}\right)^{t/t_{1/2}}
+\qquad\Longrightarrow\qquad
+t = \frac{t_{1/2}}{\ln 2}\,\ln\frac{R_0}{R}
+$$
+<h3 id="worked-example">Worked Example</h3>
+<p>Charcoal from an ancient hearth has a ${}^{14}\text{C}:{}^{12}\text{C}$ ratio that is 30.0% of the atmospheric value. How old is it?</p>
+<li>Identify the remaining fraction: $R/R_0 = 0.300$.</li>
+<li>Substitute into the age equation:</li>
+$$
+t = \frac{5730}{0.693}\ln\frac{1}{0.300} = (8267)(1.204) \approx 9950 \text{ years}
+$$
+<li>Check for reasonableness. One half-life leaves 50% and two leave 25%, so 30% should correspond to somewhat less than 11,460 years. It does.</li>
+<p>The date refers to when the <em>wood stopped exchanging carbon</em>, not when someone burned it. Old timber can make a hearth appear older than it is.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A bone sample is 20,000 years old, but 1% of its carbon is modern contamination. What age will the lab report?</p>
+<p><strong>Strategy:</strong> Find each component's contribution to the measured ratio, then convert the total to an age.</p>
+<p>The original carbon retains $(1/2)^{20000/5730} = 0.0890$ of its initial ratio. The mixture therefore measures</p>
+$$
+\frac{R}{R_0} = (0.99)(0.0890) + (0.01)(1.00) = 0.0981
+$$
+$$
+t = 8267 \ln\frac{1}{0.0981} \approx 19{,}200 \text{ years}
+$$
+<p>A mere 1% contamination makes the sample seem about 800 years too young. The effect grows with age, because less original ${}^{14}\text{C}$ remains. This is why samples are chemically cleaned, and why the method reaches its practical limit near 50,000 years, when only about 0.2% remains.</p>
+<p>Real laboratories also <strong>calibrate</strong> results against tree rings and other independently dated records, because atmospheric ${}^{14}\text{C}$ levels have not been constant. The method applies only to material that once exchanged carbon with its environment. It cannot directly date stone tools or dinosaur fossils millions of years old.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

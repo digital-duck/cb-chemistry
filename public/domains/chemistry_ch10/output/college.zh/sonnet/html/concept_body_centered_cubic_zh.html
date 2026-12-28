@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Body Centered Cubic | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="body-centered-cubic">Body Centered Cubic</h2>
+<p><strong>体心立方</strong>（body-centered cubic, BCC）是一种晶体结构：立方晶胞的8个顶角各有一个原子，体心还有一个同种原子。常温下的铁、铬、钨和钠都采用这种结构。解题时要抓住三个要点：</p>
+<li><strong>晶胞原子数</strong>：每个顶角原子由8个晶胞共享，体心原子为本晶胞独占，故 $Z = 8\times\frac{1}{8}+1 = 2$。</li>
+<li><strong>配位数</strong>：体心原子与8个顶角原子相邻，配位数为8。</li>
+<li><strong>接触方向</strong>：原子沿<strong>体对角线</strong>相切，而不是沿棱相切。体对角线长 $\sqrt{3}a$，依次跨过 $r$、$2r$、$r$，所以 $\sqrt{3}a = 4r$（$a$ 为晶胞边长，$r$ 为原子半径）。</li>
+<p>由此可得堆积效率：</p>
+$$\frac{2\times\frac{4}{3}\pi r^3}{a^3}=\frac{\sqrt{3}\pi}{8}\approx 68\%$$
+<p>它低于面心立方的74%，说明BCC不是最紧密堆积。</p>
+<h3 id="例题">例题</h3>
+<p>α-铁为BCC结构，$a = 286.7\ \text{pm}$，摩尔质量 $M = 55.85\ \text{g/mol}$。求原子半径和密度。</p>
+<p><strong>半径</strong>：</p>
+$$r=\frac{\sqrt{3}}{4}a=\frac{\sqrt{3}}{4}\times 286.7\approx 124.1\ \text{pm}$$
+<p><strong>密度</strong>：先换算单位，$a = 2.867\times10^{-8}\ \text{cm}$，再代入</p>
+$$\rho=\frac{ZM}{N_Aa^3}=\frac{2\times55.85}{6.022\times10^{23}\times(2.867\times10^{-8})^3}\approx 7.87\ \text{g/cm}^3$$
+<p>结果与铁的实测密度相符。</p>
+<h3 id="解题应用-鉴定未知金属">解题应用：鉴定未知金属</h3>
+<p><strong>问题</strong>：某金属为BCC结构，$a = 316.5\ \text{pm}$，密度为 $19.3\ \text{g/cm}^3$。它是什么金属？</p>
+<p><strong>思路</strong>：结构决定 $Z$，再由密度公式反求摩尔质量。</p>
+$$M=\frac{\rho N_A a^3}{Z}=\frac{19.3\times6.022\times10^{23}\times(3.165\times10^{-8})^3}{2}\approx 184\ \text{g/mol}$$
+<p>对照元素周期表，该金属是<strong>钨</strong>（W，183.84）。</p>
+<p><strong>易错提醒</strong>：</p>
+<li>不要写成 $a = 2r$，那是简单立方的关系。</li>
+<li>氯化铯（CsCl）的晶胞看起来像BCC，但顶角与体心是不同的离子，因此它属于简单立方点阵，而不是体心立方。</li>
+<p><strong>自测</strong>：钠为BCC结构，原子半径约 $186\ \text{pm}$，求晶胞边长。（答案：$a = 4r/\sqrt{3}\approx 430\ \text{pm}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

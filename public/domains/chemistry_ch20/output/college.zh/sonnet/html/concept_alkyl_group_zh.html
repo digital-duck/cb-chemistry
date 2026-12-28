@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alkyl Group | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="alkyl-group-烷基">Alkyl Group（烷基）</h2>
+<p><strong>定义</strong></p>
+<p>烷基是烷烃分子去掉一个氢原子后剩下的取代基，通式为 $\mathrm{C}_n\mathrm{H}_{2n+1}-$（指链状烷烃衍生的烷基）。命名时把烷烃的“烷”改为“基”（英文将后缀 -ane 换成 -yl）。烷基不能作为稳定分子单独存在，只能作为较大分子的一部分，常用 $\mathrm{R}-$ 表示。</p>
+<p>| 母体烷烃 | 烷基 | 结构简式 | |---|---|---| | 甲烷 $\mathrm{CH_4}$ | 甲基 | $\mathrm{CH_3-}$ | | 乙烷 $\mathrm{C_2H_6}$ | 乙基 | $\mathrm{CH_3CH_2-}$ | | 丙烷 $\mathrm{C_3H_8}$ | 正丙基 | $\mathrm{CH_3CH_2CH_2-}$ | | 丙烷 $\mathrm{C_3H_8}$ | 异丙基 | $\mathrm{(CH_3)_2CH-}$ |</p>
+<p>同一烷烃中，去掉不同位置的氢可能得到不同的烷基。连接点碳原子若与 1、2、3 个其他碳相连，该烷基分别称为伯、仲、叔烷基。</p>
+<pre class="mermaid">graph TD
+    A["丙烷"] -->|"去掉末端碳上的氢"| B["正丙基（伯）"]
+    A -->|"去掉中间碳上的氢"| C["异丙基（仲）"]</pre>
+<p><em>图：丙烷失去不同位置的氢，形成两种不同的烷基。</em></p>
+<p><strong>例题</strong></p>
+<p>命名 $\mathrm{CH_3CH_2CH(CH_3)CH_2CH_3}$。</p>
+<li><strong>找主链</strong>：最长的连续碳链含 5 个碳，母体为戊烷。</li>
+<li><strong>找取代基</strong>：链外有一个 $\mathrm{CH_3-}$，即甲基。</li>
+<li><strong>编号</strong>：从任一端编号，甲基都在第 3 位。</li>
+<li><strong>组合名称</strong>：3-甲基戊烷。</li>
+<p><strong>解题应用</strong></p>
+<p>问题：分子式为 $\mathrm{C_4H_9Cl}$ 的化合物有几种构造异构体？</p>
+<p>思路：把它看作“丁基 + 氯”，只需数出丁基的种类。</p>
+<li>由直链丁烷得到：正丁基（伯）、仲丁基（仲）。</li>
+<li>由异丁烷（2-甲基丙烷）得到：异丁基（伯）、叔丁基（叔）。</li>
+<p>丁基共有 4 种，因此 $\mathrm{C_4H_9Cl}$ 有 <strong>4 种</strong>构造异构体（不计立体异构）。同样的方法可用于丁醇 $\mathrm{C_4H_9OH}$。</p>
+<p><strong>解题要点</strong>：遇到“一元取代物有几种”的问题，先找出母体烷烃中不等效的氢。每一类不等效氢对应一种烷基，也对应一种一元取代产物。命名时还要注意，写在结构式支链位置的基团未必是真正的支链，必须先确定最长碳链，再判断取代基。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

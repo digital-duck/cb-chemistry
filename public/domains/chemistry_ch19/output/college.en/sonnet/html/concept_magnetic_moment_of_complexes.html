@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Moment Of Complexes | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-moment-of-complexes">Magnetic Moment Of Complexes</h2>
+<p>The <strong>magnetic moment</strong> ($\mu$) of a complex measures the strength of its magnetism, which in first-row transition metals comes mainly from unpaired electrons. Complexes with unpaired electrons are <strong>paramagnetic</strong> (drawn into a magnetic field), while those with all electrons paired are <strong>diamagnetic</strong> (weakly repelled). For first-row metals, $\mu$ is well estimated by the <strong>spin-only formula</strong></p>
+$$\mu_{\text{so}} = \sqrt{n(n+2)}\ \mu_B$$
+<p>where $n$ is the number of unpaired electrons and $\mu_B$ is the Bohr magneton.</p>
+<p>| $n$ | 0 | 1 | 2 | 3 | 4 | 5 | |---|---|---|---|---|---|---| | $\mu_{\text{so}}/\mu_B$ | 0 | 1.73 | 2.83 | 3.87 | 4.90 | 5.92 |</p>
+<p>Crystal field theory predicts how d electrons fill the split orbitals, and the measured moment tests that prediction.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>$[\text{FeF}_6]^{3-}$ has a measured moment of about $5.9\ \mu_B$, while $[\text{Fe(CN)}_6]^{3-}$ has about $2.3\ \mu_B$. Assign each spin state.</p>
+<li><strong>Find the d-electron count.</strong> Each ligand is $1-$ and each complex is $3-$, so iron is $\text{Fe}^{3+}$, which is $d^5$.</li>
+<li><strong>List the octahedral options.</strong> High spin is $t_{2g}^3 e_g^2$ ($n=5$, $5.92\ \mu_B$). Low spin is $t_{2g}^5 e_g^0$ ($n=1$, $1.73\ \mu_B$).</li>
+<li><strong>Compare with experiment.</strong> $[\text{FeF}_6]^{3-}$ is high spin, consistent with weak-field $\text{F}^-$. $[\text{Fe(CN)}_6]^{3-}$ is low spin, consistent with strong-field $\text{CN}^-$.</li>
+<p>The cyanide value exceeds $1.73\ \mu_B$ because the electrons' orbital motion also contributes to the magnetism. The spin-only formula ignores this.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A four-coordinate $\text{Ni}^{2+}$ complex is diamagnetic. Is it tetrahedral or square planar?</p>
+<p><strong>Solution:</strong> $\text{Ni}^{2+}$ is $d^8$. A tetrahedral field has a small splitting, giving two unpaired electrons ($\mu_{\text{so}} = 2.83\ \mu_B$). A square planar field pushes one orbital, $d_{x^2-y^2}$, very high in energy, so all eight electrons pair in the other four. The observed $\mu = 0$ indicates <strong>square planar</strong> geometry, as in $[\text{Ni(CN)}_4]^{2-}$.</p>
+<p><strong>Strategy for similar problems:</strong></p>
+<li>Determine the metal's oxidation state and d-electron count.</li>
+<li>Draw the possible orbital fillings.</li>
+<li>Calculate $\mu_{\text{so}}$ for each.</li>
+<li>Choose the closest match, allowing for orbital contributions.</li>
+<p>Note that magnetism cannot distinguish high spin from low spin in octahedral $d^1$–$d^3$ or $d^8$–$d^{10}$ complexes, because each has only one possible number of unpaired electrons.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matter And Energy Dispersal | Chemistry Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="matter-and-energy-dispersal">Matter And Energy Dispersal</h2>
+<p><strong>定义</strong></p>
+<p>物质与能量的分散，是指粒子和能量倾向于扩展到更大的空间，或分配到更多的粒子与运动方式中。气体充满容器、墨水在水中扩散、热量从热物体传向冷物体，都是例子。</p>
+<p>其根源是概率：分散状态对应的微观排列方式（微观状态数 $W$）远多于集中状态，熵 $S = k_B \ln W$ 因而更大。判断过程能否自发进行，要看<strong>总熵变</strong>：</p>
+$$\Delta S_{总} = \Delta S_{体系} + \Delta S_{环境} > 0$$
+<p>体系本身可以变得更集中，只要环境的熵增加得更多。另外，“自发”只说明方向，不说明快慢。</p>
+<pre class="mermaid">flowchart LR
+    A["集中状态：微观状态少"] -->|"物质扩散"| C["分散状态：微观状态多"]
+    B["能量集中：冷热分明"] -->|"热量传递"| D["能量分散：温度均一"]
+    C --> E["总熵增大"]
+    D --> E</pre>
+<p><em>图：物质与能量的分散都使总熵增大。</em></p>
+<p><strong>例题</strong></p>
+<p>两个相连的等体积容器，起初 4 个气体分子全在左侧。打开阀门后，它们仍全部待在左侧的概率是多少？</p>
+<p>每个分子在左、右两侧的机会均等，且近似相互独立：</p>
+$$P = \left(\tfrac{1}{2}\right)^4 = \tfrac{1}{16}$$
+<p>而“左右各 2 个”有 $\binom{4}{2} = 6$ 种排列，概率为 $\tfrac{6}{16}$。若有 1 mol 气体，全部留在左侧的概率为 $(1/2)^{6.02\times10^{23}}$，实际上为零。所以气体自发扩散，却不会自动缩回。</p>
+<p><strong>解题应用</strong></p>
+<p>问题：水在 $-10\,^\circ\mathrm{C}$（263 K）下自发结冰，液体变为有序晶体，这违背分散趋势吗？已知近似值 $\Delta H = -5.6\ \mathrm{kJ/mol}$，$\Delta S_{体系} = -21\ \mathrm{J/(mol\cdot K)}$。</p>
+<p><strong>思路</strong>：同时计算体系和环境。结冰放出的热量进入环境，使环境粒子的能量分布方式增多。恒温恒压下：</p>
+$$\Delta S_{环境} = -\frac{\Delta H}{T} = \frac{5600}{263} \approx +21.3\ \mathrm{J/(mol\cdot K)}$$
+$$\Delta S_{总} = -21 + 21.3 = +0.3\ \mathrm{J/(mol\cdot K)} > 0$$
+<p><strong>结论</strong>：不违背。能量向环境的分散，补偿了水分子排列的有序化。</p>
+<p><strong>解题步骤小结</strong>：①分别指出物质和能量是更分散还是更集中；②若两者方向相反，比较 $\Delta S_{体系}$ 与 $-\Delta H/T$；③注意单位统一（J 与 kJ），温度用开尔文。</p>
+<p><strong>自测</strong>：若温度升至 $10\,^\circ\mathrm{C}$（283 K），并假设 $\Delta H$、$\Delta S$ 不变，水还会结冰吗？（提示：$\Delta S_{总} \approx -21 + 19.8 < 0$，不会；自发的是逆过程，即冰融化。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch16: Thermodynamics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

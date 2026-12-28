@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemical Bond | Chemistry Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="chemical-bond">Chemical Bond</h2>
+<p><strong>化学键</strong>是将原子或离子结合成分子或晶体的强烈吸引作用。成键后体系能量降低，通常更稳定。因此，<strong>断键需要吸收能量，成键会释放能量</strong>。两类常见的化学键是：</p>
+<li><strong>共价键</strong>：两个原子共用电子对，两个原子核同时吸引这些电子。</li>
+<li><strong>离子键</strong>：阴、阳离子间的静电吸引。离子常可看作由电子转移形成。</li>
+<p>（金属中还存在金属键，即金属阳离子与离域电子间的吸引。）</p>
+<p>判断键型时，常用两原子的电负性差 $\Delta\chi$ 作经验估计：$\Delta\chi<0.4$ 多为非极性共价键；$0.4\le\Delta\chi\le1.7$ 多为极性共价键；$\Delta\chi>1.7$ 多为离子键。这些界限只是近似值，还需结合元素种类和物质性质。</p>
+<pre class="mermaid">flowchart LR
+    subgraph COV["共价键：共用电子对"]
+        H1["氢原子"] --- E(("共用电子对")) --- C1["氯原子"]
+    end
+    subgraph ION["离子键：电子转移后相互吸引"]
+        Na["钠原子"] -->|"转移 1 个电子"| Cl["氯原子"]
+        Na -->|"失去电子"| P["钠离子（正电）"]
+        Cl -->|"得到电子"| N["氯离子（负电）"]
+        P <-->|"静电吸引"| N
+    end</pre>
+<p><em>图示：共价键依靠共用电子对；离子键是电子转移后形成的正、负离子间的吸引。</em></p>
+<h3 id="例题-判断键型">例题：判断键型</h3>
+<p>判断 $\mathrm{NaCl}$ 和 $\mathrm{HCl}$ 中的键型。已知电负性：Na 为 0.93，H 为 2.20，Cl 为 3.16。</p>
+<li>$\mathrm{NaCl}$：$\Delta\chi=3.16-0.93=2.23$，且由典型金属与非金属组成，属于<strong>离子键</strong>。</li>
+<li>$\mathrm{HCl}$：$\Delta\chi=3.16-2.20=0.96$，属于<strong>极性共价键</strong>。共用电子对偏向 Cl，使 Cl 带部分负电荷（$\delta^-$），H 带部分正电荷（$\delta^+$）。</li>
+<p>注意：$\mathrm{HF}$ 的 $\Delta\chi\approx1.78$，却是极性共价分子，可见不能只凭数值下结论。</p>
+<h3 id="解题应用-用键能估算反应热">解题应用：用键能估算反应热</h3>
+<p>估算下列气相反应的焓变：</p>
+$$\mathrm{H_2(g)+Cl_2(g)\rightarrow 2HCl(g)}$$
+<p>键能（kJ/mol）：H–H 为 436，Cl–Cl 为 243，H–Cl 为 431。</p>
+<p><strong>思路</strong>：先列出断了哪些键、形成了哪些键，再计算：</p>
+$$\Delta H\approx\sum E_{\text{断键}}-\sum E_{\text{成键}}$$
+<p><strong>求解</strong>：</p>
+$$\Delta H\approx(436+243)-2(431)=-183\ \mathrm{kJ/mol}$$
+<p>结果为负，说明反应<strong>放热</strong>：形成新键释放的能量多于断裂旧键吸收的能量。解这类题时，务必按配平系数和分子结构数清键的数目。</p>
+<p><strong>自测</strong>：已知 N≡N、H–H、N–H 的键能分别为 946、436、391 kJ/mol，请估算 $\mathrm{N_2+3H_2\rightarrow 2NH_3}$ 的 $\Delta H$。（提示：共形成 6 个 N–H 键；答案约为 $-92$ kJ/mol。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

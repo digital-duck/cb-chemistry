@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volume Percentage | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="体积百分数">体积百分数</h2>
+<p><strong>定义</strong></p>
+<p>体积百分数（符号常写作 % v/v）表示溶质体积占<strong>溶液总体积</strong>的百分比：</p>
+$$\text{体积百分数} = \frac{V_{\text{溶质}}}{V_{\text{溶液}}}\times 100\%$$
+<p>它常用于液体溶于液体的体系，如酒精消毒液。两个体积必须使用相同单位，并在相同温度下测量。</p>
+<p>需要特别注意：分母是混合后的实际体积，而不是“溶质体积 + 溶剂体积”。不同分子之间的作用力和堆积方式不同，混合后总体积可能缩小或膨胀。例如，约 50 mL 乙醇与 50 mL 水在室温下混合，得到的溶液约为 96 mL，而不是 100 mL。</p>
+<p><strong>例题</strong></p>
+<p>将 30.0 mL 异丙醇加水稀释，最终溶液体积为 250.0 mL。求异丙醇的体积百分数。</p>
+$$\frac{30.0\ \text{mL}}{250.0\ \text{mL}}\times 100\% = 12.0\%$$
+<p>即每 100 mL 溶液中含 12.0 mL 异丙醇（按纯异丙醇计）。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 实验室需要配制 500 mL 体积百分数为 70.0% 的乙醇溶液，现有 95.0% 的乙醇。应如何配制？</p>
+<p><strong>第一步：找守恒量。</strong> 稀释前后，纯乙醇的量不变。在同一温度下，纯乙醇的体积可作为守恒量，因此：</p>
+$$c_1V_1 = c_2V_2$$
+<p><strong>第二步：代入求解。</strong></p>
+$$V_1=\frac{70.0\%\times 500\ \text{mL}}{95.0\%}\approx 368\ \text{mL}$$
+<p><strong>第三步：转化为操作步骤。</strong> 量取约 368 mL 的 95.0% 乙醇，加水至接近刻度线，混匀并冷却到室温，再加水定容至 500 mL。</p>
+<p><strong>常见错误：</strong> 直接加入 $500-368=132$ mL 水。由于混合时体积收缩，这样得到的总体积会小于 500 mL，浓度也会略高于目标值。正确做法是“加水<strong>至</strong> 500 mL”，而不是“加入一定量的水”。</p>
+<p><strong>自测题：</strong> 某瓶 750 mL 的饮料标注酒精度为 12.0% v/v，其中含纯乙醇多少毫升？若乙醇密度为 0.789 g/mL，质量是多少？</p>
+<p><strong>答案：</strong> 体积为 $750\times 0.120=90.0$ mL，质量为 $90.0\times 0.789\approx 71.0$ g。注意，质量需借助密度换算，体积百分数不能直接当作质量百分数使用。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

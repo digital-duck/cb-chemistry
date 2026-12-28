@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inert Electrode | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inert-electrode">Inert Electrode</h2>
+<p><strong>惰性电极</strong>（inert electrode）是只负责传导电子、本身不被氧化或还原的电极。电子在它的表面与溶液中的氧化还原物种交换。常用材料有铂（Pt）和石墨。当半反应的反应物和产物都不是可导电的固体金属时（如均为离子或气体），就需要惰性电极，例如 $\mathrm{Fe^{3+}/Fe^{2+}}$ 或 $\mathrm{H^+/H_2}$ 电对。需要注意，“惰性”是相对于具体条件而言的：石墨作阳极时可能被氧气侵蚀，铂在含大量 $\mathrm{Cl^-}$ 的强氧化性介质（如王水）中也会溶解。</p>
+<h3 id="例题-设计原电池">例题：设计原电池</h3>
+<p>用 $\mathrm{Zn^{2+}/Zn}$（$E^\circ=-0.76\ \mathrm{V}$）和 $\mathrm{Fe^{3+}/Fe^{2+}}$（$E^\circ=+0.77\ \mathrm{V}$）组成原电池，写出电池符号并求标准电动势。</p>
+<p><strong>解：</strong></p>
+<li>$E^\circ$ 较高的电对发生还原，因此 $\mathrm{Fe^{3+}}$ 在正极被还原，Zn 在负极被氧化。</li>
+<li>正极一侧只有两种离子，没有可导电的固体，需插入 Pt：</li>
+$$\mathrm{Zn(s)\,|\,Zn^{2+}(aq)\,\|\,Fe^{3+}(aq),Fe^{2+}(aq)\,|\,Pt(s)}$$
+<li>总反应为 $\mathrm{Zn+2Fe^{3+}\rightarrow Zn^{2+}+2Fe^{2+}}$。</li>
+<li>$E^\circ_{\text{电池}}=0.77-(-0.76)=1.53\ \mathrm{V}$</li>
+<p>Pt 不出现在反应方程式中；两种铁离子处于同一相，所以用逗号分隔。</p>
+<h3 id="解题应用-电解产物计算">解题应用：电解产物计算</h3>
+<p>用两根 Pt 电极电解足量 $\mathrm{CuSO_4}$ 溶液，电流 $2.00\ \mathrm{A}$，时间 $965\ \mathrm{s}$。求两极产物的量。</p>
+<p><strong>思路：</strong> 先判断电极是否参与反应，再用电子守恒计算。</p>
+<li>阴极：$\mathrm{Cu^{2+}+2e^-\rightarrow Cu}$</li>
+<li>阳极（Pt 为惰性，被氧化的是水）：$\mathrm{2H_2O\rightarrow O_2+4H^++4e^-}$</li>
+$$n(\mathrm{e^-})=\frac{It}{F}=\frac{2.00\times 965}{96485}\approx 0.0200\ \mathrm{mol}$$
+<p>因此析出 Cu $0.0100\ \mathrm{mol}$（约 $0.635\ \mathrm{g}$），放出 $\mathrm{O_2}$ $0.00500\ \mathrm{mol}$（标准状况下约 $112\ \mathrm{mL}$），同时溶液酸性增强。</p>
+<p><strong>对比：</strong> 若阳极换成铜（活性电极），则阳极反应变为 $\mathrm{Cu\rightarrow Cu^{2+}+2e^-}$，不产生 $\mathrm{O_2}$，理想情况下溶液中 $\mathrm{Cu^{2+}}$ 浓度保持不变。这就是电解精炼铜的原理。</p>
+<p><strong>解题要诀：</strong> 分析电解题时，第一步永远是看阳极材料。阳极是惰性的，就在溶液中的物种里找还原剂；阳极是活性金属，通常是金属本身先被氧化。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

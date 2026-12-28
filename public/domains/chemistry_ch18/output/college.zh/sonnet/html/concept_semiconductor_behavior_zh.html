@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semiconductor Behavior | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="semiconductor-behavior">Semiconductor Behavior</h2>
+<p><strong>半导体行为</strong>是指某些物质（典型代表是类金属硅 Si、锗 Ge）的导电能力介于金属与绝缘体之间，并能随温度、光照或杂质而显著改变。</p>
+<p>原因在于电子被束缚的松紧程度。金属中的价电子可以自由移动；绝缘体中的电子被牢牢束缚；半导体中的电子虽处于化学键中，但只需不太多的能量就能挣脱。这份最低能量称为<strong>带隙</strong> $E_g$。电子被激发后成为可移动的负电荷，原位置留下带正电的“空穴”，两者都能导电。</p>
+<p>因此，升高温度时，半导体中的载流子增多，导电性通常<strong>增强</strong>；金属则因原子振动加剧、电子受到的阻碍增多而导电性<strong>减弱</strong>。注意，并非所有类金属都是典型半导体，例如砷和锑的常见单质形态属于“半金属”。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 硅的 $E_g = 1.12\ \text{eV}$。波长为 $1500\ \text{nm}$ 的红外光能否把硅中的电子激发为自由电子？</p>
+<p><strong>解：</strong> 光子能量为</p>
+$$E=\frac{hc}{\lambda}\approx\frac{1240\ \text{eV·nm}}{1500\ \text{nm}}=0.83\ \text{eV}$$
+<p>由于 $0.83\ \text{eV} < 1.12\ \text{eV}$，<strong>不能</strong>。能激发硅的最长波长为 $1240/1.12\approx 1107\ \text{nm}$，所以可见光（约 400–700 nm）可以激发硅，这正是硅太阳能电池的工作基础。</p>
+<h3 id="解题应用-掺杂">解题应用：掺杂</h3>
+<p><strong>问题：</strong> 在硅中掺入百万分之一的磷，导电载流子大约增加多少倍？已知硅的原子密度为 $5.0\times10^{22}\ \text{cm}^{-3}$，室温下纯硅的自由电子和空穴各约 $1.0\times10^{10}\ \text{cm}^{-3}$。</p>
+<p><strong>思路与解答：</strong></p>
+<li><strong>判断类型：</strong> 磷有 5 个价电子，硅有 4 个。磷取代硅后，4 个电子成键，多出的 1 个很容易脱离，形成以电子导电为主的 <strong>n 型半导体</strong>。</li>
+<li><strong>计算掺杂浓度：</strong> $5.0\times10^{22}\times10^{-6}=5.0\times10^{16}\ \text{cm}^{-3}$。假设每个磷原子贡献 1 个电子。</li>
+<li><strong>比较：</strong> 纯硅的载流子总数为 $2.0\times10^{10}\ \text{cm}^{-3}$，故</li>
+$$\frac{5.0\times10^{16}}{2.0\times10^{10}}=2.5\times10^{6}$$
+<p>载流子数约增至 250 万倍。极微量的杂质就能大幅改变导电性，这是制造芯片的关键。</p>
+<p><strong>自测：</strong> 若改掺硼（3 个价电子），会得到哪种半导体？（答案：硼造成缺电子的空穴，得到 <strong>p 型半导体</strong>。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isomers | Chemistry Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="isomers-同分异构体">Isomers（同分异构体）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>同分异构体</strong>是分子式相同、但原子连接方式或空间排布不同的化合物。它们主要分为两类：</p>
+<li><strong>构造异构体</strong>：原子的连接顺序不同，例如碳链、官能团位置或官能团种类不同。</li>
+<li><strong>立体异构体</strong>：连接顺序相同，但空间取向不同，包括<strong>顺反异构体</strong>（双键或环限制了旋转）和<strong>对映异构体</strong>（互为镜像且不能重合，常见于含手性碳的分子）。</li>
+<p>结构不同，性质通常也不同。但对映异构体是特例：它们的熔点、沸点等相同，主要区别在于使平面偏振光旋转的方向相反，以及与其他手性分子（如酶）的作用不同。</p>
+<h3 id="例题-写出-mathrm-c_4h_8-的所有异构体">例题：写出 $\mathrm{C_4H_8}$ 的所有异构体</h3>
+<p><strong>第一步：计算不饱和度。</strong> 对分子式 $\mathrm{C}_c\mathrm{H}_h$：</p>
+$$\Omega=\frac{2c+2-h}{2}=\frac{2(4)+2-8}{2}=1$$
+<p>因此分子含有一个双键或一个环。</p>
+<p><strong>第二步：列出烯烃。</strong> 1-丁烯、2-丁烯、2-甲基丙烯。</p>
+<p><strong>第三步：列出环烷烃。</strong> 环丁烷、甲基环丙烷。</p>
+<p><strong>第四步：检查立体异构。</strong> 只有 2-丁烯的两个双键碳各自连有两个不同基团，因此有顺式和反式两种（沸点分别约为 $3.7\,^\circ\mathrm{C}$ 和 $0.9\,^\circ\mathrm{C}$）。</p>
+<p><strong>结论：</strong> 共有 5 种构造异构体；计入顺反异构，共 6 种异构体。</p>
+<h3 id="解题应用-用实验现象推断结构">解题应用：用实验现象推断结构</h3>
+<p><strong>问题：</strong> 某化合物分子式为 $\mathrm{C_4H_{10}O}$，能与金属钠反应放出氢气，但在温和条件下不能被酸性重铬酸钾氧化。它是什么？</p>
+<p><strong>分析：</strong></p>
+<li>$\Omega=0$（氧原子不影响计算），所以它是饱和的醇或醚。</li>
+<li>能与钠反应放出 $\mathrm{H_2}$，说明含有 $\mathrm{-OH}$，排除醚。</li>
+<li>伯醇和仲醇可被氧化，叔醇在此条件下一般不被氧化。</li>
+<p><strong>答案：</strong> 2-甲基-2-丙醇，$\mathrm{(CH_3)_3COH}$。</p>
+<p><strong>举一反三：</strong> 若产物能被氧化为酮，则原化合物是仲醇 2-丁醇。它的 2 号碳连有 $\mathrm{-H}$、$\mathrm{-OH}$、$\mathrm{-CH_3}$ 和 $\mathrm{-CH_2CH_3}$ 四个不同基团，是手性碳，因此存在一对对映异构体。</p>
+<p><strong>解题口诀：</strong> 先算不饱和度，再变碳链、移官能团、换官能团类别，最后检查顺反与手性。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

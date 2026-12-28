@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reducing Agent | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="reducing-agent">Reducing Agent</h2>
+<p><strong>还原剂</strong>（reducing agent）是在氧化还原反应中<strong>使另一物质被还原、自身被氧化</strong>的物质。它给出电子，所含某元素的氧化数升高。氧化剂则相反：得到电子，自身被还原。</p>
+<p>记忆要点：“失电子，被氧化，作还原剂”。注意，氧化与还原必然同时发生，还原剂失去的电子总数等于氧化剂得到的电子总数。</p>
+<p>常见还原剂包括活泼金属（如 $\mathrm{Na}$、$\mathrm{Mg}$、$\mathrm{Zn}$）、$\mathrm{H_2}$、$\mathrm{C}$、$\mathrm{CO}$ 以及生物体内的 NADH。还原性强弱可用标准还原电势 $E^\circ$ 比较：某电对的 $E^\circ$ 越低，其还原态越容易给出电子。</p>
+<h3 id="例题">例题</h3>
+<p>高炉炼铁中的反应：</p>
+$$\mathrm{Fe_2O_3 + 3CO \rightarrow 2Fe + 3CO_2}$$
+<p><strong>问：哪种物质是还原剂？转移了多少电子？</strong></p>
+<li><strong>标氧化数</strong>：Fe 由 $+3$ 变为 $0$；C 由 $+2$ 变为 $+4$；O 保持 $-2$。</li>
+<li><strong>判断</strong>：C 的氧化数升高，CO 被氧化，所以 <strong>CO 是还原剂</strong>，$\mathrm{Fe_2O_3}$ 是氧化剂。</li>
+<li><strong>核对电子</strong>：3 个 C 共失去 $3\times2=6$ 个电子；2 个 Fe 共得到 $2\times3=6$ 个电子。两者相等。</li>
+<pre class="mermaid">flowchart LR
+    A["还原剂 CO（碳为 +2）"] -->|给出电子| B["氧化剂 三氧化二铁（铁为 +3）"]
+    A -->|自身被氧化| C["二氧化碳（碳为 +4）"]
+    B -->|自身被还原| D["单质铁（铁为 0）"]</pre>
+<p><em>电子从还原剂转移到氧化剂：CO 被氧化，三氧化二铁被还原。</em></p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：已知 $E^\circ(\mathrm{Zn^{2+}/Zn})=-0.76\ \mathrm{V}$，$E^\circ(\mathrm{Cu^{2+}/Cu})=+0.34\ \mathrm{V}$。把锌片放入硫酸铜溶液，反应能否自发进行？若能，置换出 $3.18\ \mathrm{g}$ 铜需消耗多少锌？</p>
+<p><strong>分析</strong>：Zn 电对的 $E^\circ$ 更低，因此 Zn 是更强的还原剂，可还原 $\mathrm{Cu^{2+}}$：</p>
+$$\mathrm{Zn + Cu^{2+} \rightarrow Zn^{2+} + Cu}$$
+$$E^\circ_{\text{电池}}=0.34-(-0.76)=1.10\ \mathrm{V}>0$$
+<p>故标准状态下反应自发。</p>
+<p><strong>计算</strong>：$n(\mathrm{Cu})=3.18/63.55\approx0.0500\ \mathrm{mol}$。由化学计量比 $1:1$，需 Zn $0.0500\ \mathrm{mol}$，即 $0.0500\times65.38\approx3.27\ \mathrm{g}$。</p>
+<p><strong>解题策略</strong>：先标氧化数，找出升高者；含该元素的<strong>整个反应物</strong>（而非单个原子或产物）就是还原剂；最后用电子守恒检验配平。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

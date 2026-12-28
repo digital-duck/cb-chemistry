@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symbolic Domain | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="symbolic-domain">Symbolic Domain</h2>
+<p><strong>符号域（symbolic domain）</strong>是化学的专门“语言”，用元素符号、化学式、化学方程式和计算来表示物质及其变化。它连接另外两个领域：<strong>宏观域</strong>是能直接观察和测量的现象，如氢气燃烧、水珠凝结；<strong>微观域</strong>是无法用肉眼看到的原子、分子和离子。</p>
+<p>同一个符号常可从两个层面解读。例如 $\mathrm{H_2O}$ 既可表示一个水分子，也可代表水这种物质。方程式</p>
+$$2\mathrm{H_2(g)} + \mathrm{O_2(g)} \rightarrow 2\mathrm{H_2O(l)}$$
+<p>在微观上表示 2 个氢分子与 1 个氧分子生成 2 个水分子；在宏观上表示 $2\ \mathrm{mol}$ 氢气与 $1\ \mathrm{mol}$ 氧气生成 $2\ \mathrm{mol}$ 液态水。</p>
+<p>阅读时要区分两类数字：<strong>下标</strong>说明一个化学式单元内的原子组成，<strong>系数</strong>说明各物质的粒子数或物质的量之比。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> $4.0\ \mathrm{g}$ 氢气在足量氧气中完全燃烧，能生成多少克水？</p>
+<p><strong>解：</strong> 天平测得的是质量（宏观），而方程式给出的是粒子数量关系（微观），两者要通过摩尔来换算。</p>
+$$n(\mathrm{H_2})=\frac{4.0\ \mathrm{g}}{2.02\ \mathrm{g/mol}}\approx 1.98\ \mathrm{mol}$$
+<p>由系数可知 $n(\mathrm{H_2O}):n(\mathrm{H_2})=1:1$，因此</p>
+$$m(\mathrm{H_2O})=1.98\ \mathrm{mol}\times 18.02\ \mathrm{g/mol}\approx 36\ \mathrm{g}$$
+<h3 id="解题应用">解题应用</h3>
+<p>解决化学问题时，可按“<strong>现象 → 符号 → 粒子比例 → 可测量结果</strong>”的顺序进行。</p>
+<p><strong>情境：</strong> 燃烧 $8.0\ \mathrm{g}$ 甲烷，会排放多少二氧化碳？</p>
+<li><strong>写出化学式：</strong> 反应物是 $\mathrm{CH_4}$ 和 $\mathrm{O_2}$，完全燃烧的产物是 $\mathrm{CO_2}$ 和 $\mathrm{H_2O}$。</li>
+<li><strong>配平方程式：</strong></li>
+$$\mathrm{CH_4+2O_2\rightarrow CO_2+2H_2O}$$
+<li><strong>换算为物质的量：</strong> $n(\mathrm{CH_4})=8.0/16.04\approx0.50\ \mathrm{mol}$。</li>
+<li><strong>使用系数比：</strong> $\mathrm{CH_4}$ 与 $\mathrm{CO_2}$ 之比为 $1:1$，故生成约 $0.50\ \mathrm{mol}$ $\mathrm{CO_2}$。</li>
+<li><strong>回到宏观量：</strong> $m(\mathrm{CO_2})=0.50\times44.01\approx22\ \mathrm{g}$。</li>
+<p><strong>常见错误：</strong> 配平时只能改系数，不能改下标。把 $\mathrm{H_2O}$ 改成 $\mathrm{H_2O_2}$ 虽然改变了氧原子数，却把水换成了过氧化氢，描述的已是另一种物质。</p>
+<p><strong>自我检查：</strong> 方程式两边各元素的原子数是否相等？单位能否正确约去？答案在实际情境中是否合理？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

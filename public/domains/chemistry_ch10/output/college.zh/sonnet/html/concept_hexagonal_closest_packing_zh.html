@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hexagonal Closest Packing | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hexagonal-closest-packing">Hexagonal Closest Packing</h2>
+<p><strong>六方最密堆积</strong>（hexagonal closest packing, HCP）是等径球最紧密的排列方式之一。每一层内，原子呈六边形排列，每个原子与6个原子相切。第二层（B层）落在第一层（A层）的凹陷处，第三层又回到A层的正上方，形成 <strong>ABABAB…</strong> 的重复顺序。若第三层占据新的C位置（ABCABC…），得到的则是立方最密堆积（CCP）。</p>
+<p>HCP的主要特征：</p>
+<li><strong>配位数为12</strong>：同层6个，上层3个，下层3个。</li>
+<li><strong>每个六棱柱晶胞含6个原子</strong>：$12\times\frac16+2\times\frac12+3=6$。</li>
+<li><strong>理想几何关系</strong>：$a=2r$，$c/a=\sqrt{8/3}\approx1.633$，其中 $a$ 为底面边长，$c$ 为晶胞高度。</li>
+<li><strong>空间利用率约74%</strong>：$\pi/(3\sqrt2)\approx0.740$。</li>
+<h3 id="例题-计算镁的密度">例题：计算镁的密度</h3>
+<p>镁为HCP结构，$a=320\ \text{pm}$，$c=521\ \text{pm}$，摩尔质量为 $24.31\ \text{g/mol}$。</p>
+<p><strong>第一步：求晶胞体积。</strong></p>
+$$V=\frac{3\sqrt3}{2}a^2c=\frac{3\sqrt3}{2}(3.20\times10^{-8})^2(5.21\times10^{-8})\approx1.386\times10^{-22}\ \text{cm}^3$$
+<p><strong>第二步：求晶胞质量。</strong></p>
+$$m=\frac{6\times24.31}{6.022\times10^{23}}\approx2.422\times10^{-22}\ \text{g}$$
+<p><strong>第三步：求密度。</strong></p>
+$$\rho=\frac{m}{V}\approx1.75\ \text{g/cm}^3$$
+<p>结果与实测值（约 $1.74\ \text{g/cm}^3$）吻合。镁的 $c/a\approx1.63$，非常接近理想值。相比之下，锌的 $c/a\approx1.86$，说明其层间被明显拉长，层外近邻比层内近邻更远。</p>
+<h3 id="解题应用-由空隙占据推断化学式">解题应用：由空隙占据推断化学式</h3>
+<p>许多离子晶体可以看作：大离子作最密堆积，小离子填入空隙。若堆积球数为 $N$，则有 $N$ 个<strong>八面体空隙</strong>和 $2N$ 个<strong>四面体空隙</strong>。</p>
+<p><strong>问题：</strong> 刚玉中，$\text{O}^{2-}$ 近似作HCP排列，$\text{Al}^{3+}$ 占据 $\frac23$ 的八面体空隙。求其化学式。</p>
+<p><strong>分析：</strong> 取一个含6个 $\text{O}^{2-}$ 的晶胞，其中有6个八面体空隙，$\text{Al}^{3+}$ 数目为 $6\times\frac23=4$。因此 $\text{Al}:\text{O}=4:6=2:3$，化学式为 $\text{Al}_2\text{O}_3$。</p>
+<p><strong>检验：</strong> 总电荷 $2(+3)+3(-2)=0$，符合电中性。</p>
+<p><strong>自测：</strong> 纤锌矿中，$\text{S}^{2-}$ 作HCP排列，$\text{Zn}^{2+}$ 占据一半四面体空隙。化学式是什么？（答案：$\text{ZnS}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aromatic Hydrocarbon | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="aromatic-hydrocarbon">Aromatic Hydrocarbon</h2>
+<p>An <strong>aromatic hydrocarbon</strong> (arene) is a compound of carbon and hydrogen containing a planar ring in which every ring atom has a p orbital, and these orbitals overlap continuously to hold $4n+2$ delocalized π electrons, where $n = 0, 1, 2, \dots$ (<strong>Hückel's rule</strong>).</p>
+<p>Benzene, $\mathrm{C_6H_6}$, is the standard example. It is drawn as two resonance structures with alternating single and double bonds. The molecule does not flip between them; it is a single hybrid. All six C–C bonds are 139 pm long, between a typical single bond (154 pm) and double bond (134 pm). Delocalization also lowers benzene's energy, so it tends to undergo <strong>substitution</strong>, which preserves the aromatic ring, rather than <strong>addition</strong>, which destroys it.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>How much stabilization does delocalization give benzene?</strong></p>
+<p>Hydrogenating cyclohexene (one C=C) releases about 120 kJ/mol.</p>
+<li>A hypothetical ring with three isolated double bonds should release $3 \times 120 = 360$ kJ/mol.</li>
+<li>Benzene actually releases about 208 kJ/mol when hydrogenated to cyclohexane.</li>
+<li>The difference is $360 - 208 = 152$ kJ/mol.</li>
+<p>Benzene is therefore about 150 kJ/mol more stable than the localized model predicts. This is its <strong>resonance energy</strong>.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> Classify each as aromatic or not: (a) cyclobutadiene, $\mathrm{C_4H_4}$; (b) 1,3,5-hexatriene; (c) naphthalene, $\mathrm{C_{10}H_8}$. Then predict the product of benzene with $\mathrm{Br_2}$ and $\mathrm{FeBr_3}$.</p>
+<p><strong>Strategy:</strong> Check in order: cyclic, planar, a p orbital on every ring atom, and $4n+2$ π electrons.</p>
+<li><strong>(a)</strong> It has 4 π electrons, which does not fit $4n+2$. It is <em>not aromatic</em>. Planar, conjugated rings with $4n$ electrons are called antiaromatic and are unusually unstable.</li>
+<li><strong>(b)</strong> It has 6 π electrons but no ring, so it is <em>not aromatic</em>.</li>
+<li><strong>(c)</strong> It has two fused rings, is planar, and has 10 π electrons ($n = 2$). It is <em>aromatic</em>.</li>
+<p><strong>Reaction prediction:</strong> An alkene would add $\mathrm{Br_2}$ across its double bond. Benzene instead swaps one H for Br:</p>
+$$\mathrm{C_6H_6 + Br_2 \xrightarrow{FeBr_3} C_6H_5Br + HBr}$$
+<p>The $\mathrm{FeBr_3}$ catalyst makes bromine a stronger electrophile. The ring attacks it, forming a non-aromatic carbocation intermediate, which then loses $\mathrm{H^+}$ to restore aromaticity.</p>
+<p><strong>Check yourself:</strong> If a reaction product has the formula $\mathrm{C_6H_6Br_2}$, addition has occurred and aromaticity has been lost. Under these conditions, expect $\mathrm{C_6H_5Br}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

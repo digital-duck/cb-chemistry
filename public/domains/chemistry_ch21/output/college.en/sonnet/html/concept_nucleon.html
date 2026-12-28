@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="nucleon">Nucleon</h2>
-<p>A nucleon is a particle found in the nucleus of an atom — specifically, a proton or a neutron. Protons carry a positive electric charge of $+1e$, while neutrons carry no net charge, but the two are nearly identical in mass (roughly $1.67 \times 10^{-27}\,\text{kg}$). The term "nucleon" is simply a convenient label used whenever a calculation or a physical process treats protons and neutrons interchangeably — for instance, when counting the total mass of a nucleus rather than distinguishing which particles carry charge.</p>
-<p><strong>Worked example.</strong> Consider a nucleus of carbon-12, written $^{12}_{6}\text{C}$. The subscript 6 gives the number of protons, and the superscript 12 gives the total nucleon count. The number of neutrons is therefore $12 - 6 = 6$. So carbon-12 contains 6 protons and 6 neutrons — 12 nucleons in total, bound tightly inside a nuclear radius of only a few femtometers ($10^{-15}\,\text{m}$).</p>
-<p><strong>Problem-solving application.</strong> Writing the nucleon count as (protons) + (neutrons) = (total nucleons) gives a simple bookkeeping tool for nuclear reactions: this total, and the total charge, must balance on both sides of any nuclear equation. Suppose uranium-238 ($^{238}_{92}\text{U}$) breaks apart, releasing a small fragment consisting of 2 protons and 2 neutrons (a helium nucleus, $^{4}_{2}\text{He}$). To find the resulting nucleus left behind, apply conservation of nucleon number and charge:</p>
-$$
-\text{nucleons remaining} = 238 - 4 = 234, \qquad \text{protons remaining} = 92 - 2 = 90
-$$
-<p>An atom with 90 protons is thorium, so the leftover nucleus is $^{234}_{90}\text{Th}$. This same nucleon-and-charge bookkeeping applies to any nuclear process — fission, fusion, or the emission of other particles: first identify how many nucleons and how much charge enter and leave, then solve for the unknown quantities on the other side of the equation. Mastering this simple accounting method is often the fastest way to determine an unknown reaction product, without needing to know the detailed physics of the forces that hold the nucleons together in the first place.</p>
+<p><strong>Definition.</strong> A <strong>nucleon</strong> is either of the two particles found in an atomic nucleus: a <strong>proton</strong> (charge $+1e$) or a <strong>neutron</strong> (charge $0$). The two have nearly equal masses, about $1.007\ \text{u}$ for the proton and $1.009\ \text{u}$ for the neutron, and each is roughly 1800 times heavier than an electron.</p>
+<p>The shared name is useful because many questions about a nucleus depend only on how many particles it contains, not on which kind they are. That total is the familiar <strong>mass number</strong> $A$, so "mass number" and "number of nucleons" refer to the same count:</p>
+$$A = Z + N$$
+<p>Here $Z$ is the number of protons (the atomic number, which fixes the element) and $N$ is the number of neutrons. In the symbol $^{A}_{Z}\text{X}$, the top number therefore counts nucleons, and the bottom number counts only the protons.</p>
+<pre class="mermaid">graph TD
+    A["Atom"] --> B["Nucleus"]
+    A --> C["Electrons (not nucleons)"]
+    B --> D["Nucleons"]
+    D --> E["Protons: charge +1e"]
+    D --> F["Neutrons: charge 0"]</pre>
+<p><em>Nucleons are the protons and neutrons in the nucleus; electrons lie outside it.</em></p>
+<p><strong>Worked example.</strong> How many nucleons, protons, and neutrons are in $^{56}_{26}\text{Fe}^{3+}$?</p>
+<li>Nucleons: $A = 56$</li>
+<li>Protons: $Z = 26$</li>
+<li>Neutrons: $N = 56 - 26 = 30$</li>
+<p>The $3+$ charge means the ion has $26 - 3 = 23$ electrons. Ionization changes the electron count but leaves the nucleons untouched.</p>
+<p><strong>Problem-solving application.</strong> In nuclear reactions, the total number of nucleons stays the same, and so does the total charge. You can use these two facts to identify an unknown product.</p>
+<p><em>Problem:</em> A uranium-238 nucleus emits a helium-4 nucleus. What nucleus remains?</p>
+$$^{238}_{92}\text{U} \rightarrow {}^{A}_{Z}\text{X} + {}^{4}_{2}\text{He}$$
+<li>Balance nucleons: $238 = A + 4$, so $A = 234$.</li>
+<li>Balance charge: $92 = Z + 2$, so $Z = 90$.</li>
+<li>Identify the element: $Z = 90$ is thorium, so the product is $^{234}_{90}\text{Th}$.</li>
+<p>Conserving the <em>total</em> number of nucleons does not mean each <em>type</em> is conserved. For example, a carbon-14 nucleus (6 protons, 8 neutrons) can change into a nitrogen-14 nucleus (7 protons, 7 neutrons). There are still 14 nucleons, but one neutron has become a proton. An electron is emitted in the process, which keeps the total charge balanced.</p>
+<p><strong>Check yourself:</strong> How many neutrons does the thorium product above contain? $(234 - 90 = 144)$</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

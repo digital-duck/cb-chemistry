@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequency Factor | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="频率因子">频率因子</h2>
+<p><strong>定义</strong></p>
+<p>频率因子 $A$（又称指前因子）是阿伦尼乌斯方程中指数项前面的常数：</p>
+$$k = A\,e^{-E_a/RT}$$
+<p>按照碰撞理论，可近似写成 $A = pZ$：</p>
+<li>$Z$ 是碰撞频率因子，反映单位浓度下反应物分子碰撞的频繁程度。</li>
+<li>$p$ 是方位因子（空间因子），表示碰撞时取向合适的比例。</li>
+<p>指数项 $e^{-E_a/RT}$ 则表示能量足以越过活化能的碰撞比例。因此，$A$ 可理解为“假如每次取向正确的碰撞都有足够能量，速率常数会是多少”。</p>
+<p>$A$ 的单位与 $k$ 相同，所以随反应级数而变。它对温度略有依赖，但在不太宽的温度范围内通常视为常数。</p>
+<p><strong>例题</strong></p>
+<p>某一级分解反应在 $298\ \text{K}$ 时 $k = 3.46\times10^{-5}\ \text{s}^{-1}$，$E_a = 103\ \text{kJ/mol}$。求 $A$。</p>
+<p><strong>解：</strong> 由阿伦尼乌斯方程得 $A = k\,e^{E_a/RT}$。先把 $E_a$ 换成 J/mol：</p>
+$$\frac{E_a}{RT}=\frac{103000}{8.314\times298}\approx 41.57$$
+$$A = 3.46\times10^{-5}\times e^{41.57}\approx 3.9\times10^{13}\ \text{s}^{-1}$$
+<p>注意：$A$ 远大于 $k$，因为在室温下只有极少数分子具有足够的能量。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 某双分子气相反应的实验值 $A = 4.0\times10^{9}\ \text{L·mol}^{-1}\text{·s}^{-1}$，碰撞理论算出 $Z = 2.0\times10^{11}\ \text{L·mol}^{-1}\text{·s}^{-1}$。(1) 求方位因子；(2) 说明其意义。</p>
+<p><strong>解：</strong></p>
+<p>(1) $p = \dfrac{A}{Z} = \dfrac{4.0\times10^{9}}{2.0\times10^{11}} = 0.020$</p>
+<p>(2) 在能量足够的碰撞中，大约只有 2% 具有能导致反应的取向。这提示反应对分子的接触部位要求较严格。一般来说，单原子之间的反应 $p$ 较接近 1，结构复杂分子的 $p$ 往往小得多。</p>
+<p><strong>解题提示</strong></p>
+<li>若有多组温度数据，可作 $\ln k$ 对 $1/T$ 的图。由 $\ln k = \ln A - \dfrac{E_a}{R}\cdot\dfrac{1}{T}$ 可知，斜率给出 $E_a$，截距给出 $\ln A$。</li>
+<li>比较两个反应的快慢时，不能只看 $A$。$E_a$ 位于指数上，它的差异常常比 $A$ 的差异影响更大。</li>
+<li>催化剂主要通过提供活化能较低的新路径来加快反应，新路径的 $A$ 值也可能与原路径不同。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

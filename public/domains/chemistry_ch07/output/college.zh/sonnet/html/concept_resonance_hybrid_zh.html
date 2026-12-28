@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resonance Hybrid | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="resonance-hybrid">Resonance Hybrid</h2>
+<p><strong>共振杂化体</strong>（resonance hybrid）是指：当单一路易斯结构无法正确描述某个分子或离子时，它真实的电子结构。我们先画出若干个<strong>共振式</strong>，它们的原子位置完全相同，只有电子（π 电子和孤对电子）的排布不同；真实结构则是这些共振式的“加权平均”。</p>
+<p>需要特别注意：分子<strong>并不是</strong>在各共振式之间来回切换。共振式只是纸面上的表示工具，真实存在的只有杂化体这一种结构。其中部分电子是<strong>离域</strong>的，分布在三个或更多原子上。这种离域通常使体系能量降低，称为共振稳定化。</p>
+<p>各共振式的贡献不一定相等。一般来说，满足八隅体的原子越多、形式电荷分离越少、负电荷越集中在电负性大的原子上，该共振式的贡献就越大。</p>
+<h3 id="例题-碳酸根-mathrm-co_3-2">例题：碳酸根 $\mathrm{CO_3^{2-}}$</h3>
+<p><strong>问题：</strong> 求每个 C–O 键的键级和每个氧原子的平均形式电荷。</p>
+<li><strong>画共振式：</strong> 中心碳原子与一个氧形成双键，与另外两个氧形成单键。双键可以位于三个氧中的任意一个，因此有三个等价的共振式。</li>
+<li><strong>求键级：</strong> 三个 C–O 位置共有 $2+1+1=4$ 对成键电子，故</li>
+$$\text{键级}=\frac{4}{3}\approx 1.33$$
+<li><strong>求电荷：</strong> 每个共振式中，双键氧的形式电荷为 $0$，两个单键氧各为 $-1$。平均到三个氧上，每个氧为 $-\dfrac{2}{3}$。</li>
+<p><strong>结论：</strong> 实验测得三个 C–O 键完全等长（约 129 pm），介于典型的单键与双键之间。任何单个共振式都无法解释这一事实。</p>
+<h3 id="解题应用-比较键长">解题应用：比较键长</h3>
+<p><strong>问题：</strong> 乙酸根 $\mathrm{CH_3COO^-}$ 和碳酸根相比，哪个的 C–O 键更短？</p>
+<p><strong>思路：</strong> 画共振式 → 求平均键级 → 键级越高，键越短（仅适用于同种原子之间的键）。</p>
+<p>乙酸根有两个等价的共振式，两个 C–O 位置共有 $2+1=3$ 对成键电子，键级为 $1.5$。由于 $1.5>1.33$，<strong>乙酸根的 C–O 键更短</strong>。</p>
+<p><strong>自测：</strong> 臭氧 $\mathrm{O_3}$ 的 O–O 键级是多少？两个键是否等长？</p>
+<p><strong>答案：</strong> 臭氧有两个等价的共振式，键级为 $\dfrac{2+1}{2}=1.5$，因此两个键等长。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

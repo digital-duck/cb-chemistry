@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crystal Field Splitting | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="crystal-field-splitting">Crystal Field Splitting</h2>
+<p><strong>Definition.</strong> In an isolated transition-metal ion, all five d orbitals have the same energy. When six ligands approach along the $\pm x$, $\pm y$ and $\pm z$ axes, electron repulsion affects the orbitals unequally. The $e_g$ pair ($d_{x^2-y^2}$, $d_{z^2}$) points directly at the ligands and is raised in energy. The $t_{2g}$ set ($d_{xy}$, $d_{xz}$, $d_{yz}$) points between them and is lower. The gap is the octahedral splitting energy, $\Delta_o$. Relative to the average d-orbital energy, $t_{2g}$ lies at $-0.4\Delta_o$ and $e_g$ at $+0.6\Delta_o$.</p>
+<p>Three factors increase $\Delta_o$:</p>
+<li><strong>Ligand identity</strong>, ranked by the spectrochemical series: $\text{I}^- < \text{Br}^- < \text{Cl}^- < \text{F}^- < \text{H}_2\text{O} < \text{NH}_3 < \text{en} < \text{NO}_2^- < \text{CN}^- \approx \text{CO}$</li>
+<li><strong>Metal charge:</strong> a higher oxidation state pulls ligands closer.</li>
+<li><strong>d-orbital period:</strong> $3d < 4d < 5d$, because larger orbitals overlap more with ligands.</li>
+<pre class="mermaid">graph TD
+    A["Free ion: five equal-energy d orbitals"] --> B["Octahedral ligand field"]
+    B --> C["eg: two orbitals, +0.6 Δo"]
+    B --> D["t2g: three orbitals, -0.4 Δo"]
+    C -. "energy gap Δo" .- D</pre>
+<p><em>An octahedral field splits the d orbitals into a higher eg set and a lower t2g set.</em></p>
+<p><strong>Worked example.</strong> $[\text{Ti}(\text{H}_2\text{O})_6]^{3+}$ absorbs most strongly near 500 nm. Its single d electron jumps from $t_{2g}$ to $e_g$, so the photon energy equals $\Delta_o$. Per mole:</p>
+$$\Delta_o = \frac{N_A hc}{\lambda} = \frac{(6.022\times10^{23})(6.626\times10^{-34})(3.00\times10^{8})}{500\times10^{-9}} \approx 2.39\times10^{5}\ \text{J/mol}$$
+<p>This is about 239 kJ/mol. Because the complex absorbs green light, it appears purple.</p>
+<p><strong>Problem-solving application.</strong> Predict the number of unpaired electrons in $[\text{Fe}(\text{H}_2\text{O})_6]^{2+}$ and $[\text{Fe}(\text{CN})_6]^{4-}$.</p>
+<li><strong>Find the d count.</strong> Both contain $\text{Fe}^{2+}$, which is $d^6$.</li>
+<li><strong>Compare $\Delta_o$ with the pairing energy $P$,</strong> the energy cost of putting two electrons in one orbital.</li>
+<li><strong>Fill the orbitals.</strong> Water is a relatively weak-field ligand here, so $\Delta_o < P$. Electrons occupy $e_g$ before pairing extensively, giving high-spin $t_{2g}^4e_g^2$ with <strong>4 unpaired electrons</strong>. Cyanide is strong-field, so $\Delta_o > P$, giving low-spin $t_{2g}^6e_g^0$ with <strong>0 unpaired electrons</strong>.</li>
+<p>The aqua complex is therefore paramagnetic (attracted to a magnet), while the cyano complex is diamagnetic. A magnetic measurement can thus reveal the relative size of $\Delta_o$ and $P$. For octahedral complexes, this high-spin or low-spin choice arises only for $d^4$ through $d^7$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ketone | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ketone">Ketone</h2>
+<p><strong>定义</strong></p>
+<p><strong>酮</strong>是羰基（$\mathrm{C=O}$）的碳原子同时连接两个碳取代基的有机化合物，通式为 $\mathrm{R{-}CO{-}R'}$。对照之下，<strong>醛</strong>的羰基碳至少连一个氢。</p>
+<li><strong>命名</strong>：选取含羰基的最长碳链，从靠近羰基的一端编号，把烷烃名称的“烷”改为“酮”（英文后缀 <em>-one</em>）。例如 $\mathrm{CH_3COCH_2CH_2CH_3}$ 为 2-戊酮。</li>
+<li><strong>制备</strong>：仲醇氧化生成酮。</li>
+<li><strong>性质</strong>：$\mathrm{C=O}$ 键有极性，碳带部分正电，易受亲核试剂进攻。酮分子之间不能形成氢键，所以沸点低于相近分子量的醇；但其氧原子能接受水的氢键，因此小分子酮易溶于水。</li>
+<p><strong>例题</strong></p>
+<p><em>问题</em>：2-丁醇用酸性重铬酸钾氧化，写出产物并命名。</p>
+<p><em>解答</em>：</p>
+<li>判断醇的类型：羟基碳连有两个碳和一个氢，属于仲醇。</li>
+<li>氧化时脱去羟基上的氢和该碳上的氢，形成 $\mathrm{C=O}$：</li>
+$$\mathrm{CH_3CH(OH)CH_2CH_3 \xrightarrow{[O]} CH_3COCH_2CH_3 + H_2O}$$
+<li>主链有 4 个碳，羰基在 2 位，产物是 <strong>2-丁酮</strong>。</li>
+<p>羰基碳上已没有氢，因此在通常条件下酮不会被进一步氧化。</p>
+<pre class="mermaid">flowchart LR
+    A["伯醇"] -->|"氧化"| B["醛"]
+    B -->|"继续氧化"| C["羧酸"]
+    D["仲醇"] -->|"氧化"| E["酮"]
+    F["叔醇"] -->|"通常条件"| G["难以氧化"]</pre>
+<p><em>图：三类醇的氧化结果比较，只有仲醇氧化得到酮。</em></p>
+<p><strong>解题应用</strong></p>
+<p><em>问题</em>：某化合物 X 的分子式为 $\mathrm{C_5H_{10}O}$。它能与 2,4-二硝基苯肼生成橙色沉淀，但不发生银镜反应；它由一种仲醇氧化得到，且能发生碘仿反应。推断 X 的结构。</p>
+<p><em>分析</em>：</p>
+<li>与 2,4-二硝基苯肼反应，说明含醛或酮的羰基。</li>
+<li>无银镜反应，说明不是醛，应为酮。这也与“由仲醇氧化得到”一致。</li>
+<li>$\mathrm{C_5H_{10}O}$ 的酮有三种：2-戊酮、3-戊酮、3-甲基-2-丁酮。</li>
+<li>碘仿反应要求含甲基酮结构 $\mathrm{CH_3CO{-}}$，可排除 3-戊酮。</li>
+<p><em>结论</em>：X 可能是 <strong>2-戊酮</strong>或 <strong>3-甲基-2-丁酮</strong>，现有条件无法唯一确定。若补充“碳链无支链”，则 X 为 2-戊酮。</p>
+<p><strong>解题要点</strong>：先用官能团实验缩小类别，再列出全部同分异构体逐一排除；证据不足时，应指出还需要什么信息。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

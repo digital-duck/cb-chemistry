@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ground State | Chemistry Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ground-state">Ground State</h2>
+<p><strong>基态</strong>（ground state）是原子能量最低的状态，此时电子占据可用的最低能量轨道。吸收能量后，电子可跃迁到更高能级，原子便处于<strong>激发态</strong>；激发态通常不稳定，电子回到较低能级时会以光子等形式释放能量。</p>
+<p>书写基态电子排布需遵循三条规则：</p>
+<li><strong>构造原理</strong>：电子先填能量较低的轨道，常见顺序为 $1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p$。</li>
+<li><strong>泡利不相容原理</strong>：每个轨道最多容纳两个电子，且自旋相反。</li>
+<li><strong>洪特规则</strong>：电子填入能量相同的轨道时，先分占不同轨道，且自旋平行。</li>
+<h3 id="例题">例题</h3>
+<p><strong>写出氧原子（$Z=8$）的基态电子排布，并求未成对电子数。</strong></p>
+<p>中性氧原子有 8 个电子。按构造原理依次填充，得 $1s^2\,2s^2\,2p^4$。</p>
+<p>$2p$ 亚层有三个轨道。根据洪特规则，前三个电子各占一个轨道，第四个电子再与其中一个配对：</p>
+$$2p:\ [\uparrow\downarrow]\ [\uparrow\ ]\ [\uparrow\ ]$$
+<p>因此氧原子有 <strong>2 个未成对电子</strong>。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>类型一：判断电子排布的状态。</strong> 先检查是否违反泡利原理，再数电子总数，最后与基态排布比较。</p>
+<p>| 中性原子的排布 | 判断 | 理由 | |---|---|---| | $1s^2\,2s^1\,2p^3$ | 碳的激发态 | 一个 $2s$ 电子跃迁到 $2p$ | | $1s^2\,2s^2\,2p^7$ | 不可能存在 | $2p$ 最多容纳 6 个电子 | | $1s^2\,2s^2\,2p^6\,3s^1$ | 钠的基态 | 符合填充顺序 |</p>
+<p>注意例外：铬的基态是 $[\text{Ar}]\,3d^5\,4s^1$，铜是 $[\text{Ar}]\,3d^{10}\,4s^1$。</p>
+<p><strong>类型二：计算激发能量。</strong> 氢原子的能级为 $E_n=-13.6/n^2\ \text{eV}$，基态对应 $n=1$。要把电子从基态激发到 $n=3$，需要吸收：</p>
+$$\Delta E = E_3-E_1 = (-1.51)-(-13.6)=12.09\ \text{eV}$$
+<p>若该电子直接返回基态，发出光子的波长为：</p>
+$$\lambda=\frac{hc}{\Delta E}\approx\frac{1240\ \text{eV·nm}}{12.09\ \text{eV}}\approx 103\ \text{nm}$$
+<p>该光位于紫外区。</p>
+<p><strong>自测</strong>：写出磷（$Z=15$）的基态电子排布，并判断其未成对电子数。（答案：$[\text{Ne}]\,3s^2\,3p^3$，3 个。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

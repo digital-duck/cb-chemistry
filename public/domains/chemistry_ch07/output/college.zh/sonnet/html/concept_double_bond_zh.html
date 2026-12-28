@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Bond | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="double-bond">Double Bond</h2>
+<p><strong>双键</strong>（double bond）是两个原子之间通过共享<strong>两对电子</strong>（共4个电子）形成的共价键，用两条短线表示，如 $\mathrm{O{=}O}$、$\mathrm{C{=}C}$。它由一个 $\sigma$ 键（轨道沿键轴“头碰头”重叠）和一个 $\pi$ 键（p轨道“肩并肩”重叠）组成。与相同原子间的单键相比，双键更短、更强。例如 C—C 键长约 154 pm，键能约 347 kJ/mol；C=C 键长约 134 pm，键能约 614 kJ/mol。注意 614 小于 $2\times347$，说明 $\pi$ 键弱于 $\sigma$ 键，因此更容易在反应中断裂。此外，旋转双键会破坏 $\pi$ 键的重叠，所以双键通常不能自由旋转。</p>
+<h3 id="例题-画出-mathrm-co_2-的路易斯结构">例题：画出 $\mathrm{CO_2}$ 的路易斯结构</h3>
+<li><strong>数价电子</strong>：$4 + 2\times 6 = 16$。</li>
+<li><strong>搭骨架</strong>：C 居中，写成 O—C—O，用去 4 个电子。</li>
+<li><strong>补足外层原子</strong>：每个 O 加 3 对孤对电子，16 个电子全部用完。</li>
+<li><strong>检查八隅体</strong>：此时 C 只有 4 个电子。</li>
+<li><strong>形成双键</strong>：每个 O 各拿出一对孤对电子与 C 共享，得到 $\mathrm{O{=}C{=}O}$。</li>
+<p>现在三个原子都满足八隅体，每个 O 保留 2 对孤对电子。C 周围有两个电子域，因此分子呈直线形，键角为 $180^\circ$。</p>
+<h3 id="解题应用-估算反应焓变">解题应用：估算反应焓变</h3>
+<p><strong>问题</strong>：估算乙烯加氢反应 $\mathrm{C_2H_4 + H_2 \rightarrow C_2H_6}$ 的 $\Delta H$。已知键能（kJ/mol）：C=C 614，C—C 347，H—H 436，C—H 413。</p>
+<p><strong>思路</strong>：$\Delta H \approx \sum(\text{断裂键能}) - \sum(\text{生成键能})$。原有的 4 个 C—H 键保持不变，可以不计。</p>
+<li>断裂：1 个 C=C 和 1 个 H—H，$614 + 436 = 1050$。</li>
+<li>生成：1 个 C—C 和 2 个 C—H，$347 + 2\times413 = 1173$。</li>
+$$\Delta H \approx 1050 - 1173 = -123\ \mathrm{kJ/mol}$$
+<p>结果为负，说明反应放热。本质上是用一个较弱的 $\pi$ 键和一个 H—H 键，换来两个较强的 C—H $\sigma$ 键。</p>
+<p><strong>自测</strong>：2-丁烯（$\mathrm{CH_3CH{=}CHCH_3}$）为什么有顺、反两种异构体，而丁烷没有？</p>
+<p><strong>提示</strong>：双键不能自由旋转，且每个双键碳上连有两个不同的基团（H 和 $\mathrm{CH_3}$），两个甲基可位于同侧（顺式）或异侧（反式）。丁烷的单键可以旋转，不同的空间取向能相互转换。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

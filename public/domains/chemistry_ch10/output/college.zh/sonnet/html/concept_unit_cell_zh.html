@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Cell | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unit-cell">Unit Cell</h2>
+<p><strong>晶胞</strong>（unit cell）是晶体结构的基本重复单元。把它沿三个方向不留空隙、不重叠地平移堆积，就能得到整个晶体。它的形状由三条棱长 $a, b, c$ 和三个夹角 $\alpha, \beta, \gamma$ 描述；立方晶系最简单，$a=b=c$，三个夹角均为 $90^\circ$。</p>
+<p>需要注意，“最小重复单元”严格来说指<strong>原胞</strong>。教材常用的晶胞为了直观体现对称性，不一定体积最小，例如面心立方晶胞的体积是其原胞的 4 倍。</p>
+<p>解题的关键是：晶胞边界上的原子由相邻晶胞共享，只能按比例计数。对立方晶胞：</p>
+<p>| 原子位置 | 顶点 | 棱上 | 面上 | 体内 | |---|---|---|---|---| | 属于本晶胞的份额 | $1/8$ | $1/4$ | $1/2$ | $1$ |</p>
+<p>因此，简单立方、体心立方（BCC）和面心立方（FCC）晶胞分别含 1、2、4 个原子。</p>
+<h3 id="例题-由晶胞计算密度">例题：由晶胞计算密度</h3>
+<p>铜为面心立方结构，$a = 361.5\ \text{pm}$，摩尔质量 $M = 63.55\ \text{g/mol}$。求密度。</p>
+<p><strong>第一步，数原子：</strong> $Z = 8\times\frac18 + 6\times\frac12 = 4$</p>
+<p><strong>第二步，换算体积：</strong> $a^3 = (3.615\times10^{-8}\ \text{cm})^3 = 4.724\times10^{-23}\ \text{cm}^3$</p>
+<p><strong>第三步，用“晶胞质量 ÷ 晶胞体积”：</strong></p>
+$$\rho=\frac{ZM}{N_A a^3}=\frac{4\times 63.55}{(6.022\times10^{23})(4.724\times10^{-23})}\approx 8.94\ \text{g/cm}^3$$
+<p>结果与实测值 $8.96\ \text{g/cm}^3$ 非常接近。</p>
+<h3 id="解题应用-由密度反推结构和原子半径">解题应用：由密度反推结构和原子半径</h3>
+<p>某金属的 $\rho = 7.87\ \text{g/cm}^3$，$a = 286.6\ \text{pm}$，$M = 55.85\ \text{g/mol}$。它是哪种立方结构？原子半径是多少？</p>
+<p><strong>思路：</strong> 把密度公式反过来解出 $Z$。</p>
+$$Z=\frac{\rho N_A a^3}{M}=\frac{7.87\times 6.022\times10^{23}\times(2.866\times10^{-8})^3}{55.85}\approx 2.00$$
+<p>$Z=2$，说明是<strong>体心立方</strong>（这些数据对应铁）。BCC 中原子沿体对角线相切，而不是沿棱相切，所以</p>
+$$4r=\sqrt3\,a \quad\Rightarrow\quad r=\frac{\sqrt3\times286.6}{4}\approx 124\ \text{pm}$$
+<p><strong>自测：</strong> NaCl 晶胞中，$\text{Cl}^-$ 位于顶点和面心，$\text{Na}^+$ 位于棱心和体心。请证明每个晶胞含 4 个 $\text{Na}^+$ 和 4 个 $\text{Cl}^-$，从而符合化学式的 $1:1$ 比例。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

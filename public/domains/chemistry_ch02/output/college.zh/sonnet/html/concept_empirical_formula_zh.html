@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empirical Formula | Chemistry Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="empirical-formula-实验式">Empirical Formula（实验式）</h2>
+<p><strong>定义</strong>：实验式（又称最简式）表示化合物中各元素原子数目的<strong>最简整数比</strong>。它给出的是比例，不一定是分子中实际的原子个数。例如葡萄糖的分子式为 $\mathrm{C_6H_{12}O_6}$，实验式为 $\mathrm{CH_2O}$。离子化合物（如 $\mathrm{NaCl}$、$\mathrm{CaCl_2}$）不由独立分子构成，其化学式通常就是实验式。</p>
+<p>由实验数据求实验式，核心思路是：<strong>质量比不等于原子数比，必须先换算成物质的量</strong>。步骤如下：</p>
+<li>取得各元素的质量（若给出质量百分数，可假设样品为 $100\ \mathrm{g}$）；</li>
+<li>用 $n = m/M$ 换算为物质的量；</li>
+<li>各物质的量都除以其中最小值；</li>
+<li>若结果不是整数，同乘一个小整数。</li>
+<h3 id="例题">例题</h3>
+<p>某化合物含碳 $40.00\%$、氢 $6.71\%$、氧 $53.29\%$（质量分数），求实验式。</p>
+<p>取 $100\ \mathrm{g}$ 样品：</p>
+$$n(\mathrm C)=\frac{40.00}{12.01}=3.331\ \mathrm{mol},\quad n(\mathrm H)=\frac{6.71}{1.008}=6.66\ \mathrm{mol},\quad n(\mathrm O)=\frac{53.29}{16.00}=3.331\ \mathrm{mol}$$
+<p>同除以 $3.331$，得 $\mathrm{C:H:O}=1:2:1$，故实验式为 $\mathrm{CH_2O}$。</p>
+<h3 id="解题应用-燃烧分析">解题应用：燃烧分析</h3>
+<p><strong>问题</strong>：某化合物只含 C、H、O。$1.000\ \mathrm{g}$ 样品完全燃烧，生成 $1.913\ \mathrm{g\ CO_2}$ 和 $1.174\ \mathrm{g\ H_2O}$。测得其摩尔质量约为 $46\ \mathrm{g/mol}$，求实验式与分子式。</p>
+<p><strong>分析</strong>：样品中的 C 全部进入 $\mathrm{CO_2}$，H 全部进入 $\mathrm{H_2O}$。氧还来自助燃的 $\mathrm{O_2}$，所以样品中的氧只能用差减法求得。</p>
+$$n(\mathrm C)=\frac{1.913}{44.01}=0.04347\ \mathrm{mol}$$
+$$n(\mathrm H)=2\times\frac{1.174}{18.02}=0.1303\ \mathrm{mol}$$
+$$m(\mathrm O)=1.000-0.04347\times12.01-0.1303\times1.008=0.347\ \mathrm g$$
+$$n(\mathrm O)=\frac{0.347}{16.00}=0.0217\ \mathrm{mol}$$
+<p>同除以 $0.0217$，得 $\mathrm{C:H:O}\approx 2:6:1$，实验式为 $\mathrm{C_2H_6O}$。</p>
+<p>实验式的式量约为 $46.07$，与摩尔质量之比约为 $1$，因此分子式也是 $\mathrm{C_2H_6O}$。</p>
+<p><strong>注意</strong>：</p>
+<li>比值若接近 $1.5$、$1.33$ 或 $1.25$，应分别乘以 $2$、$3$、$4$，不可直接四舍五入。</li>
+<li>实验式无法区分同分异构体：乙醇与二甲醚的实验式和分子式都相同，需借助结构分析手段加以鉴别。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch2: Atoms, Molecules, and Ions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

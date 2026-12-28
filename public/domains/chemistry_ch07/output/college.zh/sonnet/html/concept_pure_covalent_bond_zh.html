@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pure Covalent Bond | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pure-covalent-bond">Pure Covalent Bond</h2>
+<p><strong>定义</strong>：纯共价键是指两个<strong>相同原子</strong>之间形成的共价键。两个原子的电负性相同（$\Delta\chi = 0$），对成键电子的吸引力相等，因此电子对被平均共享，键的两端不出现部分电荷（$\delta+$、$\delta-$），键偶极矩为零。常见例子有 $\mathrm{H_2}$、$\mathrm{Cl_2}$、$\mathrm{O_2}$ 和 $\mathrm{N_2}$，它们分别含单键、单键、双键和三键。可见“纯”描述的是电子分配是否均等，与键级无关。</p>
+<p>需要注意，“平均共享”并不表示电子固定停在两核正中间，而是指电子云的分布关于两个原子对称。</p>
+<h3 id="例题-分析-mathrm-cl_2">例题：分析 $\mathrm{Cl_2}$</h3>
+<p><strong>第一步，数价电子。</strong> 每个 Cl 原子有 7 个价电子，共 14 个。</p>
+<p><strong>第二步，写路易斯结构。</strong> 两个 Cl 之间有一对成键电子，每个 Cl 另有三对孤对电子：</p>
+$$:\!\ddot{\underset{..}{\mathrm{Cl}}}\!-\!\ddot{\underset{..}{\mathrm{Cl}}}\!:$$
+<p><strong>第三步，分配电子。</strong> 成键电子均分，每个 Cl 分得 $6 + 1 = 7$ 个电子，与中性原子相同，所以两端都不带电荷。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1</strong>：下列哪些键是纯共价键：$\mathrm{N_2}$ 中的 N–N 键、HCl 中的 H–Cl 键、$\mathrm{H_2O_2}$ 中的 O–O 键和 O–H 键、NaCl 中的键？</p>
+<p><strong>思路</strong>：先看成键的两个原子是否相同，再看它们所处的化学环境是否一致。</p>
+<li>N≡N 和 $\mathrm{H_2O_2}$ 的 O–O：原子相同且两端环境对称，是纯共价键。</li>
+<li>H–Cl 和 O–H：原子不同，电负性不等，是极性共价键。</li>
+<li>NaCl：电负性差很大，通常归为离子键。</li>
+<p>由此可见，含极性键的分子（如 $\mathrm{H_2O_2}$）中也可以有纯共价键。反之，如果两个相同原子连接的基团不同（如乙醇中的 C–C 键），电子分布会略有偏移，严格来说不是完全均等共享。</p>
+<p><strong>问题 2</strong>：已知 $\mathrm{Cl_2}$ 的键长约为 $198\ \mathrm{pm}$，C 的共价半径约为 $76\ \mathrm{pm}$。请估算 C–Cl 键长。</p>
+<p><strong>解</strong>：纯共价键两端等同，因此共价半径等于键长的一半：</p>
+$$r_{\mathrm{Cl}} = \frac{198}{2} = 99\ \mathrm{pm}$$
+$$d_{\mathrm{C-Cl}} \approx r_{\mathrm{C}} + r_{\mathrm{Cl}} = 76 + 99 = 175\ \mathrm{pm}$$
+<p>该估算值与典型实验值（约 $177\ \mathrm{pm}$）很接近。这说明纯共价键可以作为基准，用来推算其他键的性质。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

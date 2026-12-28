@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuclear Transmutation | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nuclear-transmutation">Nuclear Transmutation</h2>
+<p><strong>核嬗变</strong>（nuclear transmutation）是指用原子核、中子或其他高速粒子轰击某种核素，使其转变为另一种核素。它与自发的放射性衰变不同，是由外部轰击<strong>诱发</strong>的。带正电的入射粒子必须克服与靶核之间的静电斥力（库仑势垒），因此常需粒子加速器；中子不带电，低速时也容易进入原子核。</p>
+<p>配平核反应方程依靠两条守恒规则：反应前后<strong>质量数</strong> $A$ 之和相等，<strong>电荷数</strong> $Z$ 之和相等。反应常简写为“靶核(入射粒子, 出射粒子)产物核”。</p>
+<h3 id="例题">例题</h3>
+<p>1919年，卢瑟福用 α 粒子轰击氮气，首次实现人工核嬗变：</p>
+$$^{14}_{7}\text{N} + {}^{4}_{2}\text{He} \rightarrow {}^{A}_{Z}\text{X} + {}^{1}_{1}\text{H}$$
+<p><strong>(1) 确定产物。</strong> 由 $14+4=A+1$ 得 $A=17$；由 $7+2=Z+1$ 得 $Z=8$。产物是 $^{17}_{8}\text{O}$。</p>
+<p><strong>(2) 判断能量变化。</strong> 原子质量（单位 u）：$^{14}$N 为 14.003074，$^{4}$He 为 4.002602，$^{17}$O 为 16.999132，$^{1}$H 为 1.007825。</p>
+$$Q=(m_{\text{反应物}}-m_{\text{产物}})c^2=(18.005676-18.006957)\times 931.5\ \text{MeV}\approx -1.19\ \text{MeV}$$
+<p>$Q<0$ 说明反应吸能，入射粒子必须提供动能。由于动量守恒，部分动能会保留为产物的整体运动，所以实际阈能高于 $1.19$ MeV：</p>
+$$E_{\text{阈}}\approx |Q|\left(1+\frac{m_{\alpha}}{m_{\text{N}}}\right)\approx 1.53\ \text{MeV}$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 科学家用 $^{48}_{20}\text{Ca}$ 轰击 $^{249}_{98}\text{Cf}$ 合成超重元素，同时放出 3 个中子。产物是什么？</p>
+<p><strong>思路：</strong> 先写出含未知项的方程，再分别核对 $Z$ 和 $A$。</p>
+$$^{249}_{98}\text{Cf} + {}^{48}_{20}\text{Ca} \rightarrow {}^{A}_{Z}\text{X} + 3\,{}^{1}_{0}\text{n}$$
+<li>$Z = 98+20 = 118$</li>
+<li>$A = 249+48-3 = 294$</li>
+<p>产物为 $^{294}_{118}\text{Og}$（鿫）。</p>
+<p><strong>自测：</strong> $^{59}\text{Co}$ 俘获一个中子并放出 γ 射线，生成什么？这种产物常用于放射治疗。（答案：$^{60}\text{Co}$。γ 光子的 $A$ 和 $Z$ 均为零。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pi Bond | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pi-bond">Pi Bond</h2>
+<p><strong>定义</strong></p>
+<p>π 键（pi bond）是两个相互平行的 p 轨道“肩并肩”侧面重叠形成的共价键。其电子密度分布在键轴（两原子核连线）的两侧，包含键轴的平面是一个节面，该处电子密度为零。两侧的电子云共同构成<strong>一个</strong> π 键，而不是两个键。</p>
+<p>判断规则：</p>
+<li>单键：1 个 σ 键</li>
+<li>双键：1 个 σ 键 + 1 个 π 键</li>
+<li>三键：1 个 σ 键 + 2 个 π 键（两个 π 键的取向互相垂直）</li>
+<p>侧面重叠的程度小于 σ 键的正面重叠，所以 π 键通常较弱，反应时往往先断裂。</p>
+<p><strong>例题</strong></p>
+<p>问：丙烯腈 $\mathrm{CH_2{=}CH{-}C{\equiv}N}$ 中有几个 σ 键和 π 键？</p>
+<p>解：</p>
+<li>数 σ 键：每一对直接相连的原子之间有且只有 1 个。共有 3 个 C–H 键和 3 个骨架连接（C=C、C–C、C≡N），即 <strong>6 个 σ 键</strong>。</li>
+<li>数 π 键：C=C 贡献 1 个，C≡N 贡献 2 个，共 <strong>3 个 π 键</strong>。</li>
+<li>检查轨道：前两个碳为 $sp^2$ 杂化，各保留 1 个未杂化的 p 轨道；第三个碳和氮为 $sp$ 杂化，各保留 2 个 p 轨道，与上述 π 键数目吻合。</li>
+<p><strong>解题应用</strong></p>
+<p>问：1-丁烯与 2-丁烯中，哪一个存在顺反异构？为什么？</p>
+<p>分析思路：</p>
+<li><strong>能否旋转？</strong> 绕双键旋转会使两个 p 轨道不再平行，重叠消失，π 键断裂。可用平均键能估算代价：</li>
+$$E_\pi \approx E_{\mathrm{C=C}} - E_{\mathrm{C-C}} \approx 614 - 347 = 267\ \mathrm{kJ/mol}$$
+<p>室温下 $RT \approx 2.5\ \mathrm{kJ/mol}$，远小于该能垒，因此双键在室温下实际上不能旋转。</p>
+<li><strong>两端基团是否不同？</strong> 顺反异构要求双键的<strong>每个</strong>碳都连有两个不同的基团。</li>
+<p>   - 1-丁烯 $\mathrm{CH_2{=}CHCH_2CH_3}$：端碳连着两个 H，<strong>无</strong>顺反异构。    - 2-丁烯 $\mathrm{CH_3CH{=}CHCH_3}$：每个双键碳都连着 H 和 $\mathrm{CH_3}$，<strong>有</strong>顺式和反式两种异构体。</p>
+<p><strong>解题要诀</strong>：遇到双键问题，先确认 π 键限制了旋转，再分别检查两个碳上的取代基。两个条件缺一不可。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

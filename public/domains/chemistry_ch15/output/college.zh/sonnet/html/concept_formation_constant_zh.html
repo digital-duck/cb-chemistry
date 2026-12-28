@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formation Constant | Chemistry Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="formation-constant">Formation Constant</h2>
+<p><strong>形成常数</strong>（formation constant，$K_f$，也称稳定常数）是金属离子与配体结合生成配离子这一反应的平衡常数。对于</p>
+$$\mathrm{M}^{n+} + x\,\mathrm{L} \rightleftharpoons [\mathrm{ML}_x]^{n+}$$
+<p>（以中性配体 L 为例），有</p>
+$$K_f=\frac{[\mathrm{ML}_x^{\,n+}]}{[\mathrm{M}^{n+}][\mathrm{L}]^x}$$
+<p>$K_f$ 越大，平衡越偏向配离子，配合物越稳定。比较不同配合物时要注意配体数目：若 $x$ 不同，不能只凭 $K_f$ 的大小判断游离金属离子的多少。配体通常分步结合，总形成常数等于各步常数之积。</p>
+<h3 id="例题-还剩多少游离的-ag">例题：还剩多少游离的 Ag⁺？</h3>
+<p>将硝酸银溶于氨水，初始浓度为 $[\mathrm{Ag^+}]=0.010\ \mathrm{M}$、$[\mathrm{NH_3}]=1.00\ \mathrm{M}$。已知 $[\mathrm{Ag(NH_3)_2}]^+$ 的 $K_f=1.7\times10^7$，求平衡时的 $[\mathrm{Ag^+}]$。</p>
+<p><strong>思路</strong>：$K_f$ 很大，先假设反应进行完全，再考虑极少量配离子解离。</p>
+<li>生成的配离子约为 $0.010\ \mathrm{M}$。</li>
+<li>每个 Ag⁺ 消耗 2 个 NH₃，剩余 $[\mathrm{NH_3}]=1.00-2(0.010)=0.98\ \mathrm{M}$。</li>
+<li>代入平衡式：</li>
+$$[\mathrm{Ag^+}]=\frac{0.010}{(1.7\times10^7)(0.98)^2}\approx 6.1\times10^{-10}\ \mathrm{M}$$
+<p>游离 Ag⁺ 远小于 $0.010\ \mathrm{M}$，说明假设合理。</p>
+<h3 id="解题应用-用氨水溶解-agcl">解题应用：用氨水溶解 AgCl</h3>
+<p>AgCl 难溶于水（$K_{sp}=1.8\times10^{-10}$），它在 $1.0\ \mathrm{M}$ 氨水中能溶解多少？</p>
+<p>将溶解平衡与配位平衡相加：</p>
+$$\mathrm{AgCl(s)+2NH_3 \rightleftharpoons [Ag(NH_3)_2]^+ + Cl^-}$$
+<p>反应相加时平衡常数相乘：</p>
+$$K=K_{sp}K_f=3.1\times10^{-3}$$
+<p>设溶解度为 $s$，则</p>
+$$K=\frac{s^2}{(1.0-2s)^2}$$
+<p>两边开方：</p>
+$$\frac{s}{1.0-2s}=0.055$$
+<p>解得 $s\approx0.050\ \mathrm{M}$。而在纯水中，$s=\sqrt{K_{sp}}\approx1.3\times10^{-5}\ \mathrm{M}$。氨使溶解度提高了约 3700 倍，原因是配位反应不断移走 Ag⁺，使溶解平衡向右移动。</p>
+<p><strong>解题要诀</strong>：遇到“沉淀在配体溶液中溶解”的问题，先写出两个分反应，相加得到总反应，再将 $K_{sp}$ 与 $K_f$ 相乘，最后按化学计量数列式求解。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch15: Equilibria of Other Reaction Classes (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

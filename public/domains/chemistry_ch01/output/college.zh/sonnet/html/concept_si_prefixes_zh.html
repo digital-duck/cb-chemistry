@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Si Prefixes | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="si-prefixes">Si Prefixes</h2>
+<p><strong>定义</strong></p>
+<p>SI 词头是加在单位前面、表示 10 的幂次的标准符号。使用词头可以避免书写一长串零，例如 $0.000\,002\ \text{m}$ 可写成 $2\ \mu\text{m}$。大学理科中常用的词头如下：</p>
+<p>| 词头 | 符号 | 因数 | |---|---|---| | 吉 | G | $10^{9}$ | | 兆 | M | $10^{6}$ | | 千 | k | $10^{3}$ | | 厘 | c | $10^{-2}$ | | 毫 | m | $10^{-3}$ | | 微 | μ | $10^{-6}$ | | 纳 | n | $10^{-9}$ | | 皮 | p | $10^{-12}$ |</p>
+<p>使用时注意三点：</p>
+<li><strong>大小写有区别</strong>：$\text{Mm}$ 是兆米，$\text{mm}$ 是毫米。</li>
+<li><strong>词头不叠加</strong>：$10^{-9}\ \text{m}$ 写作 $\text{nm}$，不能写作 $\text{mμm}$。</li>
+<li><strong>质量是特例</strong>：SI 基本单位是千克（kg），但词头要加在克（g）上，如 $10^{-6}\ \text{kg}$ 写作 $1\ \text{mg}$。</li>
+<p><strong>例题</strong></p>
+<p>某绿光的波长为 $532\ \text{nm}$，请分别用米和微米表示。</p>
+<p><strong>解</strong>：先把词头换成对应的因数：</p>
+$$532\ \text{nm} = 532\times10^{-9}\ \text{m} = 5.32\times10^{-7}\ \text{m}$$
+<p>再换算为微米（$1\ \mu\text{m}=10^{-6}\ \text{m}$）：</p>
+$$5.32\times10^{-7}\ \text{m}\times\frac{1\ \mu\text{m}}{10^{-6}\ \text{m}} = 0.532\ \mu\text{m}$$
+<p>检验：微米比纳米大，所以数值应当变小，结果合理。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>情境一：配药计算。</strong> 某药液浓度为 $2.5\ \text{mg/mL}$，实验需要 $400\ \mu\text{g}$ 药物，应量取多少体积？</p>
+<p>先统一质量单位：$400\ \mu\text{g}=0.400\ \text{mg}$。因此</p>
+$$V=\frac{0.400\ \text{mg}}{2.5\ \text{mg/mL}}=0.16\ \text{mL}=160\ \mu\text{L}$$
+<p>若忽略词头差异，直接计算 $400\div2.5=160$ 并记作毫升，结果会扩大 1000 倍。</p>
+<p><strong>情境二：带指数的单位。</strong> $1\ \text{cm}^3$ 等于多少立方米？指数同时作用于词头和单位：</p>
+$$1\ \text{cm}^3=(10^{-2}\ \text{m})^3=10^{-6}\ \text{m}^3$$
+<p>它<strong>不是</strong> $10^{-2}\ \text{m}^3$。</p>
+<p><strong>解题步骤小结</strong>：① 把词头写成 10 的幂；② 有指数时，连同词头一起乘方；③ 约去单位，换成目标词头；④ 根据单位大小检查数值是否合理。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

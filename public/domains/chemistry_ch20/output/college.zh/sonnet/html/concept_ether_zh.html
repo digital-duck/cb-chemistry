@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ether | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ether">Ether</h2>
+<p><strong>醚</strong>是氧原子以两个单键分别连接两个碳基团的有机化合物，通式为 $R-O-R'$。两个基团相同的称为对称醚，如乙醚 $CH_3CH_2OCH_2CH_3$；不同的称为不对称醚，如甲乙醚 $CH_3OCH_2CH_3$。</p>
+<p>醚分子中没有 O–H 键，彼此之间不能形成氢键，因此沸点远低于同分异构的醇：乙醚约 35 °C，1-丁醇约 118 °C。但醚的氧原子可以接受水分子提供的氢键，所以小分子醚在水中有一定溶解度。醚的化学性质较稳定，常用作溶剂；不过乙醚极易燃，久置还可能生成易爆的过氧化物。</p>
+<p>对称醚可由两分子伯醇在酸催化下脱水制得：</p>
+$$2\,R-OH \xrightarrow{H_2SO_4,\ \Delta} R-O-R + H_2O$$
+<h3 id="例题">例题</h3>
+<p>9.20 g 乙醇与浓硫酸在约 140 °C 下反应，得到 5.56 g 乙醚。求产率。</p>
+<li>乙醇的物质的量：$9.20 / 46.07 \approx 0.200\ \text{mol}$</li>
+<li>由方程式，2 mol 乙醇生成 1 mol 乙醚，故理论上得 0.100 mol。</li>
+<li>理论质量：$0.100 \times 74.12 \approx 7.41\ \text{g}$</li>
+<li>产率：$5.56 / 7.41 \times 100\% \approx 75.0\%$</li>
+<p>注意温度控制：若升至约 170 °C，主要发生分子内脱水，生成乙烯。</p>
+<h3 id="解题应用-如何选择合成路线">解题应用：如何选择合成路线</h3>
+<p><strong>问题一：</strong> 将甲醇与乙醇混合后进行酸催化脱水，能否高产率地得到甲乙醚？</p>
+<p><strong>分析：</strong> 不能。两种醇可以随机组合，生成二甲醚、甲乙醚和乙醚三种产物。若两种醇等量且反应活性相同，三者比例约为 $1:2:1$，甲乙醚只占醚产物的一半，还需进一步分离。</p>
+<p><strong>问题二：</strong> 如何合成甲基叔丁基醚 $CH_3OC(CH_3)_3$？</p>
+<p><strong>分析：</strong> 可用 <strong>Williamson 醚合成法</strong>，即让醇盐与卤代烃发生 $S_N2$ 反应。断开不同的 C–O 键，有两种方案：</p>
+<li><strong>方案 A：</strong> $(CH_3)_3CO^- + CH_3I$。碘甲烷空间位阻小，容易发生 $S_N2$ 反应，<strong>可行</strong>。</li>
+<li><strong>方案 B：</strong> $CH_3O^- + (CH_3)_3CBr$。叔卤代烃位阻大，甲醇钠又是强碱，主要发生 E2 消除，生成 2-甲基丙烯，<strong>不可行</strong>。</li>
+<p><strong>解题要诀：</strong> 设计不对称醚时，让位阻较大的基团来自醇盐，位阻较小的基团来自卤代烃。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

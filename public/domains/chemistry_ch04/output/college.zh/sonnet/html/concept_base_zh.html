@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="base-碱">Base（碱）</h2>
+<p><strong>定义。</strong> 按阿伦尼乌斯（Arrhenius）理论，<strong>碱</strong>是溶于水后能产生氢氧根离子（OH⁻）的物质，例如：</p>
+$$\mathrm{NaOH(s) \rightarrow Na^+(aq) + OH^-(aq)}$$
+$$\mathrm{Ba(OH)_2(s) \rightarrow Ba^{2+}(aq) + 2\,OH^-(aq)}$$
+<p><strong>强碱</strong>（如 NaOH）在水中几乎完全电离；<strong>弱碱</strong>只有一小部分反应生成 OH⁻。例如氨本身不含氢氧根，却能从水中夺取质子：</p>
+$$\mathrm{NH_3 + H_2O \rightleftharpoons NH_4^+ + OH^-}$$
+<p>因此，更广义的布朗斯特–劳里（Brønsted–Lowry）理论把碱定义为<strong>质子接受体</strong>。</p>
+<p>注意：判断碱不能只看化学式里有没有“OH”。乙醇（C₂H₅OH）含有羟基，但在水中并不电离出 OH⁻，所以不是阿伦尼乌斯碱。</p>
+<h3 id="例题-求强碱溶液的-ph">例题：求强碱溶液的 pH</h3>
+<p><strong>题目：</strong> 将 0.40 g NaOH 溶于水，配成 500 mL 溶液。求 25 °C 时的 pH。（NaOH 的摩尔质量为 40.0 g/mol）</p>
+<li>求物质的量：$n = \dfrac{0.40}{40.0} = 0.010\ \mathrm{mol}$</li>
+<li>求浓度：$c = \dfrac{0.010}{0.500} = 0.020\ \mathrm{mol/L}$</li>
+<li>NaOH 完全电离，故 $[\mathrm{OH^-}] = 0.020\ \mathrm{mol/L}$</li>
+<li>$\mathrm{pOH} = -\log(0.020) = 1.70$</li>
+<li>$\mathrm{pH} = 14.00 - 1.70 = 12.30$</li>
+<p><strong>检验：</strong> pH 大于 7，符合碱性溶液的特征。</p>
+<h3 id="解题应用-用中和滴定测浓度">解题应用：用中和滴定测浓度</h3>
+<p><strong>情境：</strong> 实验室有一瓶浓度未知的 Ba(OH)₂ 溶液。取 25.00 mL，用 0.100 mol/L 盐酸滴定，到达终点时消耗 30.00 mL。求该碱液的浓度。</p>
+<p><strong>思路：</strong> 先写配平方程式，再按化学计量比换算。</p>
+$$\mathrm{Ba(OH)_2 + 2\,HCl \rightarrow BaCl_2 + 2\,H_2O}$$
+<li>$n(\mathrm{HCl}) = 0.100 \times 0.03000 = 3.00\times10^{-3}\ \mathrm{mol}$</li>
+<li>$n(\mathrm{Ba(OH)_2}) = \tfrac{1}{2}\,n(\mathrm{HCl}) = 1.50\times10^{-3}\ \mathrm{mol}$</li>
+<li>$c = \dfrac{1.50\times10^{-3}}{0.02500} = 0.0600\ \mathrm{mol/L}$</li>
+<p><strong>常见错误：</strong> 忽略 1 mol Ba(OH)₂ 可提供 2 mol OH⁻，会把浓度算成 0.120 mol/L，正好偏大一倍。这个数值其实是溶液中的 $[\mathrm{OH^-}]$，而不是 Ba(OH)₂ 的浓度。</p>
+<p><strong>自测：</strong> 上述原碱液在 25 °C 时的 pH 是多少？（提示：先求 $[\mathrm{OH^-}]$；答案约为 13.08。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

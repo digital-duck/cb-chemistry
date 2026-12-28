@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,11 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="coordinate-covalent-bond">Coordinate Covalent Bond</h2>
-<p>A coordinate covalent bond (also called a dative bond) is a covalent bond in which both shared electrons come from the same atom, rather than one from each. Once formed, the bond is indistinguishable from an ordinary covalent bond — the same orbital overlap, the same bond length and strength — but its <em>origin</em> is asymmetric: one atom acts as an electron-pair donor (a Lewis base), and the other as an electron-pair acceptor (a Lewis acid). This concept generalizes bonding beyond the simple "each atom contributes one electron" picture and is essential for understanding acid-base chemistry, transition-metal complexes, and many biochemical interactions.</p>
-<p><strong>Worked example.</strong> Consider the formation of the ammonium ion, $\text{NH}_4^+$. Ammonia, $\text{NH}_3$, has a nitrogen atom with three N–H bonds and one lone pair. When ammonia reacts with a proton ($\text{H}^+$, which has an empty 1s orbital and no electrons of its own to offer), nitrogen donates its entire lone pair into that empty orbital, forming a fourth N–H bond. All four N–H bonds in $\text{NH}_4^+$ are then experimentally identical in length and strength — you cannot tell, after the fact, which one was "dative." A similar case is boron trifluoride reacting with ammonia: $\text{BF}_3$ has an electron-deficient boron atom (only six electrons around it), so it accepts the nitrogen lone pair to form $\text{H}_3\text{N}\!\rightarrow\!\text{BF}_3$, satisfying boron's octet.</p>
-<p><strong>Problem-solving application.</strong> When you encounter a Lewis structure and need to decide whether a coordinate bond is present, apply this two-step check: (1) identify whether one atom has a complete lone pair available and the other has an empty valence orbital or an incomplete octet; (2) after bonding, count formal charges — the donor atom typically gains a formal +1 (having "given away" a pair it still shares), and the acceptor atom's formal charge decreases accordingly. Try it yourself with the hydronium ion, $\text{H}_3\text{O}^+$: oxygen in water has two lone pairs, and a proton has an empty orbital. Water donates one lone pair to the proton, forming a third O–H bond; the oxygen's formal charge shifts from 0 to +1, matching the ion's overall charge. This formal-charge bookkeeping is the practical tool chemists use to locate coordinate bonds in more complex species, such as metal-ammine complexes like $[\text{Cu}(\text{NH}_3)_4]^{2+}$, where four ammonia molecules each donate a lone pair to the central copper ion.</p>
+<p>A <strong>coordinate covalent bond</strong> (also called a <strong>dative bond</strong>) is a covalent bond in which one atom supplies both electrons of the shared pair. Forming one requires two partners:</p>
+<li>a <strong>donor</strong> with a lone pair, such as N in $\text{NH}_3$ or O in $\text{H}_2\text{O}$</li>
+<li>an <strong>acceptor</strong> with an empty orbital that can hold that pair, such as $\text{H}^+$, $\text{BF}_3$, or many metal ions</li>
+<p>In Lewis terms, the donor is a <strong>Lewis base</strong> and the acceptor is a <strong>Lewis acid</strong>. The bond is sometimes drawn as an arrow pointing from donor to acceptor. The label describes how the bond <em>formed</em>. Once formed, it is a shared electron pair like any other covalent bond.</p>
+<h3 id="worked-example-the-ammonium-ion">Worked Example: The Ammonium Ion</h3>
+$$\text{H}_3\text{N:} + \text{H}^+ \rightarrow \text{NH}_4^+$$
+<p>Nitrogen in ammonia has three N–H bonds and one lone pair. The hydrogen ion has no electrons and an empty $1s$ orbital, so nitrogen donates both electrons to the new bond.</p>
+<p>To locate the positive charge, calculate the <strong>formal charge</strong>:</p>
+$$\text{FC} = (\text{valence electrons}) - (\text{nonbonding electrons}) - \tfrac{1}{2}(\text{bonding electrons})$$
+<p>For nitrogen in $\text{NH}_4^+$, $\text{FC} = 5 - 0 - \tfrac{1}{2}(8) = +1$. Experiments show that all four N–H bonds have the same length and strength, so you cannot tell which one was the coordinate bond.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Aluminum chloride vapor can exist as $\text{Al}_2\text{Cl}_6$, in which two $\text{AlCl}_3$ units are joined by two bridging Cl atoms. Explain the bonding.</p>
+<p><strong>Step 1: Find the acceptor.</strong> In $\text{AlCl}_3$, aluminum has only three bonding pairs (6 electrons), leaving room for one more pair.</p>
+<p><strong>Step 2: Find the donor.</strong> Each Cl atom has three lone pairs.</p>
+<p><strong>Step 3: Connect them.</strong> A Cl on one unit donates a lone pair to the Al on the other, and vice versa. This creates <strong>two coordinate covalent bonds</strong>, and each Al now has an octet.</p>
+<p><strong>Step 4: Check formal charges.</strong></p>
+<li>Each Al: $3 - 0 - \tfrac{1}{2}(8) = -1$</li>
+<li>Each bridging Cl: $7 - 4 - \tfrac{1}{2}(4) = +1$</li>
+<li>Each terminal Cl: $7 - 6 - \tfrac{1}{2}(2) = 0$</li>
+<p>The charges sum to zero, as required for a neutral molecule.</p>
+<p><strong>Try it yourself:</strong> Which can act as the donor toward $\text{H}^+$: $\text{CH}_4$ or $\text{H}_2\text{O}$? Look for a lone pair. Carbon in methane has none, but oxygen in water has two, so water accepts $\text{H}^+$ to form the hydronium ion, $\text{H}_3\text{O}^+$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

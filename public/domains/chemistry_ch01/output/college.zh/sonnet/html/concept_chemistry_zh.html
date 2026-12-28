@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="chemistry">Chemistry</h2>
+<p><strong>化学</strong>是研究物质的组成、性质、相互作用及其变化的科学。它关心三个问题：物质由什么构成？为什么具有这样的性质？在什么条件下会变成别的物质？</p>
+<p>回答这些问题时，化学家常在两个层面之间切换：<strong>宏观层面</strong>是能观察和测量的现象，如颜色、质量、温度；<strong>微观层面</strong>是原子、分子和离子的行为。连接两者的桥梁是<strong>物质的量</strong>（单位为摩尔，mol）：$n = m/M$，其中 $m$ 为质量，$M$ 为摩尔质量。</p>
+<p>区分两类变化是分析问题的起点。<strong>物理变化</strong>不产生新物质，例如冰融化成水；<strong>化学变化</strong>会打破并重新形成化学键，生成新物质，例如铁生锈。化学反应前后，原子的种类和数目不变，因此总质量守恒。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> $4.86\ \text{g}$ 镁条在足量氧气中完全燃烧，能生成多少克氧化镁？</p>
+<p><strong>第一步，写出并配平方程式：</strong></p>
+$$2\text{Mg} + \text{O}_2 \rightarrow 2\text{MgO}$$
+<p><strong>第二步，把质量换算为物质的量：</strong></p>
+$$n(\text{Mg}) = \frac{4.86\ \text{g}}{24.3\ \text{g/mol}} = 0.200\ \text{mol}$$
+<p><strong>第三步，利用化学计量数之比：</strong> $\text{Mg}$ 与 $\text{MgO}$ 之比为 $1:1$，故生成 $0.200\ \text{mol}$ $\text{MgO}$。</p>
+<p><strong>第四步，换算回质量：</strong></p>
+$$m(\text{MgO}) = 0.200\ \text{mol} \times 40.3\ \text{g/mol} = 8.06\ \text{g}$$
+<p>产物比镁条重，并不违反质量守恒：多出的 $3.20\ \text{g}$ 来自参加反应的氧气。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>情境：</strong> $4.0\ \text{g}$ 氢气与 $16.0\ \text{g}$ 氧气反应，最多生成多少水？</p>
+$$2\text{H}_2 + \text{O}_2 \rightarrow 2\text{H}_2\text{O}$$
+<p>两种反应物的量都已给定，需先找出先耗尽的<strong>限量反应物</strong>。</p>
+<li>$n(\text{H}_2) = 4.0/2.0 = 2.0\ \text{mol}$</li>
+<li>$n(\text{O}_2) = 16.0/32.0 = 0.50\ \text{mol}$</li>
+<p>消耗全部氢气需要 $1.0\ \text{mol}$ 氧气，但只有 $0.50\ \text{mol}$，所以氧气是限量反应物。由此生成 $1.0\ \text{mol}$ 水，即 $18\ \text{g}$；剩余氢气 $1.0\ \text{mol}$，即 $2.0\ \text{g}$。</p>
+<p><strong>检验：</strong> 反应前总质量为 $20.0\ \text{g}$，反应后为 $18 + 2.0 = 20\ \text{g}$，符合质量守恒。</p>
+<p><strong>通用思路：</strong> 配平方程式 → 换算成摩尔 → 判断限量反应物 → 按比例计算 → 换算为所求单位并检验。注意，方程式中的系数表示粒子数（摩尔数）之比，<strong>不是</strong>质量之比。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

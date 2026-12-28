@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Electrode | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="active-electrode">Active Electrode</h2>
+<p><strong>活性电极</strong>（active electrode）是作为反应物或生成物直接参与电池氧化还原反应的电极，其质量随反应进行而改变。与之相对，<strong>惰性电极</strong>（如铂、石墨）通常只传导电子，本身不发生化学变化。</p>
+<p>在原电池和电解池中，<strong>阳极发生氧化，阴极发生还原</strong>。对于简单的金属–金属离子电极，阳极金属溶解为离子，质量减小；阴极上金属离子析出，质量增加。</p>
+<h3 id="例题">例题</h3>
+<p>锌铜原电池以 $0.500\ \text{A}$ 的恒定电流放电 $1930\ \text{s}$，两电极的质量各变化多少？</p>
+$$\text{阳极：}\mathrm{Zn(s)\rightarrow Zn^{2+}(aq)+2e^-}$$
+$$\text{阴极：}\mathrm{Cu^{2+}(aq)+2e^-\rightarrow Cu(s)}$$
+<p><strong>第一步：求电子的物质的量</strong>（$F=96485\ \text{C/mol}$）</p>
+$$n(e^-)=\frac{It}{F}=\frac{0.500\times1930}{96485}=0.0100\ \text{mol}$$
+<p><strong>第二步：按半反应换算金属的物质的量</strong></p>
+<p>每 $2\ \text{mol}$ 电子对应 $1\ \text{mol}$ 金属，故锌和铜均为 $0.00500\ \text{mol}$。</p>
+<p><strong>第三步：换算质量</strong></p>
+<li>锌电极减少：$0.00500\times65.38=0.327\ \text{g}$</li>
+<li>铜电极增加：$0.00500\times63.55=0.318\ \text{g}$</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 某原电池由 $\mathrm{Zn|Zn^{2+}}$ 和 $\mathrm{Ag^+|Ag}$ 组成。若锌电极减少 $0.654\ \text{g}$，银电极增加多少？</p>
+<p><strong>思路：</strong> 两极通过的电子数相等，以电子为“桥梁”：</p>
+$$n(e^-)=2\times\frac{0.654}{65.38}=0.0200\ \text{mol}$$
+<p>$\mathrm{Ag^+}$ 得 1 个电子生成 $\mathrm{Ag}$，所以</p>
+$$m(\mathrm{Ag})=0.0200\times107.87=2.16\ \text{g}$$
+<p><strong>易错提醒：</strong> “阳极一定变轻”并不总是成立，关键要看产物是否附着在电极上。铅蓄电池放电时，阳极反应为</p>
+$$\mathrm{Pb(s)+SO_4^{2-}(aq)\rightarrow PbSO_4(s)+2e^-}$$
+<p>生成的 $\mathrm{PbSO_4}$ 附着在电极表面，因此阳极虽然被氧化，质量反而<strong>增加</strong>。</p>
+<p>解这类题时，可依次完成：写出半反应 → 确定电子数 → 判断固体产物的去向 → 计算质量变化。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

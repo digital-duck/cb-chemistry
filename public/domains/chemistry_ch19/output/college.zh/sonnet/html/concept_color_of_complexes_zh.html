@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Of Complexes | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="color-of-complexes">Color Of Complexes</h2>
+<p><strong>定义：</strong> 配合物的颜色，通常来自中心金属离子的 d 电子对可见光的选择性吸收。在配体作用下，原本能量相同的五个 d 轨道分裂成不同能级；八面体配合物中分为较低的 $t_{2g}$ 和较高的 $e_g$，能量差记为 $\Delta_o$。当光子能量与能级差匹配时，电子发生 <strong>d–d 跃迁</strong>：</p>
+$$\Delta_o = E_{\text{光子}} = \frac{hc}{\lambda}$$
+<p>我们看到的是未被吸收的光，大致呈现被吸收颜色的<strong>互补色</strong>：</p>
+<p>| 吸收光（约，nm） | 紫 400–430 | 蓝 430–490 | 绿 490–560 | 黄 560–590 | 橙红 590–700 | |---|---|---|---|---|---| | 观察到的颜色 | 黄绿 | 黄至橙 | 红至紫 | 紫至蓝 | 蓝至绿 |</p>
+<p>$d^0$（如 $\mathrm{Sc^{3+}}$）和 $d^{10}$（如 $\mathrm{Zn^{2+}}$）离子无法发生 d–d 跃迁，其配合物通常无色。</p>
+<h3 id="例题">例题</h3>
+<p>$\mathrm{[Ti(H_2O)_6]^{3+}}$ 的最大吸收波长约为 500 nm。求 $\Delta_o$（kJ/mol），并判断溶液颜色。</p>
+<p><strong>解：</strong> 单个光子的能量为</p>
+$$E=\frac{(6.626\times10^{-34})(3.00\times10^{8})}{500\times10^{-9}}=3.98\times10^{-19}\ \text{J}$$
+<p>乘以阿伏伽德罗常数 $6.022\times10^{23}\ \text{mol}^{-1}$，得 $\Delta_o \approx 239\ \text{kJ/mol}$。它吸收蓝绿光，透过红光和紫光，因此溶液呈<strong>紫红色</strong>。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> $\mathrm{[Co(NH_3)_6]^{3+}}$ 和 $\mathrm{[Co(NH_3)_5Cl]^{2+}}$ 两种溶液，一种呈橙黄色，另一种呈紫红色。请将颜色与配合物对应起来。</p>
+<p><strong>思路：</strong></p>
+<li><strong>由颜色反推吸收光：</strong> 橙黄色溶液主要吸收蓝紫光（波长较短）；紫红色溶液主要吸收黄绿光（波长较长）。</li>
+<li><strong>比较能量：</strong> 波长越短，能量越高，所以橙黄色配合物的 $\Delta_o$ 更大。</li>
+<li><strong>联系配体场强度：</strong> 光谱化学序列中 $\mathrm{Cl^- < H_2O < NH_3 < CN^-}$，$\mathrm{NH_3}$ 产生的分裂大于 $\mathrm{Cl^-}$。</li>
+<p><strong>结论：</strong> $\mathrm{[Co(NH_3)_6]^{3+}}$ 呈橙黄色，$\mathrm{[Co(NH_3)_5Cl]^{2+}}$ 呈紫红色。</p>
+<p><strong>易错提醒：</strong> 观察到的颜色<strong>不是</strong>吸收的颜色。另外，并非所有深色都源于 d–d 跃迁：$\mathrm{MnO_4^-}$ 中的锰是 $d^0$，其浓烈的紫色来自配体到金属的电荷转移。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metallic Solid | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="metallic-solid">Metallic Solid</h2>
+<p><strong>金属晶体</strong>（metallic solid）是金属原子按规则的三维点阵排列、由<strong>金属键</strong>结合而成的晶体。金属原子的价电子不再专属于某个原子，而是在整个晶体中自由移动（离域）。因此可以把金属想象成“浸在电子海中的金属阳离子阵列”。这个简化模型能解释金属的典型性质：</p>
+<li><strong>导电、导热</strong>：外加电场时，离域电子定向移动形成电流；电子运动也能传递热量。</li>
+<li><strong>延展性</strong>：金属键没有固定方向，原子层相对滑动后，电子海仍能把阳离子“粘”在一起。离子晶体受力错位时，同号离子相互靠近、排斥，因而易碎。</li>
+<li><strong>金属光泽</strong>：离域电子能与多种频率的可见光作用，并将光大量反射。</li>
+<p>常见的堆积方式有体心立方（BCC，每个晶胞含 2 个原子）、面心立方（FCC，含 4 个原子）和六方最密堆积（HCP）。金属键强弱差别很大：钠很软，熔点仅约 98 °C；钨的熔点则高达约 3422 °C。一般来说，参与成键的电子越多、原子半径越小，金属键越强，但过渡金属的情况更复杂。</p>
+<h3 id="例题-由晶胞计算密度">例题：由晶胞计算密度</h3>
+<p>铜为 FCC 结构，晶胞边长 $a = 361.5\ \text{pm}$，摩尔质量 $M = 63.55\ \text{g/mol}$。求铜的密度。</p>
+<p><strong>思路</strong>：晶体密度等于晶胞质量除以晶胞体积。</p>
+$$\rho=\frac{ZM}{N_A a^3}$$
+<p>其中 $Z=4$。先换算单位：$a = 3.615\times10^{-8}\ \text{cm}$，故 $a^3 = 4.724\times10^{-23}\ \text{cm}^3$。代入得：</p>
+$$\rho=\frac{4\times 63.55}{(6.022\times10^{23})(4.724\times10^{-23})}\approx 8.94\ \text{g/cm}^3$$
+<p>结果与实测值（约 $8.96\ \text{g/cm}^3$）十分接近。</p>
+<h3 id="解题应用-反推晶体结构">解题应用：反推晶体结构</h3>
+<p><strong>问题</strong>：室温下铁的密度为 $7.87\ \text{g/cm}^3$，立方晶胞边长为 $286.6\ \text{pm}$，$M=55.85\ \text{g/mol}$。铁是 BCC 还是 FCC 结构？</p>
+<p><strong>解</strong>：将密度公式变形，求每个晶胞的原子数：</p>
+$$Z=\frac{\rho N_A a^3}{M}=\frac{7.87\times 6.022\times10^{23}\times(2.866\times10^{-8})^3}{55.85}\approx 2.00$$
+<p>因此铁在室温下为 <strong>BCC</strong> 结构。</p>
+<p><strong>迁移练习</strong>：某固体熔点很高，固态不导电，熔融后导电。它是金属晶体吗？   <strong>判断</strong>：不是。金属晶体在固态就能导电；“固态绝缘、熔融导电”是离子晶体的典型特征。可见，判断晶体类型时，不能只看熔点高低，还要考察载流粒子在什么状态下能够移动。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

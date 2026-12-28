@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molecularity | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="molecularity">Molecularity</h2>
+<p><strong>反应分子数</strong>（molecularity）是指一个<strong>基元反应</strong>步骤中，实际参与反应的反应物粒子数目。这里的粒子可以是分子、原子、离子或自由基。</p>
+<p>| 类型 | 基元步骤 | 速率方程 | |---|---|---| | 单分子反应 | $\mathrm{A \to 产物}$ | $r=k[\mathrm{A}]$ | | 双分子反应 | $\mathrm{A+B \to 产物}$ | $r=k[\mathrm{A}][\mathrm{B}]$ | | 三分子反应 | $\mathrm{A+B+C \to 产物}$ | $r=k[\mathrm{A}][\mathrm{B}][\mathrm{C}]$ |</p>
+<p>三分子步骤很少见，因为三个粒子几乎同时相遇的概率很低。</p>
+<p>注意区分反应分子数与<strong>反应级数</strong>。反应分子数只针对基元步骤，必为正整数；反应级数由实验速率方程确定，可以是零或分数。只有基元步骤才能直接根据化学计量数写出速率方程。</p>
+<h3 id="例题">例题</h3>
+<p>反应 $\mathrm{NO_2 + CO \to NO + CO_2}$ 在较低温度下的一种公认机理为：</p>
+<li>$\mathrm{NO_2 + NO_2 \to NO_3 + NO}$（慢）</li>
+<li>$\mathrm{NO_3 + CO \to NO_2 + CO_2}$（快）</li>
+<p><strong>问：</strong> 各步的反应分子数是多少？总反应的速率方程是什么？</p>
+<p><strong>解：</strong> 两步都有两个反应物粒子，因此都是双分子反应。第1步中的两个粒子虽然相同，仍要计为2。慢步骤是决速步，所以</p>
+$$r=k_1[\mathrm{NO_2}]^2$$
+<p>CO 不出现在速率方程中。“总反应的反应分子数”则没有意义，因为总反应不是一次碰撞完成的。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>实验测得 $\mathrm{2NO + O_2 \to 2NO_2}$ 的速率方程为 $r=k[\mathrm{NO}]^2[\mathrm{O_2}]$。能否断定它是一个三分子基元反应？</p>
+<p><strong>分析：</strong> 不能。三级速率方程也可以来自两个双分子步骤：</p>
+<li>$\mathrm{2NO \rightleftharpoons N_2O_2}$（快速平衡，平衡常数 $K$）</li>
+<li>$\mathrm{N_2O_2 + O_2 \to 2NO_2}$（慢）</li>
+<p>由决速步得 $r=k_2[\mathrm{N_2O_2}][\mathrm{O_2}]$。$\mathrm{N_2O_2}$ 是中间体，需利用平衡关系 $[\mathrm{N_2O_2}]=K[\mathrm{NO}]^2$ 消去：</p>
+$$r=k_2K[\mathrm{NO}]^2[\mathrm{O_2}]$$
+<p>结果与实验一致。</p>
+<p><strong>解题步骤：</strong> 先确认所给方程是否为基元步骤；若是，数出反应物粒子数；若是多步机理，则逐步判断，并用决速步推导速率方程，消去中间体。最后要记住：机理与实验速率方程相符，只说明它<strong>可能</strong>成立，并不等于已被证明。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

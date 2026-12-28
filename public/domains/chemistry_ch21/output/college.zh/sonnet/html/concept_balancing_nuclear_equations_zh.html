@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balancing Nuclear Equations | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="balancing-nuclear-equations">Balancing Nuclear Equations</h2>
+<p><strong>核反应方程式的配平</strong>，是指书写核反应时，使方程两边的<strong>质量数之和</strong>相等，<strong>原子序数（电荷数）之和</strong>也相等。普通化学方程式要求每种元素的原子个数守恒；核反应中元素可以转变成另一种元素，守恒的是这两个总数。</p>
+<p>每个粒子记作 ${}^{A}_{Z}\text{X}$，其中 $A$ 是质量数（质子数加中子数），$Z$ 是原子序数。常见粒子如下：</p>
+<p>| 粒子 | 符号 | |---|---| | α 粒子 | ${}^{4}_{2}\text{He}$ | | β⁻ 粒子（电子） | ${}^{0}_{-1}\text{e}$ | | 正电子 | ${}^{0}_{+1}\text{e}$ | | 中子 | ${}^{1}_{0}\text{n}$ | | γ 射线 | ${}^{0}_{0}\gamma$ |</p>
+<p>解题分三步：先写出已知粒子，再分别对 $A$ 和 $Z$ 列等式，最后根据求得的 $Z$ 查周期表确定元素。</p>
+<h3 id="例题">例题</h3>
+<p>铀-235 吸收一个中子后裂变，生成钡-141、若干中子和另一种核素 X：</p>
+$$
+{}^{235}_{92}\text{U} + {}^{1}_{0}\text{n} \rightarrow {}^{141}_{56}\text{Ba} + \text{X} + 3\,{}^{1}_{0}\text{n}
+$$
+<li><strong>质量数：</strong> $235 + 1 = 141 + A + 3(1)$，得 $A = 92$。</li>
+<li><strong>原子序数：</strong> $92 + 0 = 56 + Z + 3(0)$，得 $Z = 36$。</li>
+<p>36 号元素是氪，所以 X 为 ${}^{92}_{36}\text{Kr}$。注意，中子前的系数 3 必须计入总和。</p>
+<h3 id="解题应用-衰变系列">解题应用：衰变系列</h3>
+<p><strong>问题：</strong> ${}^{238}_{92}\text{U}$ 经过一系列 α 衰变和 β⁻ 衰变，最终变成稳定的 ${}^{206}_{82}\text{Pb}$。两种衰变各发生了几次？</p>
+<p><strong>思路：</strong> 设 α 衰变 $a$ 次，β⁻ 衰变 $b$ 次：</p>
+$$
+{}^{238}_{92}\text{U} \rightarrow {}^{206}_{82}\text{Pb} + a\,{}^{4}_{2}\text{He} + b\,{}^{0}_{-1}\text{e}
+$$
+<p>β 粒子的质量数为 0，因此先用质量数求 $a$：</p>
+$$
+238 = 206 + 4a \quad\Rightarrow\quad a = 8
+$$
+<p>再用原子序数求 $b$：</p>
+$$
+92 = 82 + 2(8) + (-1)b \quad\Rightarrow\quad b = 6
+$$
+<p><strong>答案：</strong> 共发生 8 次 α 衰变和 6 次 β⁻ 衰变。</p>
+<p><strong>检查要点：</strong> β⁻ 衰变使原子序数<strong>增加</strong> 1，因为原子核内一个中子转变为质子，并放出电子。若漏掉电子下标的负号，就会得到错误结果。</p>
+<p><strong>自测：</strong> 碳-14 发生 β⁻ 衰变，产物是什么？（答案：${}^{14}_{7}\text{N}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Average Rate | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="average-rate">Average Rate</h2>
+<p><strong>平均反应速率</strong>（average rate）是某段时间内浓度的变化量与该时间间隔之比。对一般反应 $a\mathrm{A} + b\mathrm{B} \rightarrow c\mathrm{C} + d\mathrm{D}$：</p>
+$$\text{平均速率} = -\frac{1}{a}\frac{\Delta[\mathrm{A}]}{\Delta t} = -\frac{1}{b}\frac{\Delta[\mathrm{B}]}{\Delta t} = \frac{1}{c}\frac{\Delta[\mathrm{C}]}{\Delta t} = \frac{1}{d}\frac{\Delta[\mathrm{D}]}{\Delta t}$$
+<p>其中 $\Delta[\mathrm{X}] = [\mathrm{X}]_{末} - [\mathrm{X}]_{初}$。反应物浓度下降，因此前面加负号，使速率为正值；除以化学计量系数，则保证无论用哪种物质计算，结果都相同。常用单位是 $\mathrm{mol\,L^{-1}\,s^{-1}}$。</p>
+<p>平均速率只描述整个时间段的总体快慢，不等于某一瞬间的<strong>瞬时速率</strong>（浓度–时间曲线上该点切线所对应的速率）。</p>
+<h3 id="例题">例题</h3>
+<p>对反应 $2\mathrm{N_2O_5} \rightarrow 4\mathrm{NO_2} + \mathrm{O_2}$，$[\mathrm{N_2O_5}]$ 在 200 s 内由 0.100 mol/L 降至 0.070 mol/L。求平均反应速率和 $\mathrm{NO_2}$ 的平均生成速率。</p>
+<p><strong>解：</strong></p>
+$$\text{平均速率} = -\frac{1}{2}\times\frac{0.070-0.100}{200} = 7.5\times10^{-5}\ \mathrm{mol\,L^{-1}\,s^{-1}}$$
+<p>$\mathrm{NO_2}$ 的系数为 4，故其生成速率为</p>
+$$\frac{\Delta[\mathrm{NO_2}]}{\Delta t} = 4 \times 7.5\times10^{-5} = 3.0\times10^{-4}\ \mathrm{mol\,L^{-1}\,s^{-1}}$$
+<p>注意区分“反应速率”与“某物质的生成或消耗速率”：后者不除以系数。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>过氧化氢分解：$2\mathrm{H_2O_2} \rightarrow 2\mathrm{H_2O} + \mathrm{O_2}$，实验数据如下：</p>
+<p>| $t$ / s | 0 | 100 | 200 | 300 | |---|---|---|---|---| | $[\mathrm{H_2O_2}]$ / (mol/L) | 1.000 | 0.800 | 0.640 | 0.512 |</p>
+<p><strong>问题 1：</strong> 各时间段的平均速率如何变化？</p>
+<p>用 $-\frac{1}{2}\Delta[\mathrm{H_2O_2}]/\Delta t$ 逐段计算，依次得 $1.0\times10^{-3}$、$8.0\times10^{-4}$、$6.4\times10^{-4}\ \mathrm{mol\,L^{-1}\,s^{-1}}$。速率逐渐减小，主要原因是反应物浓度降低，单位时间内的有效碰撞减少。因此，报告平均速率时必须注明时间区间。</p>
+<p><strong>问题 2：</strong> 若溶液体积为 0.500 L 且保持不变，前 300 s 生成多少 $\mathrm{O_2}$？</p>
+<p>消耗的 $\mathrm{H_2O_2}$ 为 $(1.000-0.512)\times0.500 = 0.244$ mol。由计量比 $2:1$，生成 $\mathrm{O_2}$ 0.122 mol。</p>
+<p><strong>解题步骤：</strong> 先写配平方程式，再确定时间区间和 $\Delta[\mathrm{X}]$，最后处理正负号与计量系数。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

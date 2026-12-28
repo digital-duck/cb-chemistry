@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microscopic Domain | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="微观领域">微观领域</h2>
+<p><strong>微观领域</strong>是指由小到无法靠感官直接感知的实体构成的世界，主要包括原子、分子、离子和电子。与之相对的是<strong>宏观领域</strong>，即可以直接看到、摸到、称量的物质和现象。化学的核心思路是：<strong>用微观粒子的行为解释宏观现象</strong>。</p>
+<p>需要注意，这里的“微观”并不等于“能用显微镜看到”。细胞可以在普通光学显微镜下观察，但单个小分子远小于可见光的波长，无法用这种方法分辨。科学家依靠实验证据和模型来推断粒子的行为，也可以借助扫描隧道显微镜等仪器间接获得原子图像。</p>
+<h3 id="例题-一滴水里有多少个分子">例题：一滴水里有多少个分子？</h3>
+<p>一滴水的体积约为 $0.050\ \text{mL}$，水的密度约为 $1.0\ \text{g/mL}$，摩尔质量为 $18.02\ \text{g/mol}$。</p>
+<p><strong>思路：</strong> 从可测量的宏观量（体积）出发，经过质量和物质的量，得到微观粒子数。</p>
+<li>质量：$m = 0.050\ \text{mL} \times 1.0\ \text{g/mL} = 0.050\ \text{g}$</li>
+<li>物质的量：$n = \dfrac{0.050\ \text{g}}{18.02\ \text{g/mol}} \approx 2.8\times10^{-3}\ \text{mol}$</li>
+<li>分子数：$N = nN_A = 2.8\times10^{-3}\ \text{mol} \times 6.022\times10^{23}\ \text{mol}^{-1} \approx 1.7\times10^{21}$</li>
+<p>一滴水就含有约十七万亿亿个分子。阿伏伽德罗常数 $N_A$ 正是连接宏观与微观的“换算桥梁”。</p>
+<h3 id="解题应用-从现象推到粒子">解题应用：从现象推到粒子</h3>
+<p><strong>问题：</strong> 纯水几乎不导电，为什么加入食盐后导电能力明显增强？</p>
+<p>分三步分析：</p>
+<li><strong>确认宏观现象：</strong> 食盐溶解，溶液能够导电。</li>
+<li><strong>找出微观粒子：</strong> 氯化钠固体由 $\text{Na}^+$ 和 $\text{Cl}^-$ 构成，溶于水后两种离子彼此分开。</li>
+<li><strong>建立因果联系：</strong> 导电需要可以自由移动的带电粒子，溶液中的离子正好满足这一条件。</li>
+$$\text{NaCl(s)} \rightarrow \text{Na}^+\text{(aq)} + \text{Cl}^-\text{(aq)}$$
+<p>这个方程式属于<strong>符号表示</strong>，它把看得见的溶解过程和看不见的离子联系起来。</p>
+<p><strong>自己试一试：</strong> 用注射器压缩密封的空气，体积为什么能明显缩小？请指出宏观现象和相关粒子，再解释原因。</p>
+<p><strong>参考答案：</strong> 宏观现象是气体体积减小。空气中的分子（以及少量原子）之间距离很大，压缩主要是缩短了粒子间距，粒子本身并没有明显变小。</p>
+<p><strong>常见误区：</strong> 不要把宏观性质直接套到单个粒子上。例如，铜块呈紫红色，并不意味着每个铜原子都是紫红色的；颜色与大量原子及其电子的集体行为有关。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

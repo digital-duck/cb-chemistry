@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salt Bridge | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="salt-bridge-盐桥">Salt Bridge（盐桥）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>盐桥</strong>是连接原电池两个半电池的管道，内部装有惰性电解质溶液（常用琼脂凝胶固定的 $\mathrm{KCl}$ 或 $\mathrm{KNO_3}$）。它让离子在两侧之间迁移，维持各半电池的<strong>电中性</strong>，同时避免两种溶液大量混合。</p>
+<p>电子经外导线从负极（阳极，发生氧化）流向正极（阴极，发生还原）。如果没有盐桥，阳极区会积累正电荷，阴极区会积累负电荷，电流几乎立即停止。因此：</p>
+<li><strong>阴离子</strong>移向<strong>阳极区</strong></li>
+<li><strong>阳离子</strong>移向<strong>阴极区</strong></li>
+<p>所选离子应不与电极或溶液中的物质反应，且正、负离子的迁移速率最好相近，以减小液接电势。</p>
+<h3 id="示例">示例</h3>
+<p>锌铜原电池：</p>
+$$\mathrm{Zn(s) + Cu^{2+}(aq) \rightarrow Zn^{2+}(aq) + Cu(s)}$$
+<p>盐桥内装 $\mathrm{KNO_3}$。锌极溶解，使左侧 $\mathrm{Zn^{2+}}$ 增多，于是 $\mathrm{NO_3^-}$ 进入左侧；右侧 $\mathrm{Cu^{2+}}$ 被消耗，于是 $\mathrm{K^+}$ 进入右侧。</p>
+<pre class="mermaid">flowchart LR
+    A["锌阳极区"] -- "电子经导线" --> C["铜阴极区"]
+    S["盐桥（硝酸钾）"] -- "硝酸根离子" --> A
+    S -- "钾离子" --> C</pre>
+<p><em>图：锌铜原电池中电子经外电路流动，盐桥中的离子分别向两侧迁移。</em></p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1：</strong> 上述电池放电时有 $0.020\ \mathrm{mol}$ 锌溶解。假设电荷全部由盐桥中的 $\mathrm{K^+}$ 和 $\mathrm{NO_3^-}$ 平衡，至少有多少电荷通过导线？两侧共需多少离子补偿？</p>
+<p><strong>解：</strong> 每个锌原子失去 2 个电子，故</p>
+$$n(e^-) = 2 \times 0.020 = 0.040\ \mathrm{mol}$$
+$$Q = nF = 0.040 \times 96485 \approx 3.86\times10^{3}\ \mathrm{C}$$
+<p>左侧多出 $0.040\ \mathrm{mol}$ 正电荷，右侧少了 $0.040\ \mathrm{mol}$ 正电荷。实际中两种离子同时迁移，<strong>进入左侧的 $\mathrm{NO_3^-}$ 与进入右侧的 $\mathrm{K^+}$ 物质的量之和</strong>约为 $0.040\ \mathrm{mol}$（忽略其他离子的迁移）。若两者迁移能力相同，则各约 $0.020\ \mathrm{mol}$。注意：并非每侧都需要 $0.040\ \mathrm{mol}$。</p>
+<p><strong>问题 2：</strong> 若某半电池含 $\mathrm{Ag^+}$，能否用 $\mathrm{KCl}$ 盐桥？</p>
+<p><strong>解：</strong> 不能。$\mathrm{Cl^-}$ 会与 $\mathrm{Ag^+}$ 生成 $\mathrm{AgCl}$ 沉淀，改变离子浓度和电池电压，还可能堵塞盐桥。应改用 $\mathrm{KNO_3}$。</p>
+<p><strong>解题要点：</strong> 先判断哪极发生氧化，再确定离子流向，最后检查盐桥离子是否会引起副反应。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ozone | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ozone">Ozone</h2>
+<p><strong>定义。</strong> 臭氧（$\mathrm{O_3}$）是氧元素的一种同素异形体。分子呈 V 形（键角约 $117^\circ$），两个 O–O 键等长，键级约为 1.5。由氧气生成臭氧是吸热反应：</p>
+$$3\mathrm{O_2(g)} \rightarrow 2\mathrm{O_3(g)}\qquad \Delta H^\circ \approx +285\ \mathrm{kJ\cdot mol^{-1}}$$
+<p>因此臭氧能量较高，易分解，氧化性也比 $\mathrm{O_2}$ 强，可用于饮用水消毒。在平流层中，紫外线持续驱动臭氧的生成与分解：</p>
+$$\mathrm{O_2} \xrightarrow{h\nu} 2\mathrm{O},\qquad \mathrm{O} + \mathrm{O_2} + \mathrm{M} \rightarrow \mathrm{O_3} + \mathrm{M}$$
+$$\mathrm{O_3} \xrightarrow{h\nu} \mathrm{O_2} + \mathrm{O}$$
+<p>其中 $\mathrm{M}$ 是带走多余能量的第三个分子。这一循环吸收了全部 UV-C 和大部分 UV-B，保护了地表生物。</p>
+<p><strong>例题：测定臭氧含量。</strong> 将 $10.0\ \mathrm{L}$（标准状况）含臭氧的氧气通入过量 KI 溶液，生成的 $\mathrm{I_2}$ 用 $0.1000\ \mathrm{mol\cdot L^{-1}}$ 的 $\mathrm{Na_2S_2O_3}$ 溶液滴定，消耗 $17.92\ \mathrm{mL}$。求臭氧的体积分数。</p>
+<p>相关反应为：</p>
+$$\mathrm{O_3 + 2I^- + H_2O \rightarrow O_2 + I_2 + 2OH^-}$$
+$$\mathrm{I_2 + 2S_2O_3^{2-} \rightarrow 2I^- + S_4O_6^{2-}}$$
+<p>由计量关系 $\mathrm{O_3 \sim I_2 \sim 2S_2O_3^{2-}}$ 得：</p>
+$$n(\mathrm{O_3}) = \frac{0.1000 \times 0.01792}{2} = 8.96\times10^{-4}\ \mathrm{mol}$$
+$$\varphi(\mathrm{O_3}) = \frac{8.96\times10^{-4}\times 22.4}{10.0} \approx 0.20\%$$
+<p>注意：$\mathrm{O_3}$ 中只有一个氧原子被还原，其余两个以 $\mathrm{O_2}$ 形式放出。</p>
+<p><strong>解题应用：臭氧层为何会被破坏？</strong> 氟氯烃在强紫外线下释放出氯原子，随后发生：</p>
+$$\mathrm{Cl + O_3 \rightarrow ClO + O_2}$$
+$$\mathrm{ClO + O \rightarrow Cl + O_2}$$
+<p><strong>问题：</strong> 写出总反应，判断 Cl 和 ClO 的角色，并解释为何微量氯就能造成严重破坏。</p>
+<p><strong>分析：</strong> 两式相加，消去两边相同的物种，得：</p>
+$$\mathrm{O_3 + O \rightarrow 2O_2}$$
+<p>Cl 先被消耗、后又再生，是<strong>催化剂</strong>；ClO 先生成、后被消耗，是<strong>中间体</strong>。由于 Cl 可反复参与循环，一个氯原子在被转入稳定化合物（如 HCl）或离开平流层之前，能破坏数以万计的臭氧分子。</p>
+<p><strong>解题要点：</strong> 判断催化剂与中间体时，看该物种先出现在反应物中还是生成物中。还要区分高度：平流层臭氧是“保护伞”，近地面臭氧则是刺激呼吸道的污染物。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

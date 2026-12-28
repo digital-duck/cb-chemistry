@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Cup Calorimeter | Chemistry Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coffee-cup-calorimeter">Coffee Cup Calorimeter</h2>
+<p><strong>咖啡杯量热计</strong>（coffee cup calorimeter）是一种简易的恒压量热装置：两个嵌套的聚苯乙烯泡沫杯用来隔热，杯盖上插有温度计和搅拌棒。由于体系与大气相通、压强恒定，反应热等于焓变：$q_p=\Delta H$。</p>
+<p>其核心是能量守恒。若忽略向外界的热损失，反应放出的热量全部被溶液和量热计吸收：</p>
+$$q_{\text{rxn}}=-(q_{\text{soln}}+q_{\text{cal}})=-(mc\Delta T+C_{\text{cal}}\Delta T)$$
+<p>其中 $m$ 为溶液质量，$c$ 为溶液比热容，$C_{\text{cal}}$ 为量热计热容，$\Delta T=T_{\text{末}}-T_{\text{初}}$。</p>
+<h3 id="例题-中和热">例题：中和热</h3>
+<p>将 50.0 mL 1.00 mol/L 盐酸与 50.0 mL 1.00 mol/L NaOH 溶液混合，温度由 22.0 °C 升至 28.7 °C。设溶液密度为 1.00 g/mL，$c=4.18\ \text{J/(g·°C)}$，忽略 $C_{\text{cal}}$。</p>
+<li>溶液吸热：$q_{\text{soln}}=(100.0)(4.18)(6.7)=2.8\times10^{3}\ \text{J}$</li>
+<li>反应热：$q_{\text{rxn}}=-2.8\ \text{kJ}$</li>
+<li>生成水的物质的量：$n=(0.0500\ \text{L})(1.00\ \text{mol/L})=0.0500\ \text{mol}$</li>
+<li>摩尔焓变：$\Delta H=q_{\text{rxn}}/n=-56\ \text{kJ/mol}$</li>
+<p>负号表示放热。</p>
+<h3 id="解题应用-溶解热与误差分析">解题应用：溶解热与误差分析</h3>
+<p><strong>问题：</strong> 将 4.00 g $\text{NH}_4\text{NO}_3$（80.0 g/mol）溶于 100.0 g 水，温度由 25.0 °C 降至 21.9 °C。已知 $C_{\text{cal}}=15\ \text{J/°C}$，溶液 $c=4.18\ \text{J/(g·°C)}$。求摩尔溶解焓。</p>
+<p><strong>思路：</strong> 溶液质量应包括溶质，即 104.0 g。</p>
+$$q_{\text{rxn}}=-[(104.0)(4.18)+15](-3.1)=+1.39\times10^{3}\ \text{J}$$
+$$\Delta H=\frac{1.39\ \text{kJ}}{0.0500\ \text{mol}}=+28\ \text{kJ/mol}$$
+<p>结果为正，说明溶解吸热，这正是速冷冰袋的原理。</p>
+<p><strong>误差判断：</strong> 若杯子未加盖，环境热量传入冷溶液，测得的温度降幅会偏小，算出的 $\Delta H$ 也偏小。实验中常绘制温度–时间曲线，并外推至混合瞬间，以校正热交换的影响。</p>
+<p><strong>自测：</strong> 若把例题中两种溶液的体积都加倍，$\Delta T$ 和 $\Delta H$ 如何变化？（答：放热量与溶液质量都加倍，故 $\Delta T$ 基本不变；$\Delta H$ 按每摩尔计，也不变。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

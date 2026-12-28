@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crystal Field Splitting | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="crystal-field-splitting">Crystal Field Splitting</h2>
+<p><strong>晶体场分裂</strong>是指配体靠近金属离子时，原本能量相同（简并）的五个 d 轨道分成能量不同的几组。在八面体配合物中，六个配体沿坐标轴靠近：$d_{z^2}$ 和 $d_{x^2-y^2}$ 正对配体，排斥较强，能量升高，称为 $e_g$ 组；$d_{xy}$、$d_{xz}$、$d_{yz}$ 指向坐标轴之间，能量较低，称为 $t_{2g}$ 组。两组的能量差记为 $\Delta_o$。相对于平均能量，$e_g$ 升高 $0.6\Delta_o$，$t_{2g}$ 降低 $0.4\Delta_o$。</p>
+<p>$\Delta_o$ 的大小主要取决于三个因素：</p>
+<li><strong>配体</strong>（光谱化学序列）：$\text{I}^- < \text{Br}^- < \text{Cl}^- < \text{F}^- < \text{H}_2\text{O} < \text{NH}_3 < \text{en} < \text{NO}_2^- < \text{CN}^- < \text{CO}$</li>
+<li><strong>金属电荷</strong>：电荷越高，配体靠得越近，$\Delta_o$ 越大。</li>
+<li><strong>d 轨道周期</strong>：$3d < 4d < 5d$，因为 4d、5d 轨道伸展更远，与配体作用更强。</li>
+<h3 id="例题-由吸收波长求-delta_o">例题：由吸收波长求 $\Delta_o$</h3>
+<p>$[\text{Ti}(\text{H}_2\text{O})_6]^{3+}$（$d^1$）的最大吸收波长约为 $493\ \text{nm}$。吸收的光子使电子从 $t_{2g}$ 跃迁到 $e_g$，因此</p>
+$$\Delta_o=\frac{N_Ahc}{\lambda}=\frac{0.1196\ \text{J·m·mol}^{-1}}{493\times10^{-9}\ \text{m}}\approx 243\ \text{kJ/mol}$$
+<p>它吸收绿色附近的光，所以溶液呈现互补色紫色。</p>
+<h3 id="解题应用-预测自旋状态与磁性">解题应用：预测自旋状态与磁性</h3>
+<p><strong>问题</strong>：$[\text{Fe}(\text{H}_2\text{O})_6]^{2+}$ 和 $[\text{Fe}(\text{CN})_6]^{4-}$ 各有几个未成对电子？</p>
+<p><strong>思路</strong>：比较 $\Delta_o$ 与电子成对能 $P$。若 $\Delta_o<P$，电子优先进入 $e_g$（高自旋）；若 $\Delta_o>P$，电子优先在 $t_{2g}$ 中成对（低自旋）。</p>
+<p>两者都是 $\text{Fe}^{2+}$（$d^6$）：</p>
+<li>$\text{H}_2\text{O}$ 为弱场配体：$t_{2g}^4e_g^2$，有 4 个未成对电子，顺磁性。</li>
+<li>$\text{CN}^-$ 为强场配体：$t_{2g}^6e_g^0$，没有未成对电子，抗磁性。</li>
+<p>用唯自旋公式 $\mu=\sqrt{n(n+2)}\ \mu_B$ 检验：前者约为 $4.90\ \mu_B$，后者为 $0$，可通过磁性测量区分。</p>
+<p><strong>自测</strong>：将 $[\text{Co}(\text{NH}_3)_6]^{2+}$、$[\text{Co}(\text{NH}_3)_6]^{3+}$、$[\text{Rh}(\text{NH}_3)_6]^{3+}$ 按 $\Delta_o$ 从小到大排列。 <strong>答案</strong>：按上述顺序递增。前两者比较金属电荷，后两者比较 3d 与 4d。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

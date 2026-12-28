@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instantaneous Rate | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="instantaneous-rate">Instantaneous Rate</h2>
+<p><strong>瞬时速率</strong>（instantaneous rate）是反应在某一特定时刻的速率。在浓度–时间曲线上，过该时刻对应的点作切线，由切线斜率即可求得。对反应物 A：</p>
+$$\text{A 的瞬时消耗速率}=-\frac{d[\text{A}]}{dt}=-(\text{切线斜率})$$
+<p>反应物浓度随时间下降，斜率为负，加负号后速率为正；生成物的生成速率则直接等于切线斜率。对一般反应 $a\text{A}\rightarrow b\text{B}$，还要除以化学计量数，才能得到唯一的反应速率：</p>
+$$v=-\frac{1}{a}\frac{d[\text{A}]}{dt}=\frac{1}{b}\frac{d[\text{B}]}{dt}$$
+<p>它不同于<strong>平均速率</strong> $-\Delta[\text{A}]/(a\,\Delta t)$：后者描述一段时间内的整体快慢，对应曲线上两点连线（割线）的斜率。时间间隔越短，平均速率越接近瞬时速率。$t=0$ 时的瞬时速率称为<strong>初始速率</strong>，常用于确定速率方程。</p>
+<h3 id="例题">例题</h3>
+<p>对反应 $2\text{N}_2\text{O}_5\rightarrow 4\text{NO}_2+\text{O}_2$，在 $[\text{N}_2\text{O}_5]$–$t$ 曲线上作 $t=100\ \text{s}$ 处的切线，该切线经过 $(0\ \text{s},\ 0.080\ \text{M})$ 和 $(200\ \text{s},\ 0.020\ \text{M})$。求此刻的反应速率和 $\text{NO}_2$ 的生成速率。</p>
+<p><strong>第一步：求切线斜率。</strong></p>
+$$\text{斜率}=\frac{0.020-0.080}{200-0}=-3.0\times10^{-4}\ \text{M/s}$$
+<p><strong>第二步：考虑化学计量数。</strong></p>
+$$v=-\frac{1}{2}(-3.0\times10^{-4})=1.5\times10^{-4}\ \text{M/s}$$
+<p><strong>第三步：换算到 $\text{NO}_2$。</strong></p>
+$$\frac{d[\text{NO}_2]}{dt}=4v=6.0\times10^{-4}\ \text{M/s}$$
+<p>注意：计算斜率用的两点应取自<strong>切线</strong>，而不是曲线。两点相距远一些，可以减小读图误差。</p>
+<h3 id="解题应用-只有数据表时怎么办">解题应用：只有数据表时怎么办？</h3>
+<p>某反应 $\text{A}\rightarrow\text{产物}$ 测得：</p>
+<p>| $t$ / s | 0 | 20 | 40 | |---|---|---|---| | $[\text{A}]$ / M | 1.00 | 0.67 | 0.45 |</p>
+<p>要估算 $t=20\ \text{s}$ 时的瞬时速率，可取该时刻两侧等距的数据点：</p>
+$$v\approx-\frac{0.45-1.00}{40-0}\approx 0.014\ \text{M/s}$$
+<p>作为对照，0–20 s 的平均速率为 $0.0165\ \text{M/s}$，20–40 s 为 $0.011\ \text{M/s}$。20 s 时的瞬时速率介于两者之间，说明估算合理。</p>
+<p><strong>自测：</strong> 能否用 0–40 s 的平均速率代表初始速率？不宜。反应在这段时间内明显减慢，该平均值（约 $0.014\ \text{M/s}$）会低估初始速率。应在 $t=0$ 处作切线，或使用反应刚开始时很短时间间隔内的数据。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

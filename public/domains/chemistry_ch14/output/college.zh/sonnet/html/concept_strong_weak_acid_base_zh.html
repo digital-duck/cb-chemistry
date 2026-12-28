@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Weak Acid Base | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="strong-weak-acid-base">Strong Weak Acid Base</h2>
+<p><strong>定义</strong></p>
+<p>酸碱的“强弱”按其在水中的电离程度划分。<strong>强酸、强碱</strong>几乎完全电离，例如 HCl、HNO₃、NaOH、KOH。<strong>弱酸、弱碱</strong>只部分电离，存在电离平衡，例如 CH₃COOH 和 NH₃：</p>
+$$\mathrm{CH_3COOH \rightleftharpoons H^+ + CH_3COO^-},\qquad K_a=\frac{[\mathrm{H^+}][\mathrm{CH_3COO^-}]}{[\mathrm{CH_3COOH}]}$$
+<p>弱碱相应地用 $K_b$ 描述。同一温度下，$K_a$ 或 $K_b$ 越大，酸性或碱性越强。注意，“强弱”与“浓稀”是两回事：稀盐酸仍是强酸，浓醋酸仍是弱酸。</p>
+<p><strong>例题</strong></p>
+<p>求 25 °C 时 0.10 mol/L 盐酸和醋酸的 pH（醋酸 $K_a=1.8\times10^{-5}$）。</p>
+<p><strong>盐酸</strong>完全电离，$[\mathrm{H^+}]=0.10$ mol/L，故 pH = 1.00。</p>
+<p><strong>醋酸</strong>部分电离。设 $[\mathrm{H^+}]=x$，则</p>
+$$K_a=\frac{x^2}{0.10-x}\approx\frac{x^2}{0.10}$$
+<p>解得 $x\approx1.3\times10^{-3}$ mol/L，pH ≈ 2.87。电离度为 $x/0.10\approx1.3\%$，远小于 5%，说明近似合理。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 盐酸和醋酸溶液的 pH 均为 3.00，体积均为 100 mL。分别用 0.100 mol/L NaOH 完全中和，哪一个消耗的碱更多？</p>
+<p><strong>思路：</strong> pH 只反映<strong>已经电离</strong>的 H⁺，而中和反应消耗的是酸能提供的<strong>全部</strong> H⁺。</p>
+<li>盐酸：$c=1.0\times10^{-3}$ mol/L，需 NaOH 约 <strong>1.0 mL</strong>。</li>
+<li>醋酸：平衡时 $[\mathrm{H^+}]=[\mathrm{CH_3COO^-}]=1.0\times10^{-3}$ mol/L，所以未电离的醋酸浓度为</li>
+$$[\mathrm{CH_3COOH}]=\frac{(1.0\times10^{-3})^2}{1.8\times10^{-5}}\approx0.056\ \text{mol/L}$$
+<p>总浓度 $c\approx0.056+0.001=0.057$ mol/L，需 NaOH 约 <strong>57 mL</strong>。</p>
+<p><strong>结论：</strong> 醋酸消耗的碱多得多。随着 OH⁻ 消耗 H⁺，电离平衡不断右移，储备的醋酸分子继续电离。</p>
+<p><strong>解题步骤小结：</strong> 先判断强弱；强电解质按化学计量直接计算离子浓度，弱电解质用 $K_a$ 或 $K_b$ 列平衡式；涉及中和用量时，则按酸或碱的总物质的量计算。</p>
+<p><strong>自测：</strong> 0.10 mol/L 氨水（$K_b=1.8\times10^{-5}$）的 pH 是多少？（答案：约 11.13。提示：先求 $[\mathrm{OH^-}]$，再用 $\mathrm{pH}=14.00-\mathrm{pOH}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

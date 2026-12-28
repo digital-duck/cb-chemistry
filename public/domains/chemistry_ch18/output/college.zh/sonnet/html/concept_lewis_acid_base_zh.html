@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lewis Acid Base | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="lewis-acid-base">Lewis Acid Base</h2>
+<p><strong>路易斯酸</strong>是<strong>电子对接受体</strong>，<strong>路易斯碱</strong>是<strong>电子对给予体</strong>。碱提供一对孤对电子，与酸共用，形成<strong>配位共价键</strong>，产物称为<strong>加合物</strong>。</p>
+<p>布朗斯特–劳里理论以质子（$\mathrm{H^+}$）转移定义酸碱。路易斯理论则关注电子对，因此不含氢的反应也能归为酸碱反应。$\mathrm{H^+}$ 接受电子对只是其中一个特例。</p>
+<p>常见的判断线索：</p>
+<li><strong>路易斯酸</strong>：中心原子未满八隅体（如 $\mathrm{BF_3}$、$\mathrm{AlCl_3}$）、金属阳离子（如 $\mathrm{Cu^{2+}}$），或带有可打开的极性重键的分子（如 $\mathrm{CO_2}$、$\mathrm{SO_2}$）。</li>
+<li><strong>路易斯碱</strong>：带有可给出的孤对电子，如 $\mathrm{NH_3}$、$\mathrm{H_2O}$、$\mathrm{OH^-}$、$\mathrm{Cl^-}$。</li>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 指出下列反应中的路易斯酸和路易斯碱。</p>
+$$\mathrm{BF_3 + NH_3 \rightarrow F_3B{-}NH_3}$$
+<p><strong>解：</strong></p>
+<li><strong>查看硼：</strong> $\mathrm{BF_3}$ 中的 B 周围只有 6 个价电子，有一个空的 $2p$ 轨道。</li>
+<li><strong>查看氮：</strong> $\mathrm{NH_3}$ 中的 N 有一对孤对电子。</li>
+<li><strong>追踪电子：</strong> N 的孤对电子进入 B 的空轨道，形成 B–N 键。</li>
+<p>因此 $\mathrm{BF_3}$ 是路易斯酸，$\mathrm{NH_3}$ 是路易斯碱。反应中没有质子转移，硼的构型由平面三角形变为四面体形。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>遇到陌生反应时，先找<strong>谁有孤对电子</strong>，再找<strong>谁能容纳它</strong>，最后确认<strong>新键的两个电子来自哪一方</strong>。</p>
+<p><strong>练习：</strong> 判断下列反应中的酸和碱。</p>
+<p>(a) $\mathrm{Cu^{2+} + 4NH_3 \rightarrow [Cu(NH_3)_4]^{2+}}$</p>
+<p>(b) $\mathrm{CO_2 + OH^- \rightarrow HCO_3^-}$</p>
+<p>(c) $\mathrm{CaO + SO_2 \rightarrow CaSO_3}$</p>
+<p><strong>分析：</strong></p>
+<p>(a) 每个 $\mathrm{NH_3}$ 向 $\mathrm{Cu^{2+}}$ 给出一对电子，所以 $\mathrm{Cu^{2+}}$ 是酸，$\mathrm{NH_3}$ 是碱（在配合物中称为配体）。</p>
+<p>(b) $\mathrm{OH^-}$ 的氧原子把孤对电子给予碳，同时一个 C=O 双键中的 π 电子对移到氧上，使碳不超过八隅体。故 $\mathrm{CO_2}$ 是酸，$\mathrm{OH^-}$ 是碱。</p>
+<p>(c) $\mathrm{CaO}$ 中的 $\mathrm{O^{2-}}$ 向 $\mathrm{SO_2}$ 的硫原子给出电子对，所以 $\mathrm{O^{2-}}$（即 $\mathrm{CaO}$）是碱，$\mathrm{SO_2}$ 是酸。这类反应可用于烟气脱硫。</p>
+<p><strong>易错提醒：</strong> 路易斯酸碱反应是电子对的<strong>共用</strong>。如果电子发生完全转移、氧化数改变，应考虑它是否属于氧化还原反应。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

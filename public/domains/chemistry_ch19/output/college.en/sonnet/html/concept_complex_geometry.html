@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="complex-geometry">Complex Geometry</h2>
-<p>A complex number $z = x + iy$ is not just an algebraic object — it is a point in a plane. The real part $x$ gives the horizontal coordinate and the imaginary part $y$ gives the vertical coordinate, so every complex number corresponds to a unique point $(x, y)$ in the <strong>complex plane</strong> (also called the Argand plane). This geometric view turns arithmetic on complex numbers into geometric operations: addition becomes vector addition, and multiplication becomes a combination of rotation and scaling.</p>
-<p>The key tool is the <strong>polar form</strong>. Any nonzero $z$ can be written as $z = r(\cos\theta + i\sin\theta) = re^{i\theta}$, where $r = |z| = \sqrt{x^2+y^2}$ is the distance from the origin (the modulus) and $\theta$ is the angle the vector makes with the positive real axis (the argument). Multiplying two complex numbers in polar form multiplies their moduli and adds their arguments: $z_1 z_2 = r_1 r_2 \, e^{i(\theta_1+\theta_2)}$. This single fact explains why multiplying by $i$ rotates a point $90°$ counterclockwise: $i = e^{i\pi/2}$, so multiplying by $i$ adds $\pi/2$ to the argument without changing the modulus.</p>
-<p><strong>Worked example.</strong> Find $z^4$ for $z = 1 + i$. Convert to polar form: $r = \sqrt{2}$, $\theta = \pi/4$. By De Moivre's Theorem, $z^n = r^n(\cos n\theta + i \sin n\theta)$. So $z^4 = (\sqrt{2})^4\left(\cos \pi + i\sin\pi\right) = 4(-1 + 0i) = -4$. Note how much faster this is than expanding $(1+i)^4$ by brute-force binomial multiplication.</p>
-<p><strong>Problem-solving application.</strong> This geometric machinery is essential for finding roots of unity and solving polynomial equations. To find all cube roots of $8$, write $8 = 8e^{i(0 + 2k\pi)}$ for integer $k$, then take the cube root: $z_k = 2e^{i(2k\pi/3)}$ for $k = 0, 1, 2$. This gives three evenly spaced points on a circle of radius 2 — geometrically obvious once you see that the roots must divide the circle into equal angular slices, a fact that would be much harder to discover using only $x + iy$ algebra. This connection between rotation, scaling, and equation-solving underlies applications in signal processing, electrical engineering (AC circuit phasors), and computer graphics rotations.</p>
+<p><strong>Complex geometry</strong> is the three-dimensional arrangement of the donor atoms bonded to a central metal ion. It depends mainly on the <strong>coordination number (CN)</strong>, the number of metal–donor bonds. This is not always the number of ligands: a bidentate ligand such as ethylenediamine (en) forms two bonds.</p>
+<p>| CN | Geometry | Ideal bond angles | Example | |---|---|---|---| | 2 | Linear | $180^\circ$ | $[\text{Ag(NH}_3)_2]^+$ | | 4 | Tetrahedral | $109.5^\circ$ | $[\text{ZnCl}_4]^{2-}$ | | 4 | Square planar | $90^\circ$, $180^\circ$ | $[\text{Pt(NH}_3)_4]^{2+}$ | | 6 | Octahedral | $90^\circ$, $180^\circ$ | $[\text{Fe(CN)}_6]^{4-}$ |</p>
+<p>For CN = 4, the metal's d-electron count is a useful guide. Ions with a $d^8$ configuration from the second and third transition rows, such as $\text{Pt}^{2+}$ and $\text{Pd}^{2+}$, are almost always square planar. $\text{Ni}^{2+}$, also $d^8$, is often square planar with strong-field ligands like $\text{CN}^-$ and tetrahedral with weak-field ligands like $\text{Cl}^-$. Ions with filled d subshells ($d^{10}$), such as $\text{Zn}^{2+}$, favor tetrahedral shapes when four-coordinate.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Predict the geometry of $[\text{Co(en)}_3]^{3+}$.</strong></p>
+<li><strong>Identify the ligands.</strong> There are three en ligands.</li>
+<li><strong>Count donor atoms.</strong> Each en binds through two nitrogen atoms, so $\text{CN} = 3 \times 2 = 6$.</li>
+<li><strong>Assign the geometry.</strong> A coordination number of 6 gives an <strong>octahedral</strong> complex.</li>
+<p>Counting only the ligands would give CN = 3 and the wrong shape.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> $[\text{Pt(NH}_3)_2\text{Cl}_2]$ exists as two distinct compounds with different properties. Is it tetrahedral or square planar?</p>
+<p><strong>Strategy:</strong> Test how many isomers each geometry allows.</p>
+<li><strong>Tetrahedral:</strong> Every corner is adjacent to the other three. Swapping positions only rotates the molecule, so only <strong>one</strong> structure is possible.</li>
+<li><strong>Square planar:</strong> The two Cl ligands can sit next to each other ($90^\circ$, <em>cis</em>) or opposite each other ($180^\circ$, <em>trans</em>), giving <strong>two</strong> isomers.</li>
+<p><strong>Conclusion:</strong> The complex must be square planar, consistent with $\text{Pt}^{2+}$ being $d^8$.</p>
+<p>The distinction matters medically. The <em>cis</em> isomer, cisplatin, is an important anticancer drug: after losing its chloride ligands inside cells, it can bond to two neighboring DNA bases and distort the helix. The <em>trans</em> isomer cannot form the same cross-link and is far less effective.</p>
+<p><strong>Try it:</strong> What geometry and bond angle do you expect for $[\text{Au(CN)}_2]^-$? <em>(Answer: CN = 2, linear, $180^\circ$.)</em></p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydrometallurgy | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hydrometallurgy">Hydrometallurgy</h2>
+<p><strong>Hydrometallurgy</strong> is the extraction of a metal from its ore using aqueous solutions. It is especially useful for low-grade ores, where melting large amounts of waste rock would be costly. The process has three main stages:</p>
+<li><strong>Leaching:</strong> A reagent such as acid, base, or cyanide solution dissolves the metal, converting it into soluble ions. Much of the unwanted rock stays solid.</li>
+<li><strong>Separation and concentration:</strong> The solution is filtered and may be purified, for example by solvent extraction or ion exchange.</li>
+<li><strong>Recovery:</strong> The metal ions gain electrons (are reduced) and come out of solution as solid metal. The electrons can come from a more reactive metal (<em>cementation</em>), a reducing gas such as $\text{H}_2$, or an electric current (<em>electrowinning</em>).</li>
+<h3 id="worked-example">Worked Example</h3>
+<p>An operator treats 1000 kg of ore containing 1.60% copper by mass, present as $\text{CuO}$. How much sulfuric acid is needed to leach it, and how much iron to recover it?</p>
+$$\text{CuO(s)} + \text{H}_2\text{SO}_4\text{(aq)} \rightarrow \text{CuSO}_4\text{(aq)} + \text{H}_2\text{O(l)}$$
+$$\text{Fe(s)} + \text{Cu}^{2+}\text{(aq)} \rightarrow \text{Fe}^{2+}\text{(aq)} + \text{Cu(s)}$$
+<p>The ore holds 16.0 kg of copper:</p>
+$$n_{\text{Cu}} = \frac{16{,}000\ \text{g}}{63.55\ \text{g/mol}} = 252\ \text{mol}$$
+<p>Both reactions have 1:1 mole ratios with copper, so:</p>
+<li>Acid: $252\ \text{mol} \times 98.08\ \text{g/mol} = 24.7\ \text{kg}$</li>
+<li>Iron: $252\ \text{mol} \times 55.85\ \text{g/mol} = 14.1\ \text{kg}$</li>
+<p>These are theoretical minimums. Real operations need more because other minerals also consume acid, and side reactions consume iron.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Suppose leaching recovers only 90.0% of the copper, and the plant wants a purer product than cementation gives, so it uses electrowinning. How long will a 2000 A cell take if 90.0% of the current goes into depositing copper?</p>
+<p><strong>Step 1: Find the copper in solution.</strong> $0.900 \times 252 = 227\ \text{mol}$</p>
+<p><strong>Step 2: Find the charge required.</strong> Each $\text{Cu}^{2+}$ ion needs two electrons:</p>
+$$Q = 227\ \text{mol Cu} \times 2 \times 96{,}485\ \text{C/mol} = 4.38 \times 10^7\ \text{C}$$
+<p><strong>Step 3: Use the effective current.</strong> $I = 0.900 \times 2000 = 1800\ \text{A}$</p>
+$$t = \frac{Q}{I} = \frac{4.38 \times 10^7\ \text{C}}{1800\ \text{C/s}} = 2.43 \times 10^4\ \text{s} \approx 6.8\ \text{h}$$
+<p><strong>Check your reasoning:</strong> Could iron also recover zinc from a $\text{Zn}^{2+}$ solution? No. Iron is less reactive than zinc, so it cannot reduce $\text{Zn}^{2+}$ under standard conditions. Zinc plants typically use electrowinning instead. Always check relative reduction potentials before choosing a reducing agent.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

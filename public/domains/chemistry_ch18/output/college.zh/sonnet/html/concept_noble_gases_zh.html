@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noble Gases | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="noble-gases">Noble Gases</h2>
+<p><strong>稀有气体</strong>（noble gases，又称惰性气体）是元素周期表第18族元素，包括氦（He）、氖（Ne）、氩（Ar）、氪（Kr）、氙（Xe）、氡（Rn）等。氦的价层为 $1s^2$，氖至氡为 $ns^2np^6$。由于价层已填满，它们通常既不易得失电子，也不易共用电子，因此以<strong>单原子气体</strong>形式存在。原子间只有微弱的色散力，所以沸点很低；从上到下电子数增多，色散力增强，沸点随之升高。</p>
+<p>“惰性”并非绝对。第一电离能从 He（2372 kJ/mol）到 Xe（1170 kJ/mol）逐渐降低，说明较重原子的外层电子离核较远、受屏蔽较多，更容易参与成键。因此 Kr 和 Xe 能与电负性极高的氟形成化合物，如 $\text{KrF}_2$、$\text{XeF}_2$、$\text{XeF}_4$ 和 $\text{XeF}_6$。</p>
+<h3 id="例题-确定氙氟化物并预测形状">例题：确定氙氟化物并预测形状</h3>
+<p><strong>题目：</strong> 1.31 g Xe 与足量 $\text{F}_2$ 反应，Xe 完全转化为单一产物，质量为 2.07 g。求产物的化学式和分子形状。</p>
+<p><strong>第一步：求物质的量之比。</strong></p>
+$$n(\text{Xe})=\frac{1.31}{131.3}\approx 0.0100\ \text{mol}$$
+$$n(\text{F})=\frac{2.07-1.31}{19.00}=0.0400\ \text{mol}$$
+<p>$n(\text{Xe}):n(\text{F})=1:4$，结合题给的单一分子产物，可知为 $\text{XeF}_4$。</p>
+<p><strong>第二步：用 VSEPR 理论判断形状。</strong> Xe 有8个价电子，其中4个用于形成 Xe–F 键，剩下4个构成2对孤对电子。中心原子周围共有6个电子域，呈八面体排布；两对孤对电子位于相对位置以减小排斥，所以分子为<strong>平面正方形</strong>。</p>
+<h3 id="解题应用-预测反应活性">解题应用：预测反应活性</h3>
+<p><strong>问题：</strong> 1962年，化学家 Bartlett 注意到强氧化剂 $\text{PtF}_6$ 能氧化 $\text{O}_2$。他为什么推测 Xe 也可能被氧化？Ne 呢？</p>
+<p><strong>分析思路：</strong></p>
+<li>找出关键性质：被氧化即失去电子，应比较电离能。</li>
+<li>比较数据：$\text{O}_2$ 的电离能约为 1175 kJ/mol，与 Xe 的 1170 kJ/mol 几乎相同。</li>
+<li>得出推论：能夺走 $\text{O}_2$ 电子的试剂，很可能也能氧化 Xe。实验果然得到了含氙化合物，打破了“稀有气体不能成键”的观念。</li>
+<li>推广判断：Ne 的电离能高达 2081 kJ/mol，在类似条件下极难被氧化。</li>
+<p><strong>方法小结：</strong> 判断稀有气体能否反应，先看其在族中的位置（电离能高低），再看反应对象的氧化能力；写出化合物后，用价电子数和 VSEPR 理论推断结构。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

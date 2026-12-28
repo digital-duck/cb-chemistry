@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordination Sphere | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coordination-sphere">Coordination Sphere</h2>
+<p>The <strong>coordination sphere</strong> (or inner sphere) of a complex consists of the central metal atom or ion together with all the ligands bonded directly to it. In a chemical formula, it is enclosed in square brackets. Ions written outside the brackets are <strong>counter ions</strong>, which balance charge but are not bonded to the metal. They form part of the <strong>outer sphere</strong>.</p>
+<p>This distinction predicts behavior in water. A soluble ionic coordination compound separates into its complex ion and counter ions, but the ligands in the coordination sphere generally stay attached during this step. For example:</p>
+$$\mathrm{[Cu(NH_3)_4]SO_4(aq) \rightarrow [Cu(NH_3)_4]^{2+}(aq) + SO_4^{2-}(aq)}$$
+<p>The <strong>coordination number</strong> is the number of donor atoms bonded to the metal. It is not always the number of ligands: ethylenediamine (en) binds through two nitrogen atoms, so $\mathrm{[Co(en)_3]^{3+}}$ has three ligands but a coordination number of 6.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Analyze $\mathrm{[Co(NH_3)_5Cl]Cl_2}$.</strong></p>
+<li><strong>Coordination sphere:</strong> $\mathrm{Co}$, five $\mathrm{NH_3}$ molecules, and one $\mathrm{Cl^-}$.</li>
+<li><strong>Counter ions:</strong> two $\mathrm{Cl^-}$, so the complex ion is $\mathrm{[Co(NH_3)_5Cl]^{2+}}$.</li>
+<li><strong>Coordination number:</strong> $5 + 1 = 6$.</li>
+<li><strong>Oxidation state of Co:</strong> ammonia is neutral and the bound chloride is $-1$. Therefore $x + (-1) = +2$, giving $x = +3$.</li>
+<li><strong>Dissolution:</strong> each formula unit produces three ions, one complex cation and two chloride anions.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A compound has the composition $\mathrm{CoCl_3 \cdot 4NH_3}$. Treating 1 mol of it with excess cold $\mathrm{AgNO_3}$ immediately precipitates 1 mol of $\mathrm{AgCl}$. Assuming cobalt has a coordination number of 6, what is its formula?</p>
+<p><strong>Strategy:</strong> Silver ions rapidly precipitate free chloride ions, but not chloride bonded tightly to cobalt(III).</p>
+<p><strong>Solution:</strong></p>
+<li>One mole of $\mathrm{AgCl}$ means one $\mathrm{Cl^-}$ per formula unit is a counter ion.</li>
+<li>The other two chlorides must be inside the coordination sphere.</li>
+<li>Four $\mathrm{NH_3}$ plus two $\mathrm{Cl^-}$ gives the required coordination number of 6.</li>
+<p>The formula is $\mathrm{[Co(NH_3)_4Cl_2]Cl}$.</p>
+<p><strong>Check:</strong> The complex ion has charge $+3 + 2(-1) = +1$, which is balanced by one chloride counter ion.</p>
+<p><strong>Try it:</strong> How much $\mathrm{AgCl}$ would 1 mol of $\mathrm{CoCl_3 \cdot 6NH_3}$ produce? Since six ammonia molecules fill the coordination sphere, all three chlorides are counter ions, so the answer is 3 mol. This kind of reasoning helped Alfred Werner establish the structures of coordination compounds.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

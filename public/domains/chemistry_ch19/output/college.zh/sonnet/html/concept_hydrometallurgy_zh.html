@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydrometallurgy | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hydrometallurgy">Hydrometallurgy</h2>
+<p><strong>湿法冶金</strong>（hydrometallurgy）是在水溶液中从矿石里提取金属的方法，通常分为三步：</p>
+<li><strong>浸出</strong>：用酸、碱或配位剂溶液处理矿石，使目标金属变为可溶离子。</li>
+<li><strong>分离与富集</strong>：过滤除去不溶的矿渣，必要时再用溶剂萃取或离子交换除杂、提浓。</li>
+<li><strong>还原回收</strong>：用更活泼的金属、还原性气体或电解，把金属离子还原为固态金属。</li>
+<p>与高温处理矿石的火法冶金相比，湿法冶金能耗通常较低，适合处理低品位矿石，但必须妥善处理废液。</p>
+<h3 id="例题-从氧化铜矿中回收铜">例题：从氧化铜矿中回收铜</h3>
+<p>某矿石 $1.00\ \text{t}$，含 CuO 的质量分数为 $2.00\%$。先用稀硫酸浸出，过滤后加入铁屑置换：</p>
+$$\text{CuO} + \text{H}_2\text{SO}_4 \rightarrow \text{CuSO}_4 + \text{H}_2\text{O}$$
+$$\text{Fe} + \text{Cu}^{2+} \rightarrow \text{Fe}^{2+} + \text{Cu}$$
+<p>若铜的总回收率为 $90.0\%$，能得到多少铜？</p>
+<p><strong>解：</strong> CuO 的质量为 $1000\ \text{kg} \times 2.00\% = 20.0\ \text{kg}$，其物质的量为</p>
+$$n = \frac{2.00\times 10^{4}\ \text{g}}{79.55\ \text{g/mol}} \approx 251\ \text{mol}$$
+<p>每 1 mol CuO 最终生成 1 mol Cu，因此</p>
+$$m_{\text{Cu}} = 251\ \text{mol} \times 63.55\ \text{g/mol} \times 90.0\% \approx 14.4\ \text{kg}$$
+<h3 id="解题应用-如何选择还原剂">解题应用：如何选择还原剂</h3>
+<p><strong>问题：</strong> 浸出液中同时含有 $\text{Cu}^{2+}$ 和 $\text{Zn}^{2+}$，怎样只回收铜？</p>
+<p><strong>分析：</strong> 比较标准还原电势：</p>
+<p>| 电对 | $E^\circ$ / V | |---|---| | $\text{Cu}^{2+}/\text{Cu}$ | $+0.34$ | | $\text{Fe}^{2+}/\text{Fe}$ | $-0.44$ | | $\text{Zn}^{2+}/\text{Zn}$ | $-0.76$ |</p>
+<p>铁能还原 $\text{Cu}^{2+}$（$E^\circ_{\text{池}} = 0.34-(-0.44) = +0.78\ \text{V}$），却不能还原 $\text{Zn}^{2+}$（$E^\circ_{\text{池}} = -0.76-(-0.44) = -0.32\ \text{V}$）。因此加入铁屑后，铜析出，锌离子留在溶液中。</p>
+<p><strong>实际操作要点：</strong> 浸出液中残留的酸也会消耗铁（$\text{Fe} + 2\text{H}^+ \rightarrow \text{Fe}^{2+} + \text{H}_2$），所以铁的实际用量高于理论值。解题时应先检查有哪些副反应，再计算试剂用量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

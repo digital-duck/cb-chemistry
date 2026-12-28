@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X Ray Crystallography | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="x-ray-crystallography">X Ray Crystallography</h2>
+<p><strong>X射线晶体学</strong>（X射线衍射法）是利用晶体对X射线的衍射来测定原子间距和晶体结构的实验技术。X射线的波长（约 0.1 nm）与原子间距相当，而晶体中的原子周期性排列，因此各原子散射的波会在特定方向上相互加强，形成衍射峰。</p>
+<p>把晶体看作一组间距为 $d$ 的平行晶面。相邻晶面反射的两束波，光程差为 $2d\sin\theta$。当它等于波长的整数倍时发生相长干涉，这就是<strong>布拉格定律</strong>：</p>
+$$n\lambda = 2d\sin\theta$$
+<p>其中 $\theta$ 是入射线与<strong>晶面</strong>的夹角。仪器通常记录的是 $2\theta$，计算时要先除以 2。</p>
+<p>对立方晶系，晶面间距与晶胞边长 $a$ 的关系为 $d = a/\sqrt{h^2+k^2+l^2}$，$(hkl)$ 是标记晶面的米勒指数。</p>
+<p>衍射峰的<strong>位置</strong>反映晶胞的大小和形状，<strong>强度</strong>则反映原子的种类和在晶胞内的位置。解析蛋白质等复杂结构时，需要由大量衍射点重建电子密度图。</p>
+<h3 id="例题">例题</h3>
+<p>用 Cu Kα 射线（$\lambda = 0.15406$ nm）照射 NaCl，在 $2\theta = 31.70^\circ$ 处观察到 (200) 晶面的一级衍射。求 $d$ 和 $a$。</p>
+<p><strong>解：</strong> $\theta = 15.85^\circ$，取 $n=1$：</p>
+$$d = \frac{\lambda}{2\sin\theta} = \frac{0.15406}{2\sin 15.85^\circ} \approx 0.2820\ \text{nm}$$
+$$a = d\sqrt{2^2+0^2+0^2} = 2d \approx 0.564\ \text{nm}$$
+<h3 id="解题应用-鉴定未知金属">解题应用：鉴定未知金属</h3>
+<p><strong>问题：</strong> 某立方金属用同一射线测得前两个衍射峰位于 $2\theta = 38.47^\circ$ 和 $44.73^\circ$。它是面心立方还是体心立方？它可能是什么金属？</p>
+<p><strong>思路：</strong> 由上述两式可得 $\sin^2\theta \propto h^2+k^2+l^2$。面心立方的前两个峰为 (111)、(200)，比值应为 $3:4$；体心立方为 (110)、(200)，比值应为 $1:2$。</p>
+<p><strong>计算：</strong></p>
+$$\frac{\sin^2 19.235^\circ}{\sin^2 22.365^\circ} \approx \frac{0.1085}{0.1448} \approx 0.75$$
+<p>所以是<strong>面心立方</strong>。再用第一个峰求晶胞边长：</p>
+$$a = \frac{\lambda\sqrt{3}}{2\sin 19.235^\circ} \approx 0.405\ \text{nm}$$
+<p><strong>验证：</strong> 这个数值与铝相符。面心立方晶胞含 4 个原子，铝的摩尔质量为 26.98 g/mol，理论密度为</p>
+$$\rho = \frac{4 \times 26.98}{6.022\times10^{23} \times (4.05\times10^{-8})^3} \approx 2.70\ \text{g/cm}^3$$
+<p>与铝的实测密度一致。</p>
+<p><strong>解题要点：</strong> 先把 $2\theta$ 换成 $\theta$，再用 $\sin^2\theta$ 的比值判断晶格类型，然后计算 $a$，最后用密度等独立数据交叉检验。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

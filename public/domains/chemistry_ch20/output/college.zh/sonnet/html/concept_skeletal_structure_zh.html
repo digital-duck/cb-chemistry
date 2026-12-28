@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skeletal Structure | Chemistry Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="skeletal-structure">Skeletal Structure</h2>
+<p><strong>骨架结构式</strong>（skeletal structure，又称键线式）是有机化学中的一种简写画法。它省去大部分元素符号，只画出分子的"骨架"。读图规则如下：</p>
+<li>每个<strong>线段端点</strong>和<strong>拐点</strong>代表一个碳原子，除非该处标有其他元素符号。</li>
+<li>单线、双线、三线分别表示单键、双键、三键。</li>
+<li>连在碳上的氢<strong>省略不画</strong>，但依然存在。</li>
+<li>O、N、Cl 等杂原子必须写出，连在杂原子上的氢也要写出。</li>
+<p>补氢的依据是中性碳原子通常形成四根键：</p>
+$$n_{\mathrm{H}} = 4 - (\text{该碳已画出的键级总和})$$
+<p>其中单键计 1，双键计 2，三键计 3。带形式电荷或孤电子的碳不适用此式。</p>
+<h3 id="例题">例题</h3>
+<p>写出下图所示分子（2-丁醇）的分子式。</p>
+<pre><code>     OH
+     |
+    /\    /
+   /  \  /
+  /    \/</code></pre>
+<p><strong>解：</strong> 从左到右给碳编号。</p>
+<p>| 碳原子 | 位置 | 键级总和 | 氢原子数 | |---|---|---|---| | C1 | 左端点 | 1 | 3 | | C2 | 上拐点（连 OH） | 3 | 1 | | C3 | 下拐点 | 2 | 2 | | C4 | 右端点 | 1 | 3 |</p>
+<p>碳上共有 9 个氢，再加羟基上的 1 个氢，分子式为 $\mathrm{C_4H_{10}O}$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 苯乙酮的键线式是一个含三个交替双键的六元环，环上一个顶点连着一个碳，该碳以双键连接 O，并以单键连接一条末端短线。求它的分子式。</p>
+<p><strong>第一步，数碳。</strong> 环上有 6 个顶点，羰基处有 1 个拐点，短线末端有 1 个端点，共 8 个碳。最容易漏掉的就是末端这个甲基。</p>
+<p><strong>第二步，补氢。</strong></p>
+<li>环上 5 个未连取代基的碳：键级总和为 $2+1=3$，各有 1 个氢。</li>
+<li>环上连取代基的碳：键级总和为 4，没有氢。</li>
+<li>羰基碳：键级总和为 $1+2+1=4$，没有氢。</li>
+<li>末端碳：键级总和为 1，有 3 个氢。</li>
+<p>所以分子式为 $\mathrm{C_8H_8O}$。</p>
+<p><strong>第三步，验算。</strong> 对只含 C、H、O 的分子，不饱和度为</p>
+$$\Omega = \frac{2n_{\mathrm{C}}+2-n_{\mathrm{H}}}{2} = \frac{16+2-8}{2} = 5$$
+<p>结构中有 1 个环、3 个碳碳双键和 1 个碳氧双键，合计正好为 5，结果自洽。</p>
+<p><strong>解题口诀：</strong> 先数点（端点和拐点），再查键（每个碳补足四键），最后单独清点杂原子及其上的氢。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

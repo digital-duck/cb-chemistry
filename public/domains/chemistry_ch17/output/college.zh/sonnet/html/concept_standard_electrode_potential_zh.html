@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Electrode Potential | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="standard-electrode-potential">Standard Electrode Potential</h2>
+<p><strong>定义</strong></p>
+<p><strong>标准电极电势</strong> $E^\circ$ 是半电池在标准状态下（溶质浓度 1 M、气体分压 1 bar，通常取 298 K）相对于<strong>标准氢电极</strong>的电势。标准氢电极的电势规定为零：</p>
+$$2H^+(aq) + 2e^- \rightarrow H_2(g),\qquad E^\circ = 0.00\ \text{V}$$
+<p>数据表统一按<strong>还原反应</strong>书写。$E^\circ$ 越正，氧化态越容易得电子，氧化性越强；$E^\circ$ 越负，还原态越容易失电子，还原性越强。</p>
+<p>| 还原半反应 | $E^\circ$ / V | |---|---| | $Ag^+ + e^- \rightarrow Ag$ | $+0.80$ | | $Fe^{3+} + e^- \rightarrow Fe^{2+}$ | $+0.77$ | | $I_2 + 2e^- \rightarrow 2I^-$ | $+0.54$ | | $Cu^{2+} + 2e^- \rightarrow Cu$ | $+0.34$ | | $Zn^{2+} + 2e^- \rightarrow Zn$ | $-0.76$ |</p>
+<p>电池的标准电动势为：</p>
+$$E^\circ_{\text{cell}} = E^\circ_{\text{阴极}} - E^\circ_{\text{阳极}}$$
+<p>两个数值都直接使用表中的<strong>还原</strong>电势。阴极发生还原，阳极发生氧化。</p>
+<p><strong>例题</strong></p>
+<p>求铜银原电池的 $E^\circ_{\text{cell}}$ 和 $\Delta G^\circ$。</p>
+<li><strong>判断两极</strong>：$Ag^+/Ag$ 的电势较高，故 $Ag^+$ 在阴极被还原，$Cu$ 在阳极被氧化。</li>
+<li><strong>配平总反应</strong>：</li>
+$$Cu + 2Ag^+ \rightarrow Cu^{2+} + 2Ag$$
+<li><strong>计算电动势</strong>：</li>
+$$E^\circ_{\text{cell}} = 0.80 - 0.34 = +0.46\ \text{V}$$
+<p>注意：银的半反应虽然乘了 2，$E^\circ$ <strong>不能</strong>乘 2。电势是强度性质，表示每单位电荷的能量，与反应的量无关。</p>
+<li><strong>计算自由能</strong>：转移电子数 $n=2$，法拉第常数 $F = 96485\ \text{C/mol}$。</li>
+$$\Delta G^\circ = -nFE^\circ_{\text{cell}} = -2(96485)(0.46) \approx -89\ \text{kJ/mol}$$
+<p>$E^\circ_{\text{cell}}>0$（即 $\Delta G^\circ<0$）说明该反应在标准状态下自发进行。</p>
+<p><strong>解题应用：预测反应能否发生</strong></p>
+<p>方法：先假设反应按所问方向进行，指认谁被还原、谁被氧化，再看 $E^\circ_{\text{cell}}$ 的符号。</p>
+<p><strong>问题 1</strong>：$Fe^{3+}$ 能否氧化 $I^-$？</p>
+<p>$Fe^{3+}$ 被还原，$I^-$ 被氧化：$E^\circ_{\text{cell}} = 0.77 - 0.54 = +0.23\ \text{V}>0$。<strong>能</strong>，反应为 $2Fe^{3+} + 2I^- \rightarrow 2Fe^{2+} + I_2$。</p>
+<p><strong>问题 2</strong>：铜能否溶于 1 M 盐酸并放出氢气？</p>
+<p>$H^+$ 被还原，$Cu$ 被氧化：$E^\circ_{\text{cell}} = 0.00 - 0.34 = -0.34\ \text{V}<0$。<strong>不能</strong>。换成锌则得 $+0.76\ \text{V}$，反应可以发生。</p>
+<p><strong>使用提醒</strong>：$E^\circ$ 只判断热力学趋势，不说明反应快慢；若浓度或分压偏离标准状态，应改用能斯特方程计算实际电势。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

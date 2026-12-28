@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nonelectrolyte | Chemistry Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nonelectrolyte">Nonelectrolyte</h2>
+<p><strong>非电解质</strong>（nonelectrolyte）是指溶于水后不产生离子、因而其溶液不导电的物质。常见例子有葡萄糖、蔗糖、乙醇和尿素。它们大多是分子化合物，溶解时分子彼此分开并被水分子包围，但分子内的共价键并不断裂成离子：</p>
+$$\mathrm{C_{12}H_{22}O_{11}(s)} \xrightarrow{\mathrm{H_2O}} \mathrm{C_{12}H_{22}O_{11}(aq)}$$
+<p>注意，“能溶解”不等于“能导电”，“分子化合物”也不一定是非电解质。例如 $\mathrm{HCl}$ 由分子构成，却会在水中电离，属于强电解质。</p>
+<h3 id="例题-判断物质类型">例题：判断物质类型</h3>
+<p>将 $\mathrm{NaCl}$、$\mathrm{CH_3COOH}$、$\mathrm{C_2H_5OH}$ 分别配成同浓度的水溶液，接入带灯泡的电路。哪一种是非电解质？</p>
+<p><strong>分析思路：</strong>先看是否为离子化合物，再看是否为酸或碱。</p>
+<li>$\mathrm{NaCl}$：离子化合物，完全解离，灯泡明亮，是强电解质。</li>
+<li>$\mathrm{CH_3COOH}$：弱酸，部分电离，灯泡较暗，是弱电解质。</li>
+<li>$\mathrm{C_2H_5OH}$：分子中虽有 $-\mathrm{OH}$，但它并不会像碱那样释放 $\mathrm{OH^-}$，灯泡不亮，是<strong>非电解质</strong>。</li>
+<h3 id="解题应用-测定未知物的摩尔质量">解题应用：测定未知物的摩尔质量</h3>
+<p>稀溶液的凝固点降低取决于溶质粒子的数目。非电解质不解离（通常也假定不缔合），1 mol 溶质就提供 1 mol 粒子，因此：</p>
+$$\Delta T_f = K_f\, m$$
+<p>其中 $m$ 为质量摩尔浓度，水的 $K_f = 1.86\ \mathrm{^\circ C \cdot kg/mol}$。</p>
+<p><strong>问题：</strong>将 6.00 g 某非电解质溶于 100 g 水，溶液在 $-1.86\ \mathrm{^\circ C}$ 开始凝固。求其摩尔质量。</p>
+<li>求质量摩尔浓度：$m = \dfrac{1.86}{1.86} = 1.00\ \mathrm{mol/kg}$</li>
+<li>求溶质的物质的量：$n = 1.00 \times 0.100 = 0.100\ \mathrm{mol}$</li>
+<li>求摩尔质量：$M = \dfrac{6.00\ \mathrm{g}}{0.100\ \mathrm{mol}} = 60.0\ \mathrm{g/mol}$</li>
+<p>结果与尿素 $\mathrm{CO(NH_2)_2}$ 相符，但仅凭摩尔质量还不能确认物质身份。</p>
+<p><strong>延伸思考：</strong>如果溶质是 1.00 mol/kg 的 $\mathrm{NaCl}$，理想情况下粒子数加倍，$\Delta T_f \approx 3.72\ \mathrm{^\circ C}$。因此，做依数性计算前，应先判断溶质是不是电解质。若把电解质误当作非电解质，就会算错粒子浓度，进而得出错误的摩尔质量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch11: Solutions and Colloids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,13 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="hydrocarbon">Hydrocarbon</h2>
-<p>A hydrocarbon is a molecule made of only carbon and hydrogen atoms, bonded together by covalent bonds. Carbon's ability to form four stable bonds—with other carbons or with hydrogen—lets these molecules build up as straight chains, branched chains, or rings, producing enormous structural variety from just two elements. Chemists classify hydrocarbons by bonding pattern: alkanes contain only single bonds (saturated), alkenes contain at least one carbon-carbon double bond, alkynes contain at least one triple bond, and aromatic hydrocarbons (like benzene) contain a ring of alternating or delocalized double bonds. This classification matters because bond type directly determines reactivity, melting/boiling point trends, and how the molecule burns or reacts with other substances.</p>
-<p><strong>Worked example.</strong> Consider methane ($\text{CH}_4$) and ethylene ($\text{C}_2\text{H}_4$). Methane is a saturated alkane—each carbon uses all four bonds to hold hydrogens, so it is chemically stable and burns cleanly:</p>
-$$\text{CH}_4 + 2\text{O}_2 \rightarrow \text{CO}_2 + 2\text{H}_2\text{O}$$
-<p>Ethylene, by contrast, has a carbon-carbon double bond, leaving it "unsaturated." That double bond is reactive: it can open up and add other atoms across it, which is exactly how ethylene molecules link together into long chains to form polyethylene plastic. The same underlying logic—single bonds are stable and unreactive, double/triple bonds are reactive sites—explains why alkanes are used as fuels while alkenes are the building blocks (monomers) of the plastics industry.</p>
-<p><strong>Problem-solving application.</strong> Suppose you're given a hydrocarbon with the formula $\text{C}_4\text{H}_8$ and asked whether it's an alkane, alkene, or cycloalkane. First check the general saturation formula for an acyclic alkane, $\text{C}_n\text{H}_{2n+2}$: for $n=4$, that would be $\text{C}_4\text{H}_{10}$. Since the given molecule has two fewer hydrogens, it must contain either one double bond (an alkene, matching $\text{C}_n\text{H}_{2n}$) or one ring (a cycloalkane, which also fits $\text{C}_n\text{H}_{2n}$)—the molecular formula alone can't distinguish them, so you'd need additional structural information, such as a reaction test with bromine water (alkenes decolorize it rapidly; cycloalkanes do not). This kind of degree-of-unsaturation reasoning is a standard first step in identifying unknown organic compounds from formula data alone.</p>
+<p>A <strong>hydrocarbon</strong> is an organic compound made of only carbon and hydrogen. Carbon forms four bonds and can link to other carbons in chains, branches, and rings, so two elements produce an enormous range of molecules.</p>
+<p>| Family | Key feature | General formula | Example | |---|---|---|---| | Alkane | only single bonds, no rings | $\text{C}_n\text{H}_{2n+2}$ | ethane, $\text{C}_2\text{H}_6$ | | Cycloalkane | one ring, single bonds | $\text{C}_n\text{H}_{2n}$ | cyclohexane, $\text{C}_6\text{H}_{12}$ | | Alkene | one C=C double bond, no rings | $\text{C}_n\text{H}_{2n}$ | ethene, $\text{C}_2\text{H}_4$ | | Alkyne | one C≡C triple bond, no rings | $\text{C}_n\text{H}_{2n-2}$ | ethyne, $\text{C}_2\text{H}_2$ | | Aromatic | ring with delocalized electrons | varies | benzene, $\text{C}_6\text{H}_6$ |</p>
+<p>Hydrocarbons are essentially nonpolar, so they mix poorly with water and attract one another mainly through London dispersion forces. Boiling point generally rises with chain length and falls with branching, which reduces the contact area between molecules.</p>
+<h3 id="worked-example-what-could-text-c-_4-text-h-_8-be">Worked example: What could $\text{C}_4\text{H}_8$ be?</h3>
+<p>The <strong>degree of unsaturation</strong> counts the rings plus π bonds in a hydrocarbon:</p>
+$$\text{DoU} = \frac{2C + 2 - H}{2} = \frac{2(4)+2-8}{2} = 1$$
+<p>The molecule therefore has either one double bond or one ring. The possibilities are:</p>
+<li><strong>Alkenes:</strong> but-1-ene, <em>cis</em>-but-2-ene, <em>trans</em>-but-2-ene, and 2-methylpropene</li>
+<li><strong>Cycloalkanes:</strong> cyclobutane and methylcyclopropane</li>
+<p>One molecular formula corresponds to six different compounds, so a formula alone does not establish a structure.</p>
+<h3 id="problem-solving-application-combustion-analysis">Problem-solving application: Combustion analysis</h3>
+<p><strong>Problem:</strong> Burning a hydrocarbon completely produces 8.80 g of $\text{CO}_2$ and 4.50 g of $\text{H}_2\text{O}$. Its molar mass is about 58 g/mol. Identify it.</p>
+<p><strong>1. Find moles of C and H.</strong> All the carbon ends up in $\text{CO}_2$, and all the hydrogen in $\text{H}_2\text{O}$.</p>
+$$n_\text{C} = \frac{8.80}{44.01} = 0.200\ \text{mol}$$
+$$n_\text{H} = 2 \times \frac{4.50}{18.02} = 0.500\ \text{mol}$$
+<p><strong>2. Find the empirical formula.</strong> The ratio C:H is $1 : 2.5 = 2 : 5$, giving $\text{C}_2\text{H}_5$ (29 g/mol).</p>
+<p><strong>3. Find the molecular formula.</strong> Since $58/29 = 2$, the compound is $\text{C}_4\text{H}_{10}$.</p>
+<p><strong>4. Interpret.</strong> $\text{DoU} = 0$, so it is an alkane: either butane or 2-methylpropane. A boiling point distinguishes them. Butane boils near $-0.5\,^\circ\text{C}$, while the branched 2-methylpropane boils near $-12\,^\circ\text{C}$.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch20: Organic Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

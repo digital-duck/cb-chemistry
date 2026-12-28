@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dispersion Force | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dispersion-force">Dispersion Force</h2>
+<p><strong>色散力</strong>（dispersion force，又称伦敦色散力）是由<strong>瞬时偶极</strong>引起的弱分子间作用力。电子不停运动，某一瞬间电子云可能偏向粒子一侧，形成短暂偶极；它又使邻近粒子的电子云发生偏移，产生<strong>诱导偶极</strong>，两者相互吸引。</p>
+<p>色散力存在于<strong>所有</strong>原子和分子之间。对非极性物质（如 He、Cl₂、CH₄）而言，它是主要的分子间作用力。其强弱主要取决于：</p>
+<li><strong>极化率</strong>：电子云越容易变形，色散力越强。电子数越多、体积越大，极化率通常越高。</li>
+<li><strong>分子形状</strong>：分子越细长，接触面积越大，色散力越强；支链多、接近球形的分子则较弱。</li>
+<p>色散力越强，分离分子所需能量越多，沸点通常越高。注意，汽化时克服的是分子<strong>之间</strong>的作用力，并没有断开分子内的共价键。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 将 $\mathrm{F_2}$、$\mathrm{Cl_2}$、$\mathrm{Br_2}$、$\mathrm{I_2}$ 按沸点从低到高排列，并解释原因。</p>
+<p><strong>分析：</strong></p>
+<li>四种分子都是非极性的，分子间只有色散力。</li>
+<li>电子总数依次为 18、34、70、106。</li>
+<li>电子越多，外层电子离核越远，电子云越容易极化，色散力越强。</li>
+<p><strong>答案：</strong> $\mathrm{F_2} < \mathrm{Cl_2} < \mathrm{Br_2} < \mathrm{I_2}$。实际沸点约为 −188 °C、−34 °C、59 °C、184 °C。常温下它们由气态、液态过渡到固态，正体现了这一趋势。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 正戊烷与新戊烷的分子式都是 $\mathrm{C_5H_{12}}$，沸点分别约为 36 °C 和 9.5 °C。为什么？</p>
+<p><strong>解题思路：</strong></p>
+<li><strong>先比较作用力类型：</strong> 两者都可视为非极性分子，以色散力为主。</li>
+<li><strong>再比较电子数：</strong> 分子式相同，电子数均为 42，无法据此区分。</li>
+<li><strong>最后比较形状：</strong> 正戊烷呈链状，相邻分子可沿较大面积靠近；新戊烷近似球形，接触面积小。</li>
+<p><strong>结论：</strong> 正戊烷分子间色散力更强，因此沸点更高。</p>
+<p><strong>易错提醒：</strong> “色散力弱”是指单个瞬时作用较弱，并不代表总效应一定小。大分子的色散力累加起来，可以超过小极性分子的偶极作用。例如，非极性的 $\mathrm{CCl_4}$ 沸点约 77 °C，高于极性的 $\mathrm{CHCl_3}$（约 61 °C）。因此比较沸点时，不能只看有无极性，还要比较分子大小与形状。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radioactive Decay Series | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radioactive-decay-series">Radioactive Decay Series</h2>
+<p>A <strong>radioactive decay series</strong> (or decay chain) is a sequence of decays in which an unstable parent nuclide produces a daughter that is itself radioactive, and so on until a stable nuclide forms. Three natural series survive today because their parents have extremely long half-lives:</p>
+<p>| Parent | Half-life (years) | Stable end-product | |---|---|---| | $^{238}\text{U}$ | $4.47 \times 10^{9}$ | $^{206}\text{Pb}$ | | $^{235}\text{U}$ | $7.04 \times 10^{8}$ | $^{207}\text{Pb}$ | | $^{232}\text{Th}$ | $1.40 \times 10^{10}$ | $^{208}\text{Pb}$ |</p>
+<p>Two decay types do most of the work. <strong>Alpha decay</strong> lowers the mass number $A$ by 4 and the atomic number $Z$ by 2. <strong>Beta-minus decay</strong> leaves $A$ unchanged and raises $Z$ by 1. Gamma emission changes neither.</p>
+<h3 id="worked-example-counting-the-decays">Worked Example: Counting the Decays</h3>
+<p><strong>How many alpha and beta-minus decays convert $^{238}_{92}\text{U}$ into $^{206}_{82}\text{Pb}$?</strong></p>
+<p><strong>Step 1: Use mass number,</strong> since only alpha decay changes it:</p>
+$$n_\alpha = \frac{238 - 206}{4} = 8$$
+<p><strong>Step 2: Balance atomic number.</strong> Eight alpha decays alone would give $Z = 92 - 16 = 76$. Lead has $Z = 82$, so</p>
+$$n_\beta = 82 - 76 = 6$$
+<p>The net change is 8 alpha and 6 beta-minus decays. The order of the steps does not affect this count.</p>
+<h3 id="problem-solving-application-radium-in-uranium-ore">Problem-Solving Application: Radium in Uranium Ore</h3>
+<p>If a parent lives far longer than its daughters, and the sample has stayed sealed long enough, the series reaches <strong>secular equilibrium</strong>. Each intermediate then decays as fast as it forms, so all activities are equal:</p>
+$$\lambda_1 N_1 = \lambda_2 N_2$$
+<p>Here $N$ is the number of atoms and $\lambda = \ln 2 / t_{1/2}$.</p>
+<p><strong>Problem:</strong> What mass of $^{226}\text{Ra}$ ($t_{1/2} = 1600$ years) accompanies 1.00 g of $^{238}\text{U}$ in old, undisturbed ore?</p>
+<p><strong>Solve for the atom ratio:</strong></p>
+$$\frac{N_\text{Ra}}{N_\text{U}} = \frac{t_{1/2,\text{Ra}}}{t_{1/2,\text{U}}} = \frac{1600}{4.47 \times 10^{9}} = 3.58 \times 10^{-7}$$
+<p><strong>Convert to mass:</strong></p>
+$$m_\text{Ra} = (1.00\ \text{g})(3.58 \times 10^{-7})\left(\frac{226}{238}\right) = 3.40 \times 10^{-7}\ \text{g}$$
+<p>Each gram of uranium-238 therefore carries only about $0.34\ \mu\text{g}$ of radium. This explains why Marie and Pierre Curie had to process tonnes of uranium ore residue to isolate a small amount of radium.</p>
+<p><strong>Check your reasoning:</strong> Radium-226 decays to radon-222, a gas. If radon escapes from a rock, the nuclides below it fall out of equilibrium with the uranium above. The same mobility allows radon to seep into basements, where it is a health hazard.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

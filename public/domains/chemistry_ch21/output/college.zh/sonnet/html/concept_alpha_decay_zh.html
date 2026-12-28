@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Decay | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="alpha-decay">Alpha Decay</h2>
+<p><strong>α 衰变</strong>是原子核自发放出一个 α 粒子（即氦-4 原子核，含 2 个质子和 2 个中子）的放射性衰变方式：</p>
+$$
+{}^{A}_{Z}\mathrm{X} \rightarrow {}^{A-4}_{Z-2}\mathrm{Y} + {}^{4}_{2}\mathrm{He}
+$$
+<p>反应前后质量数和电荷数都守恒。产物的原子序数减少 2，因此变成了另一种元素。α 衰变主要发生在 $A>200$ 的重核中：这类核内质子很多，静电斥力显著，放出一个结合得特别紧密的 α 粒子可使体系能量降低。α 粒子是借助<strong>量子隧穿</strong>穿过核势垒逸出的，所以不同核素的半衰期可以相差许多个数量级。</p>
+<p>α 粒子电离能力强、穿透力弱，一张纸或皮肤表层即可阻挡；但 α 放射源一旦被吸入或摄入体内，危害很大。</p>
+<h3 id="例题-铀-238-衰变释放多少能量">例题：铀-238 衰变释放多少能量？</h3>
+<p>衰变方程为 ${}^{238}_{92}\mathrm{U} \rightarrow {}^{234}_{90}\mathrm{Th} + {}^{4}_{2}\mathrm{He}$。</p>
+<p>已知原子质量：U-238 为 $238.050788\ \mathrm{u}$，Th-234 为 $234.043601\ \mathrm{u}$，He-4 为 $4.002603\ \mathrm{u}$。</p>
+<p><strong>第一步</strong>，求质量亏损：</p>
+$$
+\Delta m = 238.050788 - 234.043601 - 4.002603 = 0.004584\ \mathrm{u}
+$$
+<p><strong>第二步</strong>，换算为能量（$1\ \mathrm{u}$ 相当于 $931.5\ \mathrm{MeV}$）：</p>
+$$
+Q = 0.004584 \times 931.5 \approx 4.27\ \mathrm{MeV}
+$$
+<p>$Q>0$，说明该衰变可以自发进行。</p>
+<p><strong>第三步</strong>，分配动能。若母核静止，由动量守恒，两个产物动量大小相等、方向相反，而动能与质量成反比，故</p>
+$$
+K_\alpha \approx Q\times\frac{234}{238} \approx 4.20\ \mathrm{MeV}
+$$
+<p>α 粒子带走了绝大部分能量，钍核只获得约 $0.07\ \mathrm{MeV}$ 的反冲动能。</p>
+<h3 id="解题应用-数一数衰变次数">解题应用：数一数衰变次数</h3>
+<p><strong>问题</strong>：${}^{238}_{92}\mathrm{U}$ 经一系列 α 衰变和 β⁻ 衰变，最终变为稳定的 ${}^{206}_{82}\mathrm{Pb}$。两种衰变各发生几次？</p>
+<p><strong>思路</strong>：β⁻ 衰变不改变质量数，所以先用质量数确定 α 衰变次数，再用电荷数确定 β⁻ 衰变次数。</p>
+<p>设 α 衰变 $x$ 次，β⁻ 衰变 $y$ 次：</p>
+$$
+238 - 4x = 206 \Rightarrow x = 8
+$$
+$$
+92 - 2x + y = 82 \Rightarrow y = 6
+$$
+<p><strong>答</strong>：8 次 α 衰变，6 次 β⁻ 衰变。</p>
+<p><strong>自测</strong>：${}^{232}_{90}\mathrm{Th}$ 最终衰变为 ${}^{208}_{82}\mathrm{Pb}$，两种衰变各几次？（答案：6 次 α，4 次 β⁻。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

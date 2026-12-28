@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buffer Capacity | Chemistry Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="buffer-capacity">Buffer Capacity</h2>
+<p><strong>缓冲容量</strong>（buffer capacity）是指缓冲溶液在 pH 改变约 1 个单位之前，能够吸收的强酸或强碱的量，通常以每升溶液的摩尔数表示。</p>
+<p>要区分两个问题：缓冲液的 <strong>pH</strong> 主要由共轭酸碱对的浓度<strong>比值</strong>决定，即 $\text{pH} = \text{p}K_a + \log\dfrac{[\text{A}^-]}{[\text{HA}]}$；而<strong>容量</strong>还取决于两者的<strong>绝对浓度</strong>。加入的强碱会消耗 HA（$\text{HA} + \text{OH}^- \rightarrow \text{A}^- + \text{H}_2\text{O}$），强酸则消耗 $\text{A}^-$。储备越多，同样的加入量对比值的扰动就越小。总浓度一定时，$[\text{A}^-] = [\text{HA}]$（即 $\text{pH} = \text{p}K_a$）处的缓冲能力最强。</p>
+<h3 id="例题">例题</h3>
+<p>两份 1.0 L 的醋酸/醋酸钠缓冲液（$\text{p}K_a = 4.76$）：甲液两组分各为 0.10 M，乙液各为 0.010 M。各需加入多少 NaOH，才能使 pH 从 4.76 升到 5.76？（忽略体积变化）</p>
+<p><strong>解：</strong> 设加入 $x$ mol NaOH，每种组分的初始量为 $c$ mol。pH 升高 1 个单位，意味着比值从 1 变为 10：</p>
+$$\frac{c+x}{c-x} = 10 \quad\Rightarrow\quad x = \frac{9}{11}c \approx 0.82c$$
+<p>甲液需 <strong>0.082 mol</strong>，乙液仅需 <strong>0.0082 mol</strong>。两者初始 pH 相同，容量却相差 10 倍。</p>
+<h3 id="解题应用-设计缓冲液">解题应用：设计缓冲液</h3>
+<p><strong>任务：</strong> 配制 1.0 L、pH 7.40 的磷酸盐缓冲液，要求加入 0.020 mol HCl 后 pH 不低于 7.10。总浓度至少是多少？（取 $\text{p}K_a = 7.21$）</p>
+<p><strong>第一步：</strong> 由目标 pH 求碱型 $\text{HPO}_4^{2-}$ 所占分数。</p>
+<li>初始：比值 $= 10^{0.19} = 1.55$，碱型分数 $= 1.55/2.55 = 0.608$</li>
+<li>终点：比值 $= 10^{-0.11} = 0.776$，碱型分数 $= 0.776/1.776 = 0.437$</li>
+<p><strong>第二步：</strong> 加入的 $\text{H}^+$ 等于被消耗的碱型量：</p>
+$$C(0.608 - 0.437) = 0.020 \quad\Rightarrow\quad C \approx 0.117\ \text{M}$$
+<p><strong>结论：</strong> 总浓度至少约 <strong>0.12 M</strong>。</p>
+<p><strong>解题要点：</strong> 先用比值确定 pH，再用总浓度满足容量要求。还要注意方向：本例初始 pH 高于 $\text{p}K_a$，碱型多于酸型，因此该缓冲液抵抗酸的能力强于抵抗碱的能力。实际配制时，浓度也并非越高越好，因为过高的离子强度可能影响酶活性或细胞渗透压。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch14: Acid-Base Equilibria (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

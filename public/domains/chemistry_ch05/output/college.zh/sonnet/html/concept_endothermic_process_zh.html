@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endothermic Process | Chemistry Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="endothermic-process">Endothermic Process</h2>
+<p><strong>吸热过程</strong>（endothermic process）是指体系从环境中吸收热量的化学反应或物理变化，此时体系的热量 $q>0$；在恒压条件下 $q_p=\Delta H>0$。常见例子有冰的熔化、水的蒸发和碳酸钙的受热分解。</p>
+<p>判断时要先分清“体系”和“环境”。体系是我们研究的反应物与生成物，环境包括溶剂水、容器和你的手。体系吸热，环境就失热，因此 $q_{体系}=-q_{环境}$。溶解吸热的盐时，杯子摸起来变凉，正是因为热量从水中流向了溶解过程。</p>
+<h3 id="例题">例题</h3>
+<p>将 $8.00\ \mathrm{g}$ 硝酸铵（$M=80.05\ \mathrm{g/mol}$，$\Delta H_{溶解}=+25.7\ \mathrm{kJ/mol}$）溶于 $100.0\ \mathrm{g}$、$25.0\,^\circ\mathrm{C}$ 的水中。假设溶液比热容为 $4.18\ \mathrm{J/(g\cdot ^\circ C)}$，且与外界无热交换，求末温。</p>
+<p><strong>第一步：求体系吸收的热量。</strong></p>
+$$n=\frac{8.00}{80.05}=0.0999\ \mathrm{mol}$$
+$$q_{溶解}=n\Delta H=0.0999\times 25.7=+2.57\ \mathrm{kJ}$$
+<p><strong>第二步：求溶液的温度变化。</strong> 溶液总质量为 $108.0\ \mathrm{g}$，它失去的热量为 $-2570\ \mathrm{J}$：</p>
+$$\Delta T=\frac{-2570}{108.0\times 4.18}=-5.69\,^\circ\mathrm{C}$$
+<p>末温约为 $19.3\,^\circ\mathrm{C}$。这就是速冷冰袋的工作原理。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 要把 $200\ \mathrm{g}$、$25\,^\circ\mathrm{C}$ 的饮料冷却到 $5\,^\circ\mathrm{C}$，需加入多少 $0\,^\circ\mathrm{C}$ 的冰？（饮料比热容按水计，冰的熔化热为 $334\ \mathrm{J/g}$。）</p>
+<p><strong>思路：</strong> 冰经历两个吸热步骤：先熔化，熔成的水再从 $0\,^\circ\mathrm{C}$ 升到 $5\,^\circ\mathrm{C}$。</p>
+<p>饮料放出的热量：</p>
+$$200\times 4.18\times 20=16720\ \mathrm{J}$$
+<p>热量守恒：</p>
+$$m(334+4.18\times 5)=16720$$
+<p>解得 $m\approx 47\ \mathrm{g}$。</p>
+<p><strong>易错提醒：</strong></p>
+<li>不要漏掉融水升温这一步。</li>
+<li>熔化时温度保持不变，但仍在吸热，所以“吸热”不等于“体系升温”。</li>
+<li>吸热过程也可以自发进行，例如室温下冰会熔化。判断自发性不能只看 $\Delta H$，还要考虑熵变：$\Delta G=\Delta H-T\Delta S<0$ 时，过程在恒温恒压下自发。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch5: Thermochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

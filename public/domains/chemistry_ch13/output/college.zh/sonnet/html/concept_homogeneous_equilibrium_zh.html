@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homogeneous Equilibrium | Chemistry Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="homogeneous-equilibrium">Homogeneous Equilibrium</h2>
+<p><strong>均相平衡</strong>（homogeneous equilibrium）是指所有反应物和生成物处于<strong>同一相</strong>的化学平衡，常见于气相反应和溶液反应。对于一般反应 $a\text{A}+b\text{B}\rightleftharpoons c\text{C}+d\text{D}$，各物种都写入平衡常数表达式：</p>
+$$K_c=\frac{[\text{C}]^c[\text{D}]^d}{[\text{A}]^a[\text{B}]^b}$$
+<p>气相反应也可用分压表示为 $K_p$，两者满足 $K_p=K_c(RT)^{\Delta n}$，其中 $\Delta n$ 为气体生成物与气体反应物的化学计量数之差。注意：在稀溶液中，作为溶剂的水浓度几乎不变，通常不写入表达式。</p>
+<h3 id="例题-由-k_c-求平衡浓度">例题：由 $K_c$ 求平衡浓度</h3>
+<p>在 $430\,^\circ\text{C}$ 下，$\text{H}_2(g)+\text{I}_2(g)\rightleftharpoons 2\text{HI}(g)$ 的 $K_c=54.3$。若 $\text{H}_2$ 和 $\text{I}_2$ 的初始浓度均为 $1.00\ \text{mol/L}$，求平衡组成。</p>
+<p>设 $\text{H}_2$ 消耗了 $x\ \text{mol/L}$：</p>
+<p>| 浓度 (mol/L) | $\text{H}_2$ | $\text{I}_2$ | $\text{HI}$ | |---|---|---|---| | 初始 | 1.00 | 1.00 | 0 | | 变化 | $-x$ | $-x$ | $+2x$ | | 平衡 | $1.00-x$ | $1.00-x$ | $2x$ |</p>
+<p>代入得 $\dfrac{(2x)^2}{(1.00-x)^2}=54.3$。两边开平方：$\dfrac{2x}{1.00-x}=7.37$，解得 $x=0.787$。</p>
+<p>因此 $[\text{H}_2]=[\text{I}_2]=0.213\ \text{mol/L}$，$[\text{HI}]=1.57\ \text{mol/L}$。本题 $\Delta n=0$，所以 $K_p=K_c$。</p>
+<h3 id="解题应用-压强如何影响解离度">解题应用：压强如何影响解离度</h3>
+<p>$298\ \text{K}$ 时，$\text{N}_2\text{O}_4(g)\rightleftharpoons 2\text{NO}_2(g)$ 的 $K_p=0.148$（压强以 bar 计）。求总压 $P$ 为 $1.00$ 和 $10.0\ \text{bar}$ 时 $\text{N}_2\text{O}_4$ 的解离度 $\alpha$。</p>
+<p><strong>思路：</strong> 从 $1\ \text{mol}$ $\text{N}_2\text{O}_4$ 出发，平衡时有 $(1-\alpha)\ \text{mol}$ $\text{N}_2\text{O}_4$ 和 $2\alpha\ \text{mol}$ $\text{NO}_2$，总量为 $(1+\alpha)\ \text{mol}$。分压等于摩尔分数乘以总压，故</p>
+$$K_p=\frac{\left(\frac{2\alpha}{1+\alpha}P\right)^2}{\frac{1-\alpha}{1+\alpha}P}=\frac{4\alpha^2P}{1-\alpha^2}\quad\Rightarrow\quad\alpha=\sqrt{\frac{K_p}{4P+K_p}}$$
+<li>$P=1.00\ \text{bar}$：$\alpha=0.189$</li>
+<li>$P=10.0\ \text{bar}$：$\alpha=0.061$</li>
+<p><strong>结论：</strong> 加压使平衡向气体分子数较少的一侧（$\text{N}_2\text{O}_4$）移动，这与勒夏特列原理一致。温度不变时 $K_p$ 并未改变，改变的是平衡组成。</p>
+<p><strong>解题步骤小结：</strong> 确认各物种同相 → 写出 $K$ 表达式 → 列初始、变化、平衡量 → 求解并检验结果是否合理（浓度不能为负，$0\le\alpha\le1$）。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch13: Fundamental Equilibrium Concepts (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

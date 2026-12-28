@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passivation | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="passivation-钝化">Passivation（钝化）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>钝化</strong>是指金属表面自发或经人工处理，形成一层<strong>薄而致密、附着牢固</strong>的氧化物或其他化合物膜。这层膜把金属与空气、水等隔开，使后续反应大大减慢。钝化并不代表金属变得"不活泼"：铝的还原性很强，却因表面约几纳米厚的 $\mathrm{Al_2O_3}$ 膜而十分耐蚀。</p>
+<p>判断一层膜能否保护金属，要看三点：</p>
+<li><strong>完整覆盖</strong>：膜的体积不能远小于被消耗金属的体积，否则会出现缝隙。</li>
+<li><strong>附着牢固</strong>：不易剥落。</li>
+<li><strong>稳定难溶</strong>：在所处环境中不被溶解或破坏。</li>
+<p>第一点可用 Pilling–Bedworth 比估算：</p>
+$$R_{PB}=\frac{V_{\text{氧化物}}}{V_{\text{金属}}}=\frac{M_{\text{ox}}\,\rho_{\text{M}}}{n\,M_{\text{M}}\,\rho_{\text{ox}}}$$
+<p>其中 $M$ 为摩尔质量，$\rho$ 为密度，$n$ 为每个氧化物化学式单元含有的金属原子数。经验上，$1<R_{PB}<2$ 时膜往往有保护性；$R_{PB}<1$ 时膜疏松多孔；$R_{PB}$ 过大时，内应力易使膜开裂剥落。这只是初步判据，并非定律。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题</strong>：判断铝的氧化膜是否可能具有保护性。已知 $\mathrm{Al}$：$M=26.98\ \mathrm{g/mol}$，$\rho=2.70\ \mathrm{g/cm^3}$；$\mathrm{Al_2O_3}$：$M=101.96\ \mathrm{g/mol}$，$\rho=3.95\ \mathrm{g/cm^3}$。</p>
+<p><strong>解</strong>：反应为 $4\mathrm{Al}+3\mathrm{O_2}\rightarrow 2\mathrm{Al_2O_3}$，$n=2$。</p>
+$$R_{PB}=\frac{101.96\times 2.70}{2\times 26.98\times 3.95}\approx 1.29$$
+<p>该值介于 1 和 2 之间，膜能完整覆盖表面且应力不大，与铝良好的耐蚀性一致。</p>
+<pre class="mermaid">flowchart TD
+    A["裸露金属"] --> B["与氧气或水反应"]
+    B --> C{"膜是否致密、牢固、稳定？"}
+    C -->|是| D["钝化：腐蚀大幅减慢"]
+    C -->|否| E["持续腐蚀"]
+    D --> F["膜被划伤"]
+    F -->|环境有氧化剂| G["膜重新生成"]
+    F -->|氯离子等干扰| E</pre>
+<p><em>图：表面膜的性质与环境共同决定金属是被保护还是继续腐蚀。</em></p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>情境</strong>：海边栏杆可选普通碳钢或不锈钢，应如何分析？</p>
+<li><strong>碳钢</strong>：铁锈疏松、易剥落，水和氧气能继续渗入，腐蚀不断向内发展。</li>
+<li><strong>不锈钢</strong>：含铬量至少约 $10.5\%$，表面形成富 $\mathrm{Cr_2O_3}$ 的钝化膜，划伤后在有氧条件下可自行修复。</li>
+<li><strong>环境因素</strong>：海水中的 $\mathrm{Cl^-}$ 会局部破坏钝化膜，引起<strong>点蚀</strong>。因此应优先选用含钼的 316 不锈钢，而非 304，并定期冲洗盐分、避免缝隙积水。</li>
+<p><strong>练习</strong>：镁的 $R_{PB}\approx 0.81$。请预测其氧化膜的保护能力，并说明镁合金部件为何常需额外涂层。（提示：比较膜的体积与被消耗金属的体积。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

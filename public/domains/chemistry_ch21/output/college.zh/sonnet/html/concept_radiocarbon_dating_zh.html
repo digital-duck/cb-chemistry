@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radiocarbon Dating | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radiocarbon-dating-放射性碳定年法">Radiocarbon Dating（放射性碳定年法）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>放射性碳定年法</strong>是利用碳-14（$^{14}\text{C}$）的放射性衰变，推算曾经存活的生物样品年龄的方法。宇宙射线在高层大气中不断产生 $^{14}\text{C}$，它随二氧化碳进入食物链。生物活着时持续交换碳，体内的 $^{14}\text{C}/^{12}\text{C}$ 比值与环境大致相同；死亡后交换停止，$^{14}\text{C}$ 衰变为 $^{14}\text{N}$，而 $^{12}\text{C}$ 保持稳定，比值随之下降。</p>
+<p>设 $R_0$ 为生物死亡时的比值，$R$ 为现在测得的比值，半衰期 $T_{1/2}=5730$ 年，则</p>
+$$\frac{R}{R_0}=\left(\frac{1}{2}\right)^{t/T_{1/2}}\quad\Longrightarrow\quad t=\frac{T_{1/2}}{\ln 2}\ln\frac{R_0}{R}\approx 8267\ln\frac{R_0}{R}\ \text{年}$$
+<h3 id="例题">例题</h3>
+<p>考古遗址中一块木炭的 $^{14}\text{C}/^{12}\text{C}$ 比值是现代水平的 $60\%$，它的年龄是多少？</p>
+<li><strong>估算</strong>：剩余量在 $100\%$ 与 $50\%$ 之间，年龄应小于一个半衰期。</li>
+<li><strong>代入</strong>：$t=8267\ln(1/0.60)\approx 4220$ 年。</li>
+<li><strong>解释</strong>：这是树木停止吸收碳的大致时间，不一定是人类烧柴的时间。老树内层木材或重复利用的旧木料，会使结果早于遗址的实际年代。</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>第一步：判断方法是否适用。</strong> 样品必须含有来自生物的碳。恐龙化石距今至少约 6600 万年，原有的 $^{14}\text{C}$ 早已衰变殆尽，应改用其他方法（如对相邻火山岩层做铀-铅定年）。即使是 5 万年的样品，也只剩约 $0.24\%$，接近常规测量极限。</p>
+<p><strong>第二步：检查污染。</strong> 假设样品真实年龄为 40,000 年，却混入了 $1\%$ 的现代碳。真实剩余比例为 $(1/2)^{40000/5730}\approx 0.0079$，实测比例则变为</p>
+$$0.99\times 0.0079+0.01\times 1\approx 0.0178$$
+<p>由此算出的表观年龄约为 $8267\ln(1/0.0178)\approx 33{,}300$ 年，偏年轻近 7000 年。可见样品越古老，清除污染越关键。</p>
+<p><strong>第三步：校准结果。</strong> 上述计算假定 $R_0$ 恒定，但历史上大气中的 $^{14}\text{C}$ 含量有波动。实际研究中需用树轮等记录建立的校准曲线（如 IntCal），把“放射性碳年龄”换算为日历年龄，并注明误差范围。</p>
+<p><strong>自测：</strong> 某骨骼样品的比值为现代水平的 $12.5\%$，它大约有多少年历史？（提示：$12.5\%=(1/2)^3$；答案：约 17,190 年，未经校准。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

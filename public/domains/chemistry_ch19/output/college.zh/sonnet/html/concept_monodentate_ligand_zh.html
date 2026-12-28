@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monodentate Ligand | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="monodentate-ligand">Monodentate Ligand</h2>
+<p><strong>单齿配体</strong>（monodentate ligand）是指只通过<strong>一个配位原子</strong>、以<strong>一条配位共价键</strong>与中心金属结合的配体。配位键的两个电子都来自配体。“齿”数看的是实际与金属成键的原子数，而不是配体含有的原子数或孤对电子数。</p>
+<p>常见例子有 $\mathrm{H_2O}$（O 配位）、$\mathrm{NH_3}$（N 配位）、$\mathrm{Cl^-}$ 和 $\mathrm{CN^-}$（通常由 C 配位）。$\mathrm{Cl^-}$ 有四对孤对电子，但与单个金属中心结合时只占一个配位位置。$\mathrm{SCN^-}$ 可用 S 或 N 配位，称为两可配体；由于每次只用其中一个原子，它在这种结合方式下仍是单齿配体。</p>
+<p>当配体全部为单齿时，有一条实用规则：<strong>配位数等于配体个数</strong>。</p>
+<h3 id="例题">例题</h3>
+<p>分析配合物 $\mathrm{[Co(NH_3)_5Cl]Cl_2}$：求配位数、钴的氧化态，以及 1 mol 该化合物与足量 $\mathrm{AgNO_3}$ 反应生成 AgCl 的物质的量。</p>
+<li><strong>配位数</strong>：方括号内有 5 个 $\mathrm{NH_3}$ 和 1 个 $\mathrm{Cl^-}$，均为单齿配体，故配位数为 $5+1=6$。</li>
+<li><strong>氧化态</strong>：方括号外有 2 个 $\mathrm{Cl^-}$，故配离子电荷为 $+2$。设钴的氧化态为 $x$，由 $x+5(0)+(-1)=+2$，得 $x=+3$。</li>
+<li><strong>沉淀量</strong>：通常只有外界的 $\mathrm{Cl^-}$ 能立即沉淀，与钴配位的 $\mathrm{Cl^-}$ 则被牢固保留，因此生成 <strong>2 mol</strong> AgCl。</li>
+<h3 id="解题应用-由实验推断结构">解题应用：由实验推断结构</h3>
+<p><strong>问题</strong>：某化合物组成为 $\mathrm{CoCl_3\cdot 4NH_3}$，钴的配位数为 6。1 mol 该化合物遇足量 $\mathrm{AgNO_3}$ 立即生成 1 mol AgCl。写出其结构式。</p>
+<p><strong>思路</strong>：</p>
+<li>立即沉淀 1 mol，说明只有 1 个 $\mathrm{Cl^-}$ 在外界。</li>
+<li>其余 2 个 $\mathrm{Cl^-}$ 在内界。</li>
+<li>检验配位数：$4+2=6$，符合条件。</li>
+<p>因此结构式为 $\mathrm{[Co(NH_3)_4Cl_2]Cl}$。</p>
+<p><strong>进一步思考</strong>：该配离子为八面体构型，两个 $\mathrm{Cl^-}$ 可以处于相邻位置（顺式），也可以处于相对位置（反式），所以仅凭上述沉淀实验无法区分这两种异构体。</p>
+<p><strong>解题要诀</strong>：先分清内界与外界，再数配位原子，最后用电荷守恒求氧化态。遇到多齿配体时，不能直接数配体个数。例如一个乙二胺分子通常占两个配位位置。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

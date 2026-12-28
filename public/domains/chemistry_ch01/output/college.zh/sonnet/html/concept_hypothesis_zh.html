@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypothesis | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hypothesis">Hypothesis</h2>
+<p><strong>定义。</strong> 假说（hypothesis）是对观察现象提出的<strong>暂时性解释</strong>，用来指导下一步收集和检查哪些信息。一个科学假说应当满足两点：</p>
+<li><strong>可检验</strong>：能够推出具体的预测。</li>
+<li><strong>可证伪</strong>：存在某种可能的观察结果，会说明它是错的。</li>
+<p>假说不是随意猜测，它以已有观察和知识为依据。它也不同于理论：理论是经过大量独立证据支持、解释范围更广的框架。常用的表述格式是“如果（解释成立），那么（在某种条件下应观察到某结果）”。</p>
+<p><strong>实例分析。</strong> 观察：窗台上的豆苗都向窗户一侧弯曲。</p>
+<li><strong>问题</strong>：豆苗为什么弯向窗户？</li>
+<li><strong>假说</strong>：豆苗的茎朝光源方向生长。</li>
+<li><strong>预测</strong>：如果假说成立，那么在只从左侧照光的暗箱中，豆苗应向左弯。</li>
+<li><strong>检验</strong>：取两组条件相同的豆苗，一组从左侧照光，另一组从正上方照光。光照方向是自变量，弯曲角度是因变量，温度、水分和豆苗品种保持一致。</li>
+<li><strong>解读</strong>：若左侧光照组明显向左弯，而顶光组保持直立，结果就<strong>支持</strong>假说，但不能“证明”它永远正确。若两组没有差别，就应修改或放弃假说，同时检查实验本身是否有缺陷。</li>
+<pre class="mermaid">flowchart TD
+    A["观察现象"] --> B["提出问题"]
+    B --> C["建立假说"]
+    C --> D["推出预测"]
+    D --> E["实验或调查"]
+    E --> F{"结果与预测一致？"}
+    F -->|是| G["暂时支持，继续检验"]
+    F -->|否| H["检查实验，修改或放弃假说"]
+    H --> C</pre>
+<p><em>图示：假说在科学探究中的作用，以及根据证据进行修正的循环。</em></p>
+<p><strong>解题应用。</strong> 题目：某池塘在夏季大量降雨后藻类暴增。请提出假说并设计检验方法。</p>
+<li><strong>找线索</strong>：降雨可能把农田肥料冲进池塘。</li>
+<li><strong>写假说</strong>：径流带入的硝酸盐促进了藻类生长。</li>
+<li><strong>推预测</strong>：如果假说成立，那么添加硝酸盐的池水样本应比未添加的样本长出更多藻类。</li>
+<li><strong>设对照</strong>：取同一池塘的水，分装成若干瓶。实验组加硝酸盐，对照组不加，两组各设至少三个重复，光照和温度相同。</li>
+<li><strong>定指标</strong>：定期测量叶绿素浓度，以此估计藻类数量。</li>
+<li><strong>防误判</strong>：若两组没有差异，可能是磷等其他因素限制了生长，可据此提出新假说。即使实验组藻类更多，也只说明硝酸盐<strong>能够</strong>促进生长；还需测量雨后池水和径流中的硝酸盐，才能判断它是否确实是这次暴增的原因。</li>
+<p><strong>自查要点：</strong> 遇到假说类题目时，依次检查：它是否解释了观察？能否推出可测量的预测？什么结果会反驳它？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

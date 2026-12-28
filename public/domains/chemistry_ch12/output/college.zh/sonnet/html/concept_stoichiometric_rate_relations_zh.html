@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stoichiometric Rate Relations | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="stoichiometric-rate-relations">Stoichiometric Rate Relations</h2>
+<p><strong>化学计量速率关系</strong>是指：同一反应中，各反应物的消耗速率与各产物的生成速率之比，由配平方程式的化学计量系数决定。对于反应</p>
+$$a\text{A} + b\text{B} \rightarrow c\text{C} + d\text{D}$$
+<p><strong>反应速率</strong>定义为</p>
+$$v = -\frac{1}{a}\frac{d[\text{A}]}{dt} = -\frac{1}{b}\frac{d[\text{B}]}{dt} = \frac{1}{c}\frac{d[\text{C}]}{dt} = \frac{1}{d}\frac{d[\text{D}]}{dt}$$
+<p>负号表示反应物浓度随时间减小，使 $v$ 保持为正值；除以系数则使无论选哪种物质计算，都得到同一个 $v$。上述关系适用于体积恒定、且中间产物没有明显积累的情况。计算平均速率时，用 $\Delta[\text{X}]/\Delta t$ 代替导数即可。</p>
+<h3 id="例题">例题</h3>
+<p>五氧化二氮分解：$2\text{N}_2\text{O}_5 \rightarrow 4\text{NO}_2 + \text{O}_2$。某时刻 $\text{N}_2\text{O}_5$ 的消耗速率为 $0.040\ \text{mol·L}^{-1}\text{·s}^{-1}$，求反应速率以及两种产物的生成速率。</p>
+<p><strong>解：</strong></p>
+$$v = \frac{0.040}{2} = 0.020\ \text{mol·L}^{-1}\text{·s}^{-1}$$
+<p>各物质的速率等于 $v$ 乘以各自的系数：</p>
+<li>$\text{NO}_2$ 生成速率：$4v = 0.080\ \text{mol·L}^{-1}\text{·s}^{-1}$</li>
+<li>$\text{O}_2$ 生成速率：$1v = 0.020\ \text{mol·L}^{-1}\text{·s}^{-1}$</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 在 $2.0\ \text{L}$ 密闭容器中进行合成氨反应 $\text{N}_2 + 3\text{H}_2 \rightarrow 2\text{NH}_3$。$20\ \text{s}$ 内生成了 $0.60\ \text{mol}\ \text{NH}_3$。若平均速率保持不变，$60\ \text{s}$ 内共消耗多少摩尔 $\text{H}_2$？</p>
+<p><strong>第一步：把物质的量换算成浓度变化率。</strong></p>
+$$\frac{\Delta[\text{NH}_3]}{\Delta t} = \frac{0.60/2.0}{20} = 0.015\ \text{mol·L}^{-1}\text{·s}^{-1}$$
+<p><strong>第二步：用系数比换算到目标物质。</strong></p>
+$$-\frac{\Delta[\text{H}_2]}{\Delta t} = \frac{3}{2}\times 0.015 = 0.0225\ \text{mol·L}^{-1}\text{·s}^{-1}$$
+<p><strong>第三步：换算回物质的量。</strong></p>
+$$n(\text{H}_2) = 0.0225 \times 60 \times 2.0 = 2.7\ \text{mol}$$
+<p><strong>检验：</strong> $60\ \text{s}$ 内生成 $\text{NH}_3$ 为 $0.60 \times 3 = 1.8\ \text{mol}$，而 $1.8 \times \frac{3}{2} = 2.7\ \text{mol}$，结果一致。</p>
+<p><strong>易错提醒：</strong> “某物质的消耗（生成）速率”与“反应速率 $v$”不是同一个量，两者相差一个系数因子。解题时先看清题目给的是哪一个，再判断该乘还是该除。系数越大的物质，浓度变化越快。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

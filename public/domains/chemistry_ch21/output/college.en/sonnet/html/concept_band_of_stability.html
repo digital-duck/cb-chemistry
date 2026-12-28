@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Band Of Stability | Chemistry Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="band-of-stability">Band Of Stability</h2>
+<p>The <strong>band of stability</strong> is the narrow region on a plot of neutron number ($N$) versus proton number ($Z$) that contains the stable nuclides. It is the one new idea in this section. Its shape follows from two forces you already know. The strong nuclear force attracts protons and neutrons alike but acts only over very short distances. Electrical repulsion between protons acts across the whole nucleus.</p>
+<p>For light elements, stable nuclei have $N/Z \approx 1$, as in $^{16}_{8}\text{O}$. As $Z$ increases, extra neutrons are needed to add strong-force attraction without adding repulsion, so the band curves upward, reaching $N/Z \approx 1.5$ near lead. No stable nuclides exist beyond $Z = 82$.</p>
+<p>A nuclide outside the band is radioactive and tends to decay toward it. The band tells you which of the familiar decay types to expect:</p>
+<p>| Position | Problem | Typical decay | Effect | |---|---|---|---| | Above the band | Too many neutrons | $\beta^-$ emission | $n \rightarrow p$ | | Below the band | Too many protons | Positron ($\beta^+$) emission or electron capture | $p \rightarrow n$ | | Beyond the heavy end | Nucleus too large | Often $\alpha$ decay | Loses 2 $p$ and 2 $n$ |</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Predict how $^{14}_{6}\text{C}$ decays.</strong></p>
+<li>Count neutrons: $N = 14 - 6 = 8$.</li>
+<li>Find the ratio: $N/Z = 8/6 \approx 1.33$.</li>
+<li>Compare with stable carbon, $^{12}\text{C}$ and $^{13}\text{C}$, which have 6 and 7 neutrons. Carbon-14 is neutron-rich and lies above the band.</li>
+<li>Predict $\beta^-$ decay, and balance the equation as usual:</li>
+$$^{14}_{6}\text{C} \rightarrow {}^{14}_{7}\text{N} + {}^{0}_{-1}e + \bar{\nu}_e$$
+<p>The product has $N/Z = 7/7 = 1$ and is stable.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>A hospital lab has two radioisotopes, sodium-22 and cobalt-60. Which one could serve as a positron source?</p>
+<p>Compare each with its element's stable isotope. Stable sodium is $^{23}\text{Na}$, so $^{22}_{11}\text{Na}$ is short one neutron and lies below the band. Stable cobalt is $^{59}\text{Co}$, so $^{60}_{27}\text{Co}$ has one extra neutron and lies above it.</p>
+<p>Sodium-22 is therefore the positron candidate:</p>
+$$^{22}_{11}\text{Na} \rightarrow {}^{22}_{10}\text{Ne} + {}^{0}_{+1}e + \nu_e$$
+<p>Cobalt-60 instead undergoes $\beta^-$ decay to $^{60}_{28}\text{Ni}$.</p>
+<p><strong>Strategy tip:</strong> Do not judge by $N/Z = 1$ alone. A ratio of 1.2 may be too high for a light nucleus but too low for a very heavy one. Always compare with the band <em>at that value of $Z$</em>. The band predicts the likely direction of decay, but not how fast it happens; half-lives must be measured or looked up.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbital Overlap | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orbital-overlap">Orbital Overlap</h2>
+<p><strong>定义</strong></p>
+<p><strong>轨道重叠</strong>（orbital overlap）是指两个原子相互靠近时，各自的原子轨道占据了同一部分空间。价键理论认为，它是形成共价键的前提：两个自旋相反的电子在重叠区被两个原子核共同吸引，使体系能量降低。通常一个键由两个半充满轨道各提供一个电子；配位键则由一个满轨道与一个空轨道重叠形成。</p>
+<p>能否成键、键有多强，取决于三点：</p>
+<li><strong>相位</strong>：波函数同号部分叠加（正重叠）可成键；异号叠加为反键；正负恰好抵消（零重叠）则不能成键。</li>
+<li><strong>方向</strong>：沿核间轴"头对头"重叠形成 <strong>σ 键</strong>；两个平行 p 轨道"肩并肩"重叠形成 <strong>π 键</strong>。</li>
+<li><strong>程度</strong>：其他条件相近时，有效重叠越大，键越强。但原子并非越近越好，距离过小时核间排斥急剧增大，因此存在一个能量最低的<strong>键长</strong>。</li>
+<p><strong>例题</strong></p>
+<p><strong>问</strong>：指出 $\mathrm{H_2}$、$\mathrm{HF}$、$\mathrm{F_2}$ 中成键的重叠类型。</p>
+<p><strong>解</strong>：先写出含未成对电子的价层轨道。H 为 $1s^1$；F 为 $2s^22p^5$，有一个半充满的 $2p$ 轨道。取键轴为 $z$ 轴：</p>
+<p>| 分子 | 重叠方式 | 键型 | 键长 / pm | |---|---|---|---| | $\mathrm{H_2}$ | $1s$–$1s$ | σ | 74 | | $\mathrm{HF}$ | $1s$–$2p_z$ | σ | 92 | | $\mathrm{F_2}$ | $2p_z$–$2p_z$ | σ | 141 |</p>
+<p>三者都是单键、σ 键，但所用轨道不同，键长和键能也不同。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问</strong>：$\mathrm{N_2}$ 分子中有几个 σ 键和 π 键？为什么 π 键通常较易断裂？</p>
+<p><strong>思路</strong>：</p>
+<li>N 的价层为 $2s^22p^3$，三个 $2p$ 轨道各有一个电子。</li>
+<li>沿键轴的 $2p_z$ 与 $2p_z$ 头对头重叠，得 1 个 σ 键。</li>
+<li>$2p_x$–$2p_x$、$2p_y$–$2p_y$ 分别肩并肩重叠，得 2 个 π 键。</li>
+<li>结论：$\mathrm{N \equiv N}$ 含 <strong>1 个 σ 键、2 个 π 键</strong>。π 键的电子云分布在键轴上下（或前后），侧面重叠程度通常小于正面重叠，因此较弱。</li>
+<p><strong>自测</strong>：若 $z$ 为键轴，一个原子的 $s$ 轨道与另一原子的 $p_x$ 轨道能否成键？答案是不能：$p_x$ 的正、负两瓣与 $s$ 轨道的重叠大小相等、符号相反，净重叠为零。判断成键时，应先看对称性和相位，再比较重叠大小。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

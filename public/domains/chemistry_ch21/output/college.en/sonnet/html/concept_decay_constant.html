@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,15 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="decay-constant">Decay Constant</h2>
-<p>Radioactive decay is inherently a probabilistic process at the level of individual atoms, but at the scale of a real sample — trillions of atoms — it produces remarkably predictable behavior. The decay constant, denoted $\lambda$, is the parameter that captures this: it is the probability that any single atom of a radioactive isotope will decay per unit time. Because $\lambda$ is a fixed property of the isotope (not of the sample size, temperature, or chemical environment), it governs the exponential decay law:</p>
+<p><strong>Definition.</strong> The decay constant, $\lambda$, is the probability per unit time that a given unstable nucleus will decay, valid over a time interval short compared with the half-life. It is the proportionality constant in the first-order rate law:</p>
+$$A = -\frac{dN}{dt} = \lambda N$$
+<p>Here $N$ is the number of undecayed nuclei and $A$ is the <strong>activity</strong> (decays per unit time; 1 becquerel, Bq, is 1 decay per second). The units of $\lambda$ are inverse time, such as $\text{s}^{-1}$ or $\text{yr}^{-1}$. A large $\lambda$ means rapid decay.</p>
+<p>Integrating the rate law gives the number of nuclei remaining at time $t$:</p>
 $$N(t) = N_0 e^{-\lambda t}$$
-<p>where $N_0$ is the initial number of undecayed atoms and $N(t)$ is the number remaining after time $t$. This equation is not an empirical curve-fit; it follows directly from the assumption that each atom decays independently with constant probability per unit time, which leads to the differential equation $\frac{dN}{dt} = -\lambda N$ — the defining relationship for the decay constant.</p>
-<p><strong>Worked example.</strong> Suppose a sample of a radioactive isotope has $\lambda = 0.0231 \text{ yr}^{-1}$. If we start with $N_0 = 1000$ atoms, after 30 years:</p>
-$$N(30) = 1000\, e^{-0.0231 \times 30} = 1000\, e^{-0.693} \approx 500$$
-<p>Notice that $0.693 \approx \ln 2$, and $\lambda \times 30 = \ln 2$ — this tells us the half-life $t_{1/2}$ of this isotope is exactly 30 years, since $t_{1/2} = \frac{\ln 2}{\lambda}$.</p>
-<p><strong>Problem-solving application.</strong> The decay constant lets you move fluidly between three related quantities: half-life, mean lifetime ($\tau = 1/\lambda$), and activity ($A = \lambda N$, the number of decays per second, measured in becquerels). This is essential in fields like radiocarbon dating, nuclear medicine dosing, and reactor engineering. For instance, if a medical isotope has a half-life of 6 hours and a hospital needs an activity of at least 50 mCi twelve hours after delivery, you can compute $\lambda = \ln 2 / 6 \approx 0.1155\ \text{hr}^{-1}$, then work backward from $A(12) = A_0 e^{-\lambda \cdot 12}$ to determine the minimum activity $A_0$ that must be shipped. Mastering $\lambda$ means being able to convert between any of these descriptions of decay rate on demand, rather than memorizing separate formulas for each.</p>
+<p>Setting $N = N_0/2$ links $\lambda$ to the half-life:</p>
+$$\lambda = \frac{\ln 2}{t_{1/2}}$$
+<p>For a particular nuclide, $\lambda$ does not depend on the sample's size or age, and for nearly all practical purposes it is unaffected by temperature, pressure, or chemical form.</p>
+<p><strong>Worked example.</strong> Iodine-131, used in thyroid treatment, has a half-life of 8.02 days. Find $\lambda$ and the fraction remaining after 30.0 days.</p>
+$$\lambda = \frac{0.693}{8.02\ \text{d}} = 0.0864\ \text{d}^{-1}$$
+$$\frac{N}{N_0} = e^{-(0.0864)(30.0)} = e^{-2.59} = 0.075$$
+<p>About 7.5% remains. As a check, 30 days is a little under four half-lives, and $(1/2)^4 = 6.25\%$, so the answer is reasonable.</p>
+<p><strong>Problem-solving application.</strong> A sample of a single unknown radionuclide has an activity of 4800 Bq. Six hours later it reads 1500 Bq. What is its half-life, and how many radioactive nuclei were present initially?</p>
+<p><em>Strategy:</em> Activity is proportional to $N$, so it follows the same exponential law: $A = A_0 e^{-\lambda t}$. Solve for $\lambda$ first.</p>
+$$\lambda = \frac{\ln(A_0/A)}{t} = \frac{\ln(4800/1500)}{6.00\ \text{h}} = 0.194\ \text{h}^{-1}$$
+$$t_{1/2} = \frac{\ln 2}{\lambda} = 3.58\ \text{h}$$
+<p>To find $N_0$, use $A_0 = \lambda N_0$. Because a becquerel is <em>per second</em>, convert $\lambda$:</p>
+$$\lambda = \frac{0.194\ \text{h}^{-1}}{3600\ \text{s/h}} = 5.39 \times 10^{-5}\ \text{s}^{-1}$$
+$$N_0 = \frac{A_0}{\lambda} = \frac{4800}{5.39 \times 10^{-5}} = 8.9 \times 10^{7}\ \text{nuclei}$$
+<p><strong>Watch for:</strong> mismatched time units are a common error. The units of $\lambda t$ must cancel, and $\lambda$ must be in $\text{s}^{-1}$ when activity is in becquerels. Also remember that $\lambda$ is not the fraction that decays over any long interval. For iodine-131, $\lambda = 0.0864\ \text{d}^{-1}$, but the fraction decaying in one full day is $1 - e^{-0.0864} = 8.3\%$, not 8.64%.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

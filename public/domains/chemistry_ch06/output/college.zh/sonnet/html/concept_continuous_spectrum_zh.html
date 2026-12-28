@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuous Spectrum | Chemistry Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="continuous-spectrum">Continuous Spectrum</h2>
+<p><strong>连续光谱</strong>（continuous spectrum）是指在一定波长范围内不间断分布的电磁辐射，其中没有暗缺口，也不是只有几条孤立的亮线。炽热的固体、液体和高密度气体都能产生连续光谱。原因在于这些物质中的粒子靠得很近，彼此强烈影响，原本分立的能级展宽、重叠，因而能发出各种波长的光。相比之下，稀薄气体中的原子近似彼此独立，只发出特定波长的<strong>线状光谱</strong>。</p>
+<p>理想热辐射体（黑体）的连续光谱只由温度决定。其辐射最强处的波长满足<strong>维恩位移定律</strong>：</p>
+$$\lambda_{\max}=\frac{b}{T},\qquad b=2.898\times10^{-3}\ \mathrm{m\cdot K}$$
+<p>单位表面积的总辐射功率则遵循<strong>斯特藩－玻尔兹曼定律</strong> $j=\sigma T^4$。因此温度升高时，辐射总量急剧增加，峰值向短波方向移动。</p>
+<h3 id="例题">例题</h3>
+<p>白炽灯钨丝的工作温度约为 $2900\ \mathrm{K}$。将其近似看作黑体，求峰值波长，并解释白炽灯为何效率低。</p>
+<p><strong>解：</strong></p>
+$$\lambda_{\max}=\frac{2.898\times10^{-3}}{2900}\ \mathrm{m}\approx 9.99\times10^{-7}\ \mathrm{m}\approx 1000\ \mathrm{nm}$$
+<p>可见光范围约为 $400$–$700\ \mathrm{nm}$，所以峰值位于红外区。灯丝发出的能量大部分是不可见的红外辐射，只有一小部分用于照明。由于蓝光端强度明显弱于红光端，灯光看起来偏黄。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 恒星甲的连续光谱峰值在 $500\ \mathrm{nm}$，恒星乙在 $250\ \mathrm{nm}$。哪颗更热？乙单位表面积的辐射功率是甲的多少倍？</p>
+<p><strong>思路：</strong></p>
+<li>由 $\lambda_{\max}\propto 1/T$ 可知，峰值波长越短，温度越高，故乙更热。</li>
+<li>计算温度：$T_甲\approx5800\ \mathrm{K}$，$T_乙\approx11600\ \mathrm{K}$，后者是前者的 $2$ 倍。</li>
+<li>比较功率：$j_乙/j_甲=(T_乙/T_甲)^4=2^4=16$。</li>
+<p><strong>易错提醒：</strong></p>
+<li>乙的峰值在紫外区，并不表示它只发紫外光。它仍发出连续的可见光，看上去呈蓝白色。</li>
+<li>$16$ 倍是<strong>单位面积</strong>之比。要比较两颗恒星的总光度，还须考虑半径，即 $L=4\pi R^2\sigma T^4$。</li>
+<li>实际观测到的恒星光谱常在连续背景上叠有暗吸收线，这是外层较冷气体吸收特定波长造成的。分析时可用连续背景估计温度，用暗线判断化学成分。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch6: Electronic Structure and Periodic Properties of Elements (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

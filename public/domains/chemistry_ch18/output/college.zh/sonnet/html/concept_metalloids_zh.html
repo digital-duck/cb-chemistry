@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metalloids | Chemistry Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="类金属">类金属</h2>
+<p><strong>定义。</strong> 类金属（metalloid）是性质介于金属与非金属之间的元素，通常指硼（B）、硅（Si）、锗（Ge）、砷（As）、锑（Sb）和碲（Te），它们在周期表中沿金属与非金属的阶梯状分界线分布。它们的单质多有金属光泽却较脆，原子间以共价键为主形成晶体或网状、链状结构，化学行为常偏向非金属。</p>
+<p>电学性质是重要的判断依据。硅、锗、硼和碲是<strong>半导体</strong>：价带与导带之间有较小的带隙，升温时更多电子跃迁到导带，导电性增强；金属则相反，升温时导电性通常减弱。需要注意，常见的灰砷和锑严格来说属于“半金属”，导电方式更接近不良金属。可见“类金属”是一种综合性分类，边界并不绝对。</p>
+<p><strong>例题。</strong> 纯硅的原子数密度约为 $5.0\times10^{22}\ \text{cm}^{-3}$，室温下自由电子浓度约为 $1.0\times10^{10}\ \text{cm}^{-3}$。若每 $10^6$ 个硅原子中有 1 个被磷原子替换，自由电子浓度变为原来的多少倍？</p>
+<p><strong>解：</strong> 磷有5个价电子，其中4个与相邻硅原子成键，多出的1个在室温下很容易成为自由电子。因此</p>
+$$n \approx \frac{5.0\times10^{22}}{10^{6}} = 5.0\times10^{16}\ \text{cm}^{-3}$$
+$$\frac{n}{n_i} = \frac{5.0\times10^{16}}{1.0\times10^{10}} = 5.0\times10^{6}$$
+<p>仅百万分之一的杂质就使自由电子浓度提高到原来的500万倍。这种有控制地加入杂质的方法称为<strong>掺杂</strong>。</p>
+<p><strong>解题应用。</strong> 判断掺杂类型时，比较杂质与主体元素的价电子数：</p>
+<li>杂质多一个价电子（如 P、As）：提供电子，形成 <strong>n 型</strong>半导体。</li>
+<li>杂质少一个价电子（如 B、Ga）：产生“空穴”，形成 <strong>p 型</strong>半导体。</li>
+<p><strong>练习：</strong> 在锗中掺入镓，得到哪种半导体？锗有4个价电子，镓只有3个，每个镓原子周围缺少一个成键电子，形成空穴，所以是 p 型。</p>
+<p><strong>进一步思考：</strong> 某灰色固体有光泽、敲击易碎，电导率随温度升高而增大。它更可能是金属还是类金属？脆性和电导率的温度变化趋势都指向类金属（如硅或锗）。不过石墨等非金属也有类似光泽，所以实际鉴定时还应结合元素组成分析，不能只凭单一性质下结论。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch18: Representative Metals, Metalloids, and Nonmetals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

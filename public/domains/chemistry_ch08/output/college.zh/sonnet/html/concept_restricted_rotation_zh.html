@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restricted Rotation | Chemistry Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="restricted-rotation">Restricted Rotation</h2>
+<p><strong>受限旋转</strong>（restricted rotation）指双键或三键两端的原子不能像单键那样绕核间轴自由转动。以 C=C 双键为例，它由一个 σ 键和一个 π 键组成。σ 键的电子云沿核间轴对称，转动几乎不影响其重叠；π 键则由两个相互平行的 p 轨道"肩并肩"重叠而成。若一端相对另一端扭转角度 $\theta$，重叠程度大致按 $\cos\theta$ 减小，到 $90^\circ$ 时降为零，相当于 π 键断裂。</p>
+<p>这需要约 $260\ \text{kJ/mol}$ 的能量，而乙烷中 C–C 单键的旋转能垒仅约 $12\ \text{kJ/mol}$。因此室温下单键快速旋转，双键则基本被"锁定"。</p>
+<p>三键含两个相互垂直的 π 键，教材常将它与双键一并归为不能自由旋转。但严格地说，两个 π 键合起来的电子云呈圆柱形对称，而且三键碳呈直线形，绕轴转动不会产生新的空间排列。</p>
+<h3 id="例题-2-丁烯有几种结构">例题：2-丁烯有几种结构？</h3>
+<p>2-丁烯的结构简式为 $\mathrm{CH_3CH{=}CHCH_3}$。由于双键不能旋转，两个甲基的相对位置是固定的：</p>
+<li><strong>顺-2-丁烯</strong>：两个甲基在双键同侧，沸点约 $4\,^\circ\text{C}$。</li>
+<li><strong>反-2-丁烯</strong>：两个甲基在双键异侧，沸点约 $1\,^\circ\text{C}$。</li>
+<p>二者原子连接顺序相同，仅空间排列不同，互为<strong>顺反异构体</strong>。它们是两种可以分离的物质。顺式分子的键偶极不能完全抵消，有微弱极性，所以沸点略高。</p>
+<h3 id="解题应用-判断有无顺反异构">解题应用：判断有无顺反异构</h3>
+<p>按两步检查：</p>
+<li>是否存在不能旋转的结构，如 C=C 双键（环状结构也可限制旋转）？</li>
+<li>双键的<strong>每一个</strong>碳是否都连着两个不同的基团？</li>
+<p>两步都满足，才有顺反异构。</p>
+<p><strong>问题：</strong> 下列哪些物质有顺反异构体？</p>
+<p>| 物质 | 分析 | 结论 | |---|---|---| | $\mathrm{CH_2{=}CHCH_2CH_3}$ | 左端碳连两个 H | 无 | | $\mathrm{(CH_3)_2C{=}CHCH_3}$ | 左端碳连两个甲基 | 无 | | $\mathrm{ClCH{=}CHCl}$ | 两端碳各连 H 和 Cl | <strong>有</strong> | | $\mathrm{ClCH_2CH_2Cl}$ | 单键可自由旋转 | 无 | | $\mathrm{CH_3C{\equiv}CCH_3}$ | 三键部分呈直线形 | 无 |</p>
+<p><strong>易错提醒：</strong> "不能旋转"不等于"一定有异构体"。如果某个双键碳上的两个基团相同，交换它们的位置得到的仍是同一个分子。</p>
+<p><strong>延伸思考：</strong> 受限旋转并非绝对不可打破。紫外光或可见光可以暂时破坏 π 键，使分子异构化。人眼感光的第一步，正是视黄醛在吸收光子后由 11-顺式转变为全反式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch8: Advanced Theories of Covalent Bonding (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

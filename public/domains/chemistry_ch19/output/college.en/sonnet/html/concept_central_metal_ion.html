@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="central-metal-ion">Central Metal Ion</h2>
-<p>In coordination chemistry, the central metal ion is the atom (usually a transition metal cation) that sits at the core of a coordination complex, accepting electron pairs from surrounding molecules or ions called ligands. This central ion acts as a Lewis acid — an electron-pair acceptor — while the ligands act as Lewis bases, donating lone pairs to form coordinate covalent bonds. The identity, charge, and electron configuration of the central metal ion determine the geometry, color, magnetic behavior, and reactivity of the entire complex. Common central metal ions include $\text{Fe}^{2+}$, $\text{Fe}^{3+}$, $\text{Cu}^{2+}$, $\text{Co}^{3+}$, and $\text{Ni}^{2+}$, chosen because transition metals have partially filled d-orbitals that provide empty or accessible orbitals to accept ligand electron pairs.</p>
-<p>Consider hemoglobin, where the central metal ion is $\text{Fe}^{2+}$, held within a porphyrin ring. The iron ion coordinates with four nitrogen atoms of the porphyrin plus a fifth nitrogen from a histidine residue, leaving one open coordination site for oxygen to bind reversibly. If the iron is oxidized to $\text{Fe}^{3+}$ (as in methemoglobin), the resulting complex binds oxygen far less effectively — illustrating that the charge and oxidation state of the central metal ion directly govern the complex's chemical function.</p>
-<p>To identify the central metal ion in a coordination compound and predict its properties, follow this problem-solving sequence:</p>
-<li><strong>Locate the metal atom</strong> — usually written first in the complex's chemical formula, e.g., in $[\text{Cu}(\text{NH}_3)_4]^{2+}$, copper is central.</li>
-<li><strong>Determine its oxidation state</strong> by balancing the overall charge: since $\text{NH}_3$ is neutral and the complex ion carries a $2+$ charge, copper must be $\text{Cu}^{2+}$.</li>
-<li><strong>Count the coordination number</strong> — the number of donor atoms bonded to the metal (here, 4 nitrogen atoms from ammonia), which constrains the geometry (square planar for $\text{Cu}^{2+}$ with four ligands).</li>
-<li><strong>Relate electron configuration to behavior</strong> — $\text{Cu}^{2+}$ has a $3d^9$ configuration, explaining both its characteristic blue color (from d-d electronic transitions) and its magnetic properties (paramagnetic, due to an unpaired electron).</li>
-<p>Applying this sequence to any formula — identify the metal, calculate its charge, count ligands, and connect electron configuration to observed behavior — turns memorized vocabulary into a reliable tool for predicting how a given coordination compound will look, bond, and react.</p>
+<p>The <strong>central metal ion</strong> (or atom) is the species at the core of a coordination complex. It acts as a <strong>Lewis acid</strong>, accepting electron pairs donated by surrounding <strong>ligands</strong>, which act as Lewis bases. Each resulting bond is called a <strong>coordinate (dative) bond</strong>. Transition metals such as Fe, Co, Cu, Cr, and Pt commonly fill this role because their ions have relatively high charge density and orbitals available to accept electrons.</p>
+<p>Two numbers describe the central metal in a particular complex:</p>
+<li><strong>Oxidation state:</strong> the charge the metal would have if each ligand left with its donated electron pair.</li>
+<li><strong>Coordination number:</strong> the number of donor <em>atoms</em> bonded directly to the metal.</li>
+<p>In a formula, square brackets enclose the metal and its directly bonded ligands (the <strong>coordination sphere</strong>). Ions written outside the brackets are <strong>counter-ions</strong>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Identify the central metal in $[\mathrm{Co(NH_3)_4Cl_2}]\mathrm{Cl}$ and find its oxidation state, coordination number, and d-electron count.</p>
+<li><strong>Metal:</strong> cobalt.</li>
+<li><strong>Complex charge:</strong> one $\mathrm{Cl^-}$ counter-ion means the bracketed complex has a charge of $+1$.</li>
+<li><strong>Oxidation state:</strong> $\mathrm{NH_3}$ is neutral and each bound chloride is $-1$, so $x + 4(0) + 2(-1) = +1$, giving $x = +3$.</li>
+<li><strong>Coordination number:</strong> $4 + 2 = 6$, which typically corresponds to an octahedral shape.</li>
+<li><strong>d electrons:</strong> Co is $[\mathrm{Ar}]\,3d^7 4s^2$. Removing the two $4s$ electrons and then one $3d$ electron gives $\mathrm{Co^{3+}}$, a $3d^6$ ion.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A compound has the composition $\mathrm{CrCl_3 \cdot 6H_2O}$. When 0.0100 mol is dissolved and immediately treated with excess $\mathrm{AgNO_3}$, 0.0200 mol of $\mathrm{AgCl}$ precipitates. What surrounds the chromium?</p>
+<p><strong>Strategy:</strong> $\mathrm{Ag^+}$ rapidly precipitates free chloride ions, but chloride bonded to $\mathrm{Cr^{3+}}$ is released only slowly.</p>
+<p>The mole ratio $0.0200/0.0100 = 2$ shows that two chlorides are counter-ions, so the third is bonded to chromium. Chromium(III) normally has a coordination number of 6, so five water molecules complete the coordination sphere. The sixth water is held in the crystal outside it:</p>
+$$[\mathrm{Cr(H_2O)_5Cl}]\mathrm{Cl_2 \cdot H_2O}$$
+<p>The central ion is $\mathrm{Cr^{3+}}$ $(3d^3)$, and the complex ion has a charge of $+2$.</p>
+<p><strong>Watch for this pitfall:</strong> coordination number is not always the number of ligands. In $[\mathrm{Co(en)_3}]^{3+}$, each ethylenediamine (en) donates through two nitrogen atoms, so three ligands give a coordination number of 6.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

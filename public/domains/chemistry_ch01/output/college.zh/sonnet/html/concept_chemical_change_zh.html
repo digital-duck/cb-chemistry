@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemical Change | Chemistry Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="chemical-change">Chemical Change</h2>
+<p><strong>化学变化</strong>（又称化学反应）是指<strong>一定会生成一种或多种与变化前不同的物质</strong>的变化。原有物质称为反应物，新物质称为生成物。在原子层面，原子之间的化学键发生断裂或形成，原子重新组合，但原子的种类和数目保持不变，因此总质量守恒。</p>
+<p>与之相对，<strong>物理变化</strong>只改变物质的状态、形状或分散程度，不改变物质的化学组成，例如冰融化成水。</p>
+<p>颜色改变、产生气体、生成沉淀、放热或发光，都是化学变化的常见<strong>线索</strong>，但不是充分证据。水沸腾时有气泡，却没有生成新物质。判断的根本标准始终是：<strong>有没有新物质生成？</strong></p>
+<h3 id="例题-镁条燃烧">例题：镁条燃烧</h3>
+<p>银白色的镁条在空气中燃烧，发出耀眼白光，留下白色粉末。若 $4.86\ \mathrm{g}$ 镁完全与氧气反应，且不考虑其他副反应，可得到多少氧化镁？</p>
+<p><strong>第一步：判断变化类型。</strong> 白色粉末是氧化镁，其组成和性质都不同于镁和氧气，所以这是化学变化：</p>
+$$2\mathrm{Mg} + \mathrm{O_2} \rightarrow 2\mathrm{MgO}$$
+<p><strong>第二步：换算物质的量。</strong></p>
+$$n(\mathrm{Mg}) = \frac{4.86\ \mathrm{g}}{24.3\ \mathrm{g/mol}} = 0.200\ \mathrm{mol}$$
+<p><strong>第三步：利用化学计量比。</strong> $\mathrm{Mg}$ 与 $\mathrm{MgO}$ 的比为 $1:1$，故</p>
+$$m(\mathrm{MgO}) = 0.200\ \mathrm{mol} \times 40.3\ \mathrm{g/mol} = 8.06\ \mathrm{g}$$
+<p>产物比原来的镁条重 $3.20\ \mathrm{g}$，这正是参与反应的氧气质量，符合质量守恒定律。</p>
+<h3 id="解题应用-辨别变化类型">解题应用：辨别变化类型</h3>
+<p>遇到陌生情境时，可依次追问：变化前有哪些物质？变化后有哪些物质？两者的化学组成是否相同？</p>
+<p>| 情境 | 分析 | 结论 | |---|---|---| | 食盐溶于水 | 钠离子和氯离子分散到水中，蒸发后可重新得到食盐 | 物理变化 | | 铁钉生锈 | 铁与氧气、水作用，生成水合氧化铁 | 化学变化 | | 小苏打中加入醋 | 生成二氧化碳、水和醋酸钠 | 化学变化 | | 干冰升华 | 固态 $\mathrm{CO_2}$ 变为气态 $\mathrm{CO_2}$ | 物理变化 |</p>
+<p>注意，“能否复原”不能单独作为判断依据：撕碎的纸难以复原，却仍是纸；有些化学反应则可以逆向进行。</p>
+<p><strong>自测：</strong> 电解水得到氢气和氧气，水蒸发得到水蒸气。哪个是化学变化？答案是电解水，因为它生成了新物质 $\mathrm{H_2}$ 和 $\mathrm{O_2}$；蒸发前后的分子都是 $\mathrm{H_2O}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch1: Essential Ideas (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,27 +43,24 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="magic-numbers">Magic Numbers</h2>
-<p>A magic number is a literal numeric value that appears directly in source code without explanation, instead of being represented by a named constant. The term "magic" refers to the fact that the number's meaning is hidden — a reader encountering it has no way to know why that particular value was chosen or what it represents, unless they can infer it from context or comments. Magic numbers are considered a code smell because they make programs harder to read, harder to modify, and more prone to error.</p>
-<p>Consider a function that calculates the area of a circle:</p>
-<pre><code>def circle_area(radius):
-    return 3.14159 * radius ** 2</code></pre>
-<p>The value <code>3.14159</code> is a magic number. A reader unfamiliar with geometry might not immediately recognize it as an approximation of $\pi$, and if this literal appears in ten different places throughout a codebase, updating the precision later requires finding and changing every occurrence — a tedious and error-prone process. The fix is to replace the literal with a named constant:</p>
-<pre><code>PI = 3.14159
-
-def circle_area(radius):
-    return PI * radius ** 2</code></pre>
-<p>Now the code is self-documenting: <code>PI</code> immediately conveys meaning, and if greater precision is needed, it can be updated in a single location.</p>
-<p>Magic numbers become especially problematic in decision logic, where their meaning is often unclear from context. Suppose a program checks whether a student passes a course:</p>
-<pre><code>def passed(score):
-    return score &gt;= 60</code></pre>
-<p>Here, <code>60</code> is a magic number representing the passing threshold. If the school's grading policy changes, or if the function is copied into another context with a different threshold, the value <code>60</code> gives no indication of its purpose or how safely it can be changed. Rewriting this with a named constant clarifies intent and centralizes control:</p>
-<pre><code>PASSING_THRESHOLD = 60
-
-def passed(score):
-    return score &gt;= PASSING_THRESHOLD</code></pre>
-<p>When solving programming problems, a useful practice is to scan your code for any bare numeric literal (other than simple values like <code>0</code> or <code>1</code> used for indexing or initialization) and ask: "Does this number have a meaning that a future reader — including my future self — would need to guess?" If so, extract it into a well-named constant. This habit costs little effort but pays off significantly in maintainability, especially as programs grow and are revised over time by multiple people.</p>
+<p><strong>Magic numbers</strong> are the proton or neutron counts (2, 8, 20, 28, 50, 82, and, for neutrons, 126) at which a nucleus is unusually stable. Protons and neutrons separately fill energy levels in the nucleus, much as electrons do in atoms. A magic number marks a filled shell followed by a large energy gap to the next level.</p>
+<p>A nucleus can have a magic number of protons, of neutrons, or both. Examples with both include $^{4}_{2}\text{He}$, $^{16}_{8}\text{O}$, $^{40}_{20}\text{Ca}$, and $^{208}_{82}\text{Pb}$. Magic does not guarantee stability: $^{56}_{28}\text{Ni}$ has 28 protons and 28 neutrons but is radioactive.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Removing one neutron takes 7.37 MeV from $^{208}\text{Pb}$ but only 3.94 MeV from $^{209}\text{Pb}$. Why are these energies so different?</p>
+<li>Find the neutron number, $N = A - Z$. Lead has $Z = 82$, so $^{208}\text{Pb}$ has $N = 126$ and $^{209}\text{Pb}$ has $N = 127$.</li>
+<li>In $^{208}\text{Pb}$, you must pull a neutron out of a filled shell.</li>
+<li>In $^{209}\text{Pb}$, the 127th neutron sits alone in the next, higher-energy shell.</li>
+<p>The extra neutron takes only about half as much energy to remove, which is the signature of a filled shell at $N = 126$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Both $^{210}\text{Po}$ and $^{212}\text{Po}$ undergo alpha decay. One has a half-life of 138 days, the other about $0.3\ \mu\text{s}$. Which is which?</p>
+<p><strong>Strategy:</strong> Identify each daughter nucleus. Alpha decay removes 2 protons and 2 neutrons, and decay is generally faster when it releases more energy.</p>
+$$^{210}_{84}\text{Po} \rightarrow {}^{206}_{82}\text{Pb} + {}^{4}_{2}\text{He}$$
+$$^{212}_{84}\text{Po} \rightarrow {}^{208}_{82}\text{Pb} + {}^{4}_{2}\text{He}$$
+<p><strong>Analysis:</strong> $^{210}\text{Po}$ starts with a magic $N = 126$ and must break that filled shell, leaving $N = 124$. In contrast, $^{212}\text{Po}$ starts with $N = 128$ and lands on $^{208}\text{Pb}$, where both counts are magic. Its decay releases far more energy (about 8.95 MeV versus 5.41 MeV).</p>
+<p><strong>Answer:</strong> $^{212}\text{Po}$ has the $0.3\ \mu\text{s}$ half-life, and $^{210}\text{Po}$ has the 138-day half-life.</p>
+<p><strong>Takeaway:</strong> When predicting nuclear behavior, count protons and neutrons in both parent <em>and</em> product. Decays that produce filled shells tend to be favored, while nuclei that already have them resist change.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch21: Nuclear Chemistry (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

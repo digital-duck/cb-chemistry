@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activated Complex | Chemistry Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="activated-complex">Activated Complex</h2>
+<p><strong>活化络合物</strong>（activated complex），常称为<strong>过渡态</strong>，是反应物分子以足够的能量和合适的取向碰撞时，形成的极不稳定、寿命极短的原子排列。此时旧键部分断裂，新键部分形成，体系处于反应路径的能量最高点。它可以继续生成产物，也可能退回反应物，通常无法分离出来。</p>
+<p>从反应物到活化络合物所需的能量称为<strong>活化能</strong> $E_a$。对同一基元反应：</p>
+$$\Delta H = E_{a,\text{正}} - E_{a,\text{逆}}$$
+<p>注意区分<strong>中间体</strong>与活化络合物：中间体位于能量曲线的"谷底"，活化络合物位于"峰顶"。</p>
+<h3 id="例题">例题</h3>
+<p>在高温下，反应 $\mathrm{NO_2 + CO \rightarrow NO + CO_2}$ 可视为一步基元反应。已知 $E_{a,\text{正}} = 134\ \mathrm{kJ/mol}$，$\Delta H = -226\ \mathrm{kJ/mol}$。写出活化络合物的结构示意，并求逆反应活化能。</p>
+<p><strong>解：</strong> 一个氧原子正从氮原子向碳原子转移，可表示为（虚线表示部分成键，‡ 表示过渡态）：</p>
+$$[\mathrm{ON\cdots O\cdots CO}]^{\ddagger}$$
+$$E_{a,\text{逆}} = E_{a,\text{正}} - \Delta H = 134 - (-226) = 360\ \mathrm{kJ/mol}$$
+<p>逆反应需要翻越高得多的能垒，因此在相同温度和指前因子相近时，它比正反应难进行。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>某两步反应各状态的相对能量（$\mathrm{kJ/mol}$）依次为：反应物 0，第一过渡态 80，中间体 30，第二过渡态 60，产物 −40。</p>
+<li><strong>有几个活化络合物？</strong> 两个，对应两个峰（80 和 60）。能量为 30 的物种是中间体。</li>
+<li><strong>各步活化能是多少？</strong> 第一步为 $80-0=80$；第二步为 $60-30=30$。</li>
+<li><strong>哪一步是决速步？</strong> 第一步，它的能垒最大，过渡态能量也最高。</li>
+<li><strong>总反应的逆向能垒是多少？</strong> $80-(-40)=120$。</li>
+<li><strong>若催化剂开辟了最高点仅为 50 的新路径，速率如何变化？</strong> 假设指前因子不变，且新路径的表观活化能为 50，则在 $298\ \mathrm{K}$ 时：</li>
+$$\frac{k_{\text{催}}}{k}=e^{(80000-50000)/(8.314\times298)}\approx 1.8\times10^{5}$$
+<p>催化剂大幅加快了反应，但 $\Delta H$ 仍为 $-40\ \mathrm{kJ/mol}$，平衡常数也不改变。</p>
+<p><strong>解题要诀：</strong> 先在能量图上区分峰与谷，再用"峰的能量减去该步起点能量"计算活化能。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch12: Kinetics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

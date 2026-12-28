@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actual Yield | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="actual-yield">Actual Yield</h2>
+<p><strong>实际产量</strong>（actual yield）是指反应结束后，经分离、纯化并实际称量得到的产物的量，常用单位为克或摩尔。它与<strong>理论产量</strong>不同：理论产量是假定限量反应物按化学方程式完全转化时，由计算得出的最大值；实际产量只能通过实验测得。</p>
+<p>实际产量通常低于理论产量，常见原因有：</p>
+<li><strong>反应不完全</strong>：例如可逆反应达到平衡时，仍有反应物剩余。</li>
+<li><strong>副反应</strong>：部分反应物生成了其他物质。</li>
+<li><strong>操作损失</strong>：过滤、转移或重结晶时，部分产物未能收集到。</li>
+<p>两者之比称为<strong>产率</strong>：</p>
+$$\text{产率}=\frac{\text{实际产量}}{\text{理论产量}}\times 100\%$$
+<h3 id="例题">例题</h3>
+<p>加热 $10.0\ \text{g}$ 碳酸钙，反应为 $\mathrm{CaCO_3 \rightarrow CaO + CO_2}$。实验后称得 $\mathrm{CaO}$ 为 $4.85\ \text{g}$，求产率。</p>
+<p><strong>第一步：计算理论产量。</strong> $\mathrm{CaCO_3}$ 与 $\mathrm{CaO}$ 的摩尔质量分别为 $100.09$ 和 $56.08\ \text{g/mol}$，化学计量比为 $1:1$：</p>
+$$10.0\ \text{g}\times\frac{1\ \text{mol}}{100.09\ \text{g}}\times 56.08\ \text{g/mol}=5.60\ \text{g}$$
+<p><strong>第二步：计算产率。</strong> 题中的 $4.85\ \text{g}$ 就是实际产量：</p>
+$$\frac{4.85}{5.60}\times 100\%=86.6\%$$
+<h3 id="解题应用-反推投料量">解题应用：反推投料量</h3>
+<p>实验室需要制得 $5.00\ \text{g}$ 乙酸乙酯，已知该方法的产率为 $65.0\%$，乙醇过量。至少需要多少乙酸？</p>
+$$\mathrm{CH_3COOH + C_2H_5OH \rightleftharpoons CH_3COOC_2H_5 + H_2O}$$
+<p><strong>思路：</strong> 目标 $5.00\ \text{g}$ 是实际产量，不能直接用于计量换算，应先求出所需的理论产量：</p>
+$$\text{理论产量}=\frac{5.00\ \text{g}}{0.650}=7.69\ \text{g}$$
+<p>再按 $1:1$ 的计量比换算（摩尔质量：乙酸乙酯 $88.11$，乙酸 $60.05\ \text{g/mol}$）：</p>
+$$m_{\text{乙酸}}=\frac{7.69}{88.11}\times 60.05=5.24\ \text{g}$$
+<h3 id="检查与提醒">检查与提醒</h3>
+<li>如果称得的“实际产量”高于理论产量，并不说明反应创造了额外的物质，通常是产物潮湿、含有杂质或测量有误。应充分干燥至恒重后再称量。</li>
+<li>多步合成中，总产率等于各步产率的乘积。例如两步产率分别为 $80\%$ 和 $70\%$，总产率为 $0.80\times 0.70=56\%$，而不是两者的平均值。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

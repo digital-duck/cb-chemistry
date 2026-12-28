@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mean Free Path | Chemistry Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mean-free-path">Mean Free Path</h2>
+<p><strong>平均自由程</strong>（mean free path，记作 $\lambda$）是气体分子在相邻两次碰撞之间飞行的平均距离。分子越密、个头越大，就越容易撞上别的分子，$\lambda$ 也越短。将分子视为直径为 $d$ 的硬球，对理想气体有：</p>
+$$\lambda=\frac{1}{\sqrt{2}\,\pi d^2 n}=\frac{k_BT}{\sqrt{2}\,\pi d^2 p}$$
+<p>其中 $n$ 为单位体积内的分子数，$k_B=1.381\times10^{-23}\ \mathrm{J/K}$，$T$ 为热力学温度，$p$ 为压强。因子 $\sqrt{2}$ 来自一个事实：其他分子也在运动，需要考虑分子间的相对速度。</p>
+<p>由公式可知，温度一定时 $\lambda\propto 1/p$：压强减半，平均自由程加倍。</p>
+<h3 id="例题">例题</h3>
+<p><strong>求 298 K、1 atm 下氮气的平均自由程</strong>（取 $d=0.37\ \mathrm{nm}$）。</p>
+<li>统一为 SI 单位：$d=3.7\times10^{-10}\ \mathrm{m}$，$p=1.013\times10^5\ \mathrm{Pa}$。</li>
+<li>代入公式：</li>
+$$\lambda=\frac{(1.381\times10^{-23})(298)}{\sqrt{2}\,\pi(3.7\times10^{-10})^2(1.013\times10^5)}\approx 6.7\times10^{-8}\ \mathrm{m}$$
+<p>即约 67 nm，大约是分子直径的 180 倍。可见常压气体内部仍然相当“空旷”，但分子飞不了多远就会相撞。若平均速率约为 475 m/s，则每个分子每秒碰撞约 $475/(6.7\times10^{-8})\approx7\times10^9$ 次。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 某真空镀膜装置中，蒸发源到基片的距离为 0.50 m。为使气体分子在这段距离上很少发生碰撞，要求 $\lambda\ge0.50\ \mathrm{m}$。在 298 K 下，腔内压强最高可以是多少？（残余气体为氮气，并用氮分子的数据作近似估算。）</p>
+<p><strong>思路：</strong> $\lambda$ 与 $p$ 成反比，可直接用例题结果按比例换算，不必重新代入所有常数：</p>
+$$p_{\max}=p_1\frac{\lambda_1}{\lambda}=(1.013\times10^5\ \mathrm{Pa})\times\frac{6.7\times10^{-8}}{0.50}\approx1.4\times10^{-2}\ \mathrm{Pa}$$
+<p><strong>结论：</strong> 压强须低于约 $1.4\times10^{-2}\ \mathrm{Pa}$，约为大气压的千万分之一。注意 $\lambda$ 是平均值，即使 $\lambda=0.50\ \mathrm{m}$，仍有约 63% 的分子会在途中发生碰撞。实际操作中应把压强再降低一到两个数量级。</p>
+<p><strong>易错点：</strong> 在<strong>刚性密闭容器</strong>中加热气体，$p$ 与 $T$ 成正比增大，但 $n$ 不变，所以在硬球模型下 $\lambda$ 不变。只有在<strong>恒压</strong>条件下，升温才会使 $\lambda$ 增大。判断时应先问：哪些量保持不变？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch9: Gases (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

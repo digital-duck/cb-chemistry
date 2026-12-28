@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faradays Constant | Chemistry Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="法拉第常数">法拉第常数</h2>
+<p><strong>定义</strong></p>
+<p>法拉第常数 $F$ 是 1 摩尔电子所带电荷量的大小：</p>
+$$F = N_A e \approx 96485\ \mathrm{C\cdot mol^{-1}}$$
+<p>其中 $N_A$ 是阿伏伽德罗常数，$e$ 是元电荷。它是连接电学测量与化学计量的桥梁：电流和时间可以用仪器测出，由此能算出转移了多少摩尔电子。若电流恒定，则</p>
+$$Q = It,\qquad n(e^-) = \frac{Q}{F}$$
+<p>解电解问题通常沿着这条路线：<strong>电流与时间 → 电荷量 → 电子的物质的量 → 产物的物质的量 → 质量</strong>。其中第三步要依据配平的半反应。</p>
+<p><strong>例题</strong></p>
+<p>用 $2.00\ \mathrm{A}$ 的电流电解硫酸铜溶液 $30.0$ 分钟，阴极最多析出多少克铜？</p>
+<li>电荷量（时间须换算为秒）：$Q = 2.00 \times 1800 = 3600\ \mathrm{C}$</li>
+<li>电子的物质的量：$n(e^-) = 3600/96485 = 0.0373\ \mathrm{mol}$</li>
+<li>半反应为 $\mathrm{Cu^{2+}} + 2e^- \rightarrow \mathrm{Cu}$，故 $n(\mathrm{Cu}) = 0.0373/2 = 0.0187\ \mathrm{mol}$</li>
+<li>质量：$m = 0.0187 \times 63.55 \approx 1.19\ \mathrm{g}$</li>
+<p><strong>解题应用：反推电镀时间</strong></p>
+<p>要在一把勺子上镀 $5.40\ \mathrm{g}$ 银，电流为 $1.50\ \mathrm{A}$，需要通电多久？</p>
+<p>思路是把上述路线倒过来走。半反应为 $\mathrm{Ag^+} + e^- \rightarrow \mathrm{Ag}$：</p>
+$$n(e^-) = n(\mathrm{Ag}) = \frac{5.40}{107.87} = 0.0501\ \mathrm{mol}$$
+$$t = \frac{n(e^-)F}{I} = \frac{0.0501 \times 96485}{1.50} \approx 3.22\times10^{3}\ \mathrm{s} \approx 53.7\ \text{分钟}$$
+<p>这里假设电流效率为 $100\%$。实际操作中若有副反应（如析出氢气），所需时间会更长。例如效率为 $90\%$ 时，时间应为 $53.7/0.90 \approx 59.7$ 分钟。</p>
+<p><strong>易错提醒与自测</strong></p>
+<p>相同的电荷量并不意味着析出相同物质的量的金属。让同一电流依次通过串联的 $\mathrm{Ag^+}$、$\mathrm{Cu^{2+}}$、$\mathrm{Al^{3+}}$ 电解池（铝需用熔融盐体系），每通过 $6$ 摩尔电子，理论上分别得到 $6$、$3$、$2$ 摩尔金属。</p>
+<p>试一试：用 $5.00\ \mathrm{A}$ 电流电解熔融氧化铝 $1.00$ 小时，理论上能得到多少克铝？（答案：约 $1.68\ \mathrm{g}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch17: Electrochemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

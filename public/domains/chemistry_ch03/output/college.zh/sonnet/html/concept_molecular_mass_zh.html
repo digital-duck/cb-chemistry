@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molecular Mass | Chemistry Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="molecular-mass">Molecular Mass</h2>
+<p><strong>分子质量</strong>是一个分子中所有原子的平均原子质量之和，单位为原子质量单位（u）。对共价化合物来说，它就是该化合物的式量：</p>
+$$M_{\text{分子}}=\sum_i n_i A_i$$
+<p>其中 $n_i$ 是分子式中第 $i$ 种元素的原子个数，$A_i$ 是该元素在周期表上的平均原子质量。平均原子质量已按各同位素的天然丰度加权，因此算出的分子质量是大量分子的平均值。</p>
+<p>使用时要区分两个概念：</p>
+<li><strong>摩尔质量</strong>：1 mol 物质的质量，单位为 g/mol。它的数值与分子质量相同，但描述的对象是宏观量的物质。</li>
+<li><strong>式量</strong>：离子化合物（如 NaCl）不由独立的分子组成，应称“式量”，而不称“分子质量”。</li>
+<h3 id="例题">例题</h3>
+<p><strong>求葡萄糖 $\mathrm{C_6H_{12}O_6}$ 的分子质量。</strong></p>
+<p>| 元素 | 原子个数 | 平均原子质量 (u) | 小计 (u) | |---|---|---|---| | C | 6 | 12.01 | 72.06 | | H | 12 | 1.008 | 12.10 | | O | 6 | 16.00 | 96.00 |</p>
+<p>相加得分子质量为 <strong>180.16 u</strong>，因此葡萄糖的摩尔质量为 180.16 g/mol。</p>
+<p>注意：下标表示原子个数，计算时不能遗漏。遇到带括号的化学式，如尿素 $\mathrm{CO(NH_2)_2}$，括号外的下标要乘到括号内的每个原子上，所以它含 2 个 N 和 4 个 H。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1：9.00 g 葡萄糖中含有多少个碳原子？</strong></p>
+<p>思路是“质量 → 物质的量 → 分子数 → 原子数”。</p>
+$$n=\frac{9.00\ \text{g}}{180.16\ \text{g/mol}}\approx 0.04996\ \text{mol}$$
+$$N_{\text{分子}}=0.04996\times 6.022\times10^{23}\approx 3.01\times10^{22}$$
+<p>每个葡萄糖分子含 6 个碳原子，故</p>
+$$N_{\text{C}}=6N_{\text{分子}}\approx 1.81\times10^{23}$$
+<p><strong>问题 2：某化合物的实验式为 $\mathrm{CH_2O}$，实验测得摩尔质量为 60.05 g/mol，求分子式。</strong></p>
+<p>实验式只给出原子的最简整数比。先计算实验式量：</p>
+$$12.01+2(1.008)+16.00\approx 30.03$$
+<p>再求倍数：</p>
+$$k=\frac{60.05}{30.03}\approx 2$$
+<p>将实验式中的每个下标乘以 2，得分子式 $\mathrm{C_2H_4O_2}$（例如乙酸）。仅凭分子式还不能确定具体结构，因为甲酸甲酯也具有相同的分子式。</p>
+<p><strong>自测：</strong> 计算 $\mathrm{CO_2}$ 的分子质量，并求 22.0 g $\mathrm{CO_2}$ 的物质的量。（答案：44.01 u；约 0.500 mol。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch3: Composition of Substances and Solutions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

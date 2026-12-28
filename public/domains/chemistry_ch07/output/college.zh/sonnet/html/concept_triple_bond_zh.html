@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triple Bond | Chemistry Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="triple-bond">Triple Bond</h2>
+<p><strong>三键</strong>（triple bond）是两个原子通过共用<strong>三对电子</strong>（共 6 个电子）形成的共价键，记作 $\ce{A#B}$。它由 <strong>1 个 σ 键</strong>和 <strong>2 个 π 键</strong>组成：σ 键由轨道沿两核连线“头碰头”重叠形成，两个 π 键由 p 轨道“肩并肩”重叠形成，且彼此垂直。形成三键的碳原子采用 $sp$ 杂化，因此乙炔（$\ce{HC#CH}$）是直线形分子，键角为 $180^\circ$。</p>
+<p>在相同的两个原子之间，键级越高，共用电子对两核的吸引越强，键就越<strong>短</strong>、越<strong>强</strong>：</p>
+<p>| 碳碳键 | 键级 | 键长 (pm) | 平均键能 (kJ/mol) | |---|---|---|---| | $\ce{C-C}$ | 1 | 154 | 347 | | $\ce{C=C}$ | 2 | 134 | 614 | | $\ce{C#C}$ | 3 | 120 | 839 |</p>
+<p>注意，三键的键能并不是单键的三倍，因为 π 键的重叠程度通常不如 σ 键。</p>
+<h3 id="例题-画出-ce-n2-的路易斯结构">例题：画出 $\ce{N2}$ 的路易斯结构</h3>
+<li><strong>数价电子</strong>：每个氮原子有 5 个，共 10 个。</li>
+<li><strong>先连单键</strong>：用去 2 个电子，剩下 8 个。</li>
+<li><strong>分配孤对电子</strong>：无论怎样分配，两个氮原子都无法同时满足八隅体。</li>
+<li><strong>将孤对电子改为成键电子对</strong>：移动两对后得到 $\ce{:N#N:}$。</li>
+<p>检验：每个氮原子周围有 $6 + 2 = 8$ 个电子，总电子数仍为 10。$\ce{N#N}$ 键能高达约 945 kJ/mol，这是氮气在常温下很不活泼的重要原因。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1</strong>：丙炔 $\ce{CH3-C#CH}$ 中有几个 σ 键和 π 键？</p>
+<p><strong>思路</strong>：每个单键是 1 个 σ 键，每个三键是 1 个 σ 键加 2 个 π 键。分子中有 4 个 $\ce{C-H}$、1 个 $\ce{C-C}$ 和 1 个 $\ce{C#C}$，所以共有 <strong>6 个 σ 键、2 个 π 键</strong>。</p>
+<p><strong>问题 2</strong>：估算反应 $\ce{C2H2 + 2H2 -> C2H6}$ 的焓变。已知键能（kJ/mol）：$\ce{H-H}$ 为 436，$\ce{C-H}$ 为 413。</p>
+<p><strong>思路</strong>：只需计算发生变化的键（原有的两个 $\ce{C-H}$ 键保留）。</p>
+<li>断键吸收：$839 + 2(436) = 1711$ kJ/mol</li>
+<li>成键放出：$347 + 4(413) = 1999$ kJ/mol</li>
+$$\Delta H \approx 1711 - 1999 = -288\ \text{kJ/mol}$$
+<p>结果为负，说明反应放热。</p>
+<p><strong>易错提醒</strong>：“三键最强”不等于“三键最不活泼”。乙炔的 π 电子暴露在键轴外侧，容易发生加成反应；$\ce{N2}$ 却十分稳定。判断反应活性时，要考虑整个反应中断键与成键的情况以及活化能，不能只看总键能。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch7: Chemical Bonding and Molecular Geometry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

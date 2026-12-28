@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boiling Point | Chemistry Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="boiling-point">Boiling Point</h2>
+<h3 id="定义">定义</h3>
+<p><strong>沸点</strong>是液体的平衡蒸气压 $P_{\text{vap}}$ 等于外界压强 $P_{\text{ext}}$ 时的温度。外界压强为 $1\ \text{atm}$（$101.3\ \text{kPa}$）时的沸点称为<strong>正常沸点</strong>。</p>
+<p>蒸发只发生在液面，任何温度下都能进行。沸腾时，液体内部也能形成气泡。只有当泡内蒸气压足以抗衡外压时，气泡才不会被压瘪。由此可得两条推论：</p>
+<li><strong>外压越低，沸点越低</strong>：高原上水不到 $100\,^\circ\text{C}$ 就沸腾；高压锅则相反。</li>
+<li><strong>分子间作用力越强，沸点越高</strong>：蒸气压更难升高。例如水（氢键强）的沸点远高于相对分子质量相近的甲烷。</li>
+<p>蒸气压与温度的定量关系由克劳修斯–克拉佩龙方程描述：</p>
+$$\ln\frac{P_2}{P_1}=-\frac{\Delta H_{\text{vap}}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)$$
+<p>其中温度用开尔文表示，$R=8.314\ \text{J·mol}^{-1}\text{·K}^{-1}$，并假设汽化焓 $\Delta H_{\text{vap}}$ 在该温度范围内近似恒定。</p>
+<pre class="mermaid">flowchart LR
+    A["升高温度"] --> B["蒸气压增大"]
+    B --> C{"蒸气压是否等于外压"}
+    C -->|否| D["仅液面蒸发"]
+    D --> A
+    C -->|是| E["液体沸腾"]</pre>
+<p><em>图示：加热使蒸气压升高，直到等于外压时液体沸腾。</em></p>
+<h3 id="例题">例题</h3>
+<p>某高山营地的气压为 $70.0\ \text{kPa}$，求水的沸点。已知 $\Delta H_{\text{vap}}=40.7\ \text{kJ/mol}$。</p>
+<p><strong>解：</strong> 取 $P_1=101.3\ \text{kPa}$，$T_1=373.15\ \text{K}$，$P_2=70.0\ \text{kPa}$。整理方程：</p>
+$$\frac{1}{T_2}=\frac{1}{T_1}-\frac{R}{\Delta H_{\text{vap}}}\ln\frac{P_2}{P_1}$$
+<p>代入数据：</p>
+$$\frac{1}{T_2}=0.002680-\frac{8.314}{40700}\ln(0.691)=0.002755\ \text{K}^{-1}$$
+<p>所以 $T_2\approx 363\ \text{K}$，即约 $90\,^\circ\text{C}$。气压降低，沸点随之下降，结果合理。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 某热敏性有机物的正常沸点为 $200\,^\circ\text{C}$，$\Delta H_{\text{vap}}=50.0\ \text{kJ/mol}$，超过 $130\,^\circ\text{C}$ 会分解。减压蒸馏时，压强应控制在多少以下？</p>
+<p><strong>思路：</strong> 目标是让沸点不高于 $130\,^\circ\text{C}$，即求 $403\ \text{K}$ 时该物质的蒸气压。</p>
+$$\ln\frac{P_2}{1\ \text{atm}}=-\frac{50000}{8.314}\left(\frac{1}{403}-\frac{1}{473}\right)\approx-2.21$$
+$$P_2\approx 0.11\ \text{atm}\approx 11\ \text{kPa}$$
+<p><strong>结论：</strong> 体系压强应不高于约 $11\ \text{kPa}$。实际操作中还应留出余量，因为加热浴温度通常高于液体温度，可能造成局部过热。</p>
+<p><strong>解题要诀：</strong> 先判断已知量与未知量是哪一对 $(P,T)$；温度一律换算为开尔文；统一 $\Delta H_{\text{vap}}$ 与 $R$ 的能量单位；最后用“压强越低，沸点越低”检查答案方向。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch10: Liquids and Solids (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

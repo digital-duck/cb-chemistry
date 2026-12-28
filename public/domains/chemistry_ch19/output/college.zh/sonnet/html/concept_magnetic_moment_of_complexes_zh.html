@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Moment Of Complexes | Chemistry Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="配合物的磁矩">配合物的磁矩</h2>
+<p><strong>磁矩</strong>（$\mu$）是实验测得的物理量，反映配合物中未成对电子的多少。含未成对电子的配合物呈<strong>顺磁性</strong>，会被磁场吸引；电子全部成对的呈<strong>抗磁性</strong>，会被磁场微弱排斥。对第一过渡系金属，通常可用“唯自旋公式”估算：</p>
+$$\mu=\sqrt{n(n+2)}\ \mu_B$$
+<p>其中 $n$ 为未成对电子数，$\mu_B$ 为玻尔磁子。</p>
+<p>| $n$ | 0 | 1 | 2 | 3 | 4 | 5 | |---|---|---|---|---|---|---| | $\mu/\mu_B$ | 0 | 1.73 | 2.83 | 3.87 | 4.90 | 5.92 |</p>
+<p>晶体场理论给出高自旋和低自旋两种可能的电子排布，磁矩测量则用来判断实际是哪一种。</p>
+<h3 id="例题">例题</h3>
+<p>实验测得 $[\mathrm{Fe(H_2O)_6}]^{2+}$ 的 $\mu\approx5.3\,\mu_B$，而 $[\mathrm{Fe(CN)_6}]^{4-}$ 为抗磁性。请解释。</p>
+<li><strong>确定 d 电子数</strong>：两者的中心离子都是 $\mathrm{Fe^{2+}}$，为 $d^6$ 组态。</li>
+<li><strong>列出八面体场中的可能排布</strong>：高自旋 $t_{2g}^4e_g^2$，$n=4$；低自旋 $t_{2g}^6e_g^0$，$n=0$。</li>
+<li><strong>与实验比较</strong>：水合离子的实测值接近 4.90，故为高自旋；氰合离子 $\mu=0$，故为低自旋。</li>
+<p>这与光谱化学序列一致：$\mathrm{CN^-}$ 是强场配体，分裂能 $\Delta_o$ 大于电子成对能；$\mathrm{H_2O}$ 在此属于弱场配体。</p>
+<p>实测值 5.3 高于 4.90，是因为电子的<strong>轨道运动</strong>也对磁矩有贡献。因此解题时应取最接近的合理 $n$ 值，不必要求数值完全吻合。</p>
+<h3 id="解题应用-推断几何构型">解题应用：推断几何构型</h3>
+<p><strong>问题</strong>：$\mathrm{Ni^{2+}}$ 的两种四配位配合物中，$[\mathrm{NiCl_4}]^{2-}$ 的 $\mu\approx3.9\,\mu_B$，$[\mathrm{Ni(CN)_4}]^{2-}$ 的 $\mu=0$。它们各是什么构型？</p>
+<p><strong>分析</strong>：$\mathrm{Ni^{2+}}$ 为 $d^8$。四配位常见两种构型：</p>
+<li><strong>四面体</strong>：d 轨道分裂较小，有 2 个未成对电子。</li>
+<li><strong>平面正方形</strong>：最高能级 $d_{x^2-y^2}$ 空置，8 个电子在其余轨道中全部成对。</li>
+<p><strong>结论</strong>：$[\mathrm{NiCl_4}]^{2-}$ 为四面体（唯自旋值 2.83，轨道贡献使实测值明显偏高）；$[\mathrm{Ni(CN)_4}]^{2-}$ 为平面正方形。</p>
+<p><strong>注意适用范围</strong>：八面体配合物中，只有 $d^4$–$d^7$ 组态存在高、低自旋之分。$d^1$–$d^3$ 和 $d^8$–$d^{10}$ 的未成对电子数不随配体场强弱改变，无法靠磁矩判断场强。</p>
+<p><strong>自测</strong>：$[\mathrm{Mn(CN)_6}]^{3-}$ 的 $\mu\approx3.2\,\mu_B$，它是高自旋还是低自旋？（答案：$\mathrm{Mn^{3+}}$ 为 $d^4$，实测值接近 2.83，即 $n=2$，属低自旋。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch19: Transition Metals and Coordination Chemistry (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

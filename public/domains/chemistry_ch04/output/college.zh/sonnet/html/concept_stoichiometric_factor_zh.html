@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stoichiometric Factor | Chemistry Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="化学计量因子">化学计量因子</h2>
+<p><strong>定义</strong>：化学计量因子是由配平化学方程式中两种物质的化学计量数构成的比值，用作换算因子，把一种物质的物质的量换算为另一种物质的物质的量。对一般反应</p>
+$$a\,\mathrm{A} + b\,\mathrm{B} \rightarrow c\,\mathrm{C} + d\,\mathrm{D}$$
+<p>由 A 求 C 时，有</p>
+$$n_{\mathrm{C}} = n_{\mathrm{A}} \times \frac{c\ \text{mol C}}{a\ \text{mol A}}$$
+<p>使用时记住三点：方程式必须先配平；“目标物质”放在分子，“已知物质”放在分母，使单位能够约去；它联系的是物质的量，不能直接用于质量。</p>
+<p><strong>例题</strong>：丙烷完全燃烧的方程式为</p>
+$$\mathrm{C_3H_8 + 5\,O_2 \rightarrow 3\,CO_2 + 4\,H_2O}$$
+<p>燃烧 22.0 g 丙烷（摩尔质量 44.1 g/mol），可生成多少克 CO₂（44.0 g/mol）？</p>
+<p>解题路线是“质量 → 物质的量 → 化学计量因子 → 质量”：</p>
+<li>求丙烷的物质的量：$22.0\ \mathrm{g} \div 44.1\ \mathrm{g/mol} = 0.499\ \mathrm{mol}$</li>
+<li>乘以化学计量因子：$0.499\ \mathrm{mol\ C_3H_8} \times \dfrac{3\ \mathrm{mol\ CO_2}}{1\ \mathrm{mol\ C_3H_8}} = 1.50\ \mathrm{mol\ CO_2}$</li>
+<li>换算为质量：$1.50\ \mathrm{mol} \times 44.0\ \mathrm{g/mol} \approx 65.9\ \mathrm{g}$（计算中保留未舍入的中间值）</li>
+<p>生成物质量大于丙烷质量并不违反质量守恒，因为 CO₂ 中的氧来自 O₂。</p>
+<p><strong>解题应用：判断限量反应物</strong></p>
+<p>现将 22.0 g 丙烷与 64.0 g O₂（32.0 g/mol，即 2.00 mol）混合点燃，并假设只按上述方程式反应。最多生成多少 CO₂？</p>
+<p>先用化学计量因子求丙烷完全反应所需的氧气：</p>
+$$0.499\ \mathrm{mol\ C_3H_8} \times \frac{5\ \mathrm{mol\ O_2}}{1\ \mathrm{mol\ C_3H_8}} = 2.49\ \mathrm{mol\ O_2}$$
+<p>实际只有 2.00 mol O₂，因此 O₂ 是限量反应物。产量必须由它计算：</p>
+$$2.00\ \mathrm{mol\ O_2} \times \frac{3\ \mathrm{mol\ CO_2}}{5\ \mathrm{mol\ O_2}} = 1.20\ \mathrm{mol\ CO_2}$$
+<p>即最多生成 $1.20 \times 44.0 = 52.8\ \mathrm{g}$ CO₂。</p>
+<p><strong>常见错误检查</strong>：不要因为丙烷质量较小就认定它是限量反应物。应比较“现有量”与按化学计量因子算出的“需要量”。另外，化学计量数不是质量比：1 g 丙烷并不对应消耗 5 g 氧气。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Chemistry 2e Ch4: Stoichiometry of Chemical Reactions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
